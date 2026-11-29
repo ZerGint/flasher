@@ -3,5 +3,28 @@
   "channel": "stable",
   "board": "waveshare-p4-4.3",
   "chip": "esp32p4",
-  "variants": {}
+  "variants": {
+    "RU": {
+      "language": "RU",
+      "release_id": "1.0.5-RU-7a59b3f4",
+      "version": "1.0.5",
+      "build": "6c3c7830fe07ca6d48b566a38ff949476b5b84c3-RU",
+      "board": "waveshare-p4-4.3",
+      "chip": "esp32p4",
+      "size": 6730528,
+      "sha256": "7a59b3f4a4bd16cf313786797f4f033304ce8db106b08aae7c40adea119da24b",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/waveshare_p4_4.3/1.0.5/RU/firmware.bin"
+    },
+    "EN": {
+      "language": "EN",
+      "release_id": "1.0.5-EN-c58e091a",
+      "version": "1.0.5",
+      "build": "6c3c7830fe07ca6d48b566a38ff949476b5b84c3-EN",
+      "board": "waveshare-p4-4.3",
+      "chip": "esp32p4",
+      "size": 6713696,
+      "sha256": "c58e091ab1707b08f43996fbf222f17c635e40af88939a1d59f0c342ba9e2654",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/waveshare_p4_4.3/1.0.5/EN/firmware.bin"
+    }
+  }
 }

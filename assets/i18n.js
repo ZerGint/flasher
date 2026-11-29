@@ -3,6 +3,9 @@ export const TEXT = {
     title: 'Прошивка плат',
     lead: 'Прошивка устанавливается прямо из браузера по USB. Нужен Chrome или Edge на компьютере.',
     stepBoard: 'Выберите плату',
+    stepLanguage: 'Выберите язык прошивки',
+    languageHint: 'Язык интерфейса устройства. Кнопки RU и EN вверху меняют только язык этой страницы.',
+    noLanguage: 'Прошивка на этом языке ещё не выложена.',
     stepMode: 'Выберите режим',
     stepFlash: 'Подключите плату и прошейте',
     soon: 'скоро',
@@ -46,6 +49,9 @@ export const TEXT = {
     title: 'Board flasher',
     lead: 'The firmware is installed straight from the browser over USB. You need Chrome or Edge on a computer.',
     stepBoard: 'Choose your board',
+    stepLanguage: 'Choose the firmware language',
+    languageHint: 'The language of the device interface. The RU and EN buttons at the top change only this page.',
+    noLanguage: 'No firmware in this language has been published yet.',
     stepMode: 'Choose a mode',
     stepFlash: 'Connect the board and flash',
     soon: 'coming soon',
@@ -86,6 +92,9 @@ export const TEXT = {
     interrupted: 'Writing was interrupted and the board may not start. Check the cable and run “Clean install” again.',
   },
 };
+
+// firmware languages, each written in itself
+export const LANGUAGE_NAMES = { RU: 'Русский', EN: 'English' };
 
 export function initialLanguage() {
   try {

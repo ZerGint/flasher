@@ -1,0 +1,7 @@
+{
+  "schema": 2,
+  "channel": "stable",
+  "board": "es3c40p",
+  "chip": "esp32s3",
+  "variants": {}
+}

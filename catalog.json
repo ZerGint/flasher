@@ -5,9 +5,11 @@
       "name": "Waveshare ESP32-P4 4.3\"",
       "info": "ESP32-P4 + ESP32-C6",
       "chip": "ESP32-P4",
+      "needsSdArchive": true,
       "minRevision": 301,
       "picture": "screen-43",
       "photos": ["assets/boards/waveshare-p4-4.3-front.jpg", "assets/boards/waveshare-p4-4.3-back.jpg"],
+      "languages": ["RU", "EN"],
       "release": null
     },
     {
@@ -17,6 +19,7 @@
       "chip": "ESP32-S3",
       "picture": "screen-40",
       "photos": ["assets/boards/es3c40p-front.jpg", "assets/boards/es3c40p-back.jpg"],
+      "languages": ["RU", "EN"],
       "release": null
     },
     {
@@ -26,6 +29,7 @@
       "chip": "ESP32-S3",
       "picture": "screen-28",
       "photos": ["assets/boards/es3c28p-front.jpg", "assets/boards/es3c28p-back.jpg"],
+      "languages": ["RU", "EN"],
       "release": null
     }
   ]

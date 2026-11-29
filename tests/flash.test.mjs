@@ -59,6 +59,20 @@ test('a damaged or missing file stops everything', async () => {
   await assert.rejects(downloadParts(missing, 'full', fetcher()), { code: 'download' });
 });
 
+test('parts can be regions of one full image, downloaded once', async () => {
+  const image = Uint8Array.of(1, 2, 255, 255, 7, 8, 9);
+  const region = async (name, offset, size) =>
+    ({ name, address: offset, url: 'full.bin', offset, size, sha256: await sha256Hex(image.subarray(offset, offset + size)) });
+  const full = { parts: [await region('head', 0, 2), await region('tail', 4, 3)] };
+  const log = [];
+  const fetchImage = async (url) => { log.push(url); return { ok: true, arrayBuffer: async () => image.slice().buffer }; };
+  const parts = await downloadParts(full, 'full', fetchImage);
+  assert.deepEqual(parts.map((p) => Array.from(p.data)), [[1, 2], [7, 8, 9]]);
+  assert.deepEqual(log, ['full.bin']);
+  const truncated = async () => ({ ok: true, arrayBuffer: async () => image.slice(0, 6).buffer });
+  await assert.rejects(downloadParts(full, 'full', truncated), { code: 'checksum', detail: 'tail' });
+});
+
 test('the wrong board is refused', async () => {
   await checkDevice(loader(), board, release);
   await checkDevice(loader({ revision: 302 }), board, release);

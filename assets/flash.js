@@ -17,7 +17,8 @@ export async function sha256Hex(bytes) {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-// Every file is downloaded and checked before the board is touched.
+// Every file is downloaded and checked before the board is touched. A part is either a whole file or, with `offset`,
+// a region of a full flash image; its size and checksum always describe the bytes that will be written.
 export async function downloadParts(release, mode, fetchFn, onFile = () => {}) {
   const cache = new Map();
   const result = [];
@@ -28,7 +29,8 @@ export async function downloadParts(release, mode, fetchFn, onFile = () => {}) {
       if (!response.ok) throw new FlashProblem('download', `${part.name}: HTTP ${response.status}`);
       cache.set(part.url, new Uint8Array(await response.arrayBuffer()));
     }
-    const data = cache.get(part.url);
+    const file = cache.get(part.url);
+    const data = part.offset === undefined ? file : file.subarray(part.offset, part.offset + part.size);
     if (data.length !== part.size || (await sha256Hex(data)) !== part.sha256) {
       throw new FlashProblem('checksum', part.name);
     }

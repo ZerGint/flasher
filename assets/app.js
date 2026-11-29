@@ -1,5 +1,5 @@
 import { ESPLoader, Transport } from '../vendor/esptool-js/bundle.js';
-import { TEXT, initialLanguage, rememberLanguage } from './i18n.js';
+import { LANGUAGE_NAMES, TEXT, initialLanguage, rememberLanguage } from './i18n.js';
 import { checkDevice, checkSameLayout, downloadParts, writeParts } from './flash.js';
 
 const $ = (id) => document.getElementById(id);
@@ -13,10 +13,24 @@ let lang = initialLanguage();
 let boards = [];
 let boardId = '';
 let mode = 'update';
+let chosenLanguage = ''; // of the firmware; until the visitor picks one it follows the language of the page
 let busy = false;
 
 const t = () => TEXT[lang];
 const board = () => boards.find((b) => b.id === boardId);
+
+function firmwareLanguage() {
+  const offered = board()?.languages || [];
+  const wanted = chosenLanguage || lang.toUpperCase();
+  return offered.includes(wanted) ? wanted : offered[0];
+}
+
+// the release of the chosen board in the chosen firmware language, if it has been published
+function selectedRelease() {
+  const release = board()?.release;
+  const variant = release?.variants.find((v) => v.language === firmwareLanguage());
+  return variant && { ...release, parts: variant.parts };
+}
 const md5 = (bytes) => window.SparkMD5.ArrayBuffer.hash(bytes.slice().buffer);
 
 function log(line) {
@@ -53,6 +67,21 @@ function boardCard(b) {
   return card;
 }
 
+function languageChoice(code) {
+  const label = document.createElement('label');
+  label.className = 'mode';
+  const input = document.createElement('input');
+  input.type = 'radio';
+  input.name = 'firmware-language';
+  input.checked = code === firmwareLanguage();
+  input.disabled = busy;
+  input.addEventListener('change', () => { chosenLanguage = code; status(''); render(); });
+  const name = document.createElement('strong');
+  name.textContent = LANGUAGE_NAMES[code] || code;
+  label.append(input, name);
+  return label;
+}
+
 function photo(src, alt) {
   const image = document.createElement('img');
   image.src = src;
@@ -79,16 +108,20 @@ function render() {
   $('boards').replaceChildren(...boards.map(boardCard));
   $('gallery').replaceChildren(...(board()?.photos || []).map((src) => photo(src, board().name)));
 
+  $('languages').replaceChildren(...(board()?.languages || []).map(languageChoice));
+
   const release = board()?.release;
+  const ready = Boolean(selectedRelease());
   for (const input of document.querySelectorAll('input[name=mode]')) input.disabled = busy;
-  $('connect').disabled = busy || !release || !('serial' in navigator);
-  $('why').textContent = !('serial' in navigator) ? t().noSerial : !release ? t().noRelease : t().howto;
+  $('connect').disabled = busy || !ready || !('serial' in navigator);
+  $('why').textContent = !('serial' in navigator) ? t().noSerial
+    : !release ? t().noRelease : !ready ? t().noLanguage : t().howto;
 
   const files = [];
   if (release?.sdArchive) files.push(link(release.sdArchive, t().sdArchive));
   files.push(link(release?.licenses || 'licenses/', t().licenses));
   files.push(link(release?.sources || 'https://github.com/ZerGint/esp32-p4-emulator-cores', t().sources));
-  if (release && !release.sdArchive) {
+  if (release && board().needsSdArchive && !release.sdArchive) {
     const note = document.createElement('li');
     note.textContent = t().sdNone;
     files.push(note);
@@ -98,7 +131,7 @@ function render() {
 
 async function flash() {
   const target = board();
-  const release = target.release;
+  const release = selectedRelease();
   const chosen = mode;
   let port;
   try {

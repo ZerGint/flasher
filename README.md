@@ -6,6 +6,8 @@ https://zergint.github.io/flasher/
 - `catalog.json` lists the boards and, for each published version, the files, their addresses, sizes and SHA-256.
 - `assets/flash.js` downloads and checks the files, refuses the wrong chip, revision or flash size, and writes them.
   *Update* keeps the settings and is allowed only when the board has the same partition table; *Clean install* erases the flash.
+- `factory/` holds the full flash image of each board (and the files for its SD card); the page writes it region by region.
+- `update/` holds the over-the-air updates the devices download (see `update/README.md`).
 - `licenses/` lists what the firmware is made of.
 
 Run it locally with `python -m http.server 8000` and open http://localhost:8000/ ; test the logic with `node --test`.

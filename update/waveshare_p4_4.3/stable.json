@@ -1,0 +1,7 @@
+{
+  "schema": 2,
+  "channel": "stable",
+  "board": "waveshare-p4-4.3",
+  "chip": "esp32p4",
+  "variants": {}
+}

@@ -193,8 +193,13 @@ function render() {
   $('why').textContent = !('serial' in navigator) ? t().noSerial
     : !release ? t().noRelease : !ready ? t().noLanguage : t().howto;
 
+  $('sd').hidden = !release?.sdArchive;
+  if (release?.sdArchive) {
+    $('sdLink').href = release.sdArchive;
+    $('sdSize').textContent = release.sdSize ? size(release.sdSize) : '';
+  }
+
   const files = [];
-  if (release?.sdArchive) files.push(link(release.sdArchive, t().sdArchive));
   files.push(link(release?.licenses || 'licenses/', t().licenses));
   files.push(link(release?.sources || 'https://github.com/ZerGint/esp32-p4-emulator-cores', t().sources));
   if (release && board().needsSdArchive && !release.sdArchive) {

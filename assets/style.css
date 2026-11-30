@@ -21,6 +21,13 @@ nav.family { display: flex; flex-wrap: wrap; gap: .5rem; max-width: 46rem; margi
 nav.family a { text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: .2rem .7rem; background: var(--panel); }
 nav.family a[aria-current] { border-color: var(--accent); color: var(--ink); font-weight: 600; }
 [hidden] { display: none !important; }
+.download { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1rem;
+  padding: 1rem; background: var(--panel); border: 1px solid var(--accent); border-radius: 8px; }
+.download span { flex: 1 1 18rem; }
+.download strong { font-size: 1.1rem; }
+a.button { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600;
+  border-radius: 6px; padding: .7rem 1.6rem; }
+a.button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 #test { color: var(--bad); font-weight: 700; }
 h2 small { display: inline; font-weight: 400; margin-left: .5rem; }
 h2 { font-size: 1.05rem; margin: 2rem 0 .75rem; }

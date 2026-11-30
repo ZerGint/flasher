@@ -256,7 +256,7 @@
         "licenses": "licenses/waveshare-p4-4.3/1.0.5.txt",
         "sources": "https://github.com/ZerGint/esp32-p4-emulator-cores/tree/p4-1.0.5",
         "sdArchive": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.5_sd.zip",
-        "sdSize": 58465187
+        "sdSize": 58791755
       }
     },
     {

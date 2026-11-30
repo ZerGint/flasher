@@ -22,6 +22,8 @@ let session = null; // an open connection to a checked board: { loader, transpor
 
 const t = () => TEXT[lang];
 const board = () => boards.find((b) => b.id === boardId);
+// the P4 board has Game OS with emulators and gamepads; the boards of the other family have the assistant only
+const hasGames = () => (board()?.pages || 'p4') === 'p4';
 
 function firmwareLanguage() {
   const offered = board()?.languages || [];
@@ -171,7 +173,8 @@ function renderCheck() {
 function render() {
   document.documentElement.lang = lang;
   document.title = t().title;
-  for (const node of document.querySelectorAll('[data-t]')) node.textContent = t()[node.dataset.t];
+  const variant = hasGames() ? '' : 'Plain'; // a text may have a second wording for the boards without games
+  for (const node of document.querySelectorAll('[data-t]')) node.textContent = t()[node.dataset.t + variant] ?? t()[node.dataset.t];
   for (const button of document.querySelectorAll('[data-lang]')) {
     button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
   }
@@ -201,7 +204,7 @@ function render() {
 
   const files = [];
   files.push(link(release?.licenses || 'licenses/', t().licenses));
-  files.push(link(release?.sources || 'https://github.com/ZerGint/esp32-p4-emulator-cores', t().sources));
+  if (hasGames()) files.push(link(release?.sources || 'https://github.com/ZerGint/esp32-p4-emulator-cores', t().sources));
   if (release && board().needsSdArchive && !release.sdArchive) {
     const note = document.createElement('li');
     note.textContent = t().sdNone;

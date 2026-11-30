@@ -17,6 +17,7 @@ export const TEXT = {
     version: 'версия',
     update: 'Обновить',
     updateHint: 'Страница проверит плату и предложит записать только отличающиеся разделы. Настройки, Wi-Fi и геймпады сохраняются.',
+    updateHintPlain: 'Страница проверит плату и предложит записать только отличающиеся разделы. Настройки и Wi-Fi сохраняются.',
     checkBoard: 'Подключить и проверить плату',
     checkingPart: 'Сравниваю',
     column: { part: 'Раздел', board: 'На плате', release: 'В выпуске', size: 'Размер' },
@@ -64,6 +65,7 @@ export const TEXT = {
     sources: 'Исходный код эмуляторов',
     log: 'Журнал',
     footer: 'Прошивка бесплатная и поставляется без каких-либо гарантий. Эмуляторы Mega Drive и SNES разрешено распространять только некоммерчески. Проект не связан с Waveshare, Freenove, Nintendo и Sega. Игры и BIOS приставок не прилагаются.',
+    footerPlain: 'Прошивка бесплатная и поставляется без каких-либо гарантий. Проект не связан с Freenove.',
     errors: {
       download: 'Не удалось скачать файл прошивки',
       checksum: 'Скачанный файл повреждён',
@@ -94,6 +96,7 @@ export const TEXT = {
     version: 'version',
     update: 'Update',
     updateHint: 'The page checks the board and offers to write only the parts that differ. Settings, Wi-Fi and gamepads are kept.',
+    updateHintPlain: 'The page checks the board and offers to write only the partitions that differ. Settings and Wi-Fi are kept.',
     checkBoard: 'Connect and check the board',
     checkingPart: 'Comparing',
     column: { part: 'Part', board: 'On the board', release: 'In the release', size: 'Size' },
@@ -141,6 +144,7 @@ export const TEXT = {
     sources: 'Emulator source code',
     log: 'Log',
     footer: 'The firmware is free and comes with no warranty of any kind. The Mega Drive and SNES emulators may only be distributed non-commercially. This project is not affiliated with Waveshare, Freenove, Nintendo or Sega. No games or console BIOS are included.',
+    footerPlain: 'The firmware is free and comes with no warranty of any kind. This project is not affiliated with Freenove.',
     errors: {
       download: 'A firmware file could not be downloaded',
       checksum: 'A downloaded file is damaged',

@@ -3,5 +3,28 @@
   "channel": "stable",
   "board": "es3c40p",
   "chip": "esp32s3",
-  "variants": {}
+  "variants": {
+    "RU": {
+      "language": "RU",
+      "release_id": "1.3.0-RU-172c959d",
+      "version": "1.3.0",
+      "build": "dfb2a4f04fb39607a0d0ee6e6ea930a18f296ce6-RU",
+      "board": "es3c40p",
+      "chip": "esp32s3",
+      "size": 4399216,
+      "sha256": "172c959db1fd43424848189f3371d3696cf1c3b01a08f6e4a0d8039d7fef94bc",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C40P/1.3.0/RU/firmware.bin"
+    },
+    "EN": {
+      "language": "EN",
+      "release_id": "1.3.0-EN-b976a6af",
+      "version": "1.3.0",
+      "build": "dfb2a4f04fb39607a0d0ee6e6ea930a18f296ce6-EN",
+      "board": "es3c40p",
+      "chip": "esp32s3",
+      "size": 4386864,
+      "sha256": "b976a6afb7383ca083b03577b54ecb4409c35ca1e08ff5d116ddd3d986a03727",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C40P/1.3.0/EN/firmware.bin"
+    }
+  }
 }

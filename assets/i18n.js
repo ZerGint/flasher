@@ -62,7 +62,7 @@ export const TEXT = {
     licenses: 'Лицензии компонентов',
     sources: 'Исходный код эмуляторов',
     log: 'Журнал',
-    footer: 'Прошивка бесплатная и поставляется без каких-либо гарантий. Эмуляторы Mega Drive и SNES разрешено распространять только некоммерчески. Проект не связан с Waveshare, Nintendo и Sega. Игры и BIOS приставок не прилагаются.',
+    footer: 'Прошивка бесплатная и поставляется без каких-либо гарантий. Эмуляторы Mega Drive и SNES разрешено распространять только некоммерчески. Проект не связан с Waveshare, Freenove, Nintendo и Sega. Игры и BIOS приставок не прилагаются.',
     errors: {
       download: 'Не удалось скачать файл прошивки',
       checksum: 'Скачанный файл повреждён',
@@ -138,7 +138,7 @@ export const TEXT = {
     licenses: 'Component licences',
     sources: 'Emulator source code',
     log: 'Log',
-    footer: 'The firmware is free and comes with no warranty of any kind. The Mega Drive and SNES emulators may only be distributed non-commercially. This project is not affiliated with Waveshare, Nintendo or Sega. No games or console BIOS are included.',
+    footer: 'The firmware is free and comes with no warranty of any kind. The Mega Drive and SNES emulators may only be distributed non-commercially. This project is not affiliated with Waveshare, Freenove, Nintendo or Sega. No games or console BIOS are included.',
     errors: {
       download: 'A firmware file could not be downloaded',
       checksum: 'A downloaded file is damaged',

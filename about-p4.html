@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Возможности прошивки</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <h1><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span></h1>
+    <nav aria-label="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </nav>
+  </header>
+  <nav class="pages" aria-label="Pages">
+    <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span></a>
+    <a href="about-p4.html" aria-current="page"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span></a>
+    <a href="changes-p4.html"><span data-in="ru">Что нового</span><span data-in="en" hidden>What is new</span></a>
+  </nav>
+  <nav class="family" aria-label="Board">
+    <a href="about-p4.html" aria-current="page">Waveshare ESP32-P4 4.3"</a>
+    <a href="about-s3.html">ES3C40P / ES3C28P</a>
+  </nav>
+
+  <main data-in="ru">
+    <p>Прошивка для платы <strong>Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3</strong>: голосовой ИИ-помощник XiaoZhi, музыка,
+      радио, видео, погода и игровая оболочка с эмуляторами приставок.</p>
+    <div class="gallery">
+      <img src="assets/boards/waveshare-p4-4.3-front.jpg" alt="Плата спереди">
+      <img src="assets/boards/waveshare-p4-4.3-back.jpg" alt="Плата сзади">
+    </div>
+
+    <h2>ИИ-помощник</h2>
+    <ul>
+      <li>Разговор голосом: сервер XiaoZhi в облаке или локальный сервер в вашей сети (выбирается в настройках).</li>
+      <li>Семь слов активации на выбор: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis.</li>
+      <li>Команды голосом: музыка, радио, видео, запуск игр, погода, громкость, яркость, тема оформления.</li>
+      <li>Управление Home Assistant.</li>
+    </ul>
+
+    <h2>Аватары</h2>
+    <ul>
+      <li>AnimeFace: аниме-персонаж из видеороликов с карты памяти.</li>
+      <li>AnimeFaceC: аниме-лицо из слоёв с редактором внешности.</li>
+      <li>PixelStyle: пиксельный персонаж с редактором.</li>
+      <li>Неоновые глаза.</li>
+    </ul>
+
+    <h2>Музыка, радио и видео</h2>
+    <ul>
+      <li>Плеер MP3 и WAV с карты памяти, обложки.</li>
+      <li>Интернет-радио: поиск станций, избранное, значки станций.</li>
+      <li>Анализатор спектра в нескольких стилях.</li>
+      <li>Видео AVI с карты памяти, на весь экран и в окне.</li>
+    </ul>
+
+    <h2>Дом и погода</h2>
+    <ul>
+      <li>Погода сейчас и на три дня, источник на выбор: Open-Meteo или MET Norway.</li>
+      <li>Цветовые темы, заставка с экономией энергии.</li>
+      <li>Камера и галерея снимков, если подключён модуль камеры.</li>
+    </ul>
+
+    <h2>Game OS</h2>
+    <ul>
+      <li>NES, SNES, Mega Drive, Game Boy Advance, Game Boy и Game Boy Color; раздел приложений.</li>
+      <li>Обложки игр, сохранение и загрузка состояния, сенсорное управление.</li>
+      <li>Беспроводные геймпады Xbox по Bluetooth.</li>
+      <li>Игры и BIOS приставок не прилагаются: используйте только то, на что у вас есть право.</li>
+    </ul>
+
+    <h2>Обновления и языки</h2>
+    <ul>
+      <li>Русский и английский язык интерфейса; язык можно сменить в настройках устройства.</li>
+      <li>Обновление по Wi-Fi в запасной слот: прежняя версия остаётся, на неё можно вернуться.</li>
+      <li>Установка и восстановление по USB на странице <a href="./">прошивки</a>.</li>
+    </ul>
+
+    <h2>Что понадобится</h2>
+    <ul>
+      <li>Плата с чипом ESP32-P4 ревизии 3.1 или новее.</li>
+      <li>Карта microSD (FAT32) с <a href="./">файлами для SD-карты</a> для аватаров, эмуляторов и вашей музыки.</li>
+      <li>По желанию: камера, часы DS3231 (температура в комнате), адресный светодиод (светомузыка), внешний усилитель.</li>
+    </ul>
+  </main>
+
+  <main data-in="en" hidden>
+    <p>Firmware for the <strong>Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3</strong> board: the XiaoZhi AI voice assistant,
+      music, radio, video, weather and a game shell with console emulators.</p>
+    <div class="gallery">
+      <img src="assets/boards/waveshare-p4-4.3-front.jpg" alt="Front of the board">
+      <img src="assets/boards/waveshare-p4-4.3-back.jpg" alt="Back of the board">
+    </div>
+
+    <h2>AI assistant</h2>
+    <ul>
+      <li>Voice conversation through the XiaoZhi cloud or a local server in your network (chosen in Settings).</li>
+      <li>Seven wake words to choose from: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis.</li>
+      <li>Voice commands for music, radio, video, games, weather, volume, brightness and the colour theme.</li>
+      <li>Home Assistant control.</li>
+    </ul>
+
+    <h2>Avatars</h2>
+    <ul>
+      <li>AnimeFace: an anime character from video clips on the SD card.</li>
+      <li>AnimeFaceC: a layered anime face with an appearance editor.</li>
+      <li>PixelStyle: a pixel character with an editor.</li>
+      <li>Neon eyes.</li>
+    </ul>
+
+    <h2>Music, radio and video</h2>
+    <ul>
+      <li>MP3 and WAV player for the SD card, with covers.</li>
+      <li>Internet radio: station search, favourites, station pictures.</li>
+      <li>Spectrum analyser in several styles.</li>
+      <li>AVI video from the SD card, full screen or in a window.</li>
+    </ul>
+
+    <h2>Home and weather</h2>
+    <ul>
+      <li>Current weather and a three-day forecast from Open-Meteo or MET Norway.</li>
+      <li>Colour themes and a power-saving screensaver.</li>
+      <li>Camera and photo gallery when a camera module is attached.</li>
+    </ul>
+
+    <h2>Game OS</h2>
+    <ul>
+      <li>NES, SNES, Mega Drive, Game Boy Advance, Game Boy and Game Boy Color; an apps section.</li>
+      <li>Game covers, save and load state, touch controls.</li>
+      <li>Wireless Xbox gamepads over Bluetooth.</li>
+      <li>No games or console BIOS are included: use only what you are entitled to use.</li>
+    </ul>
+
+    <h2>Updates and languages</h2>
+    <ul>
+      <li>Russian and English interface; the language can be changed in the device settings.</li>
+      <li>Wi-Fi updates go to the spare slot: the previous version stays and can be selected again.</li>
+      <li>Installation and recovery over USB on the <a href="./">flasher page</a>.</li>
+    </ul>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>A board with an ESP32-P4 chip of revision 3.1 or newer.</li>
+      <li>A microSD card (FAT32) with the <a href="./">SD card files</a> for avatars, emulators and your music.</li>
+      <li>Optional: a camera, a DS3231 clock (room temperature), an addressable LED (light show), an external amplifier.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <span data-in="ru">Проект не связан с Waveshare, Nintendo и Sega. <a href="licenses/">Лицензии компонентов</a>.</span>
+    <span data-in="en" hidden>Not affiliated with Waveshare, Nintendo or Sega. <a href="licenses/">Component licences</a>.</span>
+  </footer>
+  <script type="module" src="assets/pages.js"></script>
+</body>
+</html>

@@ -5,13 +5,20 @@ https://zergint.github.io/flasher/
 
 - `catalog.json` lists the boards and, for each published version, the files, their addresses, sizes and SHA-256.
 - `assets/flash.js` downloads and checks the files, refuses the wrong chip, revision or flash size, and writes them.
-  *Update* keeps the settings and is allowed only when the board has the same partition table; *Clean install* erases the flash.
+  *Update* first compares the board with the release (the chip computes MD5 of each region), writes only the chosen parts
+  (downloaded as ranges of the full image) and can switch the XiaoZhi slot the board starts; it keeps the settings and needs
+  the same partition table. *Clean install* erases the flash.
+- `assets/loader.js` corrects two faults of esptool-js seen on ESP32-P4 (the check after a change of speed, reading flash).
+- `assets/board.js` is that check: partition table, boot choice (`otadata`) and the differences.
 - `factory/` holds the full flash image of each board (and the files for its SD card); the page writes it region by region.
 - `update/` holds the over-the-air updates the devices download (see `update/README.md`).
 - `licenses/` lists what the firmware is made of.
+- `about-<family>.html` describes the firmware, `changes-<family>.html` collects the changes of every version (a new one
+  goes on top). The P4 board has its own pair (`p4`), the two S3 boards share one (`s3`); a board names it in `pages`.
 
 Run it locally with `python -m http.server 8000` and open http://localhost:8000/ ; test the logic with `node --test`.
-On `localhost` only, `?local` reads `local/catalog.json` (not published) to try files before a release.
+On `localhost` only, `?local` reads `local/catalog.json` (not published) to try files before a release, with a warning on
+the page; without such a file the release is shown.
 
 The page uses [esptool-js](https://github.com/espressif/esptool-js) 0.7.1 and
 [spark-md5](https://github.com/satazor/js-spark-md5) 3.0.2, kept in `vendor/` with their licences.

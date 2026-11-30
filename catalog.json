@@ -2,6 +2,7 @@
   "boards": [
     {
       "id": "waveshare-p4-4.3",
+      "pages": "p4",
       "name": "Waveshare ESP32-P4 4.3\"",
       "info": "ESP32-P4 + ESP32-C6",
       "chip": "ESP32-P4",
@@ -66,18 +67,18 @@
                 "address": 2097152,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.5_RU_full_0x0.bin",
                 "offset": 2097152,
-                "size": 6730528,
-                "sha256": "7a59b3f4a4bd16cf313786797f4f033304ce8db106b08aae7c40adea119da24b",
-                "md5": "6ef35cf83fe3db3a42cf50587fde15b3"
+                "size": 6730944,
+                "sha256": "8653762d3c9307a8af50edd79ac3f045ab376f07828f90d41d2697bbb2fda026",
+                "md5": "0c746de858fd246fb06b4de46305cdcf"
               },
               {
                 "name": "xiaozhi-b",
                 "address": 9437184,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.5_RU_full_0x0.bin",
                 "offset": 9437184,
-                "size": 6730528,
-                "sha256": "7a59b3f4a4bd16cf313786797f4f033304ce8db106b08aae7c40adea119da24b",
-                "md5": "6ef35cf83fe3db3a42cf50587fde15b3"
+                "size": 6730944,
+                "sha256": "8653762d3c9307a8af50edd79ac3f045ab376f07828f90d41d2697bbb2fda026",
+                "md5": "0c746de858fd246fb06b4de46305cdcf"
               },
               {
                 "name": "assets",
@@ -181,18 +182,18 @@
                 "address": 2097152,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.5_EN_full_0x0.bin",
                 "offset": 2097152,
-                "size": 6713696,
-                "sha256": "c58e091ab1707b08f43996fbf222f17c635e40af88939a1d59f0c342ba9e2654",
-                "md5": "b7237a89f5f0e854288ee8b04bbc6c73"
+                "size": 6714064,
+                "sha256": "22f993cd3e21a6994dbea5059a93d17e46e6afa8009ca1d207fdc6e4bbe94db2",
+                "md5": "da7080822e54946d5b5b6567aa690796"
               },
               {
                 "name": "xiaozhi-b",
                 "address": 9437184,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.5_EN_full_0x0.bin",
                 "offset": 9437184,
-                "size": 6713696,
-                "sha256": "c58e091ab1707b08f43996fbf222f17c635e40af88939a1d59f0c342ba9e2654",
-                "md5": "b7237a89f5f0e854288ee8b04bbc6c73"
+                "size": 6714064,
+                "sha256": "22f993cd3e21a6994dbea5059a93d17e46e6afa8009ca1d207fdc6e4bbe94db2",
+                "md5": "da7080822e54946d5b5b6567aa690796"
               },
               {
                 "name": "assets",
@@ -259,6 +260,7 @@
     },
     {
       "id": "es3c40p",
+      "pages": "s3",
       "name": "4.0\" ES3C40P",
       "info": "ESP32-S3",
       "chip": "ESP32-S3",
@@ -275,6 +277,7 @@
     },
     {
       "id": "es3c28p",
+      "pages": "s3",
       "name": "2.8\" ES3C28P",
       "info": "ESP32-S3",
       "chip": "ESP32-S3",

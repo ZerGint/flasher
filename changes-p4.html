@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Что нового в прошивке</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <h1><span data-in="ru">Что нового</span><span data-in="en" hidden>What is new</span></h1>
+    <nav aria-label="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </nav>
+  </header>
+  <nav class="pages" aria-label="Pages">
+    <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span></a>
+    <a href="about-p4.html"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span></a>
+    <a href="changes-p4.html" aria-current="page"><span data-in="ru">Что нового</span><span data-in="en" hidden>What is new</span></a>
+  </nav>
+  <nav class="family" aria-label="Board">
+    <a href="changes-p4.html" aria-current="page">Waveshare ESP32-P4 4.3"</a>
+    <a href="changes-s3.html">ES3C40P / ES3C28P</a>
+  </nav>
+
+  <!-- A new version goes on top, in both languages; older entries stay. -->
+  <main data-in="ru">
+    <p>Прошивка для Waveshare ESP32-P4 4.3". Новые версии сверху.</p>
+
+    <h2>1.0.5 <small>30 ноября 2026</small></h2>
+    <ul>
+      <li>Новые аватары: PixelStyle и AnimeFaceC с редакторами, «Неоновые глаза».</li>
+      <li>Выбор слова активации и анализатор микрофона.</li>
+      <li>Выбор сервера ИИ: облако или локальный сервер в вашей сети.</li>
+      <li>Погода: второй источник (MET Norway), источник данных подписан на вкладке погоды и в настройках.</li>
+      <li>Экран настроек дисплея прокручивается, обновление C6 перенесено в сервисное меню.</li>
+      <li>Исправлены избранное радио и мгновенное засыпание; меньше нагрузка на Wi-Fi при запуске, устранено зависание загрузки.</li>
+      <li>Game OS: карточка приложений, дата и время в строке состояния.</li>
+      <li>Эмуляторы: новое сенсорное управление, подтверждение перед загрузкой состояния и перезапуском, надёжнее переподключение
+        геймпада.</li>
+      <li>Убраны SMS / Game Gear, а также поиск и скачивание музыки из интернета.</li>
+      <li>Обновления по воздуху берутся из нового репозитория.</li>
+    </ul>
+
+    <h2>1.0.4 <small>21 ноября 2026</small></h2>
+    <ul>
+      <li>Переработан анализатор спектра, стили Neon и Nodes.</li>
+      <li>Карточка температуры в комнате и часы с батарейкой (модуль DS3231).</li>
+      <li>Значки радиостанций, фильтр «все / избранные».</li>
+      <li>Сервисное меню с ограничением громкости.</li>
+      <li>Без камеры вкладка камеры скрывается.</li>
+    </ul>
+
+    <h2>1.0.3 <small>16 ноября 2026</small></h2>
+    <ul>
+      <li>Выбор языка прошивки в настройках.</li>
+      <li>Вкладки видео и камеры, цветовые темы, заставка.</li>
+      <li>Home Assistant, светомузыка с адресным светодиодом.</li>
+      <li>Game Boy и Game Boy Color; обновление прошивки сопроцессора ESP32-C6 с карты памяти.</li>
+      <li>Исправлено обновление по воздуху.</li>
+    </ul>
+
+    <h2>1.0.2 <small>11 ноября 2026</small></h2>
+    <ul>
+      <li>Исправлен сбой при нажатии «Обновить» в настройках. Версии 1.0.0 и 1.0.1 нужно один раз прошить по USB.</li>
+    </ul>
+
+    <h2>1.0.1 <small>11 ноября 2026</small></h2>
+    <ul>
+      <li>Надписи интерфейса на русском языке.</li>
+    </ul>
+  </main>
+
+  <main data-in="en" hidden>
+    <p>Firmware for the Waveshare ESP32-P4 4.3". The newest version is on top.</p>
+
+    <h2>1.0.5 <small>30 November 2026</small></h2>
+    <ul>
+      <li>New avatars: PixelStyle and AnimeFaceC with editors, Neon eyes.</li>
+      <li>Choice of the wake word and a microphone analyser.</li>
+      <li>Choice of the AI server: the cloud or a local server in your network.</li>
+      <li>Weather: a second source (MET Norway); the source of the data is named on the weather tab and in Settings.</li>
+      <li>The display settings scroll; the C6 update moved to the service menu.</li>
+      <li>Fixed radio favourites and the instant sleep; a quieter Wi-Fi start and a fixed boot hang.</li>
+      <li>Game OS: an apps card, date and time in the status bar.</li>
+      <li>Emulators: new touch controls, a question before loading a state or restarting, more reliable gamepad reconnection.</li>
+      <li>Removed SMS / Game Gear, and the search and download of music from the internet.</li>
+      <li>Over-the-air updates come from a new repository.</li>
+    </ul>
+
+    <h2>1.0.4 <small>21 November 2026</small></h2>
+    <ul>
+      <li>Reworked spectrum analyser, Neon and Nodes styles.</li>
+      <li>Room temperature card and a battery clock (DS3231 module).</li>
+      <li>Radio station pictures, an all / favourites filter.</li>
+      <li>Service menu with a volume limit.</li>
+      <li>The camera tab is hidden when there is no camera.</li>
+    </ul>
+
+    <h2>1.0.3 <small>16 November 2026</small></h2>
+    <ul>
+      <li>Choice of the firmware language in Settings.</li>
+      <li>Video and camera tabs, colour themes, screensaver.</li>
+      <li>Home Assistant, light show with an addressable LED.</li>
+      <li>Game Boy and Game Boy Color; update of the ESP32-C6 coprocessor firmware from the SD card.</li>
+      <li>Fixed over-the-air updating.</li>
+    </ul>
+
+    <h2>1.0.2 <small>11 November 2026</small></h2>
+    <ul>
+      <li>Fixed a crash on pressing “Update” in Settings. Versions 1.0.0 and 1.0.1 need one flash over USB.</li>
+    </ul>
+
+    <h2>1.0.1 <small>11 November 2026</small></h2>
+    <ul>
+      <li>Russian interface labels.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <span data-in="ru"><a href="licenses/">Лицензии компонентов</a></span>
+    <span data-in="en" hidden><a href="licenses/">Component licences</a></span>
+  </footer>
+  <script type="module" src="assets/pages.js"></script>
+</body>
+</html>

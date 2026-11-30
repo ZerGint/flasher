@@ -57,26 +57,16 @@ export async function checkDevice(loader, board, release) {
   if (megabytes(size) < megabytes(release.flashSize)) throw new FlashProblem('flashSize', size || '?');
 }
 
-// An update keeps the settings, so it is only safe on a board that already has the same partition table.
-export async function checkSameLayout(loader, parts) {
-  const table = parts.find((part) => part.name === 'partition-table');
-  if (!table) throw new FlashProblem('layout');
-  const onDevice = await loader.readFlash(table.address, table.data.length);
-  if (onDevice.length < table.data.length || table.data.some((b, i) => onDevice[i] !== b)) {
-    throw new FlashProblem('layout');
-  }
-}
-
-export async function writeParts(loader, parts, mode, md5, onProgress = () => {}) {
+// Only the regions written are erased. Erasing the whole chip is not used: on a real board the loader reported it as
+// done at once while the flash was still busy, and the next command timed out.
+export async function writeParts(loader, parts, md5, onProgress = () => {}) {
   const total = parts.reduce((sum, part) => sum + part.data.length, 0);
-  // erasing 32 MB can take longer than the two minutes the loader waits by default
-  if (mode === 'full') loader.CHIP_ERASE_TIMEOUT = 600000;
   await loader.writeFlash({
     fileArray: parts.map((part) => ({ data: part.data, address: part.address })),
     flashMode: 'keep',
     flashFreq: 'keep',
     flashSize: 'keep',
-    eraseAll: mode === 'full',
+    eraseAll: false,
     compress: true,
     calculateMD5Hash: md5, // the loader compares it with the checksum read back from the flash
     reportProgress: (index, written, size) => {

@@ -1,7 +1,7 @@
 // node --test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkDevice, checkSameLayout, downloadParts, sha256Hex, writeParts } from '../assets/flash.js';
+import { checkDevice, downloadParts, sha256Hex, writeParts } from '../assets/flash.js';
 
 const table = Uint8Array.of(1, 2, 3, 4);
 const app = Uint8Array.of(9, 9, 9);
@@ -82,21 +82,13 @@ test('the wrong board is refused', async () => {
   await assert.rejects(checkDevice(loader({ size: null }), board, release), { code: 'flashSize' });
 });
 
-test('an update needs the same partition table on the board', async () => {
-  const parts = await downloadParts(release, 'update', fetcher());
-  await checkSameLayout(loader(), parts);
-  await assert.rejects(checkSameLayout(loader({ flash: Uint8Array.of(1, 2, 3, 5) }), parts), { code: 'layout' });
-  await assert.rejects(checkSameLayout(loader({ flash: Uint8Array.of(255, 255, 255, 255) }), parts), { code: 'layout' });
-});
-
-test('only a clean install erases the flash, and progress ends at 100 %', async () => {
+test('writing never erases the whole chip, and progress ends at 100 %', async () => {
   for (const mode of ['update', 'full']) {
     const device = loader();
     const parts = await downloadParts(release, mode, fetcher());
     const progress = [];
-    await writeParts(device, parts, mode, () => 'md5', (done) => progress.push(done));
-    assert.equal(device.writes[0].eraseAll, mode === 'full');
-    assert.equal(device.CHIP_ERASE_TIMEOUT, mode === 'full' ? 600000 : undefined);
+    await writeParts(device, parts, () => 'md5', (done) => progress.push(done));
+    assert.equal(device.writes[0].eraseAll, false);
     assert.equal(typeof device.writes[0].calculateMD5Hash, 'function');
     assert.equal(progress.at(-1), 1);
   }

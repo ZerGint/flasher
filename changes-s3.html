@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Что нового в прошивке ES3C</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <h1><span data-in="ru">Что нового</span><span data-in="en" hidden>What is new</span></h1>
+    <nav aria-label="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </nav>
+  </header>
+  <nav class="pages" aria-label="Pages">
+    <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span></a>
+    <a href="about-s3.html"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span></a>
+    <a href="changes-s3.html" aria-current="page"><span data-in="ru">Что нового</span><span data-in="en" hidden>What is new</span></a>
+  </nav>
+  <nav class="family" aria-label="Board">
+    <a href="changes-p4.html">Waveshare ESP32-P4 4.3"</a>
+    <a href="changes-s3.html" aria-current="page">ES3C40P / ES3C28P</a>
+  </nav>
+
+  <!-- A new version goes on top, in both languages; older entries stay. -->
+  <main data-in="ru">
+    <p>Прошивка для ES3C40P и ES3C28P. Новые версии сверху.</p>
+    <p>Первая версия ещё не выложена.</p>
+  </main>
+
+  <main data-in="en" hidden>
+    <p>Firmware for the ES3C40P and ES3C28P. The newest version is on top.</p>
+    <p>The first version has not been published yet.</p>
+  </main>
+
+  <footer>
+    <span data-in="ru"><a href="licenses/">Лицензии компонентов</a></span>
+    <span data-in="en" hidden><a href="licenses/">Component licences</a></span>
+  </footer>
+  <script type="module" src="assets/pages.js"></script>
+</body>
+</html>

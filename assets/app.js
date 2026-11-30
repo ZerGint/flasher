@@ -1,13 +1,16 @@
-import { ESPLoader, Transport } from '../vendor/esptool-js/bundle.js';
+import { Transport } from '../vendor/esptool-js/bundle.js';
 import { LANGUAGE_NAMES, TEXT, initialLanguage, rememberLanguage } from './i18n.js';
-import { checkDevice, checkSameLayout, downloadParts, writeParts } from './flash.js';
+import { checkDevice, downloadParts, writeParts } from './flash.js';
+import { BoardLoader } from './loader.js';
+import { blankParts, downloadSelected, inspectBoard, switchBoot, warnings } from './board.js';
 
 const $ = (id) => document.getElementById(id);
-const BAUD = 921600;
+const BAUD = 921600; // the loader connects at 115200 and switches; it stays there if the adapter cannot
 
 // A test catalog is read only on the developer's own computer: the public page must never take files from a link.
 const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
-const catalogUrl = isLocal && new URLSearchParams(location.search).has('local') ? 'local/catalog.json' : 'catalog.json';
+const wantsTest = isLocal && new URLSearchParams(location.search).has('local');
+let testCatalog = false; // set once the trial catalog has really been read
 
 let lang = initialLanguage();
 let boards = [];
@@ -15,6 +18,7 @@ let boardId = '';
 let mode = 'update';
 let chosenLanguage = ''; // of the firmware; until the visitor picks one it follows the language of the page
 let busy = false;
+let session = null; // an open connection to a checked board: { loader, transport, release, report, chosen, start }
 
 const t = () => TEXT[lang];
 const board = () => boards.find((b) => b.id === boardId);
@@ -51,7 +55,7 @@ function boardCard(b) {
   input.name = 'board';
   input.value = b.id;
   input.checked = b.id === boardId;
-  input.disabled = busy;
+  input.disabled = busy || Boolean(session);
   input.addEventListener('change', () => { boardId = b.id; status(''); render(); });
   const picture = document.createElement(b.photos ? 'img' : 'span');
   if (b.photos) { picture.src = b.photos[0]; picture.alt = ''; }
@@ -74,7 +78,7 @@ function languageChoice(code) {
   input.type = 'radio';
   input.name = 'firmware-language';
   input.checked = code === firmwareLanguage();
-  input.disabled = busy;
+  input.disabled = busy || Boolean(session);
   input.addEventListener('change', () => { chosenLanguage = code; status(''); render(); });
   const name = document.createElement('strong');
   name.textContent = LANGUAGE_NAMES[code] || code;
@@ -98,6 +102,72 @@ function link(href, text) {
   return item;
 }
 
+const SLOT_PARTS = { xiaozhi_a: 'xiaozhi-a', xiaozhi_b: 'xiaozhi-b', game_os: 'game-os' };
+const partName = (name) => t().parts[SLOT_PARTS[name] || name] || name;
+
+function element(tag, text = '') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+
+const size = (bytes) => (bytes < 104858 ? `${Math.ceil(bytes / 1024)} ${t().kilobytes}`
+  : `${(bytes / 1048576).toFixed(1)} ${t().megabytes}`);
+
+function boardState(entry) {
+  if (entry.part.name.startsWith('xiaozhi')) {
+    if (!entry.version) return t().empty;
+    const language = entry.language ? `, ${LANGUAGE_NAMES[entry.language]}` : '';
+    return `${entry.version}${language}${entry.same ? ` (${t().same})` : ''}`;
+  }
+  return entry.same ? t().same : t().differs;
+}
+
+function renderNotes() {
+  const startLabel = session.start || session.report.boot;
+  const found = warnings(session.report, [...session.chosen], startLabel);
+  $('notes').replaceChildren(...found.map((code) => element('li', t().warnings[code])));
+  $('write').disabled = busy || (session.chosen.size === 0 && !session.start);
+}
+
+function renderCheck() {
+  $('check').hidden = !session;
+  if (!session) return;
+  const { report, release } = session;
+  $('boot').textContent = `${t().bootNow}: ${partName(report.boot)}`;
+
+  const head = element('tr');
+  head.append(element('th'), ...['part', 'board', 'release', 'size'].map((key) => element('th', t().column[key])));
+  const rows = report.parts.map((entry) => {
+    const row = element('tr');
+    const box = element('input');
+    box.type = 'checkbox';
+    box.id = `part-${entry.part.name}`;
+    box.checked = session.chosen.has(entry.part.name);
+    box.disabled = busy;
+    box.addEventListener('change', () => {
+      if (box.checked) session.chosen.add(entry.part.name); else session.chosen.delete(entry.part.name);
+      renderNotes();
+    });
+    const name = element('label', partName(entry.part.name));
+    name.htmlFor = box.id;
+    const cells = [element('td'), element('td'), element('td', boardState(entry)), element('td', entry.same ? '' : release.version),
+      element('td', size(entry.part.size))];
+    cells[0].append(box);
+    cells[1].append(name);
+    row.className = entry.same ? 'same' : 'differs';
+    row.append(...cells);
+    return row;
+  });
+  $('parts').replaceChildren(head, ...rows);
+
+  const options = [['', t().bootKeep], ...report.slots.filter((slot) => slot.label.startsWith('xiaozhi')).map((slot) => [slot.label, partName(slot.label)])];
+  $('start').replaceChildren(...options.map(([value, label]) => new Option(label, value, false, value === session.start)));
+  $('start').disabled = busy;
+  $('cancel').disabled = busy;
+  renderNotes();
+}
+
 function render() {
   document.documentElement.lang = lang;
   document.title = t().title;
@@ -106,14 +176,20 @@ function render() {
     button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
   }
   $('boards').replaceChildren(...boards.map(boardCard));
+  for (const page of ['about', 'changes']) $(page).href = `${page}-${board()?.pages || 'p4'}.html`;
   $('gallery').replaceChildren(...(board()?.photos || []).map((src) => photo(src, board().name)));
 
   $('languages').replaceChildren(...(board()?.languages || []).map(languageChoice));
 
   const release = board()?.release;
   const ready = Boolean(selectedRelease());
-  for (const input of document.querySelectorAll('input[name=mode]')) input.disabled = busy;
+  for (const input of document.querySelectorAll('input[name=mode]')) input.disabled = busy || Boolean(session);
+  $('connect').textContent = mode === 'full' ? t().connect : t().checkBoard;
+  $('connect').hidden = Boolean(session);
   $('connect').disabled = busy || !ready || !('serial' in navigator);
+  renderCheck();
+  $('test').hidden = !testCatalog;
+  $('why').hidden = Boolean(session);
   $('why').textContent = !('serial' in navigator) ? t().noSerial
     : !release ? t().noRelease : !ready ? t().noLanguage : t().howto;
 
@@ -129,73 +205,168 @@ function render() {
   $('files').replaceChildren(...files);
 }
 
-async function flash() {
-  const target = board();
-  const release = selectedRelease();
-  const chosen = mode;
-  let port;
-  try {
-    port = await navigator.serial.requestPort();
-  } catch {
-    return; // the user closed the list of ports
-  }
-  if (chosen === 'full' && !confirm(t().confirmFull)) return;
-
+function begin() {
   busy = true;
   render();
-  $('log').textContent = '';
   $('bar').hidden = false;
   $('bar').value = 0;
-  let loader;
-  let transport;
+}
+
+function showProblem(error, writing) {
+  const known = error.code && t().errors[error.code];
+  const reason = known ? `${known}${error.detail ? `: ${error.detail}` : ''}` : `${t().errors.unknown}: ${error.message}`;
+  log(String(error.stack || error));
+  status(`${reason} ${writing ? t().interrupted : t().untouched}`, 'bad');
+}
+
+// restarts the board and frees the port; safe to call with a half-made connection
+async function closeBoard(connection) {
+  try { await connection.loader?.after('hard_reset'); } catch (error) { log(String(error)); }
+  try { await connection.transport?.disconnect(); } catch (error) { log(String(error)); }
+}
+
+async function openBoard(connection, port, target, release) {
+  status(t().connecting);
+  connection.transport = new Transport(port, false);
+  connection.loader = new BoardLoader({
+    transport: connection.transport,
+    baudrate: BAUD,
+    romBaudrate: 115200,
+    serialOptions: { bufferSize: 0x10000 }, // the browser's default of 255 bytes overflows while the page is busy
+    terminal: { clean() {}, write(text) { $('log').textContent += text; }, writeLine: log },
+  });
+  await connection.loader.main();
+  status(t().checking);
+  await checkDevice(connection.loader, target, release);
+}
+
+const progress = (done, part) => {
+  $('bar').value = done;
+  status(`${t().writing}: ${partName(part.name)} — ${Math.round(done * 100)} %`);
+};
+
+async function choosePort() {
+  try {
+    return await navigator.serial.requestPort();
+  } catch {
+    return null; // the visitor closed the list of ports
+  }
+}
+
+async function cleanInstall(port) {
+  const target = board();
+  const release = selectedRelease();
+  if (!confirm(t().confirmFull)) return;
+  begin();
+  const connection = {};
   let writing = false;
   try {
-    const parts = await downloadParts(release, chosen, fetch, (part) => status(`${t().downloading}: ${part.name}…`));
-    status(t().connecting);
-    transport = new Transport(port, false);
-    loader = new ESPLoader({
-      transport,
-      baudrate: BAUD,
-      terminal: { clean() {}, write(text) { $('log').textContent += text; }, writeLine: log },
-    });
-    await loader.main();
-    status(t().checking);
-    await checkDevice(loader, target, release);
-    if (chosen === 'update') await checkSameLayout(loader, parts);
+    const parts = await downloadParts(release, 'full', fetch, (part) => status(`${t().downloading}: ${partName(part.name)}…`));
+    parts.push(...blankParts(parts));
+    await openBoard(connection, port, target, release);
     writing = true;
-    status(chosen === 'full' ? t().erasing : t().keepCable);
-    await writeParts(loader, parts, chosen, md5, (done, part) => {
-      $('bar').value = done;
-      status(`${t().writing}: ${part.name} — ${Math.round(done * 100)} %`);
-    });
+    status(t().keepCable);
+    await writeParts(connection.loader, parts, md5, progress);
     writing = false;
     $('bar').value = 1;
     status(t().done, 'good');
   } catch (error) {
-    const known = error.code && t().errors[error.code];
-    const reason = known ? `${known}${error.detail ? `: ${error.detail}` : ''}` : `${t().errors.unknown}: ${error.message}`;
-    log(String(error.stack || error));
-    status(`${reason} ${writing ? t().interrupted : t().untouched}`, 'bad');
+    showProblem(error, writing);
   } finally {
-    try { await loader?.after('hard_reset'); } catch (error) { log(String(error)); }
-    try { await transport?.disconnect(); } catch (error) { log(String(error)); }
+    await closeBoard(connection);
     busy = false;
     render();
   }
+}
+
+// Reads what the board holds and keeps the connection open while the visitor chooses.
+async function check(port) {
+  const target = board();
+  const release = selectedRelease();
+  begin();
+  $('bar').hidden = true;
+  const connection = {};
+  try {
+    await openBoard(connection, port, target, release);
+    const report = await inspectBoard(connection.loader, release, target.release.variants,
+      (part) => status(`${t().checkingPart}: ${partName(part.name)}…`));
+    const chosen = new Set(report.parts.filter((entry) => !entry.same).map((entry) => entry.part.name));
+    session = { ...connection, release, report, chosen, start: '' };
+    status(chosen.size ? t().checked : t().allSame, 'good');
+  } catch (error) {
+    showProblem(error, false);
+    await closeBoard(connection);
+  } finally {
+    busy = false;
+    render();
+  }
+}
+
+async function writeChosen() {
+  const { loader, release, report, chosen, start } = session;
+  begin();
+  let writing = false;
+  try {
+    const wanted = release.parts.filter((part) => chosen.has(part.name));
+    const parts = await downloadSelected(wanted, fetch, (part) => status(`${t().downloading}: ${partName(part.name)}…`));
+    if (start && start !== report.boot) {
+      // written last: the board is switched only after the new data is in place
+      const target = report.slots.findIndex((slot) => slot.label === start);
+      parts.push(switchBoot(report.otadata, report.otadataAddress, target, report.slots.length));
+    }
+    if (parts.length) {
+      writing = true;
+      status(t().keepCable);
+      await writeParts(loader, parts, md5, progress);
+      writing = false;
+    }
+    $('bar').value = 1;
+    status(parts.length ? t().done : t().nothingChosen, 'good');
+  } catch (error) {
+    showProblem(error, writing);
+  } finally {
+    await closeBoard(session);
+    session = null;
+    busy = false;
+    render();
+  }
+}
+
+async function cancel() {
+  busy = true;
+  render();
+  await closeBoard(session);
+  session = null;
+  busy = false;
+  $('bar').hidden = true;
+  status(t().disconnected);
+  render();
+}
+
+async function connect() {
+  const port = await choosePort();
+  if (!port) return;
+  $('log').textContent = '';
+  if (mode === 'full') await cleanInstall(port); else await check(port);
 }
 
 for (const button of document.querySelectorAll('[data-lang]')) {
   button.addEventListener('click', () => { lang = button.dataset.lang; rememberLanguage(lang); status(''); render(); });
 }
 for (const input of document.querySelectorAll('input[name=mode]')) {
-  input.addEventListener('change', () => { mode = input.value; });
+  input.addEventListener('change', () => { mode = input.value; status(''); render(); });
 }
-$('connect').addEventListener('click', flash);
+$('connect').addEventListener('click', connect);
+$('write').addEventListener('click', writeChosen);
+$('cancel').addEventListener('click', cancel);
+$('start').addEventListener('change', () => { session.start = $('start').value; renderNotes(); });
 window.addEventListener('beforeunload', (event) => { if (busy) event.preventDefault(); });
 
 try {
-  const response = await fetch(catalogUrl, { cache: 'no-cache' });
-  if (!response.ok) throw new Error(`${catalogUrl}: HTTP ${response.status}`);
+  let response = wantsTest ? await fetch('local/catalog.json', { cache: 'no-store' }) : null;
+  testCatalog = Boolean(response?.ok);
+  if (!testCatalog) response = await fetch('catalog.json', { cache: 'no-cache' });
+  if (!response.ok) throw new Error(`catalog.json: HTTP ${response.status}`);
   boards = (await response.json()).boards;
   boardId = (boards.find((b) => b.release) || boards[0]).id;
 } catch (error) {

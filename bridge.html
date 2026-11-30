@@ -24,17 +24,20 @@
   </nav>
 
   <main data-in="ru">
-    <p>Программа для компьютера с Windows, дополняющая прошивки: музыка с ПК на плату и конвертер видео.</p>
+    <p>Программа для компьютера с Windows, дополняющая прошивки: музыка с ПК для плат ES3C и конвертер видео для платы P4.</p>
     <div class="download">
       <span><strong>FNKMusicBridge.rar, 70 МБ</strong><small>Распакуйте архив в любую папку и запустите FNKMusicBridge.exe. Устанавливать ничего не нужно.</small></span>
       <a class="button" href="tools/music-bridge/FNKMusicBridge.rar" download>Скачать</a>
     </div>
 
+    <p><strong>Плата P4 с этой программой по сети пока не работает.</strong> Для неё полезен только конвертер
+      видео: готовые файлы переносятся на карту памяти.</p>
+
     <h2>Что умеет</h2>
     <ul>
       <li><strong>Конвертер видео</strong> для платы P4: готовит из обычного ролика файл <code>.avi</code>, который играет вкладка «Видео» (<a href="about-p4.html#video-format">формат</a>). Готовые файлы скопируйте в папку <code>video</code> на карте памяти.</li>
-      <li><strong>Музыка, созданная ИИ</strong>: принимает запрос с платы, передаёт его программе WanGP (модель YuE2) на вашем компьютере, сохраняет MP3 и отдаёт его плате по Wi-Fi. Заказать новый трек голосом можно на платах ES3C; плата P4 скачивает и играет готовые треки.</li>
-      <li><strong>Ваша музыка</strong>: MP3 из папки <code>data\music_library</code> платы ES3C находят и скачивают на карту памяти.</li>
+      <li><strong>Музыка, созданная ИИ</strong> (только платы ES3C): принимает запрос с платы, передаёт его программе WanGP (модель YuE2) на вашем компьютере, сохраняет MP3 и отдаёт его плате по Wi-Fi. Новый трек можно заказать голосом.</li>
+      <li><strong>Ваша музыка</strong> (только платы ES3C): MP3 из папки <code>data\music_library</code> платы ES3C находят и скачивают на карту памяти.</li>
       <li>Проигрыватель созданных треков в окне программы, работа из значка в области уведомлений.</li>
     </ul>
 
@@ -43,7 +46,7 @@
       <li>Windows 10 или 11 (64 бит).</li>
       <li><code>ffmpeg</code> для конвертации видео и созданной музыки: в программу он не входит, скачивается кнопкой «Скачать ffmpeg…» в её папку (около 115 МБ, с сайта <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>).</li>
       <li>Для создания музыки: отдельно установленный и запущенный WanGP с моделью YuE2 и подходящая видеокарта. Для конвертера видео это не нужно.</li>
-      <li>Для связи с платой: одна локальная сеть и разрешение в брандмауэре Windows на входящие подключения к порту TCP 8765.</li>
+      <li>Для связи с платой ES3C: одна локальная сеть и разрешение в брандмауэре Windows на входящие подключения к порту TCP 8765.</li>
     </ul>
 
     <h2>Как начать</h2>
@@ -51,7 +54,7 @@
       <li>Распакуйте архив и запустите <code>FNKMusicBridge.exe</code>.</li>
       <li>Нажмите «Скачать ffmpeg…». Программа берёт <code>ffmpeg</code> только из своей папки; уже установленный в другом месте не используется.</li>
       <li>Видео: «Конвертер видео…», выберите файл, нажмите «Конвертировать».</li>
-      <li>Музыка: запустите WanGP; в окне программы напротив провайдера должно появиться READY. Плата находит программу в сети сама.</li>
+      <li>Музыка: запустите WanGP; в окне программы напротив провайдера должно появиться READY. Плата ES3C находит программу в сети сама.</li>
     </ol>
     <p>Программа принимает подключения из локальной сети без пароля: запускайте её только в своей домашней сети.</p>
 
@@ -60,17 +63,20 @@
   </main>
 
   <main data-in="en" hidden>
-    <p>A Windows program that complements the firmware: music from the PC to the board and a video converter.</p>
+    <p>A Windows program that complements the firmware: music from the PC for the ES3C boards and a video converter for the P4 board.</p>
     <div class="download">
       <span><strong>FNKMusicBridge.rar, 70 MB</strong><small>Unpack the archive into any folder and start FNKMusicBridge.exe. Nothing is installed. The program's own interface is in Russian.</small></span>
       <a class="button" href="tools/music-bridge/FNKMusicBridge.rar" download>Download</a>
     </div>
 
+    <p><strong>The P4 board does not work with this program over the network yet.</strong> Only the video
+      converter serves it: copy the results to the memory card.</p>
+
     <h2>What it does</h2>
     <ul>
       <li><strong>Video converter</strong> for the P4 board: makes the <code>.avi</code> file that the Video tab plays (<a href="about-p4.html#video-format-en">format</a>). Copy the results into the <code>video</code> folder of the memory card.</li>
-      <li><strong>AI-generated music</strong>: takes a request from the board, passes it to WanGP (the YuE2 model) on your computer, saves the MP3 and sends it to the board over Wi-Fi. The ES3C boards can order a new track by voice; the P4 board downloads and plays finished tracks.</li>
-      <li><strong>Your own music</strong>: the ES3C boards find the MP3 files of <code>data\music_library</code> and download them to the memory card.</li>
+      <li><strong>AI-generated music</strong> (ES3C boards only): takes a request from the board, passes it to WanGP (the YuE2 model) on your computer, saves the MP3 and sends it to the board over Wi-Fi. A new track can be ordered by voice.</li>
+      <li><strong>Your own music</strong> (ES3C boards only): the boards find the MP3 files of <code>data\music_library</code> and download them to the memory card.</li>
       <li>A player for the generated tracks, and a tray icon.</li>
     </ul>
 
@@ -79,7 +85,7 @@
       <li>Windows 10 or 11 (64-bit).</li>
       <li><code>ffmpeg</code> for converting video and generated music: not included, downloaded into the program folder with the «Скачать ffmpeg…» button (about 115 MB, from <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>).</li>
       <li>For music generation: WanGP with the YuE2 model, installed and running separately, and a suitable graphics card. The video converter needs neither.</li>
-      <li>To reach the board: the same local network and a Windows Firewall rule that allows incoming TCP port 8765.</li>
+      <li>To reach an ES3C board: the same local network and a Windows Firewall rule that allows incoming TCP port 8765.</li>
     </ul>
 
     <h2>Getting started</h2>
@@ -87,7 +93,7 @@
       <li>Unpack the archive and start <code>FNKMusicBridge.exe</code>.</li>
       <li>Press «Скачать ffmpeg…» (Download ffmpeg). The program uses <code>ffmpeg</code> from its own folder only; one installed elsewhere is not used.</li>
       <li>Video: «Конвертер видео…» (Video converter), choose a file, press «Конвертировать» (Convert).</li>
-      <li>Music: start WanGP; the program shows READY next to the provider. The board finds the program in the network by itself.</li>
+      <li>Music: start WanGP; the program shows READY next to the provider. An ES3C board finds the program in the network by itself.</li>
     </ol>
     <p>The program accepts connections from the local network without a password: run it only in your home network.</p>
 

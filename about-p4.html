@@ -20,6 +20,7 @@
     <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span></a>
     <a href="about-p4.html" aria-current="page"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span></a>
     <a href="changes-p4.html"><span data-in="ru">Что нового</span><span data-in="en" hidden>What is new</span></a>
+    <a href="bridge.html"><span data-in="ru">Программа для ПК</span><span data-in="en" hidden>PC program</span></a>
   </nav>
   <nav class="family" aria-label="Board">
     <a href="about-p4.html" aria-current="page">Waveshare ESP32-P4 4.3"</a>
@@ -64,7 +65,7 @@
       <tr><td>Видео</td><td>MJPEG; ширина и высота кратны 16; до 800 × 448; до 30 кадров/с (обычно 25)</td></tr>
       <tr><td>Звук</td><td>PCM 16 бит, моно или стерео; лучше всего моно 24 кГц</td></tr>
     </table></div>
-    <p>MP4, MKV и другие форматы плеер не читает, их нужно преобразовать. Со звуком не в PCM ролик идёт без звука.</p>
+    <p>MP4, MKV и другие форматы плеер не читает, их нужно преобразовать. Со звуком не в PCM ролик идёт без звука. Преобразовать проще всего программой <a href="bridge.html">FNK Music Bridge</a>.</p>
     <p>Пример преобразования программой <a href="https://ffmpeg.org/">ffmpeg</a>:</p>
     <pre class="command">ffmpeg -i input.mp4 -vf "fps=25,scale=w=800:h=448:force_original_aspect_ratio=decrease:force_divisible_by=16,setsar=1,format=yuvj420p" -c:v mjpeg -q:v 8 -c:a pcm_s16le -ar 24000 -ac 1 output.avi</pre>
     <ul>
@@ -195,7 +196,7 @@
       <tr><td>Picture</td><td>MJPEG; width and height divisible by 16; up to 800 × 448; up to 30 frames/s (25 is usual)</td></tr>
       <tr><td>Sound</td><td>16-bit PCM, mono or stereo; mono 24 kHz is best</td></tr>
     </table></div>
-    <p>The player does not read MP4, MKV and other formats: convert them. With sound other than PCM the clip plays silently.</p>
+    <p>The player does not read MP4, MKV and other formats: convert them. With sound other than PCM the clip plays silently. The easiest way to convert is <a href="bridge.html">FNK Music Bridge</a>.</p>
     <p>To convert with <a href="https://ffmpeg.org/">ffmpeg</a>:</p>
     <pre class="command">ffmpeg -i input.mp4 -vf "fps=25,scale=w=800:h=448:force_original_aspect_ratio=decrease:force_divisible_by=16,setsar=1,format=yuvj420p" -c:v mjpeg -q:v 8 -c:a pcm_s16le -ar 24000 -ac 1 output.avi</pre>
     <ul>

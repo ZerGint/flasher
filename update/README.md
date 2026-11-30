@@ -32,6 +32,7 @@ update/<board>/<version>/<LANGUAGE>/firmware.bin
 ```
 
 An application only: the bootloader, partition table, assets and other applications are not changed by such an update.
+The third-party notices of every version are in `../licenses/`.
 
 `variants` is empty until the first update of a board is published; a device reading it has nothing to install and reports that it could not check.
 `node --test` checks every manifest against the rules of the device and the files it names.

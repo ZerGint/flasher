@@ -2,7 +2,7 @@ import { Transport } from '../vendor/esptool-js/bundle.js';
 import { LANGUAGE_NAMES, TEXT, initialLanguage, rememberLanguage } from './i18n.js';
 import { checkDevice, downloadParts, writeParts } from './flash.js';
 import { BoardLoader } from './loader.js';
-import { blankParts, downloadSelected, inspectBoard, switchBoot, warnings } from './board.js';
+import { XIAOZHI_SLOTS, blankParts, downloadSelected, inspectBoard, switchBoot, warnings } from './board.js';
 
 const $ = (id) => document.getElementById(id);
 const BAUD = 921600; // the loader connects at 115200 and switches; it stays there if the adapter cannot
@@ -102,7 +102,7 @@ function link(href, text) {
   return item;
 }
 
-const SLOT_PARTS = { xiaozhi_a: 'xiaozhi-a', xiaozhi_b: 'xiaozhi-b', game_os: 'game-os' };
+const SLOT_PARTS = { ...XIAOZHI_SLOTS, game_os: 'game-os' };
 const partName = (name) => t().parts[SLOT_PARTS[name] || name] || name;
 
 function element(tag, text = '') {
@@ -161,7 +161,7 @@ function renderCheck() {
   });
   $('parts').replaceChildren(head, ...rows);
 
-  const options = [['', t().bootKeep], ...report.slots.filter((slot) => slot.label.startsWith('xiaozhi')).map((slot) => [slot.label, partName(slot.label)])];
+  const options = [['', t().bootKeep], ...report.slots.filter((slot) => slot.label in XIAOZHI_SLOTS).map((slot) => [slot.label, partName(slot.label)])];
   $('start').replaceChildren(...options.map(([value, label]) => new Option(label, value, false, value === session.start)));
   $('start').disabled = busy;
   $('cancel').disabled = busy;

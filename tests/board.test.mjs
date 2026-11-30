@@ -143,6 +143,7 @@ test('warnings about a slot that would start unchanged, an empty slot and unmatc
   assert.deepEqual(warnings(report, ['xiaozhi-a', 'xiaozhi-b'], 'xiaozhi_a'), ['assets']);
   assert.deepEqual(warnings(report, ['assets'], 'game_os'), ['assets']);
   assert.deepEqual(warnings(report, [], 'game_os'), []);
+  assert.deepEqual(warnings(report, ['xiaozhi-b', 'assets'], 'ota_0'), ['bootSlot'], 'the slot names of the ES3C boards');
 });
 
 test('chosen regions are fetched by range, shared bytes once, and a whole answer is cut', async () => {

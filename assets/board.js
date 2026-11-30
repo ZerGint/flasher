@@ -121,12 +121,14 @@ export function blankParts(parts) {
     .map((p) => ({ name: 'erase', address: p.address, data: new Uint8Array(p.size).fill(0xff) }));
 }
 
+// the partitions that hold XiaoZhi, as the P4 board and the ES3C boards name them -> the part of the release
+export const XIAOZHI_SLOTS = { xiaozhi_a: 'xiaozhi-a', xiaozhi_b: 'xiaozhi-b', ota_0: 'xiaozhi-a', ota_1: 'xiaozhi-b' };
+
 // What the visitor should know before writing the chosen parts; `startLabel` is the slot the board will start.
 export function warnings(report, chosen, startLabel) {
   const found = [];
   const entry = (name) => report.parts.find((e) => e.part.name === name);
-  const slotPart = { xiaozhi_a: 'xiaozhi-a', xiaozhi_b: 'xiaozhi-b' };
-  const started = slotPart[startLabel];
+  const started = XIAOZHI_SLOTS[startLabel];
   const writesApp = chosen.includes('xiaozhi-a') || chosen.includes('xiaozhi-b');
   if (started) {
     const state = entry(started);

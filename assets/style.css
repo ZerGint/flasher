@@ -31,6 +31,7 @@ a.button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 #test { color: var(--bad); font-weight: 700; }
 h2 small { display: inline; font-weight: 400; margin-left: .5rem; }
 h2 { font-size: 1.05rem; margin: 2rem 0 .75rem; }
+h3 { font-size: .95rem; margin: 1.5rem 0 .5rem; }
 a { color: var(--accent); }
 small { display: block; color: var(--dim); }
 button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: .35rem .75rem; }
@@ -58,6 +59,7 @@ select { font: inherit; background: var(--panel); color: var(--ink); border: 1px
 img.picture { height: 7rem; width: auto; object-fit: contain; background: #fff; border: 0; padding: .25rem; }
 .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: .75rem; }
 .gallery:empty { display: none; }
+img.wiring { display: block; width: 100%; height: auto; background: #fff; border-radius: 8px; }
 .gallery img { height: 16rem; width: auto; max-width: 100%; object-fit: contain; background: #fff; border-radius: 8px; padding: .5rem; }
 .mode { display: flex; gap: .75rem; padding: .75rem; margin-bottom: .5rem; }
 .mode input { accent-color: var(--accent); margin-top: .35rem; }

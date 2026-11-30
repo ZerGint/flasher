@@ -36,9 +36,9 @@
 
     <h2>ИИ-помощник</h2>
     <ul>
-      <li>Разговор голосом: сервер XiaoZhi в облаке или локальный сервер в вашей сети (выбирается в настройках).</li>
+      <li>Разговор голосом: сервер XiaoZhi в облаке или локальный сервер в вашей сети (выбирается в настройках). Локальный сервер — собственная реализация, пока в разработке.</li>
       <li>Семь слов активации на выбор: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis.</li>
-      <li>Команды голосом: музыка, радио, видео, запуск игр, погода, громкость, яркость, тема оформления.</li>
+      <li>Команды голосом: музыка, радио, видео, запуск игр, погода, громкость, яркость.</li>
       <li>Управление Home Assistant.</li>
     </ul>
 
@@ -86,6 +86,61 @@
       <li>Карта microSD (FAT32) с <a href="./">файлами для SD-карты</a> для аватаров, эмуляторов и вашей музыки.</li>
       <li>По желанию: камера, часы DS3231 (температура в комнате), адресный светодиод (светомузыка), внешний усилитель.</li>
     </ul>
+
+    <h2 id="modules">Дополнительные модули: распиновка</h2>
+    <p>Все модули необязательны и подключаются к 40-контактной гребёнке платы. Номера ниже — это номера контактов гребёнки; где находится контакт 1, смотрите в <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3">документации Waveshare</a>. Подключайте только при отключённом питании.</p>
+
+    <h3>Адресный светодиод (SK6812 или WS2812B)</h3>
+    <div class="scroll"><table>
+      <tr><th>Вывод модуля</th><th>Контакт гребёнки</th><th>Сигнал платы</th></tr>
+      <tr><td>VCC (5V)</td><td>3</td><td>5V</td></tr>
+      <tr><td>DIN</td><td>11</td><td>GPIO5</td></tr>
+      <tr><td>GND</td><td>13</td><td>GND</td></tr>
+    </table></div>
+    <ul>
+      <li>Используется один светодиод.</li>
+      <li>Светомузыка включается в настройках звука; ассистент может включать светодиод как фонарик.</li>
+    </ul>
+
+    <h3>Модуль часов DS3231</h3>
+    <div class="scroll"><table>
+      <tr><th>Вывод модуля</th><th>Контакт гребёнки</th><th>Сигнал платы</th></tr>
+      <tr><td>VCC</td><td>2 или 18</td><td>3V3</td></tr>
+      <tr><td>SDA</td><td>4</td><td>GPIO7</td></tr>
+      <tr><td>SCL</td><td>6</td><td>GPIO8</td></tr>
+      <tr><td>GND</td><td>5</td><td>GND</td></tr>
+    </table></div>
+    <ul>
+      <li><strong>Питание только 3,3 В.</strong> Линии SDA и SCL общие с сенсорным экраном и звуком, 5 В на них может повредить плату.</li>
+      <li>Модуль определяется сам при запуске: часы верны ещё до подключения Wi-Fi, на главном экране появляется температура в комнате.</li>
+    </ul>
+
+    <h3>Внешний усилитель MAX98357A</h3>
+    <p><strong>Подключение пока не проверено на плате.</strong></p>
+    <div class="scroll"><table>
+      <tr><th>Вывод модуля</th><th>Контакт гребёнки</th><th>Сигнал платы</th></tr>
+      <tr><td>VIN (5V)</td><td>1</td><td>5V</td></tr>
+      <tr><td>BCLK</td><td>35</td><td>GPIO46</td></tr>
+      <tr><td>LRC (LRCLK)</td><td>37</td><td>GPIO47</td></tr>
+      <tr><td>DIN</td><td>39</td><td>GPIO48</td></tr>
+      <tr><td>SD</td><td>38</td><td>GPIO52</td></tr>
+      <tr><td>GND</td><td>33 или 40</td><td>GND</td></tr>
+    </table></div>
+    <ul>
+      <li>Динамик подключается только к выходам + и − усилителя, не соединяйте их с GND.</li>
+      <li>Включается пунктом «Внешний усилитель» в <a href="#service">служебном меню</a>. По умолчанию он выключен; при включении встроенный динамик замолкает.</li>
+    </ul>
+
+    <h2 id="service">Служебное меню</h2>
+    <p>Скрытое меню с редкими настройками. Открывается так: настройки, вкладка «Система», три быстрых нажатия по номеру версии.</p>
+    <div class="scroll"><table>
+      <tr><th>Пункт</th><th>Что делает</th></tr>
+      <tr><td>Предел громкости</td><td>От 50 до 100 %: какой настоящей громкости соответствуют «100» в системе.</td></tr>
+      <tr><td>Лимит GEN</td><td>Сколько треков, созданных ИИ, хранить на карте; меняется по 10, не меньше 100. При переполнении удаляются самые старые.</td></tr>
+      <tr><td>Внешний усилитель</td><td>Переключает звук на MAX98357A; при включении показывает памятку по подключению. На плате пока не проверено.</td></tr>
+      <tr><td>Обновить прошивку C6 (SD)</td><td>Прошивает сопроцессор Wi-Fi из файла <code>c6/network_adapter.bin</code> на карте памяти, после подтверждения. Не отключайте питание во время обновления.</td></tr>
+      <tr><td>Микрофон</td><td>Анализатор: уровень на входе, звук динамика и то, что остаётся после подавления эха.</td></tr>
+    </table></div>
   </main>
 
   <main data-in="en" hidden>
@@ -98,9 +153,9 @@
 
     <h2>AI assistant</h2>
     <ul>
-      <li>Voice conversation through the XiaoZhi cloud or a local server in your network (chosen in Settings).</li>
+      <li>Voice conversation through the XiaoZhi cloud or a local server in your network (chosen in Settings). The local server is the author's own implementation, still in development.</li>
       <li>Seven wake words to choose from: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis.</li>
-      <li>Voice commands for music, radio, video, games, weather, volume, brightness and the colour theme.</li>
+      <li>Voice commands for music, radio, video, games, weather, volume and brightness.</li>
       <li>Home Assistant control.</li>
     </ul>
 
@@ -148,6 +203,61 @@
       <li>A microSD card (FAT32) with the <a href="./">SD card files</a> for avatars, emulators and your music.</li>
       <li>Optional: a camera, a DS3231 clock (room temperature), an addressable LED (light show), an external amplifier.</li>
     </ul>
+
+    <h2 id="modules-en">Optional modules: pinout</h2>
+    <p>All modules are optional and connect to the 40-pin header of the board. The numbers below are header pin numbers; see the <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3">Waveshare documentation</a> for the position of pin 1. Wire them with the power off.</p>
+
+    <h3>Addressable LED (SK6812 or WS2812B)</h3>
+    <div class="scroll"><table>
+      <tr><th>Module pin</th><th>Header pin</th><th>Board signal</th></tr>
+      <tr><td>VCC (5V)</td><td>3</td><td>5V</td></tr>
+      <tr><td>DIN</td><td>11</td><td>GPIO5</td></tr>
+      <tr><td>GND</td><td>13</td><td>GND</td></tr>
+    </table></div>
+    <ul>
+      <li>One LED is used.</li>
+      <li>The light show is switched on in the sound settings; the assistant can use the LED as a torch.</li>
+    </ul>
+
+    <h3>DS3231 clock module</h3>
+    <div class="scroll"><table>
+      <tr><th>Module pin</th><th>Header pin</th><th>Board signal</th></tr>
+      <tr><td>VCC</td><td>2 or 18</td><td>3V3</td></tr>
+      <tr><td>SDA</td><td>4</td><td>GPIO7</td></tr>
+      <tr><td>SCL</td><td>6</td><td>GPIO8</td></tr>
+      <tr><td>GND</td><td>5</td><td>GND</td></tr>
+    </table></div>
+    <ul>
+      <li><strong>3.3 V power only.</strong> SDA and SCL are shared with the touch screen and the audio chips; 5 V on them can damage the board.</li>
+      <li>The module is found at start-up: the clock is right before Wi-Fi connects, and the room temperature appears on the home screen.</li>
+    </ul>
+
+    <h3>MAX98357A external amplifier</h3>
+    <p><strong>This wiring has not been tried on a board yet.</strong></p>
+    <div class="scroll"><table>
+      <tr><th>Module pin</th><th>Header pin</th><th>Board signal</th></tr>
+      <tr><td>VIN (5V)</td><td>1</td><td>5V</td></tr>
+      <tr><td>BCLK</td><td>35</td><td>GPIO46</td></tr>
+      <tr><td>LRC (LRCLK)</td><td>37</td><td>GPIO47</td></tr>
+      <tr><td>DIN</td><td>39</td><td>GPIO48</td></tr>
+      <tr><td>SD</td><td>38</td><td>GPIO52</td></tr>
+      <tr><td>GND</td><td>33 or 40</td><td>GND</td></tr>
+    </table></div>
+    <ul>
+      <li>The speaker goes to the + and − outputs of the amplifier only; do not connect them to GND.</li>
+      <li>Turn it on with External amplifier in the <a href="#service-en">service menu</a>. It is off by default; while it is on, the built-in speaker is silent.</li>
+    </ul>
+
+    <h2 id="service-en">Service menu</h2>
+    <p>A hidden menu with rarely needed settings. To open it: settings, the System tab, three quick taps on the version number.</p>
+    <div class="scroll"><table>
+      <tr><th>Item</th><th>What it does</th></tr>
+      <tr><td>Volume limit</td><td>50 to 100 %: the real volume that the system "100" stands for.</td></tr>
+      <tr><td>GEN limit</td><td>How many AI-generated tracks to keep on the card; changes in steps of 10, at least 100. The oldest are removed when it is full.</td></tr>
+      <tr><td>External amplifier</td><td>Moves the sound to a MAX98357A; turning it on shows a wiring note. Not yet tried on a board.</td></tr>
+      <tr><td>Update C6 firmware (SD)</td><td>Flashes the Wi-Fi coprocessor from <code>c6/network_adapter.bin</code> on the memory card after a confirmation. Keep the power on during the update.</td></tr>
+      <tr><td>Microphone</td><td>Analyser: the input level, the speaker sound and what is left after echo cancelling.</td></tr>
+    </table></div>
   </main>
 
   <footer>

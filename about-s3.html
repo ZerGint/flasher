@@ -70,6 +70,24 @@
         BCLK GPIO2, WS GPIO21, DIN GPIO14. Смена применяется после перезагрузки.</li>
     </ul>
 
+    <h2 id="amplifier">Подключение внешнего усилителя</h2>
+    <p>Нужны модуль усилителя I2S на MAX98357A и динамик 4 Ом. Показана плата 4.0", у платы 2.8" подключение такое же. Нажмите на схему, чтобы открыть её крупно.</p>
+    <a href="assets/boards/es3c-amplifier.jpg"><img class="wiring" src="assets/boards/es3c-amplifier.jpg" alt="Схема: модуль MAX98357A и динамик 4 Ом, подключённые к плате"></a>
+    <div class="scroll"><table>
+      <tr><th>Плата</th><th>Модуль усилителя</th></tr>
+      <tr><td>IO21</td><td>LRCLK (WS)</td></tr>
+      <tr><td>IO2</td><td>BCLK</td></tr>
+      <tr><td>IO14</td><td>DIN</td></tr>
+      <tr><td>5V и GND (разъём UART) или 3.3V и GND (разъём I2C)</td><td>питание 2.5–5.5 В и GND</td></tr>
+      <tr><td>—</td><td>выходы + и − на динамик; GAIN и SD не подключаются</td></tr>
+    </table></div>
+    <ul>
+      <li>Подключайте при отключённом питании и сверяйтесь с подписями у разъёмов на своей плате и на модуле: порядок выводов у модулей бывает разным.</li>
+      <li>Питание 5 В предпочтительнее: звук громче и меньше нагрузка на стабилизатор 3,3 В платы.</li>
+      <li>Провода динамика подключаются только к выходам усилителя, не соединяйте их с GND.</li>
+      <li>После подключения выберите внешний усилитель в настройках звука и перезагрузите плату.</li>
+    </ul>
+
     <h2>Обновления и языки</h2>
     <ul>
       <li>Русский и английский язык интерфейса. При смене языка в настройках системы плата загружает по Wi-Fi сборку
@@ -136,6 +154,24 @@
       <li>Volume, microphone level, play at start.</li>
       <li>Amplifier chosen in the sound settings: built-in or an external I2S one (MAX98357A-compatible) on BCLK GPIO2,
         WS GPIO21, DIN GPIO14. The change applies after a restart.</li>
+    </ul>
+
+    <h2 id="amplifier">Connecting an external amplifier</h2>
+    <p>You need a MAX98357A I2S amplifier module and a 4 Ω speaker. The picture shows the 4.0" board; the 2.8" board is wired the same way. Tap the diagram to open it full size.</p>
+    <a href="assets/boards/es3c-amplifier.jpg"><img class="wiring" src="assets/boards/es3c-amplifier.jpg" alt="Wiring: a MAX98357A module and a 4 ohm speaker connected to the board"></a>
+    <div class="scroll"><table>
+      <tr><th>Board</th><th>Amplifier module</th></tr>
+      <tr><td>IO21</td><td>LRCLK (WS)</td></tr>
+      <tr><td>IO2</td><td>BCLK</td></tr>
+      <tr><td>IO14</td><td>DIN</td></tr>
+      <tr><td>5V and GND (UART connector) or 3.3V and GND (I2C connector)</td><td>2.5–5.5 V power and GND</td></tr>
+      <tr><td>—</td><td>outputs + and − to the speaker; GAIN and SD stay unconnected</td></tr>
+    </table></div>
+    <ul>
+      <li>Wire it with the power off and check the labels on your board and on the module: the pin order differs between modules.</li>
+      <li>5 V power is better: louder sound and less load on the board's 3.3 V regulator.</li>
+      <li>The speaker wires go to the amplifier outputs only; do not connect them to GND.</li>
+      <li>Then choose the external amplifier in the sound settings and restart the board.</li>
     </ul>
 
     <h2>Updates and languages</h2>

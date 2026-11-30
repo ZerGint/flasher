@@ -58,6 +58,20 @@
       <li>Видео AVI с карты памяти, на весь экран и в окне.</li>
     </ul>
 
+    <h3 id="video-format">Формат видео</h3>
+    <div class="scroll"><table>
+      <tr><td>Файл</td><td><code>.avi</code> в папке <code>video</code> на карте памяти, не больше 200 файлов</td></tr>
+      <tr><td>Видео</td><td>MJPEG; ширина и высота кратны 16; до 800 × 448; до 30 кадров/с (обычно 25)</td></tr>
+      <tr><td>Звук</td><td>PCM 16 бит, моно или стерео; лучше всего моно 24 кГц</td></tr>
+    </table></div>
+    <p>MP4, MKV и другие форматы плеер не читает, их нужно преобразовать. Со звуком не в PCM ролик идёт без звука.</p>
+    <p>Пример преобразования программой <a href="https://ffmpeg.org/">ffmpeg</a>:</p>
+    <pre class="command">ffmpeg -i input.mp4 -vf "fps=25,scale=w=800:h=448:force_original_aspect_ratio=decrease:force_divisible_by=16,setsar=1,format=yuvj420p" -c:v mjpeg -q:v 8 -c:a pcm_s16le -ar 24000 -ac 1 output.avi</pre>
+    <ul>
+      <li>Час видео 800 × 448 занимает около 1,2 ГБ. Меньше число после <code>-q:v</code> — лучше картинка и больше файл.</li>
+      <li>В файлах больше 1 ГБ перемотка может не работать: длинные фильмы делите на части.</li>
+    </ul>
+
     <h2>Дом и погода</h2>
     <ul>
       <li>Погода сейчас и на три дня, источник на выбор: Open-Meteo или MET Norway.</li>
@@ -173,6 +187,20 @@
       <li>Internet radio: station search, favourites, station pictures.</li>
       <li>Spectrum analyser in several styles.</li>
       <li>AVI video from the SD card, full screen or in a window.</li>
+    </ul>
+
+    <h3 id="video-format-en">Video format</h3>
+    <div class="scroll"><table>
+      <tr><td>File</td><td><code>.avi</code> in the <code>video</code> folder of the memory card, up to 200 files</td></tr>
+      <tr><td>Picture</td><td>MJPEG; width and height divisible by 16; up to 800 × 448; up to 30 frames/s (25 is usual)</td></tr>
+      <tr><td>Sound</td><td>16-bit PCM, mono or stereo; mono 24 kHz is best</td></tr>
+    </table></div>
+    <p>The player does not read MP4, MKV and other formats: convert them. With sound other than PCM the clip plays silently.</p>
+    <p>To convert with <a href="https://ffmpeg.org/">ffmpeg</a>:</p>
+    <pre class="command">ffmpeg -i input.mp4 -vf "fps=25,scale=w=800:h=448:force_original_aspect_ratio=decrease:force_divisible_by=16,setsar=1,format=yuvj420p" -c:v mjpeg -q:v 8 -c:a pcm_s16le -ar 24000 -ac 1 output.avi</pre>
+    <ul>
+      <li>An hour of 800 × 448 video takes about 1.2 GB. A smaller number after <code>-q:v</code> means a better picture and a larger file.</li>
+      <li>Seeking may not work in files over 1 GB: split long films into parts.</li>
     </ul>
 
     <h2>Home and weather</h2>

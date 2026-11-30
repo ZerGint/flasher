@@ -32,7 +32,66 @@
       <img src="assets/boards/es3c40p-front.jpg" alt="Плата 4.0 дюйма">
       <img src="assets/boards/es3c28p-front.jpg" alt="Плата 2.8 дюйма">
     </div>
-    <p>Описание возможностей появится вместе с первой версией прошивки для этих плат.</p>
+    <p>Голосовой ИИ-помощник XiaoZhi с аниме-аватаром, интернет-радио, плеер музыки с карты памяти и погода.
+      Описание версии 1.3.0.</p>
+
+    <h2>ИИ-помощник</h2>
+    <ul>
+      <li>Разговор голосом через сервер XiaoZhi.</li>
+      <li>Шесть слов активации на выбор: Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy.</li>
+      <li>Команды голосом: радио, музыка, погода, громкость, яркость.</li>
+      <li>Управление Home Assistant; адрес сервера задаётся на странице настройки в браузере.</li>
+    </ul>
+
+    <h2>Аватары</h2>
+    <ul>
+      <li>Аниме-лицо, которое реагирует на разговор и музыку.</li>
+      <li>Неоновые глаза.</li>
+    </ul>
+
+    <h2>Радио и музыка</h2>
+    <ul>
+      <li>Интернет-радио: поиск станций, избранное.</li>
+      <li>Плеер MP3 и WAV с карты microSD, обложки из файлов.</li>
+      <li>Анализатор спектра рядом с названием трека; касание переключает на обложку.</li>
+      <li>Короткий сигнал, если станция недоступна.</li>
+    </ul>
+
+    <h2>Погода и экран</h2>
+    <ul>
+      <li>Погода сейчас и на два дня вперёд, источник на выбор: Open-Meteo или MET Norway.</li>
+      <li>Яркость, заставка и отключение экрана через заданное время.</li>
+    </ul>
+
+    <h2>Звук</h2>
+    <ul>
+      <li>Громкость, уровень микрофона, воспроизведение при запуске.</li>
+      <li>Усилитель на выбор в настройках звука: встроенный или внешний I2S (совместимый с MAX98357A) на выводах
+        BCLK GPIO2, WS GPIO21, DIN GPIO14. Смена применяется после перезагрузки.</li>
+    </ul>
+
+    <h2>Обновления и языки</h2>
+    <ul>
+      <li>Русский и английский язык интерфейса. При смене языка в настройках системы плата загружает по Wi-Fi сборку
+        на этом языке.</li>
+      <li>Обновление по Wi-Fi в запасной слот: прежняя версия остаётся на плате.</li>
+      <li>Установка и восстановление по USB на странице <a href="./">прошивки</a>.</li>
+    </ul>
+
+    <h2>Чем отличаются платы</h2>
+    <div class="scroll"><table>
+      <tr><th></th><th>ES3C40P</th><th>ES3C28P</th></tr>
+      <tr><td>Экран</td><td>4.0", 480 × 320</td><td>2.8", 320 × 240</td></tr>
+      <tr><td>Интерфейс</td><td>полный размер</td><td>тот же, уменьшенный: мельче шрифты и аватар</td></tr>
+    </table></div>
+    <p>Возможности у обеих плат одинаковые, но прошивка у каждой своя: выбирайте на странице прошивки свою плату.</p>
+
+    <h2>Что понадобится</h2>
+    <ul>
+      <li>Плата ES3C40P или ES3C28P (ESP32-S3, флеш-память 16 МБ) и кабель USB.</li>
+      <li>Сеть Wi-Fi 2,4 ГГц.</li>
+      <li>По желанию: карта microSD (FAT32) с вашей музыкой, внешний усилитель I2S.</li>
+    </ul>
   </main>
 
   <main data-in="en" hidden>
@@ -41,7 +100,66 @@
       <img src="assets/boards/es3c40p-front.jpg" alt="The 4.0 inch board">
       <img src="assets/boards/es3c28p-front.jpg" alt="The 2.8 inch board">
     </div>
-    <p>The description will appear with the first firmware version for these boards.</p>
+    <p>The XiaoZhi voice AI assistant with an anime avatar, internet radio, a music player for the memory card and the
+      weather. This describes version 1.3.0.</p>
+
+    <h2>AI assistant</h2>
+    <ul>
+      <li>Voice conversation through the XiaoZhi server.</li>
+      <li>Six wake words to choose from: Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy.</li>
+      <li>Voice commands: radio, music, weather, volume, brightness.</li>
+      <li>Home Assistant control; the server address is set on a settings page in the browser.</li>
+    </ul>
+
+    <h2>Avatars</h2>
+    <ul>
+      <li>An anime face that reacts to the conversation and to music.</li>
+      <li>Neon eyes.</li>
+    </ul>
+
+    <h2>Radio and music</h2>
+    <ul>
+      <li>Internet radio: station search, favourites.</li>
+      <li>MP3 and WAV player for the microSD card, covers from the files.</li>
+      <li>Spectrum analyser next to the track title; a tap switches to the cover.</li>
+      <li>A short chime when a station cannot be reached.</li>
+    </ul>
+
+    <h2>Weather and screen</h2>
+    <ul>
+      <li>The weather now and for the next two days, from Open-Meteo or MET Norway (your choice).</li>
+      <li>Brightness, screensaver and screen off after a set time.</li>
+    </ul>
+
+    <h2>Sound</h2>
+    <ul>
+      <li>Volume, microphone level, play at start.</li>
+      <li>Amplifier chosen in the sound settings: built-in or an external I2S one (MAX98357A-compatible) on BCLK GPIO2,
+        WS GPIO21, DIN GPIO14. The change applies after a restart.</li>
+    </ul>
+
+    <h2>Updates and languages</h2>
+    <ul>
+      <li>Russian and English interface. When you change the language in the system settings, the board downloads the
+        build in that language over Wi-Fi.</li>
+      <li>Updates over Wi-Fi go to the spare slot: the previous version stays on the board.</li>
+      <li>Installation and recovery over USB on the <a href="./">flasher</a> page.</li>
+    </ul>
+
+    <h2>How the boards differ</h2>
+    <div class="scroll"><table>
+      <tr><th></th><th>ES3C40P</th><th>ES3C28P</th></tr>
+      <tr><td>Screen</td><td>4.0", 480 × 320</td><td>2.8", 320 × 240</td></tr>
+      <tr><td>Interface</td><td>full size</td><td>the same, scaled down: smaller fonts and avatar</td></tr>
+    </table></div>
+    <p>Both boards have the same features, but each has its own firmware: choose your board on the flasher page.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>An ES3C40P or ES3C28P board (ESP32-S3, 16 MB flash) and a USB cable.</li>
+      <li>A 2.4 GHz Wi-Fi network.</li>
+      <li>Optional: a microSD card (FAT32) with your music, an external I2S amplifier.</li>
+    </ul>
   </main>
 
   <footer>

@@ -262,6 +262,7 @@
     {
       "id": "es3c40p",
       "pages": "s3",
+      "caseAnchor": "case",
       "name": "4.0\" ES3C40P",
       "info": "ESP32-S3",
       "chip": "ESP32-S3",

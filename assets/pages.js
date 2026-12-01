@@ -13,3 +13,4 @@ for (const button of document.querySelectorAll('[data-lang]')) {
   button.addEventListener('click', () => { rememberLanguage(button.dataset.lang); show(button.dataset.lang); });
 }
 show(initialLanguage());
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

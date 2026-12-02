@@ -22,15 +22,21 @@ nav.family a { text-decoration: none; border: 1px solid var(--line); border-radi
 nav.family a[aria-current] { border-color: var(--accent); color: var(--ink); font-weight: 600; }
 [hidden] { display: none !important; }
 .download { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1rem;
-  padding: 1rem; background: var(--panel); border: 1px solid var(--accent); border-radius: 8px; }
+  padding: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+#sd strong { font-size: 1rem; }
 .download span { flex: 1 1 18rem; }
 .download strong { font-size: 1.1rem; }
 a.button { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600;
   border-radius: 6px; padding: .7rem 1.6rem; }
+a.button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: .55rem 1.2rem; font-weight: 600; }
 a.button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 #test { color: var(--bad); font-weight: 700; }
 h2 small { display: inline; font-weight: 400; margin-left: .5rem; }
 h2 { font-size: 1.05rem; margin: 2rem 0 .75rem; }
+main { counter-reset: step; }
+h2.step { display: flex; align-items: center; gap: .6rem; }
+h2.step::before { counter-increment: step; content: counter(step); flex: none; display: inline-grid; place-items: center;
+  width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: .9rem; }
 h3 { font-size: .95rem; margin: 1.5rem 0 .5rem; }
 a { color: var(--accent); }
 small { display: block; color: var(--dim); }
@@ -59,6 +65,12 @@ select { font: inherit; background: var(--panel); color: var(--ink); border: 1px
 img.picture { height: 7rem; width: auto; object-fit: contain; background: #fff; border: 0; padding: .25rem; }
 .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: .75rem; }
 .gallery:empty { display: none; }
+.cards .gallery { grid-column: 1 / -1; order: 1; margin-top: 0; } /* under all the cards on a wide screen */
+@media (max-width: 30rem) {
+  .cards { grid-template-columns: 1fr; }
+  .cards .gallery { order: 0; } /* right under the chosen card */
+  .gallery img { height: auto; max-height: 14rem; }
+}
 img.wiring { display: block; width: 100%; height: auto; background: #fff; border-radius: 8px; }
 .gallery img { height: 16rem; width: auto; max-width: 100%; object-fit: contain; background: #fff; border-radius: 8px; padding: .5rem; }
 .mode { display: flex; gap: .75rem; padding: .75rem; margin-bottom: .5rem; }

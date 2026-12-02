@@ -4,8 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
-  <title>Прошивка плат</title>
-  <link rel="icon" href="data:,">
+  <title>Прошивка XiaoZhi для ESP32-P4 и ES3C — установка из браузера</title>
+  <meta name="description" content="Прошивка с ИИ-помощником XiaoZhi для плат Waveshare ESP32-P4 4.3&quot;, ES3C40P и ES3C28P. Устанавливается из Chrome или Edge по USB, без программ.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Прошивка плат">
+  <meta property="og:title" content="Прошивка XiaoZhi для ESP32-P4 и ES3C — установка из браузера">
+  <meta property="og:description" content="ИИ-помощник XiaoZhi, музыка, радио и эмуляторы приставок. Установка из Chrome или Edge по USB, без программ.">
+  <meta property="og:url" content="https://zergint.github.io/flasher/">
+  <meta property="og:image" content="https://zergint.github.io/flasher/assets/boards/waveshare-p4-4.3-back.jpg">
+  <meta property="og:image:width" content="732">
+  <meta property="og:image:height" content="490">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://zergint.github.io/flasher/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -27,31 +40,30 @@
     <p id="test" data-t="testCatalog" hidden></p>
 
     <section>
-      <h2 data-t="stepBoard"></h2>
+      <h2 class="step" data-t="stepBoard"></h2>
       <div id="boards" class="cards"></div>
-      <div id="gallery" class="gallery"></div>
     </section>
 
     <section>
-      <h2 data-t="stepLanguage"></h2>
+      <h2 class="step" data-t="stepLanguage"></h2>
       <div id="languages" class="languages"></div>
       <small data-t="languageHint"></small>
     </section>
 
     <section>
-      <h2 data-t="stepMode"></h2>
+      <h2 class="step" data-t="stepMode"></h2>
       <label class="mode"><input type="radio" name="mode" value="update" checked>
         <span><strong data-t="update"></strong><small data-t="updateHint"></small></span></label>
       <label class="mode"><input type="radio" name="mode" value="full">
         <span><strong data-t="full"></strong><small data-t="fullHint"></small></span></label>
       <div id="sd" class="download" hidden>
         <span><strong data-t="sdArchive"></strong><small data-t="sdHint"></small><small id="sdSize"></small></span>
-        <a id="sdLink" class="button" download data-t="download"></a>
+        <a id="sdLink" class="button secondary" download data-t="download"></a>
       </div>
     </section>
 
     <section>
-      <h2 data-t="stepFlash"></h2>
+      <h2 class="step" data-t="stepFlash"></h2>
       <p id="why"></p>
       <button type="button" id="connect" disabled></button>
       <div id="check" hidden>

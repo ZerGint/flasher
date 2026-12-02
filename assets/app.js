@@ -95,6 +95,18 @@ function photo(src, alt) {
   return image;
 }
 
+// The photographs of the chosen board, except the first one that its card already shows. It sits in the grid of cards:
+// right under the chosen card on a phone, under all the cards on a wide screen.
+function gallery() {
+  const b = board();
+  const photos = b?.photos?.slice(1) || [];
+  if (!photos.length) return null;
+  const box = document.createElement('div');
+  box.className = 'gallery';
+  box.append(...photos.map((src, i) => photo(src, `${b.name}, ${t().photoSides[i + 1] || t().photoSides.at(-1)}`)));
+  return box;
+}
+
 function link(href, text) {
   const item = document.createElement('li');
   const a = document.createElement('a');
@@ -172,15 +184,17 @@ function renderCheck() {
 
 function render() {
   document.documentElement.lang = lang;
-  document.title = t().title;
+  document.title = t().docTitle;
   const variant = hasGames() ? '' : 'Plain'; // a text may have a second wording for the boards without games
   for (const node of document.querySelectorAll('[data-t]')) node.textContent = t()[node.dataset.t + variant] ?? t()[node.dataset.t];
   for (const button of document.querySelectorAll('[data-lang]')) {
     button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
   }
-  $('boards').replaceChildren(...boards.map(boardCard));
+  const cards = boards.map(boardCard);
+  const pictures = gallery();
+  if (pictures) cards.splice(boards.indexOf(board()) + 1, 0, pictures);
+  $('boards').replaceChildren(...cards);
   for (const page of ['about', 'changes']) $(page).href = `${page}-${board()?.pages || 'p4'}.html`;
-  $('gallery').replaceChildren(...(board()?.photos || []).map((src) => photo(src, board().name)));
 
   $('languages').replaceChildren(...(board()?.languages || []).map(languageChoice));
 
@@ -194,7 +208,7 @@ function render() {
   $('test').hidden = !testCatalog;
   $('why').hidden = Boolean(session);
   $('why').textContent = !('serial' in navigator) ? t().noSerial
-    : !release ? t().noRelease : !ready ? t().noLanguage : t().howto;
+    : !release ? t().noRelease : !ready ? t().noLanguage : t().howto.replace('{button}', $('connect').textContent);
 
   $('sd').hidden = !release?.sdArchive;
   if (release?.sdArchive) {

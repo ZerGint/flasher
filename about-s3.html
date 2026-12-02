@@ -75,11 +75,15 @@
       <li>Громкость, уровень микрофона, воспроизведение при запуске.</li>
       <li>Усилитель на выбор в настройках звука: встроенный или внешний I2S (совместимый с MAX98357A) на выводах
         BCLK GPIO2, WS GPIO21, DIN GPIO14. Смена применяется после перезагрузки.</li>
+      <li>Микрофон на выбор в настройках звука: встроенный или внешний I2S (INMP441) на выводах SCK GPIO2, WS GPIO21,
+        SD GPIO3. Смена применяется после перезагрузки. Усиление микрофона меняется шагом 3&nbsp;дБ сразу и запоминается
+        отдельно для встроенного и внешнего микрофона.</li>
     </ul>
 
-    <h2 id="amplifier">Подключение внешнего усилителя</h2>
-    <p>Нужны модуль усилителя I2S на MAX98357A и динамик 4 Ом. Показана плата 4.0", у платы 2.8" подключение такое же. Нажмите на схему, чтобы открыть её крупно.</p>
-    <a href="assets/boards/es3c-amplifier.jpg"><img class="wiring" src="assets/boards/es3c-amplifier.jpg" alt="Схема: модуль MAX98357A и динамик 4 Ом, подключённые к плате"></a>
+    <h2 id="amplifier">Подключение внешнего усилителя и микрофона</h2>
+    <p>Внешний усилитель (модуль I2S на MAX98357A и динамик 4 Ом) и внешний микрофон (модуль I2S на INMP441) можно подключить вместе или по отдельности. Показана плата 4.0", у платы 2.8" подключение такое же: тот же 4-контактный разъём. Линии BCLK (SCK) на IO2 и LRCLK (WS) на IO21 у них общие и идут параллельно; различаются только DIN усилителя (IO14) и SD микрофона (IO3). Усилитель питается от 5 В разъёма UART, микрофон только от 3,3 В разъёма I2C. Нажмите на схему, чтобы открыть её крупно.</p>
+    <a href="assets/boards/es3c-audio.jpg"><img class="wiring" src="assets/boards/es3c-audio.jpg" alt="Схема: усилитель MAX98357A с динамиком и микрофон INMP441, подключённые к плате"></a>
+    <h3 id="amplifier-wiring">Усилитель</h3>
     <div class="scroll"><table>
       <tr><th>Плата</th><th>Модуль усилителя</th></tr>
       <tr><td>IO21</td><td>LRCLK (WS)</td></tr>
@@ -90,9 +94,27 @@
     </table></div>
     <ul>
       <li>Подключайте при отключённом питании и сверяйтесь с подписями у разъёмов на своей плате и на модуле: порядок выводов у модулей бывает разным.</li>
-      <li>Питание 5 В предпочтительнее: звук громче и меньше нагрузка на стабилизатор 3,3 В платы.</li>
+      <li>Питание 5 В (разъём UART, как на схеме) предпочтительнее: звук громче и меньше нагрузка на стабилизатор 3,3 В платы. Не питайте усилитель от линии 3,3 В вместе с микрофоном.</li>
       <li>Провода динамика подключаются только к выходам усилителя, не соединяйте их с GND.</li>
       <li>После подключения выберите внешний усилитель в настройках звука и перезагрузите плату.</li>
+    </ul>
+
+    <h3 id="microphone">Микрофон</h3>
+    <div class="scroll"><table>
+      <tr><th>Плата</th><th>Модуль микрофона</th></tr>
+      <tr><td>IO2</td><td>SCK (BCLK)</td></tr>
+      <tr><td>IO21</td><td>WS (LRCLK)</td></tr>
+      <tr><td>IO3</td><td>SD (DOUT)</td></tr>
+      <tr><td>3.3V (разъём I2C)</td><td>VDD (питание 3,3 В)</td></tr>
+      <tr><td>GND</td><td>GND</td></tr>
+      <tr><td>—</td><td>вывод L/R соединить с GND (левый канал)</td></tr>
+    </table></div>
+    <ul>
+      <li>Питание только 3,3 В: на INMP441 нельзя подавать 5 В.</li>
+      <li>SCK (IO2) и WS (IO21) общие с внешним усилителем: микрофон и усилитель можно подключить одновременно. Внешний микрофон работает и со встроенным динамиком.</li>
+      <li>IO3 — служебный вывод запуска платы (strapping); на штатных платах он на запуск не влияет.</li>
+      <li>Подключайте при отключённом питании и сверяйтесь с подписями у разъёмов на своей плате и на модуле: порядок выводов у модулей бывает разным.</li>
+      <li>После подключения выберите «Внешний» в строке «Микрофон» настроек звука и перезагрузите плату. Усиление по умолчанию 6&nbsp;дБ, меняется кнопками «−» и «+» в той же вкладке.</li>
     </ul>
 
     <h2>Обновления и языки</h2>
@@ -143,7 +165,7 @@
     <ul>
       <li>Плата ES3C40P или ES3C28P (ESP32-S3, флеш-память 16 МБ) и кабель USB.</li>
       <li>Сеть Wi-Fi 2,4 ГГц.</li>
-      <li>По желанию: карта microSD (FAT32) с вашей музыкой, внешний усилитель I2S.</li>
+      <li>По желанию: карта microSD (FAT32) с вашей музыкой, внешний усилитель I2S, внешний микрофон I2S (INMP441).</li>
     </ul>
   </main>
 
@@ -195,11 +217,15 @@
       <li>Volume, microphone level, play at start.</li>
       <li>Amplifier chosen in the sound settings: built-in or an external I2S one (MAX98357A-compatible) on BCLK GPIO2,
         WS GPIO21, DIN GPIO14. The change applies after a restart.</li>
+      <li>Microphone chosen in the sound settings: built-in or an external I2S one (INMP441) on SCK GPIO2, WS GPIO21,
+        SD GPIO3. The change applies after a restart. The microphone gain changes in 3&nbsp;dB steps at once and is
+        remembered separately for the built-in and the external microphone.</li>
     </ul>
 
-    <h2 id="amplifier">Connecting an external amplifier</h2>
-    <p>You need a MAX98357A I2S amplifier module and a 4 Ω speaker. The picture shows the 4.0" board; the 2.8" board is wired the same way. Tap the diagram to open it full size.</p>
-    <a href="assets/boards/es3c-amplifier.jpg"><img class="wiring" src="assets/boards/es3c-amplifier.jpg" alt="Wiring: a MAX98357A module and a 4 ohm speaker connected to the board"></a>
+    <h2 id="amplifier-en">Connecting an external amplifier and microphone</h2>
+    <p>An external amplifier (a MAX98357A I2S module and a 4 Ω speaker) and an external microphone (an INMP441 I2S module) can be connected together or separately. The picture shows the 4.0" board; the 2.8" board is wired the same way: it has the same 4-pin connector. The BCLK (SCK) line on IO2 and the LRCLK (WS) line on IO21 are shared and run in parallel; only the amplifier's DIN (IO14) and the microphone's SD (IO3) differ. The amplifier takes 5 V from the UART connector, the microphone only 3.3 V from the I2C connector. Tap the diagram to open it full size.</p>
+    <a href="assets/boards/es3c-audio.jpg"><img class="wiring" src="assets/boards/es3c-audio.jpg" alt="Wiring: a MAX98357A amplifier with a speaker and an INMP441 microphone connected to the board"></a>
+    <h3 id="amplifier-wiring-en">Amplifier</h3>
     <div class="scroll"><table>
       <tr><th>Board</th><th>Amplifier module</th></tr>
       <tr><td>IO21</td><td>LRCLK (WS)</td></tr>
@@ -210,9 +236,27 @@
     </table></div>
     <ul>
       <li>Wire it with the power off and check the labels on your board and on the module: the pin order differs between modules.</li>
-      <li>5 V power is better: louder sound and less load on the board's 3.3 V regulator.</li>
+      <li>5 V power (the UART connector, as in the diagram) is better: louder sound and less load on the board's 3.3 V regulator. Do not feed the amplifier from the 3.3 V line together with the microphone.</li>
       <li>The speaker wires go to the amplifier outputs only; do not connect them to GND.</li>
       <li>Then choose the external amplifier in the sound settings and restart the board.</li>
+    </ul>
+
+    <h3 id="microphone-en">Microphone</h3>
+    <div class="scroll"><table>
+      <tr><th>Board</th><th>Microphone module</th></tr>
+      <tr><td>IO2</td><td>SCK (BCLK)</td></tr>
+      <tr><td>IO21</td><td>WS (LRCLK)</td></tr>
+      <tr><td>IO3</td><td>SD (DOUT)</td></tr>
+      <tr><td>3.3V (I2C connector)</td><td>VDD (3.3 V power)</td></tr>
+      <tr><td>GND</td><td>GND</td></tr>
+      <tr><td>—</td><td>connect the L/R pin to GND (left channel)</td></tr>
+    </table></div>
+    <ul>
+      <li>3.3 V power only: never feed 5 V to the INMP441.</li>
+      <li>SCK (IO2) and WS (IO21) are shared with the external amplifier: you can connect the microphone and the amplifier at the same time. The external microphone also works with the built-in speaker.</li>
+      <li>IO3 is a boot-strapping pin of the board; on standard boards it does not affect the start.</li>
+      <li>Wire it with the power off and check the labels on your board and on the module: the pin order differs between modules.</li>
+      <li>Then choose "External" in the "Microphone" row of the sound settings and restart the board. The gain is 6&nbsp;dB by default and changes with the "−" and "+" buttons on the same tab.</li>
     </ul>
 
     <h2>Updates and languages</h2>
@@ -263,7 +307,7 @@
     <ul>
       <li>An ES3C40P or ES3C28P board (ESP32-S3, 16 MB flash) and a USB cable.</li>
       <li>A 2.4 GHz Wi-Fi network.</li>
-      <li>Optional: a microSD card (FAT32) with your music, an external I2S amplifier.</li>
+      <li>Optional: a microSD card (FAT32) with your music, an external I2S amplifier, an external I2S microphone (INMP441).</li>
     </ul>
   </main>
 

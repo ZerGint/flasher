@@ -6,25 +6,25 @@
   "variants": {
     "RU": {
       "language": "RU",
-      "release_id": "1.0.7-RU-509daf5f",
-      "version": "1.0.7",
-      "build": "0695ae2cac52681cc4d4435f294a1bbd0b12f7d7-RU",
+      "release_id": "1.0.8-RU-2f0c3e6c",
+      "version": "1.0.8",
+      "build": "a7cd11dd60bab4c6f02952c922019cd18c018f53-RU",
       "board": "waveshare-p4-4.3",
       "chip": "esp32p4",
-      "size": 6731472,
-      "sha256": "509daf5f4c39f7affb11b25b27cb3b56d2b9895eed76d26d672b4d9869c0fd8a",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/waveshare_p4_4.3/1.0.7/RU/firmware.bin"
+      "size": 6805104,
+      "sha256": "2f0c3e6cfb5455c0c14725973ff88297d317c1c6cf910b7b3d437c36702822f7",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/waveshare_p4_4.3/1.0.8/RU/firmware.bin"
     },
     "EN": {
       "language": "EN",
-      "release_id": "1.0.7-EN-b328b5ae",
-      "version": "1.0.7",
-      "build": "0695ae2cac52681cc4d4435f294a1bbd0b12f7d7-EN",
+      "release_id": "1.0.8-EN-993ddef1",
+      "version": "1.0.8",
+      "build": "a7cd11dd60bab4c6f02952c922019cd18c018f53-EN",
       "board": "waveshare-p4-4.3",
       "chip": "esp32p4",
-      "size": 6714608,
-      "sha256": "b328b5aee503c80da36483426e33342b4236bf0ce5fff3adb992d4d84455cf7b",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/waveshare_p4_4.3/1.0.7/EN/firmware.bin"
+      "size": 6787232,
+      "sha256": "993ddef19a1eb86ee46f8555f067de126840a044d92cf7625ce842170d1a6c62",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/waveshare_p4_4.3/1.0.8/EN/firmware.bin"
     }
   }
 }

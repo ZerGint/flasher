@@ -91,3 +91,5 @@ table { width: 100%; border-collapse: collapse; background: var(--panel); }
 th, td { text-align: left; vertical-align: top; padding: .5rem; border: 1px solid var(--line); }
 .scroll { overflow-x: auto; }
 footer { color: var(--dim); font-size: .85rem; padding-top: 2.5rem; padding-bottom: 2rem; }
+.supporters { columns: 12rem; padding-left: 1.2rem; }
+.supporters:has(li) + .supporters-empty { display: none; }

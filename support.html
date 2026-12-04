@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Поддержать проект</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <h1><span data-in="ru">Поддержать проект</span><span data-in="en" hidden>Support the project</span></h1>
+    <nav aria-label="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </nav>
+  </header>
+  <nav class="pages" aria-label="Pages">
+    <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span></a>
+    <a href="about-p4.html"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span></a>
+    <a href="changes-p4.html"><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span></a>
+    <a href="bridge.html"><span data-in="ru">Программа для ПК</span><span data-in="en" hidden>PC program</span></a>
+    <a href="support.html" aria-current="page"><span data-in="ru">Поддержать</span><span data-in="en" hidden>Support</span></a>
+  </nav>
+
+  <main data-in="ru">
+    <p>Я экспериментирую и собираю свои устройства на ESP32. Поддержка помогает покупать новые платы для экспериментов.
+      Все, кто поддержал проект, попадают в список ниже.</p>
+    <div class="download">
+      <span><strong>Подписка, 150 ₽ в месяц</strong><small>На Boosty. Ваш ник появится в списке поддержавших.</small></span>
+      <a class="button" href="https://boosty.to/zergint">Подписаться</a>
+    </div>
+    <div class="download">
+      <span><strong>Разовый донат</strong><small>Любая сумма, один раз. Ник тоже попадёт в список.</small></span>
+      <a class="button secondary" href="https://boosty.to/zergint/donate">Поддержать</a>
+    </div>
+
+    <p>Новости и видео: <a href="https://www.youtube.com/@ZergintWorkshop">YouTube</a>,
+      <a href="https://t.me/ZerGintWorkshop">Telegram</a>.</p>
+  </main>
+
+  <main data-in="en" hidden>
+    <p>I experiment with ESP32 and build my own devices. Your support buys new boards to experiment with.
+      Everyone who supports the project is listed below.</p>
+    <div class="download">
+      <span><strong>Subscription, 150 RUB a month</strong><small>On Boosty. Your nickname goes on the list of supporters.</small></span>
+      <a class="button" href="https://boosty.to/zergint">Subscribe</a>
+    </div>
+    <div class="download">
+      <span><strong>One-time donation</strong><small>Any amount, once. Your nickname goes on the list too.</small></span>
+      <a class="button secondary" href="https://boosty.to/zergint/donate">Donate</a>
+    </div>
+
+    <p>News and videos: <a href="https://www.youtube.com/@ZergintWorkshop">YouTube</a>,
+      <a href="https://t.me/ZerGintWorkshop">Telegram</a>.</p>
+  </main>
+
+  <main id="thanks">
+    <h2><span data-in="ru">Спасибо за поддержку</span><span data-in="en" hidden>Thank you for your support</span></h2>
+    <ul class="supporters">
+      <!-- one <li> per nickname, newest on top -->
+    </ul>
+    <p class="supporters-empty"><small><span data-in="ru">Пока здесь пусто. Можете стать первым!</span><span data-in="en" hidden>Nobody here yet. You can be the first!</span></small></p>
+  </main>
+
+  <footer>
+    <span data-in="ru">Проект не связан с Waveshare, Freenove, Nintendo и Sega. <a href="licenses/">Лицензии компонентов</a>.</span>
+    <span data-in="en" hidden>Not affiliated with Waveshare, Freenove, Nintendo or Sega. <a href="licenses/">Component licences</a>.</span>
+  </footer>
+  <script type="module" src="assets/pages.js"></script>
+</body>
+</html>

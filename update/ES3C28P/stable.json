@@ -6,25 +6,25 @@
   "variants": {
     "RU": {
       "language": "RU",
-      "release_id": "1.3.3-RU-330bfca6",
-      "version": "1.3.3",
-      "build": "dc9a75542a244349bfecae96ed83a214811cc4fe-RU",
+      "release_id": "1.3.4-RU-5aad7e91",
+      "version": "1.3.4",
+      "build": "34ff4d4444eed6d0706ecfa672eab3946eb9a791-RU",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 4359360,
-      "sha256": "330bfca662022f6ab93597a0cd43409b3e1230aff96813e126c0f047f78afd63",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.3/RU/firmware.bin"
+      "size": 4360768,
+      "sha256": "5aad7e91620a2b77637ef02a6925e8a845ce7f151ea885986df570e69c8a54f8",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.4/RU/firmware.bin"
     },
     "EN": {
       "language": "EN",
-      "release_id": "1.3.3-EN-a91ecbc4",
-      "version": "1.3.3",
-      "build": "dc9a75542a244349bfecae96ed83a214811cc4fe-EN",
+      "release_id": "1.3.4-EN-ec511d96",
+      "version": "1.3.4",
+      "build": "34ff4d4444eed6d0706ecfa672eab3946eb9a791-EN",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 4345728,
-      "sha256": "a91ecbc410eb7af6c9182b2c80a8e2a76f6514df5b69c38fd600add7adbf9a1a",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.3/EN/firmware.bin"
+      "size": 4347152,
+      "sha256": "ec511d96bb4ce1f06661ab6f0823864e778e4f3ab055c2c74bb32c706bf6b5bb",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.4/EN/firmware.bin"
     }
   }
 }

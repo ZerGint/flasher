@@ -55,9 +55,10 @@
     <h2>Музыка, радио и видео</h2>
     <ul>
       <li>Плеер MP3 и WAV с карты памяти, обложки.</li>
-      <li>Интернет-радио: поиск станций, избранное, значки станций.</li>
+      <li>Интернет-радио: поиск станций, избранное, значки станций, свои станции (имя и адрес потока) через веб-страницу устройства, потоки HLS, название песни, которое сообщает станция.</li>
       <li>Музыка из <a href="https://audius.co/">Audius</a>: бесплатные треки независимых исполнителей по настроению и жанру, очередь с перемешиванием и повтором, запуск голосом. Играет только из интернета, на карту ничего не сохраняется. Условия сервиса: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">конфиденциальность</a>.</li>
-      <li>Анализатор спектра в нескольких стилях.</li>
+      <li>Анализатор спектра и волна звука в нескольких стилях; двойное нажатие открывает визуализатор на весь экран.</li>
+      <li>Bluetooth (с необязательной платой ESP32 DevKit): звук плеера на беспроводные наушники или режим колонки, когда телефон играет через устройство. Подключение и ограничения: <a href="#bluetooth">ниже</a>.</li>
       <li>Видео AVI с карты памяти, на весь экран и в окне.</li>
     </ul>
 
@@ -101,7 +102,7 @@
     <ul>
       <li>Плата с чипом ESP32-P4 ревизии 3.1 или новее.</li>
       <li>Карта microSD (FAT32) с <a href="./">файлами для SD-карты</a> для аватаров, эмуляторов и вашей музыки.</li>
-      <li>По желанию: камера, часы DS3231 (температура в комнате), адресный светодиод (светомузыка), внешний усилитель.</li>
+      <li>По желанию: камера, часы DS3231 (температура в комнате), адресный светодиод (светомузыка), внешний усилитель, плата ESP32 DevKit для Bluetooth.</li>
     </ul>
 
     <h2 id="modules">Дополнительные модули: распиновка</h2>
@@ -148,6 +149,19 @@
       <li>Включается пунктом «Внешний усилитель» в <a href="#service">служебном меню</a>. По умолчанию он выключен; при включении встроенный динамик замолкает.</li>
     </ul>
 
+    <h3 id="bluetooth">Bluetooth-модуль (ESP32 DevKit)</h3>
+    <p>Необязательная плата: у ESP32-P4 нет Bluetooth Classic, поэтому звуком по Bluetooth занимается отдельный обычный ESP32 DevKit
+    (30 выводов, WROOM-32) рядом с платой. Без него всё работает как раньше, пункт Bluetooth не появляется. Кнопка Bluetooth
+    находится в настройках сети под IP-адресом.</p>
+    <a href="assets/boards/p4-bluetooth-wiring-ru.svg"><img class="wiring" src="assets/boards/p4-bluetooth-wiring-ru.svg" loading="lazy" alt="Схема подключения ESP32 DevKit к гребёнке платы: питание 3V3, EN, I2S, UART, общий минус и два конденсатора у DevKit"></a>
+    <ul>
+      <li><strong>Наушники:</strong> звук плеера, радио и ассистента идёт на беспроводные наушники; кнопки наушников управляют плеером; громкость наушников отдельная; прежние наушники запоминаются.</li>
+      <li><strong>Колонка:</strong> телефон играет через устройство; название трека и кнопки «назад», «пауза», «дальше» показываются в плеере на главном экране.</li>
+      <li><strong>Возможны помехи.</strong> В режиме колонки в звуке бывают потрескивание и щелчки; они зависят от проводов, расстояния и того, как уложены платы. Режим «наушники» от этого не страдает.</li>
+      <li><strong>Как гарнитура не работает:</strong> разговаривать с ассистентом через микрофон Bluetooth-наушников нельзя, микрофон наушников выключен. Ассистент слышит встроенный микрофон устройства.</li>
+      <li>Питание DevKit берётся с 3V3 гребёнки; пока оно соединено, USB в DevKit не втыкать. Подключайте только при отключённом питании.</li>
+    </ul>
+
     <h2 id="service">Служебное меню</h2>
     <p>Скрытое меню с редкими настройками. Открывается так: настройки, вкладка «Система», три быстрых нажатия по номеру версии.</p>
     <div class="scroll"><table>
@@ -187,9 +201,10 @@
     <h2>Music, radio and video</h2>
     <ul>
       <li>MP3 and WAV player for the SD card, with covers.</li>
-      <li>Internet radio: station search, favourites, station pictures.</li>
+      <li>Internet radio: station search, favourites, station pictures, your own stations (name and stream address) from the device's web page, HLS streams, the song title the station reports.</li>
       <li>Music from <a href="https://audius.co/">Audius</a>: free tracks of independent artists by mood and genre, a queue with shuffle and repeat, voice start. It plays from the internet only; nothing is saved on the card. Service terms: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">privacy</a>.</li>
-      <li>Spectrum analyser in several styles.</li>
+      <li>Spectrum analyser and sound wave in several styles; a double tap opens the visualizer over the whole screen.</li>
+      <li>Bluetooth (with an optional ESP32 DevKit board): the player's sound to wireless headphones, or speaker mode where a phone plays through the device. Wiring and limits: <a href="#bluetooth-en">below</a>.</li>
       <li>AVI video from the SD card, full screen or in a window.</li>
     </ul>
 
@@ -233,7 +248,7 @@
     <ul>
       <li>A board with an ESP32-P4 chip of revision 3.1 or newer.</li>
       <li>A microSD card (FAT32) with the <a href="./">SD card files</a> for avatars, emulators and your music.</li>
-      <li>Optional: a camera, a DS3231 clock (room temperature), an addressable LED (light show), an external amplifier.</li>
+      <li>Optional: a camera, a DS3231 clock (room temperature), an addressable LED (light show), an external amplifier, an ESP32 DevKit board for Bluetooth.</li>
     </ul>
 
     <h2 id="modules-en">Optional modules: pinout</h2>
@@ -278,6 +293,19 @@
     <ul>
       <li>The speaker goes to the + and − outputs of the amplifier only; do not connect them to GND.</li>
       <li>Turn it on with External amplifier in the <a href="#service-en">service menu</a>. It is off by default; while it is on, the built-in speaker is silent.</li>
+    </ul>
+
+    <h3 id="bluetooth-en">Bluetooth module (ESP32 DevKit)</h3>
+    <p>An optional board: the ESP32-P4 has no Classic Bluetooth, so a separate ordinary ESP32 DevKit (30 pins, WROOM-32) next to the
+    board handles Bluetooth audio. Without it everything works as before and the Bluetooth item does not appear. The Bluetooth
+    button is on the network settings page, under the IP address.</p>
+    <a href="assets/boards/p4-bluetooth-wiring-en.svg"><img class="wiring" src="assets/boards/p4-bluetooth-wiring-en.svg" loading="lazy" alt="Wiring of the ESP32 DevKit to the board header: 3V3 power, EN, I2S, UART, common ground and two capacitors at the DevKit"></a>
+    <ul>
+      <li><strong>Headphones:</strong> the sound of the player, the radio and the assistant goes to wireless headphones; the buttons of the headphones control the player; the headphone volume is separate; earlier headphones are remembered.</li>
+      <li><strong>Speaker:</strong> a phone plays through the device; the title of the track and the buttons back, pause, next show in the player on the home screen.</li>
+      <li><strong>Interference is possible.</strong> In speaker mode the sound may crackle or click; it depends on the wires, the distance and how the boards are packed. Headphone mode does not suffer from it.</li>
+      <li><strong>It does not work as a headset:</strong> you cannot talk to the assistant through the microphone of Bluetooth headphones; the headphones microphone is off. The assistant hears the built-in microphone of the device.</li>
+      <li>The DevKit is powered from the 3V3 of the header; while it is connected, do not plug USB into the DevKit. Connect only with the power off.</li>
     </ul>
 
     <h2 id="service-en">Service menu</h2>

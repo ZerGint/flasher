@@ -6,27 +6,27 @@
   "variants": {
     "RU": {
       "language": "RU",
-      "release_id": "1.3.5-RU-1a757454",
-      "version": "1.3.5",
-      "build": "31c730f8a6b4d06a90d97431d038c7637226ea4e-RU",
+      "release_id": "1.3.6-RU-710b3cf5",
+      "version": "1.3.6",
+      "build": "6915760cf4b8c2ca2db0e1f9dc992e119c99480d-RU",
       "board": "es3c40p",
       "chip": "esp32s3",
-      "size": 4615424,
-      "sha256": "1a757454cf7067cf6c436e6e78acc4bc77b614369ffec4edd636ab5d631af7f1",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C40P/1.3.5/RU/firmware.bin",
-      "notes": "Версия 1.3.5:\n- Окно с описанием изменений при проверке обновления.\n- Поправка часов от -10 до +10 часов."
+      "size": 4615824,
+      "sha256": "710b3cf57f07a20f1e2a8616b378c4b55628d364774904f348da5e92b3899311",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C40P/1.3.6/RU/firmware.bin",
+      "notes": "Версия 1.3.6:\n- На заставке плата сразу начинает слушать после слова активации.\n- Если микрофон перестал слушать, плата сама включает его снова."
     },
     "EN": {
       "language": "EN",
-      "release_id": "1.3.5-EN-84eb73f2",
-      "version": "1.3.5",
-      "build": "31c730f8a6b4d06a90d97431d038c7637226ea4e-EN",
+      "release_id": "1.3.6-EN-3a027608",
+      "version": "1.3.6",
+      "build": "6915760cf4b8c2ca2db0e1f9dc992e119c99480d-EN",
       "board": "es3c40p",
       "chip": "esp32s3",
-      "size": 4601728,
-      "sha256": "84eb73f2f659436f630368dcc33913f17fef10a0ad3f54b60c170d7098597709",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C40P/1.3.5/EN/firmware.bin",
-      "notes": "Version 1.3.5:\n- A window with the changes when a check finds an update.\n- Clock correction from -10 to +10 hours."
+      "size": 4602128,
+      "sha256": "3a027608f8d2618560ef7d81c7b7fc53cfbb488ba8cc91100720c12d9302eb2f",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C40P/1.3.6/EN/firmware.bin",
+      "notes": "Version 1.3.6:\n- On the screensaver the board starts listening right after the wake word.\n- If the microphone stops listening, the board turns it back on by itself."
     }
   }
 }

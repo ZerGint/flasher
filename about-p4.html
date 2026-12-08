@@ -42,6 +42,8 @@
       <li>Семь слов активации на выбор: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis.</li>
       <li>Команды голосом: музыка, радио, видео, запуск игр, погода, громкость, яркость.</li>
       <li>Управление Home Assistant.</li>
+      <li>Прерывание голосом: ответ ИИ можно перебить словом (настройки, страница «Аватар»). Посторонние звуки, например
+        фильм или ТВ, тоже прерывают ответ.</li>
     </ul>
 
     <h2>Аватары</h2>
@@ -50,6 +52,8 @@
       <li>AnimeFaceC: аниме-лицо из слоёв с редактором внешности.</li>
       <li>PixelStyle: пиксельный персонаж с редактором.</li>
       <li>Неоновые глаза.</li>
+      <li>Светодиод ИИ (если установлен адресный светодиод) показывает состояние ассистента: слушает — синий, думает —
+        янтарный, говорит — зелёный, ошибка — красный. Выкл, тускло или ярко: настройки, страница «Аватар».</li>
     </ul>
 
     <h2>Музыка, радио и видео</h2>
@@ -58,8 +62,10 @@
       <li>Интернет-радио: поиск станций, избранное, значки станций, свои станции (имя и адрес потока) через веб-страницу устройства, потоки HLS, название песни, которое сообщает станция.</li>
       <li>Музыка из <a href="https://audius.co/">Audius</a>: бесплатные треки независимых исполнителей по настроению и жанру, очередь с перемешиванием и повтором, запуск голосом. Играет только из интернета, на карту ничего не сохраняется. Условия сервиса: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">конфиденциальность</a>.</li>
       <li>Анализатор спектра и волна звука в нескольких стилях; двойное нажатие открывает визуализатор на весь экран.</li>
-      <li>Bluetooth (с необязательной платой ESP32 DevKit): звук плеера на беспроводные наушники или режим колонки, когда телефон играет через устройство. Подключение и ограничения: <a href="#bluetooth">ниже</a>.</li>
+      <li>Bluetooth (с необязательной платой ESP32 DevKit): звук плеера на беспроводные наушники или режим колонки, когда телефон играет через устройство. Подключение и ограничения: <a href="#bluetooth">ниже</a>, прошивка модуля: на странице <a href="./#bluetooth-module">прошивки</a>.</li>
       <li>Видео AVI с карты памяти, на весь экран и в окне.</li>
+      <li>Музыка с компьютера, созданные ИИ треки и преобразование видео — через программу
+        <a href="bridge.html">FNK Music Bridge</a>.</li>
     </ul>
 
     <h3 id="video-format">Формат видео</h3>
@@ -80,7 +86,8 @@
     <ul>
       <li>Погода сейчас и на три дня, источник на выбор: Open-Meteo или MET Norway.</li>
       <li>Цветовые темы, заставка с экономией энергии.</li>
-      <li>Камера и галерея снимков, если подключён модуль камеры.</li>
+      <li>Камера и галерея снимков, если подключён модуль камеры; поворот изображения, если камера стоит в корпусе
+        повёрнутой.</li>
     </ul>
 
     <h2>Game OS</h2>
@@ -93,7 +100,8 @@
 
     <h2>Обновления и языки</h2>
     <ul>
-      <li>Русский и английский язык интерфейса; язык можно сменить в настройках устройства.</li>
+      <li>Русский, английский и польский язык интерфейса; при смене языка в настройках устройство загружает по Wi-Fi
+        сборку на этом языке.</li>
       <li>Обновление по Wi-Fi в запасной слот: прежняя версия остаётся, на неё можно вернуться.</li>
       <li>Установка и восстановление по USB на странице <a href="./">прошивки</a>.</li>
     </ul>
@@ -117,7 +125,10 @@
     </table></div>
     <ul>
       <li>Используется один светодиод.</li>
-      <li>Светомузыка включается в настройках звука; ассистент может включать светодиод как фонарик.</li>
+      <li>Светомузыка включается в настройках звука; ассистент может включать светодиод как фонарик; светодиод ИИ
+        показывает состояние ассистента.</li>
+      <li>После подключения отметьте в <a href="#service">служебном меню</a> «Светодиод: есть»: сам светодиод о
+        себе не сообщает, и без отметки лампа, светомузыка и светодиод ИИ не работают, а их кнопки скрыты.</li>
     </ul>
 
     <h3>Модуль часов DS3231</h3>
@@ -153,6 +164,8 @@
     <p>Необязательная плата: у ESP32-P4 нет Bluetooth Classic, поэтому звуком по Bluetooth занимается отдельный обычный ESP32 DevKit
     (30 выводов, WROOM-32) рядом с платой. Без него всё работает как раньше, пункт Bluetooth не появляется. Кнопка Bluetooth
     находится в настройках сети под IP-адресом.</p>
+    <p><strong>Прошивка модуля:</strong> DevKit прошивается из браузера через его собственный USB на странице
+    <a href="./#bluetooth-module">прошивки</a>, в разделе «Bluetooth-модуль для P4» под основной прошивкой.</p>
     <a href="assets/boards/p4-bluetooth-wiring-ru.svg"><img class="wiring" src="assets/boards/p4-bluetooth-wiring-ru.svg" loading="lazy" alt="Схема подключения ESP32 DevKit к гребёнке платы: питание 3V3, EN, I2S, UART, общий минус и два конденсатора у DevKit"></a>
     <ul>
       <li><strong>Наушники:</strong> звук плеера, радио и ассистента идёт на беспроводные наушники; кнопки наушников управляют плеером; громкость наушников отдельная; прежние наушники запоминаются.</li>
@@ -168,6 +181,8 @@
       <tr><th>Пункт</th><th>Что делает</th></tr>
       <tr><td>Предел громкости</td><td>От 50 до 100 %: какой настоящей громкости соответствуют «100» в системе.</td></tr>
       <tr><td>Лимит GEN</td><td>Сколько треков, созданных ИИ, хранить на карте; меняется по 10, не меньше 100. При переполнении удаляются самые старые.</td></tr>
+      <tr><td>Светодиод: есть / нет</td><td>Отметка, что адресный светодиод установлен. Без неё лампа камеры,
+        светомузыка и светодиод ИИ выключены, их кнопки скрыты.</td></tr>
       <tr><td>Внешний усилитель</td><td>Переключает звук на MAX98357A; при включении показывает памятку по подключению. На плате пока не проверено.</td></tr>
       <tr><td>Обновить прошивку C6 (SD)</td><td>Прошивает сопроцессор Wi-Fi из файла <code>c6/network_adapter.bin</code> на карте памяти, после подтверждения. Не отключайте питание во время обновления.</td></tr>
       <tr><td>Микрофон</td><td>Анализатор: уровень на входе, звук динамика и то, что остаётся после подавления эха.</td></tr>
@@ -188,6 +203,8 @@
       <li>Seven wake words to choose from: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis.</li>
       <li>Voice commands for music, radio, video, games, weather, volume and brightness.</li>
       <li>Home Assistant control.</li>
+      <li>Voice interruption: you can cut into the AI's answer by speaking (settings, the "Avatar" page). Other sounds,
+        such as a film or the TV, interrupt it too.</li>
     </ul>
 
     <h2>Avatars</h2>
@@ -196,6 +213,8 @@
       <li>AnimeFaceC: a layered anime face with an appearance editor.</li>
       <li>PixelStyle: a pixel character with an editor.</li>
       <li>Neon eyes.</li>
+      <li>AI LED (with an addressable LED fitted) shows the assistant's state: listening blue, thinking amber, speaking
+        green, error red. Off, dim or bright: settings, the "Avatar" page.</li>
     </ul>
 
     <h2>Music, radio and video</h2>
@@ -204,8 +223,10 @@
       <li>Internet radio: station search, favourites, station pictures, your own stations (name and stream address) from the device's web page, HLS streams, the song title the station reports.</li>
       <li>Music from <a href="https://audius.co/">Audius</a>: free tracks of independent artists by mood and genre, a queue with shuffle and repeat, voice start. It plays from the internet only; nothing is saved on the card. Service terms: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">privacy</a>.</li>
       <li>Spectrum analyser and sound wave in several styles; a double tap opens the visualizer over the whole screen.</li>
-      <li>Bluetooth (with an optional ESP32 DevKit board): the player's sound to wireless headphones, or speaker mode where a phone plays through the device. Wiring and limits: <a href="#bluetooth-en">below</a>.</li>
+      <li>Bluetooth (with an optional ESP32 DevKit board): the player's sound to wireless headphones, or speaker mode where a phone plays through the device. Wiring and limits: <a href="#bluetooth-en">below</a>, the module firmware: on the <a href="./#bluetooth-module">flasher</a> page.</li>
       <li>AVI video from the SD card, full screen or in a window.</li>
+      <li>Music from your computer, AI-generated tracks and video conversion through
+        <a href="bridge.html">FNK Music Bridge</a>.</li>
     </ul>
 
     <h3 id="video-format-en">Video format</h3>
@@ -226,7 +247,8 @@
     <ul>
       <li>Current weather and a three-day forecast from Open-Meteo or MET Norway.</li>
       <li>Colour themes and a power-saving screensaver.</li>
-      <li>Camera and photo gallery when a camera module is attached.</li>
+      <li>Camera and photo gallery when a camera module is attached; image rotation for a camera mounted turned in the
+        case.</li>
     </ul>
 
     <h2>Game OS</h2>
@@ -239,7 +261,8 @@
 
     <h2>Updates and languages</h2>
     <ul>
-      <li>Russian and English interface; the language can be changed in the device settings.</li>
+      <li>Russian, English and Polish interface; when you change the language in the settings, the device downloads
+        the build in that language over Wi-Fi.</li>
       <li>Wi-Fi updates go to the spare slot: the previous version stays and can be selected again.</li>
       <li>Installation and recovery over USB on the <a href="./">flasher page</a>.</li>
     </ul>
@@ -263,7 +286,10 @@
     </table></div>
     <ul>
       <li>One LED is used.</li>
-      <li>The light show is switched on in the sound settings; the assistant can use the LED as a torch.</li>
+      <li>The light show is switched on in the sound settings; the assistant can use the LED as a torch; the AI LED
+        shows the assistant's state.</li>
+      <li>Once it is connected, set "LED: fitted" in the <a href="#service-en">service menu</a>: the LED cannot report
+        itself, and without the mark the lamp, the light show and the AI LED do nothing and their buttons are hidden.</li>
     </ul>
 
     <h3>DS3231 clock module</h3>
@@ -299,6 +325,8 @@
     <p>An optional board: the ESP32-P4 has no Classic Bluetooth, so a separate ordinary ESP32 DevKit (30 pins, WROOM-32) next to the
     board handles Bluetooth audio. Without it everything works as before and the Bluetooth item does not appear. The Bluetooth
     button is on the network settings page, under the IP address.</p>
+    <p><strong>Module firmware:</strong> the DevKit is flashed from the browser through its own USB on the
+    <a href="./#bluetooth-module">flasher</a> page, in the "Bluetooth module for the P4" section under the main flasher.</p>
     <a href="assets/boards/p4-bluetooth-wiring-en.svg"><img class="wiring" src="assets/boards/p4-bluetooth-wiring-en.svg" loading="lazy" alt="Wiring of the ESP32 DevKit to the board header: 3V3 power, EN, I2S, UART, common ground and two capacitors at the DevKit"></a>
     <ul>
       <li><strong>Headphones:</strong> the sound of the player, the radio and the assistant goes to wireless headphones; the buttons of the headphones control the player; the headphone volume is separate; earlier headphones are remembered.</li>
@@ -314,6 +342,8 @@
       <tr><th>Item</th><th>What it does</th></tr>
       <tr><td>Volume limit</td><td>50 to 100 %: the real volume that the system "100" stands for.</td></tr>
       <tr><td>GEN limit</td><td>How many AI-generated tracks to keep on the card; changes in steps of 10, at least 100. The oldest are removed when it is full.</td></tr>
+      <tr><td>LED: fitted / none</td><td>Marks that the addressable LED is fitted. Without it the camera lamp, the
+        light show and the AI LED are off and their buttons are hidden.</td></tr>
       <tr><td>External amplifier</td><td>Moves the sound to a MAX98357A; turning it on shows a wiring note. Not yet tried on a board.</td></tr>
       <tr><td>Update C6 firmware (SD)</td><td>Flashes the Wi-Fi coprocessor from <code>c6/network_adapter.bin</code> on the memory card after a confirmation. Keep the power on during the update.</td></tr>
       <tr><td>Microphone</td><td>Analyser: the input level, the speaker sound and what is left after echo cancelling.</td></tr>

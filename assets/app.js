@@ -39,15 +39,19 @@ function selectedRelease() {
 }
 const md5 = (bytes) => window.SparkMD5.ArrayBuffer.hash(bytes.slice().buffer);
 
+let logId = 'log'; // the log of the flasher at work: the main one or the one of the Bluetooth module
 function log(line) {
-  $('log').textContent += `${line}\n`;
-  $('log').scrollTop = $('log').scrollHeight;
+  $(logId).textContent += `${line}\n`;
+  $(logId).scrollTop = $(logId).scrollHeight;
 }
 
-function status(text, kind = '') {
-  $('status').textContent = text;
-  $('status').className = kind;
+function status(text, kind = '', id = 'status') {
+  $(id).textContent = text;
+  $(id).className = kind;
 }
+const btStatus = (text, kind = '') => status(text, kind, 'btStatus');
+const BT_BAUD = 460800; // the USB chips of DevKit boards (CP210x, CH340) are reliable at this speed
+const BT_ANCHOR = '#bluetooth-module';
 
 function boardCard(b) {
   const card = document.createElement('label');
@@ -227,7 +231,18 @@ function render() {
     note.textContent = t().sdNone;
     files.push(note);
   }
+  const coprocessor = board()?.coprocessor;
+  if (coprocessor?.licenses) files.push(link(coprocessor.licenses, t().btLicenses));
   $('files').replaceChildren(...files);
+
+  // the Bluetooth module of the P4: its own small flasher, shown with the board that uses it
+  $('bt').hidden = !coprocessor;
+  if (coprocessor) {
+    $('btVersion').textContent = `${t().btVersion} ${coprocessor.version}`;
+    $('btSteps').replaceChildren(...t().btSteps.map((step) => element('li', step)));
+    $('btConnect').textContent = t().btConnect;
+    $('btConnect').disabled = busy || Boolean(session) || !('serial' in navigator);
+  }
 }
 
 function begin() {
@@ -237,11 +252,13 @@ function begin() {
   $('bar').value = 0;
 }
 
-function showProblem(error, writing) {
+function showProblem(error, writing, say = status, interrupted = t().interrupted) {
+  // the DevKit did not answer the loader: most often BOOT was needed, or EN is still held low by the P4
+  if (say === btStatus && /Failed to connect/i.test(error.message || '')) error.code = 'btNoAnswer';
   const known = error.code && t().errors[error.code];
   const reason = known ? `${known}${error.detail ? `: ${error.detail}` : ''}` : `${t().errors.unknown}: ${error.message}`;
   log(String(error.stack || error));
-  status(`${reason} ${writing ? t().interrupted : t().untouched}`, 'bad');
+  say(`${reason} ${writing ? interrupted : t().untouched}`, 'bad');
 }
 
 // restarts the board and frees the port; safe to call with a half-made connection
@@ -250,18 +267,18 @@ async function closeBoard(connection) {
   try { await connection.transport?.disconnect(); } catch (error) { log(String(error)); }
 }
 
-async function openBoard(connection, port, target, release) {
-  status(t().connecting);
+async function openBoard(connection, port, target, release, say = status, baudrate = BAUD) {
+  say(t().connecting);
   connection.transport = new Transport(port, false);
   connection.loader = new BoardLoader({
     transport: connection.transport,
-    baudrate: BAUD,
+    baudrate,
     romBaudrate: 115200,
     serialOptions: { bufferSize: 0x10000 }, // the browser's default of 255 bytes overflows while the page is busy
-    terminal: { clean() {}, write(text) { $('log').textContent += text; }, writeLine: log },
+    terminal: { clean() {}, write(text) { $(logId).textContent += text; }, writeLine: log },
   });
   await connection.loader.main();
-  status(t().checking);
+  say(t().checking);
   await checkDevice(connection.loader, target, release);
 }
 
@@ -368,6 +385,43 @@ async function cancel() {
   render();
 }
 
+// The ESP32 DevKit of the Bluetooth module: every part is written, its settings (paired devices) are kept.
+async function flashCoprocessor() {
+  const coprocessor = board()?.coprocessor;
+  if (!coprocessor || !confirm(t().btConfirm)) return;
+  const port = await choosePort();
+  if (!port) return;
+  logId = 'btLog';
+  $('btLog').textContent = '';
+  busy = true;
+  render();
+  $('btBar').hidden = false;
+  $('btBar').value = 0;
+  const connection = {};
+  let writing = false;
+  try {
+    const parts = await downloadParts(coprocessor, 'full', fetch, (part) => btStatus(`${t().downloading}: ${partName(part.name)}…`));
+    await openBoard(connection, port, coprocessor, coprocessor, btStatus, BT_BAUD);
+    writing = true;
+    btStatus(t().keepCable);
+    await writeParts(connection.loader, parts, md5, (done, part) => {
+      $('btBar').value = done;
+      btStatus(`${t().writing}: ${partName(part.name)} — ${Math.round(done * 100)} %`);
+    });
+    writing = false;
+    $('btBar').value = 1;
+    btStatus(t().btDone, 'good');
+  } catch (error) {
+    showProblem(error, writing, btStatus, t().btInterrupted);
+    $('btLogBox').open = true;
+  } finally {
+    await closeBoard(connection);
+    logId = 'log';
+    busy = false;
+    render();
+  }
+}
+
 async function connect() {
   const port = await choosePort();
   if (!port) return;
@@ -382,6 +436,7 @@ for (const input of document.querySelectorAll('input[name=mode]')) {
   input.addEventListener('change', () => { mode = input.value; status(''); render(); });
 }
 $('connect').addEventListener('click', connect);
+$('btConnect').addEventListener('click', flashCoprocessor);
 $('write').addEventListener('click', writeChosen);
 $('cancel').addEventListener('click', cancel);
 $('start').addEventListener('change', () => { session.start = $('start').value; renderNotes(); });
@@ -394,7 +449,11 @@ try {
   if (!response.ok) throw new Error(`catalog.json: HTTP ${response.status}`);
   boards = (await response.json()).boards;
   boardId = (boards.find((b) => b.release) || boards[0]).id;
+  // a link to the Bluetooth module (from the features page) opens the board that has it
+  if (location.hash === BT_ANCHOR) boardId = (boards.find((b) => b.coprocessor) || { id: boardId }).id;
 } catch (error) {
   status(error.message, 'bad');
 }
 render();
+// the section was hidden while the browser looked for the anchor: go there now that it is shown
+if (location.hash === BT_ANCHOR && !$('bt').hidden) $('bluetooth-module').scrollIntoView();

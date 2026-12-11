@@ -6,27 +6,39 @@
   "variants": {
     "RU": {
       "language": "RU",
-      "release_id": "1.3.7-RU-a6d30d1f",
-      "version": "1.3.7",
-      "build": "172f29a5945ad3b65341413516f35f7cbdfcd0ac-RU",
+      "release_id": "1.3.8-RU-367f5d07",
+      "version": "1.3.8",
+      "build": "a00b1dd9ee8474c323f25c260eadb00ba853e6a4-RU",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 4362896,
-      "sha256": "a6d30d1f9e727b50b0ea84b14ee07b8322cec4671544f6d31908b98cb30e8724",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.7/RU/firmware.bin",
-      "notes": "Версия 1.3.7:\n- Плата больше не зависает после кнопки \"Проверить\" (пропадали слово активации и микрофон).\n- Окно с описанием изменений снова открывается.\nВерсия 1.3.6:\n- На заставке плата сразу начинает слушать после слова активации."
+      "size": 4374224,
+      "sha256": "367f5d0782b95ab27a92be06dcd549bc2695b7dbc1915c76ca6dc19805a10a2b",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.8/RU/firmware.bin",
+      "notes": "Версия 1.3.8:\n- Светлые темы и режим \"Авто\" (день/ночь), смена темы и аватара без перезагрузки.\n- Касание погоды открывает подробную страницу и прогноз на 7 дней.\n- Мини-плеер на главном экране: что играет и кнопки управления.\n- Украинский язык интерфейса.\n- Выбор языка и слова активации из всплывающего списка."
     },
     "EN": {
       "language": "EN",
-      "release_id": "1.3.7-EN-9fa853b0",
-      "version": "1.3.7",
-      "build": "172f29a5945ad3b65341413516f35f7cbdfcd0ac-EN",
+      "release_id": "1.3.8-EN-158af689",
+      "version": "1.3.8",
+      "build": "a00b1dd9ee8474c323f25c260eadb00ba853e6a4-EN",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 4349200,
-      "sha256": "9fa853b0e35396501c263a71493796e07ef287276a314c268fe5d5fbda689032",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.7/EN/firmware.bin",
-      "notes": "Version 1.3.7:\n- The board no longer hangs after the \"Check\" button (the wake word and the microphone stopped).\n- The window with the changes opens again.\nVersion 1.3.6:\n- On the screensaver the board starts listening right after the wake word."
+      "size": 4360528,
+      "sha256": "158af689ad4eea47370e1b157a4688ad4d331d318a13039db20f46dc5de006ef",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.8/EN/firmware.bin",
+      "notes": "Version 1.3.8:\n- Light themes and an Auto mode (day/night); the theme and avatar change without a restart.\n- A tap on the weather opens a detailed page with a 7-day forecast.\n- A mini player on the home screen: what is playing and the controls.\n- Ukrainian interface.\n- The language and wake word are chosen from a pop-up list."
+    },
+    "UK": {
+      "language": "UK",
+      "release_id": "1.3.8-UK-db8aafae",
+      "version": "1.3.8",
+      "build": "a00b1dd9ee8474c323f25c260eadb00ba853e6a4-UK",
+      "board": "es3c28p",
+      "chip": "esp32s3",
+      "size": 4377520,
+      "sha256": "db8aafae8037eb86d619b1890ff23edd8638f3329b86030ab70f64a6a842d3d9",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.8/UK/firmware.bin",
+      "notes": "Версія 1.3.8:\n- Світлі теми та режим \"Авто\" (день/ніч), зміна теми й аватара без перезавантаження.\n- Дотик до погоди відкриває детальну сторінку та прогноз на 7 днів.\n- Міні-плеєр на головному екрані: що грає та кнопки керування.\n- Українська мова інтерфейсу.\n- Вибір мови та слова активації зі спливного списку."
     }
   }
 }

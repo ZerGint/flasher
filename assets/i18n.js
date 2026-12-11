@@ -198,7 +198,7 @@ export const TEXT = {
 };
 
 // firmware languages, each written in itself
-export const LANGUAGE_NAMES = { RU: 'Русский', EN: 'English', PL: 'Polski' };
+export const LANGUAGE_NAMES = { RU: 'Русский', EN: 'English', PL: 'Polski', UK: 'Українська' };
 
 export function initialLanguage() {
   try {

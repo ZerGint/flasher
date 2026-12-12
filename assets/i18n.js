@@ -68,6 +68,8 @@ export const TEXT = {
     sources: 'Исходный код эмуляторов',
     caseModels: 'Корпус для 3D-печати',
     log: 'Журнал',
+    stats: 'Посещений: {visits} · Прошивок: {flashes}',
+    statsBy: 'Счётчик GoatCounter, без cookie',
     footer: 'Прошивка бесплатная и поставляется без каких-либо гарантий. Эмуляторы Mega Drive и SNES разрешено распространять только некоммерчески. Проект не связан с Waveshare, Freenove, Nintendo и Sega. Игры и BIOS приставок не прилагаются.',
     footerPlain: 'Прошивка бесплатная и поставляется без каких-либо гарантий. Проект не связан с Freenove.',
     errors: {
@@ -166,6 +168,8 @@ export const TEXT = {
     sources: 'Emulator source code',
     caseModels: 'A case for 3D printing',
     log: 'Log',
+    stats: 'Visits: {visits} · Installations: {flashes}',
+    statsBy: 'Counted by GoatCounter, no cookies',
     footer: 'The firmware is free and comes with no warranty of any kind. The Mega Drive and SNES emulators may only be distributed non-commercially. This project is not affiliated with Waveshare, Freenove, Nintendo or Sega. No games or console BIOS are included.',
     footerPlain: 'The firmware is free and comes with no warranty of any kind. This project is not affiliated with Freenove.',
     errors: {

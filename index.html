@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://zergint.goatcounter.com">
   <title>Прошивка XiaoZhi для ESP32-P4 и ES3C — установка из браузера</title>
   <meta name="description" content="Прошивка с ИИ-помощником XiaoZhi для плат Waveshare ESP32-P4 4.3&quot;, ES3C40P и ES3C28P. Устанавливается из Chrome или Edge по USB, без программ.">
   <meta property="og:type" content="website">
@@ -96,7 +96,10 @@
       <ul id="files"></ul>
     </section>
   </main>
-  <footer data-t="footer"></footer>
+  <footer>
+    <span data-t="footer"></span>
+    <p id="stats" hidden><span id="statsText"></span> · <a href="https://www.goatcounter.com/" data-t="statsBy"></a></p>
+  </footer>
   <script src="vendor/spark-md5/spark-md5.min.js"></script>
   <script type="module" src="assets/app.js"></script>
 </body>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://zergint.goatcounter.com">
   <title>Возможности прошивки ES3C</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
@@ -35,12 +35,17 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="Плата 2.8 дюйма">
     </div>
     <p>Голосовой ИИ-помощник XiaoZhi с аниме-аватаром, интернет-радио, плеер музыки с карты памяти и погода.
-      Описание версии 1.3.9.</p>
+      Описание версии 1.3.10.</p>
 
     <h2>ИИ-помощник</h2>
     <ul>
       <li>Разговор голосом через сервер XiaoZhi.</li>
-      <li>Шесть слов активации на выбор: Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy.</li>
+      <li>Десять слов активации на выбор: Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy, Sophia, Hey Nova,
+        Hey Buddy, «Привет ESP».</li>
+      <li id="wake-words">Для последних четырёх слов нужно один раз вручную обновить раздел «Модели и ресурсы» через
+        <a href="./">прошивальщик</a>: обновление по Wi-Fi его не меняет. Подключите плату по USB, выберите режим
+        «Обновить», отметьте «Модели и ресурсы» и XiaoZhi и запишите. Настройки и Wi-Fi сохраняются. До этого в
+        списке остаются шесть прежних слов.</li>
       <li>Команды голосом: радио, музыка, погода, громкость, яркость.</li>
       <li>Управление Home Assistant; адрес сервера задаётся на веб-портале платы: Настройки, кнопка «Веб-портал»,
         страница открывается на компьютере или телефоне в той же сети.</li>
@@ -92,6 +97,8 @@
       <li>Громкость, уровень микрофона, воспроизведение при запуске.</li>
       <li>Усилитель на выбор в настройках звука: встроенный или внешний I2S (совместимый с MAX98357A) на выводах
         BCLK GPIO2, WS GPIO21, DIN GPIO14. Смена применяется после перезагрузки.</li>
+      <li>Моно или стерео на внешнем выходе: музыка и радио на два динамика через стереомодуль MAX98357A или модуль
+        PCM5102A. <a href="#stereo">Схемы подключения</a>.</li>
       <li>Микрофон на выбор в настройках звука: встроенный или внешний I2S (INMP441) на выводах SCK GPIO2, WS GPIO21,
         SD GPIO3. Смена применяется после перезагрузки. Усиление микрофона меняется шагом 3&nbsp;дБ сразу и запоминается
         отдельно для встроенного и внешнего микрофона.</li>
@@ -134,11 +141,33 @@
       <li>После подключения выберите «Внешний» в строке «Микрофон» настроек звука и перезагрузите плату. Усиление по умолчанию 6&nbsp;дБ, меняется кнопками «−» и «+» в той же вкладке.</li>
     </ul>
 
+    <h3 id="stereo">Стерео</h3>
+    <p>Музыка и радио могут играть в стерео. Что выбрать в настройках звука, зависит от того, что подключено к внешнему выходу:</p>
+    <div class="scroll"><table>
+      <tr><th>Подключено</th><th>Внешний выход</th></tr>
+      <tr><td>Один MAX98357A и один динамик</td><td>Моно</td></tr>
+      <tr><td>Стереомодуль MAX98357A и два динамика</td><td>Стерео</td></tr>
+      <tr><td>Модуль PCM5102A и усилитель или активные колонки</td><td>Стерео</td></tr>
+    </table></div>
+    <ul>
+      <li>Строка «Внешний выход» активна, только если выбран внешний усилитель. Смена применяется после перезагрузки.</li>
+      <li>Голос помощника и системные звуки остаются моно: они одинаковы в обоих каналах.</li>
+      <li>Внешний микрофон работает и вместе со стерео: он подключается так же, как на схеме выше.</li>
+      <li>У плат 4.0" и 2.8" подключение одинаковое. Провода подключайте при отключённом питании.</li>
+    </ul>
+    <h4 id="stereo-max98357a">Стереомодуль MAX98357A</h4>
+    <p>Усилитель уже на модуле, динамики подключаются прямо к нему, каждый двумя проводами к своему выходу. Минусы динамиков нельзя соединять между собой и с GND. Если левый и правый перепутаны, поменяйте динамики местами. Нажмите на схему, чтобы открыть её крупно.</p>
+    <a href="assets/boards/es3c-stereo-max98357a-ru.svg"><img class="wiring" src="assets/boards/es3c-stereo-max98357a-ru.svg" loading="lazy" alt="Схема: стереомодуль MAX98357A, VIN к 5V, GND к GND, BCLK к IO2, LRC к IO21, DIN к IO14, два динамика"></a>
+    <h4 id="stereo-pcm5102a">Модуль PCM5102A</h4>
+    <p>У него линейный выход: нужен отдельный усилитель или активные колонки, динамик напрямую подключать нельзя. Контакт SCK соедините с GND, иначе возможны шум или тишина. FMT, FLT и DEMP соединяются с GND, XSMT с 3.3V; на многих модулях это уже сделано перемычками.</p>
+    <a href="assets/boards/es3c-stereo-pcm5102a-ru.svg"><img class="wiring" src="assets/boards/es3c-stereo-pcm5102a-ru.svg" loading="lazy" alt="Схема: модуль PCM5102A, VIN к 5V, GND и SCK к GND, BCK к IO2, LCK к IO21, DIN к IO14, линейный выход к усилителю"></a>
+
     <h2>Обновления и языки</h2>
     <ul>
       <li>Русский, английский и украинский язык интерфейса. При смене языка в настройках системы плата загружает по Wi-Fi сборку
         на этом языке.</li>
-      <li>Обновление по Wi-Fi в запасной слот: прежняя версия остаётся на плате.</li>
+      <li>Обновление по Wi-Fi в запасной слот: прежняя версия остаётся на плате. Раздел «Модели и ресурсы» (слова
+        активации, шрифты) так не обновляется, только по USB.</li>
       <li>Если проверка нашла новую версию, плата показывает, что в ней изменилось, и спрашивает, обновляться ли.</li>
       <li>Установка и восстановление по USB на странице <a href="./">прошивки</a>.</li>
     </ul>
@@ -194,12 +223,17 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="The 2.8 inch board">
     </div>
     <p>The XiaoZhi voice AI assistant with an anime avatar, internet radio, a music player for the memory card and the
-      weather. This describes version 1.3.9.</p>
+      weather. This describes version 1.3.10.</p>
 
     <h2>AI assistant</h2>
     <ul>
       <li>Voice conversation through the XiaoZhi server.</li>
-      <li>Six wake words to choose from: Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy.</li>
+      <li>Ten wake words to choose from: Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy, Sophia, Hey Nova,
+        Hey Buddy, "Привет ESP" (Privet ESP, Russian for "Hi ESP").</li>
+      <li id="wake-words-en">The last four words need one manual update of the "Models and assets" part with the
+        <a href="./">flasher</a>: an update over Wi-Fi does not change it. Connect the board over USB, choose
+        "Update", tick "Models and assets" and XiaoZhi, and write. Settings and Wi-Fi are kept. Until then the list
+        keeps the six earlier words.</li>
       <li>Voice commands: radio, music, weather, volume, brightness.</li>
       <li>Home Assistant control; the server address is set on the web portal of the board: Settings, the "Web portal"
         button, the page opens on a computer or phone in the same network.</li>
@@ -250,6 +284,8 @@
       <li>Volume, microphone level, play at start.</li>
       <li>Amplifier chosen in the sound settings: built-in or an external I2S one (MAX98357A-compatible) on BCLK GPIO2,
         WS GPIO21, DIN GPIO14. The change applies after a restart.</li>
+      <li>Mono or stereo on the external output: music and radio on two speakers through a MAX98357A stereo module or
+        a PCM5102A module. <a href="#stereo-en">Wiring diagrams</a>.</li>
       <li>Microphone chosen in the sound settings: built-in or an external I2S one (INMP441) on SCK GPIO2, WS GPIO21,
         SD GPIO3. The change applies after a restart. The microphone gain changes in 3&nbsp;dB steps at once and is
         remembered separately for the built-in and the external microphone.</li>
@@ -292,11 +328,33 @@
       <li>Then choose "External" in the "Microphone" row of the sound settings and restart the board. The gain is 6&nbsp;dB by default and changes with the "−" and "+" buttons on the same tab.</li>
     </ul>
 
+    <h3 id="stereo-en">Stereo</h3>
+    <p>Music and radio can play in stereo. What to choose in the sound settings depends on what is connected to the external output:</p>
+    <div class="scroll"><table>
+      <tr><th>Connected</th><th>External output</th></tr>
+      <tr><td>One MAX98357A with one speaker</td><td>Mono</td></tr>
+      <tr><td>A MAX98357A stereo module with two speakers</td><td>Stereo</td></tr>
+      <tr><td>A PCM5102A module with an amplifier or powered speakers</td><td>Stereo</td></tr>
+    </table></div>
+    <ul>
+      <li>The "External output" row works only when the external amplifier is chosen. The change applies after a restart.</li>
+      <li>The assistant's voice and system sounds stay mono: they are the same in both channels.</li>
+      <li>The external microphone works together with stereo and is connected as in the diagram above.</li>
+      <li>The 4.0" and 2.8" boards are wired the same way. Do the wiring with the power off.</li>
+    </ul>
+    <h4 id="stereo-max98357a-en">MAX98357A stereo module</h4>
+    <p>The amplifier is on the module, so the speakers connect straight to it, each with two wires to its own output. Never join the minus wires of the speakers together or to GND. If left and right are swapped, swap the speakers. Tap the diagram to open it full size.</p>
+    <a href="assets/boards/es3c-stereo-max98357a-en.svg"><img class="wiring" src="assets/boards/es3c-stereo-max98357a-en.svg" loading="lazy" alt="Wiring: a MAX98357A stereo module, VIN to 5V, GND to GND, BCLK to IO2, LRC to IO21, DIN to IO14, two speakers"></a>
+    <h4 id="stereo-pcm5102a-en">PCM5102A module</h4>
+    <p>It has a line output: it needs a separate amplifier or powered speakers, never a speaker connected straight to it. Connect SCK to GND, otherwise there may be noise or silence. FMT, FLT and DEMP go to GND and XSMT to 3.3V; on many modules solder bridges already do this.</p>
+    <a href="assets/boards/es3c-stereo-pcm5102a-en.svg"><img class="wiring" src="assets/boards/es3c-stereo-pcm5102a-en.svg" loading="lazy" alt="Wiring: a PCM5102A module, VIN to 5V, GND and SCK to GND, BCK to IO2, LCK to IO21, DIN to IO14, the line output to an amplifier"></a>
+
     <h2>Updates and languages</h2>
     <ul>
       <li>Russian, English and Ukrainian interface. When you change the language in the system settings, the board downloads the
         build in that language over Wi-Fi.</li>
-      <li>Updates over Wi-Fi go to the spare slot: the previous version stays on the board.</li>
+      <li>Updates over Wi-Fi go to the spare slot: the previous version stays on the board. The "Models and assets"
+        part (wake words, fonts) is not updated this way, only over USB.</li>
       <li>When a check finds a new version, the board shows what has changed and asks whether to update.</li>
       <li>Installation and recovery over USB on the <a href="./">flasher</a> page.</li>
     </ul>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 590" width="980" height="590" font-family="Segoe UI, Arial, sans-serif">
+<style>.s{fill:#4b5563;font-size:14px}.h{fill:#111827;font-size:21px;font-weight:600}.b{fill:#111827;font-size:18px;font-weight:600}.p{fill:#111827;font-size:16px;font-weight:600}.l{font-size:15px;fill:#374151}.w{fill:#991b1b;font-size:15px;font-weight:600}.n{fill:#111827;font-size:15px}</style>
+<rect width="980" height="590" fill="#ffffff"/>
+<text x="490" y="34" text-anchor="middle" class="h">MAX98357A stereo module to the ES3C40P / ES3C28P board</text>
+<rect x="30" y="60" width="300" height="370" rx="14" fill="#f3f4f6" stroke="#9ca3af"/>
+<rect x="650" y="60" width="300" height="370" rx="14" fill="#f3f4f6" stroke="#9ca3af"/>
+<text x="180" y="90" text-anchor="middle" class="b">ES3C40P / ES3C28P</text><text x="800" y="90" text-anchor="middle" class="b">MAX98357A stereo module</text>
+<text x="50" y="124" class="s">UART connector</text><rect x="50" y="132" width="260" height="86" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+<text x="50" y="248" class="s">Extension connector (4 pins)</text><rect x="50" y="256" width="260" height="156" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+<text x="64" y="401" class="s">IO3: external microphone, if any</text>
+<line x1="310" y1="158" x2="650" y2="158" stroke="#dc2626" stroke-width="4"/><circle cx="310" cy="158" r="6" fill="#dc2626"/><circle cx="650" cy="158" r="6" fill="#dc2626"/>
+<text x="296" y="164" text-anchor="end" class="p">5V</text><text x="666" y="164" class="p">VIN</text>
+<text x="490" y="149" text-anchor="middle" class="l">5 V power</text>
+<line x1="310" y1="198" x2="650" y2="198" stroke="#111827" stroke-width="4"/><circle cx="310" cy="198" r="6" fill="#111827"/><circle cx="650" cy="198" r="6" fill="#111827"/>
+<text x="296" y="204" text-anchor="end" class="p">GND</text><text x="666" y="204" class="p">GND</text>
+<text x="490" y="189" text-anchor="middle" class="l">ground</text>
+<line x1="310" y1="282" x2="650" y2="282" stroke="#16a34a" stroke-width="4"/><circle cx="310" cy="282" r="6" fill="#16a34a"/><circle cx="650" cy="282" r="6" fill="#16a34a"/>
+<text x="296" y="288" text-anchor="end" class="p">IO2</text><text x="666" y="288" class="p">BCLK</text>
+<text x="490" y="273" text-anchor="middle" class="l">bit clock</text>
+<line x1="310" y1="322" x2="650" y2="322" stroke="#d97706" stroke-width="4"/><circle cx="310" cy="322" r="6" fill="#d97706"/><circle cx="650" cy="322" r="6" fill="#d97706"/>
+<text x="296" y="328" text-anchor="end" class="p">IO21</text><text x="666" y="328" class="p">LRC (LRCLK, WS)</text>
+<text x="490" y="313" text-anchor="middle" class="l">word clock (left / right)</text>
+<line x1="310" y1="362" x2="650" y2="362" stroke="#2563eb" stroke-width="4"/><circle cx="310" cy="362" r="6" fill="#2563eb"/><circle cx="650" cy="362" r="6" fill="#2563eb"/>
+<text x="296" y="368" text-anchor="end" class="p">IO14</text><text x="666" y="368" class="p">DIN</text>
+<text x="490" y="353" text-anchor="middle" class="l">sound</text>
+<text x="666" y="396" class="s">SD and GAIN, if present,</text>
+<text x="666" y="415" class="s">stay unconnected</text>
+<path d="M710 430 V452" stroke="#dc2626" stroke-width="3"/><path d="M735 430 V452" stroke="#111827" stroke-width="3"/><rect x="650" y="452" width="145" height="58" rx="10" fill="#fef3c7" stroke="#d97706"/>
+<text x="722.5" y="476" text-anchor="middle" class="p" style="font-size:15px">Left speaker</text><text x="722.5" y="498" text-anchor="middle" class="s">L+  L−</text>
+<path d="M865 430 V452" stroke="#dc2626" stroke-width="3"/><path d="M890 430 V452" stroke="#111827" stroke-width="3"/><rect x="805" y="452" width="145" height="58" rx="10" fill="#fef3c7" stroke="#d97706"/>
+<text x="877.5" y="476" text-anchor="middle" class="p" style="font-size:15px">Right speaker</text><text x="877.5" y="498" text-anchor="middle" class="s">R+  R−</text>
+<text x="30" y="466" class="n">Sound settings: amplifier &quot;External&quot;, external output &quot;Stereo&quot;, restart.</text>
+<text x="30" y="542" class="w">Never join the speaker minus wires together or to GND.</text>
+<text x="30" y="568" class="s">The pin order differs between modules: go by the labels, not by the colours.</text>
+</svg>

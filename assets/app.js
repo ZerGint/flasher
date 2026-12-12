@@ -2,6 +2,7 @@ import { Transport } from '../vendor/esptool-js/bundle.js';
 import { LANGUAGE_NAMES, TEXT, initialLanguage, rememberLanguage } from './i18n.js';
 import { checkDevice, downloadParts, writeParts } from './flash.js';
 import { BoardLoader } from './loader.js';
+import { FLASHES, VISITS, countFlash, countModuleFlash, countVisit, readCount } from './stats.js';
 import { XIAOZHI_SLOTS, blankParts, downloadSelected, inspectBoard, switchBoot, warnings } from './board.js';
 
 const $ = (id) => document.getElementById(id);
@@ -18,7 +19,8 @@ let boardId = '';
 let mode = 'update';
 let chosenLanguage = ''; // of the firmware; until the visitor picks one it follows the language of the page
 let busy = false;
-let session = null; // an open connection to a checked board: { loader, transport, release, report, chosen, start }
+let session = null; // an open connection to a checked board: { loader, transport, target, release, report, chosen, start }
+let counts = null; // { visits, flashes } once the counter has answered
 
 const t = () => TEXT[lang];
 const board = () => boards.find((b) => b.id === boardId);
@@ -35,7 +37,7 @@ function firmwareLanguage() {
 function selectedRelease() {
   const release = board()?.release;
   const variant = release?.variants.find((v) => v.language === firmwareLanguage());
-  return variant && { ...release, parts: variant.parts };
+  return variant && { ...release, language: variant.language, parts: variant.parts };
 }
 const md5 = (bytes) => window.SparkMD5.ArrayBuffer.hash(bytes.slice().buffer);
 
@@ -186,6 +188,12 @@ function renderCheck() {
   renderNotes();
 }
 
+function renderStats() {
+  if (!$('stats') || !t().stats) return; // right after a release the browser may still hold an older page or its texts
+  $('stats').hidden = !counts;
+  if (counts) $('statsText').textContent = t().stats.replace('{visits}', counts.visits).replace('{flashes}', counts.flashes);
+}
+
 function render() {
   document.documentElement.lang = lang;
   document.title = t().docTitle;
@@ -194,6 +202,7 @@ function render() {
   for (const button of document.querySelectorAll('[data-lang]')) {
     button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
   }
+  renderStats();
   const cards = boards.map(boardCard);
   const pictures = gallery();
   if (pictures) cards.splice(boards.indexOf(board()) + 1, 0, pictures);
@@ -312,6 +321,7 @@ async function cleanInstall(port) {
     writing = false;
     $('bar').value = 1;
     status(t().done, 'good');
+    countFlash(target.id, release.version, release.language, 'full');
   } catch (error) {
     showProblem(error, writing);
   } finally {
@@ -333,7 +343,7 @@ async function check(port) {
     const report = await inspectBoard(connection.loader, release, target.release.variants,
       (part) => status(`${t().checkingPart}: ${partName(part.name)}…`));
     const chosen = new Set(report.parts.filter((entry) => !entry.same).map((entry) => entry.part.name));
-    session = { ...connection, release, report, chosen, start: '' };
+    session = { ...connection, target, release, report, chosen, start: '' };
     status(chosen.size ? t().checked : t().allSame, 'good');
   } catch (error) {
     showProblem(error, false);
@@ -345,7 +355,7 @@ async function check(port) {
 }
 
 async function writeChosen() {
-  const { loader, release, report, chosen, start } = session;
+  const { loader, target: flashed, release, report, chosen, start } = session;
   begin();
   let writing = false;
   try {
@@ -364,6 +374,7 @@ async function writeChosen() {
     }
     $('bar').value = 1;
     status(parts.length ? t().done : t().nothingChosen, 'good');
+    if (wanted.length) countFlash(flashed.id, release.version, release.language, 'update');
   } catch (error) {
     showProblem(error, writing);
   } finally {
@@ -411,6 +422,7 @@ async function flashCoprocessor() {
     writing = false;
     $('btBar').value = 1;
     btStatus(t().btDone, 'good');
+    countModuleFlash(coprocessor.version);
   } catch (error) {
     showProblem(error, writing, btStatus, t().btInterrupted);
     $('btLogBox').open = true;
@@ -457,3 +469,9 @@ try {
 render();
 // the section was hidden while the browser looked for the anchor: go there now that it is shown
 if (location.hash === BT_ANCHOR && !$('bt').hidden) $('bluetooth-module').scrollIntoView();
+countVisit();
+const [visits, flashes] = await Promise.all([readCount(VISITS), readCount(FLASHES)]);
+if (visits !== null && flashes !== null) {
+  counts = { visits, flashes };
+  renderStats();
+}

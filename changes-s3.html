@@ -32,6 +32,29 @@
   <main data-in="ru">
     <p>Прошивка для ES3C40P и ES3C28P. Новые версии сверху.</p>
 
+    <h2>1.3.11 <small>13 декабря 2026</small></h2>
+    <p>Приходит обновлением по Wi-Fi с 1.3.10: настройки системы, проверка обновления. Настройки сохраняются.</p>
+    <ul>
+      <li>Новое: заметки и напоминания голосом. «Сделай заметку: в 15:40 покормить кота»: в нужное время плата
+        покажет окно и подаст сигнал. Только время: каждый день, время и день: один раз, без времени: просто в
+        списке.</li>
+      <li>Новое: таймер голосом. «Поставь таймер на 10 минут»: отсчёт виден на главном экране и на заставке вместо
+        погоды, в конце звучит сигнал.</li>
+      <li>Новое: ИИ ищет ответы в ваших текстовых файлах и читает их вслух с карты microSD. Положите файлы в папку
+        <code>texts</code>. Плата помнит, где остановилось чтение: «читай дальше» продолжит с этого места.
+        <strong>Текст этих файлов отправляется на сервер XiaoZhi</strong>, не кладите туда личные данные.</li>
+      <li>Новое: кнопка «⋯» в меню, за ней страницы «Заметки» и «Текст» (список файлов на карте).</li>
+      <li>Новое: выбор частоты экрана в настройках экрана: 80 или 40 МГц на плате 4.0", 40 или 20 МГц на плате 2.8".
+        Если на экране мелькают чужие полоски или линии, попробуйте меньшую частоту: картинка станет чуть менее
+        плавной. Включается после перезагрузки.</li>
+      <li>Часы раз в сутки сами сверяются с сервером.</li>
+      <li>Исправлено на плате 2.8": если держать палец на экране дольше 3 секунд, плата уходила в режим настройки Wi-Fi,
+        и ИИ не отвечал на голос и касания до перезагрузки. Сменить Wi-Fi можно кнопкой BOOT во время запуска
+        платы.</li>
+    </ul>
+    <p><a href="about-s3.html#notes">Подробнее о заметках, таймере и чтении</a>. На плате 2.8" новые окна проверены
+      только расчётом, не на самой плате. Если что-то не помещается, напишите.</p>
+
     <h2>1.3.10 <small>13 декабря 2026</small></h2>
     <p>Приходит обновлением по Wi-Fi с 1.3.9: настройки системы, проверка обновления. Настройки сохраняются.</p>
     <ul>
@@ -197,6 +220,28 @@
 
   <main data-in="en" hidden>
     <p>Firmware for the ES3C40P and ES3C28P. The newest version is on top.</p>
+
+    <h2>1.3.11 <small>13 December 2026</small></h2>
+    <p>Arrives over Wi-Fi from 1.3.10: system settings, check for updates. Your settings are kept.</p>
+    <ul>
+      <li>New: notes and reminders by voice. "Make a note: feed the cat at 15:40": at that time the board shows a window
+        and plays a sound. Only a time: every day; a time and a day: once; no time: just kept in the list.</li>
+      <li>New: a timer by voice. "Set a timer for 10 minutes": it counts down on the home screen and the screensaver in
+        place of the weather and plays a sound at the end.</li>
+      <li>New: the AI finds answers in your text files and reads them aloud from the microSD card. Put the files into the
+        <code>texts</code> folder. The board remembers where reading stopped: "go on reading" continues from there.
+        <strong>The text of these files is sent to the XiaoZhi server</strong>, do not keep private data there.</li>
+      <li>New: the "⋯" button of the menu with the pages Notes and Text (the list of files on the card).</li>
+      <li>New: the screen frequency in the screen settings: 80 or 40 MHz on the 4.0" board, 40 or 20 MHz on the 2.8"
+        board. If stray dashes or lines flash on the screen, try the lower one: the picture gets slightly less smooth.
+        Applied after a restart.</li>
+      <li>The clock is checked against the server once a day.</li>
+      <li>Fixed on the 2.8" board: a touch longer than 3 seconds switched it to the Wi-Fi setup mode, and the AI did not
+        answer to the voice or touches until a restart. To change the Wi-Fi press the BOOT button while the board
+        starts.</li>
+    </ul>
+    <p><a href="about-s3.html#notes-en">More about notes, the timer and reading</a>. On the 2.8" board the new windows
+      were checked by calculation only, not on the board itself. If something does not fit, write to us.</p>
 
     <h2>1.3.10 <small>13 December 2026</small></h2>
     <p>Arrives over Wi-Fi from 1.3.9: system settings, check for updates. Your settings are kept.</p>

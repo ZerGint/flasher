@@ -35,7 +35,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="Плата 2.8 дюйма">
     </div>
     <p>Голосовой ИИ-помощник XiaoZhi с аниме-аватаром, интернет-радио, плеер музыки с карты памяти и погода.
-      Описание версии 1.3.10.</p>
+      Описание версии 1.3.11.</p>
 
     <h2>ИИ-помощник</h2>
     <ul>
@@ -46,9 +46,29 @@
         <a href="./">прошивальщик</a>: обновление по Wi-Fi его не меняет. Подключите плату по USB, выберите режим
         «Обновить», отметьте «Модели и ресурсы» и XiaoZhi и запишите. Настройки и Wi-Fi сохраняются. До этого в
         списке остаются шесть прежних слов.</li>
-      <li>Команды голосом: радио, музыка, погода, громкость, яркость.</li>
+      <li>Команды голосом: радио, музыка, погода, громкость, яркость, заметки, таймер, чтение файлов.</li>
       <li>Управление Home Assistant; адрес сервера задаётся на веб-портале платы: Настройки, кнопка «Веб-портал»,
         страница открывается на компьютере или телефоне в той же сети.</li>
+    </ul>
+
+    <h2 id="notes">Заметки, таймер и чтение вслух</h2>
+    <ul>
+      <li>Заметки голосом: «Сделай заметку: в 15:40 покормить кота». Если названо только время, плата напоминает
+        каждый день; если назван и день, один раз; без времени заметка просто хранится в списке. До 30 заметок,
+        они сохраняются после перезагрузки. Повтор по выбранным дням недели пока не поддерживается.</li>
+      <li>В нужное время плата показывает окно с заметкой и подаёт сигнал. Если не нажать «ОК», сигнал повторяется
+        раз в минуту, всего пять раз, а окно остаётся. Радио и музыка на время сигнала ставятся на паузу.
+        Разовое напоминание, время которого прошло, пока плата была выключена, показывается после включения с
+        пометкой «пропущено».</li>
+      <li>Таймер голосом: «Поставь таймер на 10 минут», до 24 часов. Виден на главном экране и на заставке вместо погоды,
+        в конце звучит сигнал. Касание таймера предлагает его остановить. После перезагрузки таймер не
+        восстанавливается.</li>
+      <li id="texts">Текстовые файлы с карты microSD: положите их в папку <code>texts</code> в корне карты (.txt, .md,
+        .csv, .json, .log). ИИ находит в них ответ («Как почистить кофемашину?») или читает вслух («Прочитай дневник
+        похода»). Плата помнит, где остановилось чтение длинного текста: скажите «читай дальше».</li>
+      <li><strong>Текст файла, который ИИ ищет или читает, отправляется на сервер XiaoZhi.</strong> Не кладите в эту
+        папку пароли и другие личные данные.</li>
+      <li>Кнопка «⋯» в меню открывает список заметок и список текстовых файлов, стрелка возвращает обратно.</li>
     </ul>
 
     <h2>Аватары</h2>
@@ -83,6 +103,7 @@
         открывает список этого источника.</li>
       <li>Горизонтальный или вертикальный экран: «Ориентация» в настройках экрана, применяется после
         перезагрузки.</li>
+      <li>Частота экрана в настройках экрана: выберите меньшую, если на экране мелькают чужие полоски.</li>
       <li>Яркость; две заставки на выбор, с часами, датой, погодой и значком играющего радио или музыки: крупные
         часы или перекидные с секундами; отключение экрана через заданное время.</li>
       <li>Часы в верхней строке; поправка часов в настройках системы от −10 до +10 часов.</li>
@@ -212,7 +233,7 @@
     <ul>
       <li>Плата ES3C40P или ES3C28P (ESP32-S3, флеш-память 16 МБ) и кабель USB.</li>
       <li>Сеть Wi-Fi 2,4 ГГц.</li>
-      <li>По желанию: карта microSD (FAT32) с вашей музыкой, внешний усилитель I2S, внешний микрофон I2S (INMP441).</li>
+      <li>По желанию: карта microSD (FAT32) с вашей музыкой и текстовыми файлами, внешний усилитель I2S, внешний микрофон I2S (INMP441).</li>
     </ul>
   </main>
 
@@ -223,7 +244,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="The 2.8 inch board">
     </div>
     <p>The XiaoZhi voice AI assistant with an anime avatar, internet radio, a music player for the memory card and the
-      weather. This describes version 1.3.10.</p>
+      weather. This describes version 1.3.11.</p>
 
     <h2>AI assistant</h2>
     <ul>
@@ -234,9 +255,29 @@
         <a href="./">flasher</a>: an update over Wi-Fi does not change it. Connect the board over USB, choose
         "Update", tick "Models and assets" and XiaoZhi, and write. Settings and Wi-Fi are kept. Until then the list
         keeps the six earlier words.</li>
-      <li>Voice commands: radio, music, weather, volume, brightness.</li>
+      <li>Voice commands: radio, music, weather, volume, brightness, notes, timer, reading files.</li>
       <li>Home Assistant control; the server address is set on the web portal of the board: Settings, the "Web portal"
         button, the page opens on a computer or phone in the same network.</li>
+    </ul>
+
+    <h2 id="notes-en">Notes, timer and reading aloud</h2>
+    <ul>
+      <li>Notes by voice: "Make a note: feed the cat at 15:40". With only a time the board reminds you every day; with a
+        day as well, once; without a time the note is just kept in the list. Up to 30 notes, kept after a restart.
+        Repeats on chosen weekdays are not supported yet.</li>
+      <li>At its time the board shows a window with the note and plays a sound. Until you press OK the sound repeats
+        once a minute, five times in all, and the window stays. Radio and music pause for the sound. A single
+        reminder whose time passed while the board was off is shown after the start, marked "missed".</li>
+      <li>A timer by voice: "Set a timer for 10 minutes", up to 24 hours. It takes the place of the weather on the home screen and
+        the screensaver and plays a sound at the end. A tap on the timer offers to stop it. A restart clears the
+        timer.</li>
+      <li id="texts-en">Text files from the microSD card: put them into the <code>texts</code> folder in the root of the
+        card (.txt, .md, .csv, .json, .log). The AI finds an answer in them ("How do I clean the coffee machine?") or
+        reads them aloud ("Read the trip diary"). The board remembers where it stopped in a long text: say "go on
+        reading".</li>
+      <li><strong>The text of a file the AI searches or reads is sent to the XiaoZhi server.</strong> Do not put
+        passwords or other private data into this folder.</li>
+      <li>The "⋯" button of the menu opens the list of notes and the list of text files; the arrow goes back.</li>
     </ul>
 
     <h2>Avatars</h2>
@@ -270,6 +311,7 @@
       <li>A mini player on the home screen: what is playing, the source and previous / pause / next buttons; a
         tap opens the list of that source.</li>
       <li>Landscape or portrait: Orientation in the screen settings, applied after a restart.</li>
+      <li>Screen frequency in the screen settings: choose the lower one if stray lines flash on the screen.</li>
       <li>Brightness; two screensavers to choose from, with the time, the date, the weather and a sign of the
         playing radio or music: a large clock or a flip clock with seconds; screen off after a set time.</li>
       <li>A clock in the top bar; clock correction in the system settings from −10 to +10 hours.</li>
@@ -399,7 +441,7 @@
     <ul>
       <li>An ES3C40P or ES3C28P board (ESP32-S3, 16 MB flash) and a USB cable.</li>
       <li>A 2.4 GHz Wi-Fi network.</li>
-      <li>Optional: a microSD card (FAT32) with your music, an external I2S amplifier, an external I2S microphone (INMP441).</li>
+      <li>Optional: a microSD card (FAT32) with your music and text files, an external I2S amplifier, an external I2S microphone (INMP441).</li>
     </ul>
   </main>
 

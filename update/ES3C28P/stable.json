@@ -6,39 +6,39 @@
   "variants": {
     "RU": {
       "language": "RU",
-      "release_id": "1.3.10-RU-0563fb31",
-      "version": "1.3.10",
-      "build": "8e6e7c8d14a99ff8fa93df903d48c7176d199c69-RU",
+      "release_id": "1.3.11-RU-2f672a31",
+      "version": "1.3.11",
+      "build": "a8b9488a67f0eb2832ec54d3df514e936d278279-RU",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 4700224,
-      "sha256": "0563fb31fa9414c631da8e9eefa1fbe5f13999b2bf29b4874c64f2a78a72cfe9",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.10/RU/firmware.bin",
-      "notes": "Версия 1.3.10:\n- Стерео на внешнем выходе: модуль MAX98357A стерео или PCM5102A.\n- Четыре новых слова активации. Для них обновите раздел \"Модели и ресурсы\" по USB через прошивальщик.\n- Заставки стоят по центру экрана.\n- Анализатор спектра на радио следует за звуком.\n- Меньше щелчков и пауз на радио."
+      "size": 4762432,
+      "sha256": "2f672a314352e0cd681e4046f690e581d648513c7e8887c50c5a21460463db32",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.11/RU/firmware.bin",
+      "notes": "Версия 1.3.11:\n- Заметки и напоминания голосом: \"Сделай заметку: в 15:40 покормить кота\".\n- Таймер голосом: виден на главном экране и на заставке.\n- ИИ читает вслух текстовые файлы с карты памяти и помнит место. Положите их в папку texts.\n- Кнопка \"...\" в меню открывает заметки и список файлов.\n- Настройки экрана: выбор частоты. Меньшая поможет, если на экране мелькают полоски.\n- Исправлено: долгое касание экрана отключало ИИ до перезагрузки."
     },
     "EN": {
       "language": "EN",
-      "release_id": "1.3.10-EN-4873559e",
-      "version": "1.3.10",
-      "build": "8e6e7c8d14a99ff8fa93df903d48c7176d199c69-EN",
+      "release_id": "1.3.11-EN-46ea0f22",
+      "version": "1.3.11",
+      "build": "a8b9488a67f0eb2832ec54d3df514e936d278279-EN",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 4686128,
-      "sha256": "4873559e05bbb0c38f735b06b9c5e9968174e44545837e4cfbb4f0a5f7c77d69",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.10/EN/firmware.bin",
-      "notes": "Version 1.3.10:\n- Stereo on the external output: a MAX98357A stereo or PCM5102A module.\n- Four new wake words. They need the \"Models and assets\" part updated over USB with the web flasher.\n- The screensavers are centred on the screen.\n- The spectrum analyser follows the radio sound.\n- Fewer clicks and pauses on the radio."
+      "size": 4748000,
+      "sha256": "46ea0f22159a50572d7888a52bfbd7e49c815ec2d20de20f5dd334c05171d4bc",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.11/EN/firmware.bin",
+      "notes": "Version 1.3.11:\n- Notes and reminders by voice: \"Make a note: feed the cat at 15:40\".\n- A countdown timer by voice, shown on the home screen and the screensaver.\n- The AI reads text files aloud from the memory card and remembers the place. Put them into the texts folder.\n- The \"...\" button of the menu opens the notes and the list of files.\n- Screen settings: the screen frequency. Try the lower one if stray lines flash on the screen.\n- Fixed: a long touch of the screen switched the AI off until a restart."
     },
     "UK": {
       "language": "UK",
-      "release_id": "1.3.10-UK-d1d59aed",
-      "version": "1.3.10",
-      "build": "8e6e7c8d14a99ff8fa93df903d48c7176d199c69-UK",
+      "release_id": "1.3.11-UK-e2a9939b",
+      "version": "1.3.11",
+      "build": "a8b9488a67f0eb2832ec54d3df514e936d278279-UK",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 4703568,
-      "sha256": "d1d59aed9ae8ef0ed7f060cad5892591dafb282795505319d1a72b0bc7457ab5",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.10/UK/firmware.bin",
-      "notes": "Версія 1.3.10:\n- Стерео на зовнішньому виході: модуль MAX98357A стерео або PCM5102A.\n- Чотири нові слова активації. Для них оновіть розділ \"Models and assets\" через USB у вебпрошивальнику.\n- Заставки стоять по центру екрана.\n- Аналізатор спектра на радіо йде за звуком.\n- Менше клацань і пауз на радіо."
+      "size": 4765840,
+      "sha256": "e2a9939bedc4f2a8fcc99b14559fdcbc21f3e323de267f86fd4c0d14b0ad1aee",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.11/UK/firmware.bin",
+      "notes": "Версія 1.3.11:\n- Нотатки й нагадування голосом: \"Зроби нотатку: о 15:40 погодувати кота\".\n- Таймер голосом: видно на головному екрані й на заставці.\n- ШІ читає вголос текстові файли з картки пам'яті й пам'ятає місце. Покладіть їх у папку texts.\n- Кнопка \"...\" у меню відкриває нотатки та список файлів.\n- Налаштування екрана: вибір частоти. Менша допоможе, якщо на екрані миготять смужки.\n- Виправлено: довгий дотик до екрана вимикав ШІ до перезавантаження."
     }
   }
 }

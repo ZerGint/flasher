@@ -34,6 +34,15 @@ for (const [folder, expected] of Object.entries(boards)) {
       assert.equal(entry.size, image.length);
       if (expected.slot) assert.ok(image.length <= expected.slot, 'does not fit the application slot');
       assert.equal(entry.sha256, createHash('sha256').update(image).digest('hex'));
+      if (!folder.startsWith('ES3C')) continue;
+      // The history of changes: the newest version first, the offered one on top.
+      const history = await readFile(new URL(`update/${folder}/changes-${language}.txt`, root));
+      assert.ok(history.length <= 8 * 1024, 'a device reads at most 8 KiB: drop the oldest versions');
+      const lines = history.toString('utf8').split(/\r?\n/);
+      assert.equal(lines[0], entry.version);
+      const order = lines.filter((line) => /^\d+\.\d+\.\d+$/.test(line));
+      const number = (version) => version.split('.').reduce((sum, part) => sum * 1000 + Number(part), 0);
+      for (let i = 1; i < order.length; i++) assert.ok(number(order[i - 1]) > number(order[i]), order[i]);
     }
   });
 }

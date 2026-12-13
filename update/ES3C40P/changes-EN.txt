@@ -1,0 +1,39 @@
+1.3.12
+- Fixed: with the GEN tab on, the AI tool limit was exceeded.
+- The AI no longer says "txt" in file names.
+
+1.3.11
+- Notes and reminders by voice: "Make a note: feed the cat at 15:40".
+- A countdown timer by voice, shown on the home screen and the screensaver.
+- The AI reads text files aloud from the memory card and remembers the place. Put them into the texts folder.
+- The "..." button of the menu opens the notes and the list of files.
+- Screen settings: the screen frequency. Try the lower one if stray lines flash on the screen.
+
+1.3.10
+- Stereo on the external output: a MAX98357A stereo or PCM5102A module.
+- Four new wake words. They need the "Models and assets" part updated over USB with the web flasher.
+- The screensavers are centred on the screen.
+- The spectrum analyser follows the radio sound.
+- Fewer clicks and pauses on the radio.
+
+1.3.9
+- Portrait screen: screen settings, "Orientation".
+- Yandex Weather: a third source, needs your own free key (web portal, "Weather").
+- A second screensaver: a flip clock with the weather.
+- The weather page names the source of the data.
+- The detailed weather is there right after a restart.
+
+1.3.8
+- Light themes and an Auto mode (day/night); the theme and avatar change without a restart.
+- A tap on the weather opens a detailed page with a 7-day forecast.
+- A mini player on the home screen: what is playing and the controls.
+- Ukrainian interface.
+- The language and wake word are chosen from a pop-up list.
+
+1.3.7
+- The board no longer hangs after the "Check" button (the wake word and the microphone stopped).
+- The window with the changes opens again.
+
+1.3.6
+- On the screensaver the board starts listening right after the wake word.
+- If the microphone stops listening, the board turns it back on by itself.

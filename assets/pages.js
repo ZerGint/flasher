@@ -16,3 +16,28 @@ for (const button of document.querySelectorAll('[data-lang]')) {
 show(initialLanguage());
 countVisit();
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+
+// The "Copy" buttons of the wallet addresses.
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = document.createElement('textarea');   // an older browser, or a page that is not secure
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    document.body.append(area);
+    area.select();
+    const done = document.execCommand('copy');
+    area.remove();
+    return done;
+  }
+}
+for (const button of document.querySelectorAll('button.copy')) {
+  button.addEventListener('click', async () => {
+    if (!(await copyText(button.dataset.copy))) return;
+    button.textContent = button.dataset.done;
+    setTimeout(() => { button.textContent = button.dataset.label; }, 1500);
+  });
+}

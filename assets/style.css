@@ -101,3 +101,4 @@ footer { color: var(--dim); font-size: .85rem; padding-top: 2.5rem; padding-bott
 .supporters { columns: 12rem; padding-left: 1.2rem; }
 .supporters:has(li) + .supporters-empty { display: none; }
 .wallet { user-select: all; word-break: break-all; }
+.copy { margin-top: .4rem; }

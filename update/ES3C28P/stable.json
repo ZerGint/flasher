@@ -6,39 +6,39 @@
   "variants": {
     "RU": {
       "language": "RU",
-      "release_id": "1.3.12-RU-0f2e3908",
-      "version": "1.3.12",
-      "build": "bfaaaf1dfe2cff3321d7073b01e6b42e66fd8d29-RU",
+      "release_id": "1.3.13-RU-b84f0e6b",
+      "version": "1.3.13",
+      "build": "8898c7996b35823423ba24b20477a77dfa8901bb-RU",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 4760384,
-      "sha256": "0f2e3908b6a36b589553fbadb73d29db99dda9639e19a9beca24593413bc5894",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.12/RU/firmware.bin",
-      "notes": "Версия 1.3.12:\n- Исправлено: с включённой вкладкой GEN превышался лимит инструментов ИИ.\n- ИИ не произносит \"txt\" в названиях файлов.\nНовое в 1.3.11:\n- Заметки, напоминания и таймер голосом.\n- ИИ читает вслух файлы из папки texts на карте памяти и помнит место.\n- Настройки экрана: выбор частоты. Меньшая поможет, если на экране мелькают полоски.\n- Исправлено: долгое касание экрана отключало ИИ до перезагрузки."
+      "size": 4820880,
+      "sha256": "b84f0e6b274fe432d6579d436a9b3f8b7d33df4906061251ec9c994e798e9909",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.13/RU/firmware.bin",
+      "notes": "Версия 1.3.13:\n- Исправлено: слово активации при закрытых глазах могло отключить микрофон до перезагрузки.\n- Плеер: вкладки SD, AS (Audius) и BC (Bandcamp). Не нашлось в Audius - ищется на Bandcamp.\n- Настройки звука: Audius и Bandcamp можно выключить.\n- Плеер играет FLAC с карты памяти.\n- Окно обновления показывает изменения всех пропущенных версий.\n- Исправления погоды, звёздочки радио, кода активации и длинного названия города.\n- Плата 2.8\": точнее касания у верхнего и нижнего края экрана.\nНовое в 1.3.12:\n- Исправлено: с включённой вкладкой GEN превышался лимит инструментов ИИ."
     },
     "EN": {
       "language": "EN",
-      "release_id": "1.3.12-EN-b4e066db",
-      "version": "1.3.12",
-      "build": "bfaaaf1dfe2cff3321d7073b01e6b42e66fd8d29-EN",
+      "release_id": "1.3.13-EN-51918328",
+      "version": "1.3.13",
+      "build": "8898c7996b35823423ba24b20477a77dfa8901bb-EN",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 4745952,
-      "sha256": "b4e066db06cb982b83a8b30372af296e4e934dcd7f41234ff7d5e5ec53eecfd4",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.12/EN/firmware.bin",
-      "notes": "Version 1.3.12:\n- Fixed: with the GEN tab on, the AI tool limit was exceeded.\n- The AI no longer says \"txt\" in file names.\nNew in 1.3.11:\n- Notes, reminders and a timer by voice.\n- The AI reads files aloud from the texts folder of the memory card and remembers the place.\n- Screen settings: the screen frequency. Try the lower one if stray lines flash on the screen.\n- Fixed: a long touch of the screen switched the AI off until a restart."
+      "size": 4806352,
+      "sha256": "51918328605c676d5713b5edf2cea94aa8dd452eaec065c237f8f9c8d45629be",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.13/EN/firmware.bin",
+      "notes": "Version 1.3.13:\n- Fixed: the wake word with closed eyes could switch the microphone off until a restart.\n- Player: SD, AS (Audius) and BC (Bandcamp) tabs. Not found in Audius - Bandcamp is searched.\n- Sound settings: Audius and Bandcamp can be switched off.\n- The player plays FLAC from the memory card.\n- The update window shows the changes of every skipped version.\n- Fixes for the weather, the radio star, the activation code and long city names.\n- 2.8\" board: more accurate touches near the top and bottom edges.\nNew in 1.3.12:\n- Fixed: with the GEN tab on, the AI tool limit was exceeded."
     },
     "UK": {
       "language": "UK",
-      "release_id": "1.3.12-UK-685e75f0",
-      "version": "1.3.12",
-      "build": "bfaaaf1dfe2cff3321d7073b01e6b42e66fd8d29-UK",
+      "release_id": "1.3.13-UK-815672a6",
+      "version": "1.3.13",
+      "build": "8898c7996b35823423ba24b20477a77dfa8901bb-UK",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 4763776,
-      "sha256": "685e75f0b2037719f4175583d9ee90c4be095b130f24d60c6b750efc106c7e4b",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.12/UK/firmware.bin",
-      "notes": "Версія 1.3.12:\n- Виправлено: з увімкненою вкладкою GEN перевищувався ліміт інструментів ШІ.\n- ШІ не вимовляє \"txt\" у назвах файлів.\nНове в 1.3.11:\n- Нотатки, нагадування й таймер голосом.\n- ШІ читає вголос файли з папки texts на картці пам'яті й пам'ятає місце.\n- Налаштування екрана: вибір частоти. Менша допоможе, якщо на екрані миготять смужки.\n- Виправлено: довгий дотик до екрана вимикав ШІ до перезавантаження."
+      "size": 4824272,
+      "sha256": "815672a6590ed97ec4b1ccdb679348e6def49d47c7ac156437f3fd2c2a14e750",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.13/UK/firmware.bin",
+      "notes": "Версія 1.3.13:\n- Виправлено: слово активації із заплющеними очима могло вимкнути мікрофон до перезавантаження.\n- Плеєр: вкладки SD, AS (Audius) і BC (Bandcamp). Не знайшлося в Audius - шукається на Bandcamp.\n- Налаштування звуку: Audius і Bandcamp можна вимкнути.\n- Плеєр грає FLAC з картки пам'яті.\n- Вікно оновлення показує зміни всіх пропущених версій.\n- Виправлення погоди, зірочки радіо, коду активації та довгої назви міста.\n- Плата 2.8\": точніші дотики біля верхнього й нижнього краю екрана.\nНове в 1.3.12:\n- Виправлено: з увімкненою вкладкою GEN перевищувався ліміт інструментів ШІ."
     }
   }
 }

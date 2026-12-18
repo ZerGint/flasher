@@ -1,3 +1,11 @@
+1.3.13
+- Fixed: the wake word with closed eyes could switch the microphone off until a restart.
+- Player: SD, AS (Audius) and BC (Bandcamp) tabs. Not found in Audius - Bandcamp is searched.
+- Sound settings: Audius and Bandcamp can be switched off.
+- The player plays FLAC from the memory card.
+- The update window shows the changes of every skipped version.
+- Fixes for the weather, the radio star, the activation code and long city names.
+
 1.3.12
 - Fixed: with the GEN tab on, the AI tool limit was exceeded.
 - The AI no longer says "txt" in file names.

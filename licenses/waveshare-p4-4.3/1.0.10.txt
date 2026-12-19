@@ -1,7 +1,7 @@
 Third-party software in the ESP32-P4 4.3" firmware, release 1.0.10
 
 The emulator applications (GBA: gpSP, GB/GBC: gnuboy, NES: Nofrendo, Mega Drive: PicoDrive, SNES: Snes9x) have
-their own licences, included below; their complete sources are at https://github.com/ZerGint/esp32-p4-emulator-cores/tree/p4-1.0.5 .
+their own licences, included below; their complete sources are at https://github.com/ZerGint/esp32-p4-emulator-cores/tree/p4-1.0.10-extamp .
 The Mega Drive and SNES emulators may be distributed only non-commercially.
 Interface click sound: Kenney (kenney.nl), CC0 1.0.
 Espressif speech models and audio codecs are licensed for use on Espressif chips.

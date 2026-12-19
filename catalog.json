@@ -96,45 +96,45 @@
                 "address": 23068672,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
                 "offset": 23068672,
-                "size": 1378016,
-                "sha256": "df8f1047231b81c32588db2a6ab596d1b37b12439cf27200851be515ac636ee7",
-                "md5": "c722dc4167f2a617d4a1ec8854d43c6a"
+                "size": 1379120,
+                "sha256": "4d65bfc14ebfb533059271f2627bbd859c2433591a9ea53af668a8c08743c8f2",
+                "md5": "58f7c819d855746acba92ea33bf64e20"
               },
               {
                 "name": "snes",
                 "address": 25165824,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
                 "offset": 25165824,
-                "size": 1277296,
-                "sha256": "4c9e007cadb672549cd86119e084781baa021702172293160937425c12104061",
-                "md5": "0b12a90e503747c3cdf3ae7b6943d6df"
+                "size": 1278416,
+                "sha256": "393408ee570048f6b3b8024b9359b84b71b9056df62bd8f9b1f8f27ee19ed023",
+                "md5": "0b0355ab08817aba43b52c866c7e90c1"
               },
               {
                 "name": "md",
                 "address": 27262976,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
                 "offset": 27262976,
-                "size": 1861392,
-                "sha256": "0fbd63c32140dc5bb8c2d0b355957490206c3ddbfbf5b01833ab32995fc75ed3",
-                "md5": "773cb460acced682d0f11ac535e5d57a"
+                "size": 1862896,
+                "sha256": "ad5b2f7d8ae76572e479943d2a2f9d1b33f1e7b705915ca9c6283c4d28cf50b7",
+                "md5": "7b14714e5f427a6b4d94969b6b464fc4"
               },
               {
                 "name": "gba",
                 "address": 29360128,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
                 "offset": 29360128,
-                "size": 1672160,
-                "sha256": "1263a4f302e1264a660d0c56c8c92e9877398d4f85d802d61d2c7583cc1780d8",
-                "md5": "c8180be6579ea9e95543e459a4727492"
+                "size": 1673264,
+                "sha256": "1515f464dd469486e52c66ee539a19e114fa24ef3ee5da5e69ebdc7bea1b9be2",
+                "md5": "33837bad7dba531cfb75370378594a96"
               },
               {
                 "name": "gbc",
                 "address": 31457280,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
                 "offset": 31457280,
-                "size": 1057856,
-                "sha256": "683f89fb67a7b819266890750bd24d61b25d25f9ef4e3a81d391361e9bdd5083",
-                "md5": "0ee3c1820255aa876ecc5c5477c54b39"
+                "size": 1058960,
+                "sha256": "423e332ecdec34147e867089eec9e1542154bae5003deac5add15374c018f18a",
+                "md5": "950aaca0bd8edde821ed83d5a48c0cc9"
               }
             ]
           },
@@ -211,45 +211,45 @@
                 "address": 23068672,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
                 "offset": 23068672,
-                "size": 1378016,
-                "sha256": "df8f1047231b81c32588db2a6ab596d1b37b12439cf27200851be515ac636ee7",
-                "md5": "c722dc4167f2a617d4a1ec8854d43c6a"
+                "size": 1379120,
+                "sha256": "4d65bfc14ebfb533059271f2627bbd859c2433591a9ea53af668a8c08743c8f2",
+                "md5": "58f7c819d855746acba92ea33bf64e20"
               },
               {
                 "name": "snes",
                 "address": 25165824,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
                 "offset": 25165824,
-                "size": 1277296,
-                "sha256": "4c9e007cadb672549cd86119e084781baa021702172293160937425c12104061",
-                "md5": "0b12a90e503747c3cdf3ae7b6943d6df"
+                "size": 1278416,
+                "sha256": "393408ee570048f6b3b8024b9359b84b71b9056df62bd8f9b1f8f27ee19ed023",
+                "md5": "0b0355ab08817aba43b52c866c7e90c1"
               },
               {
                 "name": "md",
                 "address": 27262976,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
                 "offset": 27262976,
-                "size": 1861392,
-                "sha256": "0fbd63c32140dc5bb8c2d0b355957490206c3ddbfbf5b01833ab32995fc75ed3",
-                "md5": "773cb460acced682d0f11ac535e5d57a"
+                "size": 1862896,
+                "sha256": "ad5b2f7d8ae76572e479943d2a2f9d1b33f1e7b705915ca9c6283c4d28cf50b7",
+                "md5": "7b14714e5f427a6b4d94969b6b464fc4"
               },
               {
                 "name": "gba",
                 "address": 29360128,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
                 "offset": 29360128,
-                "size": 1672160,
-                "sha256": "1263a4f302e1264a660d0c56c8c92e9877398d4f85d802d61d2c7583cc1780d8",
-                "md5": "c8180be6579ea9e95543e459a4727492"
+                "size": 1673264,
+                "sha256": "1515f464dd469486e52c66ee539a19e114fa24ef3ee5da5e69ebdc7bea1b9be2",
+                "md5": "33837bad7dba531cfb75370378594a96"
               },
               {
                 "name": "gbc",
                 "address": 31457280,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
                 "offset": 31457280,
-                "size": 1057856,
-                "sha256": "683f89fb67a7b819266890750bd24d61b25d25f9ef4e3a81d391361e9bdd5083",
-                "md5": "0ee3c1820255aa876ecc5c5477c54b39"
+                "size": 1058960,
+                "sha256": "423e332ecdec34147e867089eec9e1542154bae5003deac5add15374c018f18a",
+                "md5": "950aaca0bd8edde821ed83d5a48c0cc9"
               }
             ]
           },
@@ -326,45 +326,45 @@
                 "address": 23068672,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
                 "offset": 23068672,
-                "size": 1378016,
-                "sha256": "df8f1047231b81c32588db2a6ab596d1b37b12439cf27200851be515ac636ee7",
-                "md5": "c722dc4167f2a617d4a1ec8854d43c6a"
+                "size": 1379120,
+                "sha256": "4d65bfc14ebfb533059271f2627bbd859c2433591a9ea53af668a8c08743c8f2",
+                "md5": "58f7c819d855746acba92ea33bf64e20"
               },
               {
                 "name": "snes",
                 "address": 25165824,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
                 "offset": 25165824,
-                "size": 1277296,
-                "sha256": "4c9e007cadb672549cd86119e084781baa021702172293160937425c12104061",
-                "md5": "0b12a90e503747c3cdf3ae7b6943d6df"
+                "size": 1278416,
+                "sha256": "393408ee570048f6b3b8024b9359b84b71b9056df62bd8f9b1f8f27ee19ed023",
+                "md5": "0b0355ab08817aba43b52c866c7e90c1"
               },
               {
                 "name": "md",
                 "address": 27262976,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
                 "offset": 27262976,
-                "size": 1861392,
-                "sha256": "0fbd63c32140dc5bb8c2d0b355957490206c3ddbfbf5b01833ab32995fc75ed3",
-                "md5": "773cb460acced682d0f11ac535e5d57a"
+                "size": 1862896,
+                "sha256": "ad5b2f7d8ae76572e479943d2a2f9d1b33f1e7b705915ca9c6283c4d28cf50b7",
+                "md5": "7b14714e5f427a6b4d94969b6b464fc4"
               },
               {
                 "name": "gba",
                 "address": 29360128,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
                 "offset": 29360128,
-                "size": 1672160,
-                "sha256": "1263a4f302e1264a660d0c56c8c92e9877398d4f85d802d61d2c7583cc1780d8",
-                "md5": "c8180be6579ea9e95543e459a4727492"
+                "size": 1673264,
+                "sha256": "1515f464dd469486e52c66ee539a19e114fa24ef3ee5da5e69ebdc7bea1b9be2",
+                "md5": "33837bad7dba531cfb75370378594a96"
               },
               {
                 "name": "gbc",
                 "address": 31457280,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
                 "offset": 31457280,
-                "size": 1057856,
-                "sha256": "683f89fb67a7b819266890750bd24d61b25d25f9ef4e3a81d391361e9bdd5083",
-                "md5": "0ee3c1820255aa876ecc5c5477c54b39"
+                "size": 1058960,
+                "sha256": "423e332ecdec34147e867089eec9e1542154bae5003deac5add15374c018f18a",
+                "md5": "950aaca0bd8edde821ed83d5a48c0cc9"
               }
             ]
           },
@@ -441,52 +441,52 @@
                 "address": 23068672,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
                 "offset": 23068672,
-                "size": 1378016,
-                "sha256": "df8f1047231b81c32588db2a6ab596d1b37b12439cf27200851be515ac636ee7",
-                "md5": "c722dc4167f2a617d4a1ec8854d43c6a"
+                "size": 1379120,
+                "sha256": "4d65bfc14ebfb533059271f2627bbd859c2433591a9ea53af668a8c08743c8f2",
+                "md5": "58f7c819d855746acba92ea33bf64e20"
               },
               {
                 "name": "snes",
                 "address": 25165824,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
                 "offset": 25165824,
-                "size": 1277296,
-                "sha256": "4c9e007cadb672549cd86119e084781baa021702172293160937425c12104061",
-                "md5": "0b12a90e503747c3cdf3ae7b6943d6df"
+                "size": 1278416,
+                "sha256": "393408ee570048f6b3b8024b9359b84b71b9056df62bd8f9b1f8f27ee19ed023",
+                "md5": "0b0355ab08817aba43b52c866c7e90c1"
               },
               {
                 "name": "md",
                 "address": 27262976,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
                 "offset": 27262976,
-                "size": 1861392,
-                "sha256": "0fbd63c32140dc5bb8c2d0b355957490206c3ddbfbf5b01833ab32995fc75ed3",
-                "md5": "773cb460acced682d0f11ac535e5d57a"
+                "size": 1862896,
+                "sha256": "ad5b2f7d8ae76572e479943d2a2f9d1b33f1e7b705915ca9c6283c4d28cf50b7",
+                "md5": "7b14714e5f427a6b4d94969b6b464fc4"
               },
               {
                 "name": "gba",
                 "address": 29360128,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
                 "offset": 29360128,
-                "size": 1672160,
-                "sha256": "1263a4f302e1264a660d0c56c8c92e9877398d4f85d802d61d2c7583cc1780d8",
-                "md5": "c8180be6579ea9e95543e459a4727492"
+                "size": 1673264,
+                "sha256": "1515f464dd469486e52c66ee539a19e114fa24ef3ee5da5e69ebdc7bea1b9be2",
+                "md5": "33837bad7dba531cfb75370378594a96"
               },
               {
                 "name": "gbc",
                 "address": 31457280,
                 "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
                 "offset": 31457280,
-                "size": 1057856,
-                "sha256": "683f89fb67a7b819266890750bd24d61b25d25f9ef4e3a81d391361e9bdd5083",
-                "md5": "0ee3c1820255aa876ecc5c5477c54b39"
+                "size": 1058960,
+                "sha256": "423e332ecdec34147e867089eec9e1542154bae5003deac5add15374c018f18a",
+                "md5": "950aaca0bd8edde821ed83d5a48c0cc9"
               }
             ]
           }
         ],
-        "date": "2026-12-06",
+        "date": "2026-12-19",
         "licenses": "licenses/waveshare-p4-4.3/1.0.10.txt",
-        "sources": "https://github.com/ZerGint/esp32-p4-emulator-cores/tree/p4-1.0.5",
+        "sources": "https://github.com/ZerGint/esp32-p4-emulator-cores/tree/p4-1.0.10-extamp",
         "sdArchive": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.5_sd.zip",
         "sdSize": 58791755
       },

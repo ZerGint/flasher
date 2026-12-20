@@ -1,3 +1,9 @@
+1.3.14
+- Fixed: the board restarted when the track was switched during a FLAC file.
+- FLAC plays without stutters and pauses.
+- BC tab: picks by mood and genre, as in AS.
+- The player shows the source and the file format: SD, AS, BC and MP3, FLAC.
+
 1.3.13
 - Fixed: the wake word with closed eyes could switch the microphone off until a restart.
 - Player: SD, AS (Audius) and BC (Bandcamp) tabs. Not found in Audius - Bandcamp is searched.

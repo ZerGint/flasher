@@ -32,6 +32,29 @@
   <main data-in="ru">
     <p>Прошивка для ES3C40P и ES3C28P. Новые версии сверху.</p>
 
+    <h2>1.3.15 <small>21 декабря 2026</small></h2>
+    <p>Приходит обновлением по Wi-Fi с 1.3.14 и более ранних: настройки системы, проверка обновления. Настройки
+      сохраняются.</p>
+    <ul>
+      <li>Новое: слово активации слышно и во время музыки и радио. Плата вычитает свой звук из микрофона
+        (эхоподавление), со встроенным и с внешним усилителем MAX98357A. Пока играет музыка, микрофон немного
+        приглушается.</li>
+      <li>Исправлено: при долгой работе музыка и радио могли прерываться, а слово активации переставало срабатывать:
+        заканчивалась внутренняя память платы. Буферы Wi-Fi и данные программы теперь во внешней памяти (PSRAM).</li>
+      <li>Новое: плейлисты для карты памяти. Создаются на веб-портале платы, вкладка «Плейлисты»; на плате
+        переключаются стрелками «‹ Все треки / плейлист ›» над списком SD.</li>
+      <li><strong>Важно:</strong> плеер SD теперь берёт песни только из папки <code>music</code> на карте и её
+        подпапок. Если музыка лежит в других папках (например, <code>mp3</code>), перенесите её в
+        <code>music</code>.</li>
+      <li>Веб-портал платы: вкладки «Файлы» (музыка на карте: загрузка, скачивание, удаление, папки), «Плейлисты»,
+        «Тексты» (файлы, которые читает ИИ: просмотр и правка прямо в браузере) и «Заметки» (добавление, правка,
+        удаление, напоминания).</li>
+      <li>Настройки системы: кнопка Reset перезагружает плату.</li>
+      <li>После команд «следующий трек», «предыдущий», «продолжи» плата не ждёт продолжения разговора, а сразу
+        играет.</li>
+      <li>В настройках звука строка «Внешний выход» называется короче: «Внешний».</li>
+    </ul>
+
     <h2>1.3.14 <small>20 декабря 2026</small></h2>
     <p>Приходит обновлением по Wi-Fi с 1.3.13 и более ранних: настройки системы, проверка обновления. Настройки
       сохраняются.</p>
@@ -264,6 +287,26 @@
 
   <main data-in="en" hidden>
     <p>Firmware for the ES3C40P and ES3C28P. The newest version is on top.</p>
+
+    <h2>1.3.15 <small>21 December 2026</small></h2>
+    <p>Arrives over Wi-Fi from 1.3.14 and earlier: system settings, check for updates. Your settings are kept.</p>
+    <ul>
+      <li>New: the wake word is heard during music and radio too. The board subtracts its own sound from the microphone
+        (echo cancellation), with the built-in and with the external MAX98357A amplifier. While music plays, the
+        microphone is turned down a little.</li>
+      <li>Fixed: after a long time music and radio could break off and the wake word stopped working: the internal memory
+        of the board ran out. Wi-Fi buffers and program data are now in the external memory (PSRAM).</li>
+      <li>New: playlists for the memory card. They are made on the web portal of the board, Playlists tab; on the board
+        the arrows "‹ All tracks / playlist ›" above the SD list switch them.</li>
+      <li><strong>Important:</strong> the SD player now takes songs only from the <code>music</code> folder of the
+        card and its subfolders. If your music is in other folders (for example <code>mp3</code>), move it into
+        <code>music</code>.</li>
+      <li>Web portal of the board: Files (music on the card: upload, download, delete, folders), Playlists, Texts (the
+        files the AI reads: view and edit right in the browser) and Notes (add, edit, delete, reminders) tabs.</li>
+      <li>System settings: the Reset button restarts the board.</li>
+      <li>After "next track", "previous" and "resume" the board does not wait for more talk and plays at once.</li>
+      <li>In the sound settings the "External output" row is now called just "External".</li>
+    </ul>
 
     <h2>1.3.14 <small>20 December 2026</small></h2>
     <p>Arrives over Wi-Fi from 1.3.13 and earlier: system settings, check for updates. Your settings are kept.</p>

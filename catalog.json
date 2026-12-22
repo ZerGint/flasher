@@ -545,7 +545,257 @@
         "EN",
         "PL",
         "UK"
-      ]
+      ],
+      "release": {
+        "version": "1.0.12",
+        "flashSize": "16MB",
+        "variants": [
+          {
+            "language": "RU",
+            "parts": [
+              {
+                "name": "bootloader",
+                "address": 8192,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_RU_full_0x0.bin",
+                "offset": 8192,
+                "size": 18992,
+                "sha256": "3fc1265fda62649b8f917f0016e1fcdd221149720cc956e5ef1237aa80e3140e",
+                "md5": "91f044af808155740d7cdf3b807c0c17"
+              },
+              {
+                "name": "partition-table",
+                "address": 32768,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_RU_full_0x0.bin",
+                "offset": 32768,
+                "size": 3072,
+                "sha256": "67adbfab754295d17de3f7464d1fed2ef833461e0dd91dc10ded84b2488e957e",
+                "md5": "ae8d7347018e17887f027ca2a31dad10"
+              },
+              {
+                "name": "otadata",
+                "address": 430080,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_RU_full_0x0.bin",
+                "offset": 430080,
+                "size": 8192,
+                "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+                "md5": "84d04c9d6cc8ef35bf825d51a5277699",
+                "fullOnly": true
+              },
+              {
+                "name": "mini-os",
+                "address": 524288,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_RU_full_0x0.bin",
+                "offset": 524288,
+                "size": 1401520,
+                "sha256": "9e2bb630e1bee129023c0d1777de945020f8f18a6fe8ee0d58e917fde5a913e8",
+                "md5": "aa27980d490f8aa486b542829abedc15"
+              },
+              {
+                "name": "xiaozhi",
+                "address": 2097152,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_RU_full_0x0.bin",
+                "offset": 2097152,
+                "size": 6836384,
+                "sha256": "80e9adacbb22d2469d84115807f54208f7c8e64d5ff1b843b849379e8a4f1303",
+                "md5": "d068e1d92491374260f17db59db437de"
+              },
+              {
+                "name": "assets",
+                "address": 10485760,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_RU_full_0x0.bin",
+                "offset": 10485760,
+                "size": 3412207,
+                "sha256": "38595ce4831d0718ecdbf1c478e74b6ea4a893f1953f7c2308886dfd96aa6c97",
+                "md5": "df7d56fffb05ea842774196df4e874fc"
+              }
+            ]
+          },
+          {
+            "language": "EN",
+            "parts": [
+              {
+                "name": "bootloader",
+                "address": 8192,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_EN_full_0x0.bin",
+                "offset": 8192,
+                "size": 18992,
+                "sha256": "3fc1265fda62649b8f917f0016e1fcdd221149720cc956e5ef1237aa80e3140e",
+                "md5": "91f044af808155740d7cdf3b807c0c17"
+              },
+              {
+                "name": "partition-table",
+                "address": 32768,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_EN_full_0x0.bin",
+                "offset": 32768,
+                "size": 3072,
+                "sha256": "67adbfab754295d17de3f7464d1fed2ef833461e0dd91dc10ded84b2488e957e",
+                "md5": "ae8d7347018e17887f027ca2a31dad10"
+              },
+              {
+                "name": "otadata",
+                "address": 430080,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_EN_full_0x0.bin",
+                "offset": 430080,
+                "size": 8192,
+                "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+                "md5": "84d04c9d6cc8ef35bf825d51a5277699",
+                "fullOnly": true
+              },
+              {
+                "name": "mini-os",
+                "address": 524288,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_EN_full_0x0.bin",
+                "offset": 524288,
+                "size": 1401520,
+                "sha256": "9e2bb630e1bee129023c0d1777de945020f8f18a6fe8ee0d58e917fde5a913e8",
+                "md5": "aa27980d490f8aa486b542829abedc15"
+              },
+              {
+                "name": "xiaozhi",
+                "address": 2097152,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_EN_full_0x0.bin",
+                "offset": 2097152,
+                "size": 6816688,
+                "sha256": "90ac68d1b57db152a000746f8277d7c2e133f827a906ff58a986d3929b13a9a1",
+                "md5": "cc324e5efca1f1c592bdc2241d37998d"
+              },
+              {
+                "name": "assets",
+                "address": 10485760,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_EN_full_0x0.bin",
+                "offset": 10485760,
+                "size": 3412207,
+                "sha256": "38595ce4831d0718ecdbf1c478e74b6ea4a893f1953f7c2308886dfd96aa6c97",
+                "md5": "df7d56fffb05ea842774196df4e874fc"
+              }
+            ]
+          },
+          {
+            "language": "PL",
+            "parts": [
+              {
+                "name": "bootloader",
+                "address": 8192,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_PL_full_0x0.bin",
+                "offset": 8192,
+                "size": 18992,
+                "sha256": "3fc1265fda62649b8f917f0016e1fcdd221149720cc956e5ef1237aa80e3140e",
+                "md5": "91f044af808155740d7cdf3b807c0c17"
+              },
+              {
+                "name": "partition-table",
+                "address": 32768,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_PL_full_0x0.bin",
+                "offset": 32768,
+                "size": 3072,
+                "sha256": "67adbfab754295d17de3f7464d1fed2ef833461e0dd91dc10ded84b2488e957e",
+                "md5": "ae8d7347018e17887f027ca2a31dad10"
+              },
+              {
+                "name": "otadata",
+                "address": 430080,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_PL_full_0x0.bin",
+                "offset": 430080,
+                "size": 8192,
+                "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+                "md5": "84d04c9d6cc8ef35bf825d51a5277699",
+                "fullOnly": true
+              },
+              {
+                "name": "mini-os",
+                "address": 524288,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_PL_full_0x0.bin",
+                "offset": 524288,
+                "size": 1401520,
+                "sha256": "9e2bb630e1bee129023c0d1777de945020f8f18a6fe8ee0d58e917fde5a913e8",
+                "md5": "aa27980d490f8aa486b542829abedc15"
+              },
+              {
+                "name": "xiaozhi",
+                "address": 2097152,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_PL_full_0x0.bin",
+                "offset": 2097152,
+                "size": 6825536,
+                "sha256": "91a1797dde34d617c73b8bacde78df301202bbbdda6a24c5e99194cbc8c076f9",
+                "md5": "644e8d8f86aed039eaaa58efdaf7d19c"
+              },
+              {
+                "name": "assets",
+                "address": 10485760,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_PL_full_0x0.bin",
+                "offset": 10485760,
+                "size": 3412207,
+                "sha256": "38595ce4831d0718ecdbf1c478e74b6ea4a893f1953f7c2308886dfd96aa6c97",
+                "md5": "df7d56fffb05ea842774196df4e874fc"
+              }
+            ]
+          },
+          {
+            "language": "UK",
+            "parts": [
+              {
+                "name": "bootloader",
+                "address": 8192,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_UK_full_0x0.bin",
+                "offset": 8192,
+                "size": 18992,
+                "sha256": "3fc1265fda62649b8f917f0016e1fcdd221149720cc956e5ef1237aa80e3140e",
+                "md5": "91f044af808155740d7cdf3b807c0c17"
+              },
+              {
+                "name": "partition-table",
+                "address": 32768,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_UK_full_0x0.bin",
+                "offset": 32768,
+                "size": 3072,
+                "sha256": "67adbfab754295d17de3f7464d1fed2ef833461e0dd91dc10ded84b2488e957e",
+                "md5": "ae8d7347018e17887f027ca2a31dad10"
+              },
+              {
+                "name": "otadata",
+                "address": 430080,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_UK_full_0x0.bin",
+                "offset": 430080,
+                "size": 8192,
+                "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+                "md5": "84d04c9d6cc8ef35bf825d51a5277699",
+                "fullOnly": true
+              },
+              {
+                "name": "mini-os",
+                "address": 524288,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_UK_full_0x0.bin",
+                "offset": 524288,
+                "size": 1401520,
+                "sha256": "9e2bb630e1bee129023c0d1777de945020f8f18a6fe8ee0d58e917fde5a913e8",
+                "md5": "aa27980d490f8aa486b542829abedc15"
+              },
+              {
+                "name": "xiaozhi",
+                "address": 2097152,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_UK_full_0x0.bin",
+                "offset": 2097152,
+                "size": 6839856,
+                "sha256": "fd1ed3943f0fda29ba64075e2ddbcfc0cf6f126c17737571bcca7588c7e6aedc",
+                "md5": "f36abcb3094db61ff5826bd5dc9faf9d"
+              },
+              {
+                "name": "assets",
+                "address": 10485760,
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_UK_full_0x0.bin",
+                "offset": 10485760,
+                "size": 3412207,
+                "sha256": "38595ce4831d0718ecdbf1c478e74b6ea4a893f1953f7c2308886dfd96aa6c97",
+                "md5": "df7d56fffb05ea842774196df4e874fc"
+              }
+            ]
+          }
+        ],
+        "date": "2026-12-23",
+        "licenses": "licenses/guition-jc4880p443c/1.0.12.txt",
+        "sdArchive": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_sd.zip",
+        "sdSize": 58293227
+      }
     },
     {
       "id": "es3c40p",

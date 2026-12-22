@@ -7,15 +7,54 @@
     "RU": {
       "language": "RU",
       "name": "Русский",
-      "release_id": "1.0.11-RU-a312d088",
-      "version": "1.0.11",
-      "build": "1778425ceeba994dfbe42f17946d20fc4794d8af-RU",
+      "release_id": "1.0.12-RU-80e9adac",
+      "version": "1.0.12",
+      "build": "f6bc662068947008209451bbb6c958d38758b13b-RU",
       "board": "guition-jc4880p443c",
       "chip": "esp32p4",
-      "size": 6835920,
-      "sha256": "a312d08839df29efa655344b222e33dbfd91408df47382881fda31eedbc14a7c",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.0.11/RU/firmware.bin",
-      "notes": "Обновление теперь скачивает и устанавливает мини-ОС: окно с описанием, прогресс загрузки и записи.\nФайл обновления остаётся на SD-карте: в мини-ОС («Обновить с SD») его можно установить заново или удалить.\nПерезагрузки из мини-ОС идут через затемнение экрана.\nУстройство не просит регистрацию заново, если модуль Wi-Fi не ответил при запуске."
+      "size": 6836384,
+      "sha256": "80e9adacbb22d2469d84115807f54208f7c8e64d5ff1b843b849379e8a4f1303",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.0.12/RU/firmware.bin",
+      "notes": "Визуализатор работает и при воспроизведении FLAC.\nАссистент включает плейлист по названию.\nПрошивка сообщает мини-ОС свой язык: мини-ОС 1.0.0 (ставится по USB с сайта) говорит на языке прошивки.\nВеб-портал называется по этой плате."
+    },
+    "EN": {
+      "language": "EN",
+      "name": "English",
+      "release_id": "1.0.12-EN-90ac68d1",
+      "version": "1.0.12",
+      "build": "f6bc662068947008209451bbb6c958d38758b13b-EN",
+      "board": "guition-jc4880p443c",
+      "chip": "esp32p4",
+      "size": 6816688,
+      "sha256": "90ac68d1b57db152a000746f8277d7c2e133f827a906ff58a986d3929b13a9a1",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.0.12/EN/firmware.bin",
+      "notes": "The visualizer also works while FLAC is playing.\nThe assistant starts a playlist by its name.\nThe firmware tells the mini OS its language: mini OS 1.0.0 (installed over USB from the site) speaks the firmware language.\nThe web portal is named after this board."
+    },
+    "PL": {
+      "language": "PL",
+      "name": "Polski",
+      "release_id": "1.0.12-PL-91a1797d",
+      "version": "1.0.12",
+      "build": "f6bc662068947008209451bbb6c958d38758b13b-PL",
+      "board": "guition-jc4880p443c",
+      "chip": "esp32p4",
+      "size": 6825536,
+      "sha256": "91a1797dde34d617c73b8bacde78df301202bbbdda6a24c5e99194cbc8c076f9",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.0.12/PL/firmware.bin",
+      "notes": "Wizualizator działa także podczas odtwarzania FLAC.\nAsystent włącza playlistę po nazwie.\nOprogramowanie przekazuje mini OS swój język: mini OS 1.0.0 (instalowany przez USB ze strony) mówi w języku oprogramowania.\nPortal WWW nosi nazwę tej płytki.\nPrzetłumaczono brakujące napisy."
+    },
+    "UK": {
+      "language": "UK",
+      "name": "Українська",
+      "release_id": "1.0.12-UK-fd1ed394",
+      "version": "1.0.12",
+      "build": "f6bc662068947008209451bbb6c958d38758b13b-UK",
+      "board": "guition-jc4880p443c",
+      "chip": "esp32p4",
+      "size": 6839856,
+      "sha256": "fd1ed3943f0fda29ba64075e2ddbcfc0cf6f126c17737571bcca7588c7e6aedc",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.0.12/UK/firmware.bin",
+      "notes": "Візуалізатор працює і під час відтворення FLAC.\nАсистент вмикає плейлист за назвою.\nПрошивка повідомляє міні-ОС свою мову: міні-ОС 1.0.0 (встановлюється через USB із сайту) говорить мовою прошивки.\nВебпортал названо за цією платою.\nПерекладено відсутні написи."
     }
   }
 }

@@ -1,0 +1,6 @@
+1.0.12
+Wizualizator działa także podczas odtwarzania FLAC.
+Asystent włącza playlistę po nazwie.
+Oprogramowanie przekazuje mini OS swój język: mini OS 1.0.0 (instalowany przez USB ze strony) mówi w języku oprogramowania.
+Portal WWW nosi nazwę tej płytki.
+Przetłumaczono brakujące napisy.

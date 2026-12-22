@@ -1,0 +1,5 @@
+1.0.12
+The visualizer also works while FLAC is playing.
+The assistant starts a playlist by its name.
+The firmware tells the mini OS its language: mini OS 1.0.0 (installed over USB from the site) speaks the firmware language.
+The web portal is named after this board.

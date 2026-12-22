@@ -537,7 +537,8 @@
       "minRevision": 301,
       "picture": "screen-43",
       "photos": [
-        "assets/boards/guition-jc4880p443c.svg"
+        "assets/boards/guition-jc4880p443c-front.jpg",
+        "assets/boards/guition-jc4880p443c-back.jpg"
       ],
       "languages": [
         "RU",

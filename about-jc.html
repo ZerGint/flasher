@@ -190,7 +190,7 @@
       <li>Карта microSD (FAT32) с <a href="#sd-card">файлами для SD-карты</a>: для аватаров, вашей музыки и
         обновлений.</li>
       <li>Динамик: подключается к разъёму динамика на плате.</li>
-      <li>По желанию: аккумулятор.</li>
+      <li>По желанию: аккумулятор, внешний усилитель MAX98357A (<a href="#service">служебное меню</a>).</li>
     </ul>
 
     <h2 id="service">Служебное меню</h2>
@@ -198,6 +198,7 @@
     <div class="scroll"><table>
       <tr><th>Пункт</th><th>Что делает</th></tr>
       <tr><td>Предел громкости</td><td>От 50 до 100 %: какой настоящей громкости соответствуют «100» в системе.</td></tr>
+      <tr><td>Внешний усилитель</td><td>Выключен, моно или стерео: переключает звук на усилитель MAX98357A, подключённый к выводам 13, 11, 9 и 7 гребёнки (GPIO49–52). При включении показывает памятку по подключению. На плате пока не проверено.</td></tr>
       <tr><td>Обновить прошивку C6 (SD)</td><td>Прошивает сопроцессор Wi-Fi из файла <code>c6/network_adapter.bin</code> на карте памяти, после подтверждения. Не отключайте питание во время обновления.</td></tr>
       <tr><td>Анализатор микрофона</td><td>Уровень звука на входе микрофона.</td></tr>
     </table></div>
@@ -366,7 +367,7 @@
       <li>A microSD card (FAT32) with the <a href="#sd-card-en">SD card files</a>: for avatars, your music and
         updates.</li>
       <li>A speaker: it goes to the speaker connector of the board.</li>
-      <li>Optional: a battery.</li>
+      <li>Optional: a battery, an external MAX98357A amplifier (<a href="#service-en">service menu</a>).</li>
     </ul>
 
     <h2 id="service-en">Service menu</h2>
@@ -374,6 +375,7 @@
     <div class="scroll"><table>
       <tr><th>Item</th><th>What it does</th></tr>
       <tr><td>Volume limit</td><td>50 to 100 %: the real volume that the system "100" stands for.</td></tr>
+      <tr><td>External amplifier</td><td>Off, mono or stereo: sends the sound to a MAX98357A amplifier wired to header pins 13, 11, 9 and 7 (GPIO49–52). Shows a wiring note when switched on. Not verified on the board yet.</td></tr>
       <tr><td>Update C6 firmware (SD)</td><td>Flashes the Wi-Fi coprocessor from <code>c6/network_adapter.bin</code> on the memory card after a confirmation. Keep the power on during the update.</td></tr>
       <tr><td>Microphone analyzer</td><td>The sound level at the microphone input.</td></tr>
     </table></div>

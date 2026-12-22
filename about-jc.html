@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://zergint.goatcounter.com">
+  <title>Возможности прошивки Guition JC4880P443C</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <h1><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span></h1>
+    <nav aria-label="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </nav>
+  </header>
+  <nav class="pages" aria-label="Pages">
+    <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span></a>
+    <a href="about-jc.html" aria-current="page"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span></a>
+    <a href="changes-jc.html"><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span></a>
+    <a href="bridge.html"><span data-in="ru">Программа для ПК</span><span data-in="en" hidden>PC program</span></a>
+    <a href="support.html"><span data-in="ru">Поддержать</span><span data-in="en" hidden>Support</span></a>
+  </nav>
+  <nav class="family" aria-label="Board">
+    <a href="about-p4.html">Waveshare ESP32-P4 4.3"</a>
+    <a href="about-s3.html">ES3C40P / ES3C28P</a>
+    <a href="about-jc.html" aria-current="page">Guition JC4880P443C</a>
+  </nav>
+
+  <main data-in="ru">
+    <p>Прошивка для платы <strong>Guition JC4880P443C</strong>: голосовой ИИ-помощник XiaoZhi, музыка, радио, видео и
+      погода. Это та же прошивка, что на плате <a href="about-p4.html">Waveshare ESP32-P4 4.3"</a>, но без игр, камеры
+      и Bluetooth-модуля.</p>
+
+    <h2 id="board">Плата Guition JC4880P443C</h2>
+    <div class="scroll"><table>
+      <tr><td>Чип</td><td>ESP32-P4 ревизии 3.x и ESP32-C6 для Wi-Fi 6</td></tr>
+      <tr><td>Экран</td><td>4,3", сенсорный, 480 × 800; прошивка использует его горизонтально, 800 × 480</td></tr>
+      <tr><td>Память</td><td>16 МБ флеш-памяти, 32 МБ PSRAM</td></tr>
+      <tr><td>Звук</td><td>кодек ES8311, усилитель на плате, разъём для динамика, один микрофон</td></tr>
+      <tr><td>Карта памяти</td><td>слот microSD</td></tr>
+      <tr><td>Аккумулятор</td><td>разъём на плате</td></tr>
+    </table></div>
+    <p><strong>Нужен чип ревизии 3.x.</strong> На платах с чипом старых ревизий 1.x прошивка не запускается.</p>
+
+    <h2>Чем отличается от прошивки Waveshare P4</h2>
+    <ul>
+      <li>Нет Game OS, эмуляторов и геймпадов.</li>
+      <li>Камера платы пока не поддерживается.</li>
+      <li>Нет Bluetooth-модуля.</li>
+      <li>Один раздел прошивки и мини-ОС вместо двух разделов A/B. Обновление скачивает и записывает мини-ОС, для
+        него нужна карта памяти: <a href="#update">как проходит обновление</a>.</li>
+    </ul>
+
+    <h2>ИИ-помощник</h2>
+    <ul>
+      <li>Разговор голосом: сервер XiaoZhi в облаке или локальный сервер в вашей сети (выбирается в настройках). Локальный сервер — собственная реализация, пока в разработке.</li>
+      <li>Семь слов активации на выбор: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis.</li>
+      <li>Команды голосом: музыка, радио, видео, погода, громкость, яркость.</li>
+      <li>Управление Home Assistant.</li>
+      <li>Остановить ответ ИИ: коснитесь экрана.</li>
+    </ul>
+
+    <h2>Аватары</h2>
+    <ul>
+      <li>AnimeFace: аниме-персонаж из видеороликов с карты памяти.</li>
+      <li>AnimeFaceC: аниме-лицо из слоёв с редактором внешности.</li>
+      <li>PixelStyle: пиксельный персонаж с редактором.</li>
+      <li>Неоновые глаза.</li>
+    </ul>
+
+    <h2>Музыка, радио и видео</h2>
+    <ul>
+      <li>Плеер MP3, WAV и FLAC с карты памяти, обложки. Плейлисты создаются на <a href="#portal">веб-портале</a>.</li>
+      <li>Интернет-радио: поиск станций, избранное, значки станций, свои станции (имя и адрес потока) через веб-страницу устройства, потоки HLS, название песни, которое сообщает станция.</li>
+      <li>Музыка из <a href="https://audius.co/">Audius</a>: бесплатные треки независимых исполнителей по настроению и жанру, очередь с перемешиванием и повтором, запуск голосом. Играет только из интернета, на карту ничего не сохраняется. Условия сервиса: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">конфиденциальность</a>.</li>
+      <li>Музыка с <a href="https://bandcamp.com/">Bandcamp</a>, вкладка BC: подборка по настроению и жанру, песни исполнителя, которого вы назвали ассистенту.</li>
+      <li>Анализатор спектра и волна звука в нескольких стилях; двойное нажатие открывает визуализатор на весь экран.</li>
+      <li>Видео AVI с карты памяти, на весь экран и в окне.</li>
+      <li>Музыка с компьютера, созданные ИИ треки и преобразование видео — через программу
+        <a href="bridge.html">FNK Music Bridge</a>.</li>
+    </ul>
+
+    <h3 id="video-format">Формат видео</h3>
+    <div class="scroll"><table>
+      <tr><td>Файл</td><td><code>.avi</code> в папке <code>video</code> на карте памяти, не больше 200 файлов</td></tr>
+      <tr><td>Видео</td><td>MJPEG; ширина и высота кратны 16; до 800 × 448; до 30 кадров/с (обычно 25)</td></tr>
+      <tr><td>Звук</td><td>PCM 16 бит, моно или стерео; лучше всего моно 24 кГц</td></tr>
+    </table></div>
+    <p>MP4, MKV и другие форматы плеер не читает, их нужно преобразовать. Со звуком не в PCM ролик идёт без звука. Преобразовать проще всего программой <a href="bridge.html">FNK Music Bridge</a>.</p>
+    <p>Пример преобразования программой <a href="https://ffmpeg.org/">ffmpeg</a>:</p>
+    <pre class="command">ffmpeg -i input.mp4 -vf "fps=25,scale=w=800:h=448:force_original_aspect_ratio=decrease:force_divisible_by=16,setsar=1,format=yuvj420p" -c:v mjpeg -q:v 8 -c:a pcm_s16le -ar 24000 -ac 1 output.avi</pre>
+    <ul>
+      <li>Час видео 800 × 448 занимает около 1,2 ГБ. Меньше число после <code>-q:v</code> — лучше картинка и больше файл.</li>
+      <li>В файлах больше 1 ГБ перемотка может не работать: длинные фильмы делите на части.</li>
+    </ul>
+
+    <h2>Дом и погода</h2>
+    <ul>
+      <li>Погода сейчас и на три дня, источник на выбор: Open-Meteo или MET Norway.</li>
+      <li>Цветовые темы, заставка с экономией энергии.</li>
+      <li>Будильники: один раз, каждый день, по будням, по выходным или по выбранным дням недели; будит сигнал или радио.</li>
+      <li>Заметки и напоминания голосом, например: «Сделай заметку: в 15:40 покормить кота».</li>
+      <li id="portal">Веб-портал: страница устройства, которая открывается в браузере компьютера или телефона в той же
+        сети. На ней файлы на карте памяти, плейлисты, будильники, свои радиостанции и Home Assistant. Включается в
+        настройках, вкладка «Сеть», кнопка «Веб-портал».</li>
+    </ul>
+
+    <h2>Обновления и языки</h2>
+    <ul>
+      <li>Русский, английский, польский и украинский язык интерфейса. При смене языка в настройках плата ставит сборку на этом
+        языке так же, как обновление.</li>
+      <li>Обновление по Wi-Fi через мини-ОС. <strong>Для обновления нужна карта памяти.</strong></li>
+      <li>Установка и восстановление по USB на странице <a href="./">прошивки</a>.</li>
+    </ul>
+
+    <h2 id="update">Как проходит обновление</h2>
+    <p>На плате один раздел прошивки и мини-ОС: маленькая система восстановления, как recovery у телефона. Новую версию
+      скачивает и записывает мини-ОС.</p>
+    <ol>
+      <li>Настройки, вкладка «Система»: прошивка проверяет, есть ли новая версия. Нажмите «Обновить»: плата
+        перезапустится в мини-ОС, экран на это время погаснет.</li>
+      <li>Мини-ОС показывает окно: установленная и новая версия, размер, что нового, кнопки «Обновить» и «Отмена».
+        «Отмена» просто закрывает окно, остаётся <a href="#mini-os">меню мини-ОС</a>.</li>
+      <li>«Обновить»: мини-ОС подключается к той же сети Wi-Fi и скачивает прошивку, ход загрузки виден на экране.
+        Файл сохраняется на карту памяти как <code>update/xiaozhi_&lt;версия&gt;.bin</code>.</li>
+      <li>Мини-ОС проверяет контрольную сумму файла (SHA-256) и записывает прошивку, ход записи тоже виден. Не
+        выключайте питание.</li>
+      <li>В конце мини-ОС показывает результат и кнопку «Перезагрузить».</li>
+    </ol>
+    <ul>
+      <li>При ошибке (нет карты памяти, нет Wi-Fi, загрузка прервалась, контрольная сумма не совпала) мини-ОС пишет
+        причину и предлагает «Повторить» или «В меню».</li>
+      <li>Файл обновления остаётся на карте памяти: в мини-ОС, пункт «Обновить с SD», его можно установить заново
+        или удалить.</li>
+      <li>Если новая прошивка не запустилась, плата сама возвращается в мини-ОС.</li>
+    </ul>
+
+    <h2 id="mini-os">Мини-ОС</h2>
+    <div class="scroll"><table>
+      <tr><th>Пункт меню</th><th>Что делает</th></tr>
+      <tr><td>Запустить xiaozhi</td><td>Запускает прошивку ассистента.</td></tr>
+      <tr><td>Обновить с SD</td><td>Показывает файлы <code>.bin</code> из папки <code>update</code> и из корня карты памяти. Каждый можно установить заново или удалить.</td></tr>
+      <tr><td>Перезагрузка</td><td>Перезагружает плату.</td></tr>
+    </table></div>
+    <ul>
+      <li>Если не касаться экрана, через 4 секунды мини-ОС сама запускает xiaozhi.</li>
+      <li>Войти в мини-ОС вручную: настройки, вкладка «Система», кнопка «Мини-ОС (ручное обновление)». Мини-ОС запустится один раз,
+        следующая загрузка снова будет обычной.</li>
+      <li>Мини-ОС говорит на языке прошивки: русском, английском, польском или украинском. До первого запуска
+        xiaozhi после чистой установки она на английском.</li>
+      <li>Саму мини-ОС обновление по Wi-Fi не меняет: она обновляется только по USB на странице
+        <a href="./">прошивки</a>.</li>
+    </ul>
+
+    <h2 id="install">Установка по USB</h2>
+    <ul>
+      <li>Прошивка ставится из браузера на странице <a href="./">прошивки</a>.</li>
+      <li>Чистая установка записывает всё. После неё первый запуск идёт через мини-ОС: 4 секунды отсчёта, затем
+        запускается xiaozhi.</li>
+      <li>В режиме проверки платы можно записать отдельные части: загрузчик, мини-ОС, xiaozhi, модели и ресурсы.</li>
+    </ul>
+
+    <h2 id="sd-card">Карта памяти</h2>
+    <p>Архив с <a href="./">файлами для SD-карты</a> скачивается на странице прошивки. Распакуйте его на компьютере в
+      корень карты microSD (FAT32) и вставьте карту в плату.</p>
+    <div class="scroll"><table>
+      <tr><th>На карте</th><th>Для чего</th></tr>
+      <tr><td><code>avatar</code>, <code>animefacec</code></td><td>Графика аватаров.</td></tr>
+      <tr><td><code>c6/network_adapter.bin</code></td><td>Прошивка сопроцессора Wi-Fi (ESP-Hosted 2.13.0).</td></tr>
+      <tr><td><code>music</code></td><td>Ваша музыка.</td></tr>
+      <tr><td><code>video</code></td><td>Ваши ролики, смотрите <a href="#video-format">формат видео</a>.</td></tr>
+      <tr><td><code>update</code></td><td>Файлы обновлений: сюда их сохраняет мини-ОС.</td></tr>
+    </table></div>
+    <ul>
+      <li>Сопроцессор Wi-Fi обновляется из файла <code>c6/network_adapter.bin</code> в
+        <a href="#service">служебном меню</a>.</li>
+    </ul>
+
+    <h2>Что понадобится</h2>
+    <ul>
+      <li>Плата Guition JC4880P443C с чипом ESP32-P4 ревизии 3.x.</li>
+      <li>Карта microSD (FAT32) с <a href="#sd-card">файлами для SD-карты</a>: для аватаров, вашей музыки и
+        обновлений.</li>
+      <li>Динамик: подключается к разъёму динамика на плате.</li>
+      <li>По желанию: аккумулятор.</li>
+    </ul>
+
+    <h2 id="service">Служебное меню</h2>
+    <p>Скрытое меню с редкими настройками. Открывается так: настройки, вкладка «Система», три быстрых нажатия по номеру версии.</p>
+    <div class="scroll"><table>
+      <tr><th>Пункт</th><th>Что делает</th></tr>
+      <tr><td>Предел громкости</td><td>От 50 до 100 %: какой настоящей громкости соответствуют «100» в системе.</td></tr>
+      <tr><td>Обновить прошивку C6 (SD)</td><td>Прошивает сопроцессор Wi-Fi из файла <code>c6/network_adapter.bin</code> на карте памяти, после подтверждения. Не отключайте питание во время обновления.</td></tr>
+      <tr><td>Анализатор микрофона</td><td>Уровень звука на входе микрофона.</td></tr>
+    </table></div>
+  </main>
+
+  <main data-in="en" hidden>
+    <p>Firmware for the <strong>Guition JC4880P443C</strong> board: the XiaoZhi AI voice assistant, music, radio, video
+      and weather. It is the same firmware as on the <a href="about-p4.html">Waveshare ESP32-P4 4.3"</a> board, without
+      the games, the camera and the Bluetooth module.</p>
+
+    <h2 id="board-en">The Guition JC4880P443C board</h2>
+    <div class="scroll"><table>
+      <tr><td>Chip</td><td>ESP32-P4 of revision 3.x and an ESP32-C6 for Wi-Fi 6</td></tr>
+      <tr><td>Screen</td><td>4.3", touch, 480 × 800; the firmware uses it in landscape, 800 × 480</td></tr>
+      <tr><td>Memory</td><td>16 MB flash, 32 MB PSRAM</td></tr>
+      <tr><td>Sound</td><td>ES8311 codec, an amplifier on the board, a speaker connector, one microphone</td></tr>
+      <tr><td>Memory card</td><td>microSD slot</td></tr>
+      <tr><td>Battery</td><td>a connector on the board</td></tr>
+    </table></div>
+    <p><strong>A chip of revision 3.x is needed.</strong> On boards with a chip of the older revisions 1.x the firmware
+      does not start.</p>
+
+    <h2>How it differs from the Waveshare P4 firmware</h2>
+    <ul>
+      <li>No Game OS, no emulators and no gamepads.</li>
+      <li>The camera of the board is not supported yet.</li>
+      <li>No Bluetooth module.</li>
+      <li>One firmware slot and a mini OS instead of two A/B slots. The mini OS downloads and writes an update, and
+        it needs a memory card: <a href="#update-en">how an update goes</a>.</li>
+    </ul>
+
+    <h2>AI assistant</h2>
+    <ul>
+      <li>Voice conversation through the XiaoZhi cloud or a local server in your network (chosen in Settings). The local server is the author's own implementation, still in development.</li>
+      <li>Seven wake words to choose from: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis.</li>
+      <li>Voice commands for music, radio, video, weather, volume and brightness.</li>
+      <li>Home Assistant control.</li>
+      <li>To stop the AI's answer, touch the screen.</li>
+    </ul>
+
+    <h2>Avatars</h2>
+    <ul>
+      <li>AnimeFace: an anime character from video clips on the SD card.</li>
+      <li>AnimeFaceC: a layered anime face with an appearance editor.</li>
+      <li>PixelStyle: a pixel character with an editor.</li>
+      <li>Neon eyes.</li>
+    </ul>
+
+    <h2>Music, radio and video</h2>
+    <ul>
+      <li>MP3, WAV and FLAC player for the SD card, with covers. Playlists are made on the <a href="#portal-en">web portal</a>.</li>
+      <li>Internet radio: station search, favourites, station pictures, your own stations (name and stream address) from the device's web page, HLS streams, the song title the station reports.</li>
+      <li>Music from <a href="https://audius.co/">Audius</a>: free tracks of independent artists by mood and genre, a queue with shuffle and repeat, voice start. It plays from the internet only; nothing is saved on the card. Service terms: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">privacy</a>.</li>
+      <li>Music from <a href="https://bandcamp.com/">Bandcamp</a>, the BC tab: picks by mood and genre, and the songs of an artist you name to the assistant.</li>
+      <li>Spectrum analyser and sound wave in several styles; a double tap opens the visualizer over the whole screen.</li>
+      <li>AVI video from the SD card, full screen or in a window.</li>
+      <li>Music from your computer, AI-generated tracks and video conversion through
+        <a href="bridge.html">FNK Music Bridge</a>.</li>
+    </ul>
+
+    <h3 id="video-format-en">Video format</h3>
+    <div class="scroll"><table>
+      <tr><td>File</td><td><code>.avi</code> in the <code>video</code> folder of the memory card, up to 200 files</td></tr>
+      <tr><td>Picture</td><td>MJPEG; width and height divisible by 16; up to 800 × 448; up to 30 frames/s (25 is usual)</td></tr>
+      <tr><td>Sound</td><td>16-bit PCM, mono or stereo; mono 24 kHz is best</td></tr>
+    </table></div>
+    <p>The player does not read MP4, MKV and other formats: convert them. With sound other than PCM the clip plays silently. The easiest way to convert is <a href="bridge.html">FNK Music Bridge</a>.</p>
+    <p>To convert with <a href="https://ffmpeg.org/">ffmpeg</a>:</p>
+    <pre class="command">ffmpeg -i input.mp4 -vf "fps=25,scale=w=800:h=448:force_original_aspect_ratio=decrease:force_divisible_by=16,setsar=1,format=yuvj420p" -c:v mjpeg -q:v 8 -c:a pcm_s16le -ar 24000 -ac 1 output.avi</pre>
+    <ul>
+      <li>An hour of 800 × 448 video takes about 1.2 GB. A smaller number after <code>-q:v</code> means a better picture and a larger file.</li>
+      <li>Seeking may not work in files over 1 GB: split long films into parts.</li>
+    </ul>
+
+    <h2>Home and weather</h2>
+    <ul>
+      <li>Current weather and a three-day forecast from Open-Meteo or MET Norway.</li>
+      <li>Colour themes and a power-saving screensaver.</li>
+      <li>Alarms: once, every day, on weekdays, at the weekend or on chosen days of the week; a signal or the radio wakes you.</li>
+      <li>Notes and reminders by voice, for example: "Make a note: feed the cat at 15:40".</li>
+      <li id="portal-en">Web portal: a page of the device that opens in the browser of a computer or phone in the same
+        network. It has the files on the memory card, playlists, alarms, your own radio stations and Home Assistant.
+        Turn it on in the settings: the Network tab, the "Web portal" button.</li>
+    </ul>
+
+    <h2>Updates and languages</h2>
+    <ul>
+      <li>Russian, English, Polish and Ukrainian interface. When you change the language in the settings, the board installs the
+        build in that language the same way as an update.</li>
+      <li>Updates over Wi-Fi through the mini OS. <strong>An update needs a memory card.</strong></li>
+      <li>Installation and recovery over USB on the <a href="./">flasher page</a>.</li>
+    </ul>
+
+    <h2 id="update-en">How an update goes</h2>
+    <p>The board has one firmware slot and a mini OS: a small recovery system, like the recovery of a phone. The mini OS
+      downloads and writes a new version.</p>
+    <ol>
+      <li>Settings, the System tab: the firmware checks for a new version. Press "Update": the board restarts into the
+        mini OS, and the screen goes dark in between.</li>
+      <li>The mini OS shows a window: the installed and the new version, the size, what is new, and the buttons
+        "Update" and "Cancel". "Cancel" just closes the window; the <a href="#mini-os-en">mini OS menu</a> stays.</li>
+      <li>"Update": the mini OS connects to the same Wi-Fi and downloads the firmware; the screen shows the progress.
+        The file is saved to the memory card as <code>update/xiaozhi_&lt;version&gt;.bin</code>.</li>
+      <li>The mini OS checks the checksum of the file (SHA-256) and writes the firmware, again with the progress on
+        the screen. Keep the power on.</li>
+      <li>At the end the mini OS shows the result and a "Restart" button.</li>
+    </ol>
+    <ul>
+      <li>On an error (no memory card, no Wi-Fi, the download broke off, the checksum does not match) the mini OS
+        shows the reason and offers "Retry" or "Menu".</li>
+      <li>The update file stays on the memory card: "Update from SD" in the mini OS can install it again or delete
+        it.</li>
+      <li>If the new firmware fails to start, the board comes back to the mini OS by itself.</li>
+    </ul>
+
+    <h2 id="mini-os-en">Mini OS</h2>
+    <div class="scroll"><table>
+      <tr><th>Menu item</th><th>What it does</th></tr>
+      <tr><td>Start xiaozhi</td><td>Starts the assistant firmware.</td></tr>
+      <tr><td>Update from SD</td><td>Lists the <code>.bin</code> files in the <code>update</code> folder and in the root of the memory card. Each can be installed again or deleted.</td></tr>
+      <tr><td>Restart the board</td><td>Restarts the board.</td></tr>
+    </table></div>
+    <ul>
+      <li>If you do not touch the screen, the mini OS starts xiaozhi by itself after 4 seconds.</li>
+      <li>To enter the mini OS by hand: settings, the System tab, the "Mini OS (manual update)" button. The mini OS
+        starts once; the next start is a normal one again.</li>
+      <li>The mini OS speaks the language of the firmware: Russian, English, Polish or Ukrainian. Until xiaozhi has
+        run once after a clean install it is in English.</li>
+      <li>An update over Wi-Fi does not change the mini OS itself: it is updated only over USB on the
+        <a href="./">flasher page</a>.</li>
+    </ul>
+
+    <h2 id="install-en">Installing over USB</h2>
+    <ul>
+      <li>The firmware is installed from the browser on the <a href="./">flasher page</a>.</li>
+      <li>A clean install writes everything. After it the first start goes through the mini OS: a 4 second countdown,
+        then xiaozhi starts.</li>
+      <li>In the mode that checks the board you can write separate parts: the bootloader, the mini OS, xiaozhi, the
+        models and assets.</li>
+    </ul>
+
+    <h2 id="sd-card-en">Memory card</h2>
+    <p>The archive with the <a href="./">SD card files</a> is downloaded on the flasher page. Unpack it on a computer
+      into the root of a microSD card (FAT32) and put the card into the board.</p>
+    <div class="scroll"><table>
+      <tr><th>On the card</th><th>What it is for</th></tr>
+      <tr><td><code>avatar</code>, <code>animefacec</code></td><td>Avatar graphics.</td></tr>
+      <tr><td><code>c6/network_adapter.bin</code></td><td>Firmware of the Wi-Fi coprocessor (ESP-Hosted 2.13.0).</td></tr>
+      <tr><td><code>music</code></td><td>Your music.</td></tr>
+      <tr><td><code>video</code></td><td>Your clips, see the <a href="#video-format-en">video format</a>.</td></tr>
+      <tr><td><code>update</code></td><td>Update files: the mini OS saves them here.</td></tr>
+    </table></div>
+    <ul>
+      <li>The Wi-Fi coprocessor is updated from <code>c6/network_adapter.bin</code> in the
+        <a href="#service-en">service menu</a>.</li>
+    </ul>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>A Guition JC4880P443C board with an ESP32-P4 chip of revision 3.x.</li>
+      <li>A microSD card (FAT32) with the <a href="#sd-card-en">SD card files</a>: for avatars, your music and
+        updates.</li>
+      <li>A speaker: it goes to the speaker connector of the board.</li>
+      <li>Optional: a battery.</li>
+    </ul>
+
+    <h2 id="service-en">Service menu</h2>
+    <p>A hidden menu with rarely needed settings. To open it: settings, the System tab, three quick taps on the version number.</p>
+    <div class="scroll"><table>
+      <tr><th>Item</th><th>What it does</th></tr>
+      <tr><td>Volume limit</td><td>50 to 100 %: the real volume that the system "100" stands for.</td></tr>
+      <tr><td>Update C6 firmware (SD)</td><td>Flashes the Wi-Fi coprocessor from <code>c6/network_adapter.bin</code> on the memory card after a confirmation. Keep the power on during the update.</td></tr>
+      <tr><td>Microphone analyzer</td><td>The sound level at the microphone input.</td></tr>
+    </table></div>
+  </main>
+
+  <footer>
+    <span data-in="ru">Проект не связан с Guition. <a href="licenses/">Лицензии компонентов</a>.</span>
+    <span data-in="en" hidden>Not affiliated with Guition. <a href="licenses/">Component licences</a>.</span>
+  </footer>
+  <script type="module" src="assets/pages.js"></script>
+</body>
+</html>

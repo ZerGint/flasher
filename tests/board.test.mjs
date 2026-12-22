@@ -22,9 +22,8 @@ function otadata(first = REAL[0], second = REAL[1]) {
 
 const SLOTS = [['xiaozhi_a', 0x200000], ['xiaozhi_b', 0x900000], ['game_os', 0x1600000], ['snes', 0x1800000],
   ['md', 0x1a00000], ['gba', 0x1c00000], ['gbc', 0x1e00000]];
-function partitionTable() {
-  const rows = [['nvs', 1, 2, 0x3b000], ['otadata', 1, 0, 0x10d000],
-    ...SLOTS.map(([label, address], i) => [label, 0, 0x10 + i, address])];
+function partitionTable(rows = [['nvs', 1, 2, 0x3b000], ['otadata', 1, 0, 0x10d000],
+  ...SLOTS.map(([label, address], i) => [label, 0, 0x10 + i, address])]) {
   const bytes = new Uint8Array(0xc00).fill(0xff);
   rows.forEach(([label, type, subtype, address], i) => {
     const row = new Uint8Array(32);
@@ -165,4 +164,47 @@ test('chosen regions are fetched by range, shared bytes once, and a whole answer
   }
   const wrong = async () => ({ ok: true, status: 206, arrayBuffer: async () => new ArrayBuffer(3) });
   await assert.rejects(downloadSelected(chosen, wrong), { code: 'checksum' });
+});
+
+// The JC4880 board: the mini OS is the factory application, XiaoZhi has one slot.
+const jcTable = partitionTable([['nvs', 1, 2, 0x9000], ['otadata', 1, 0, 0x69000], ['mini', 0, 0, 0x80000],
+  ['xiaozhi', 0, 0x10, 0x200000], ['assets', 1, 0x82, 0xa00000]]);
+const blank = new Uint8Array(0x2000).fill(0xff);
+const jcVariant = (language, image) => ({
+  language,
+  parts: [part('bootloader', 0x2000, game), part('partition-table', 0x8000, jcTable),
+    part('otadata', 0x69000, blank, { fullOnly: true }), part('mini-os', 0x80000, app('1.0.0', 7)),
+    part('xiaozhi', 0x200000, image), part('assets', 0xa00000, game)],
+});
+const jcVariants = [jcVariant('RU', app('1.0.12', 1)), jcVariant('EN', app('1.0.12', 2))];
+
+test('a board with a factory application: an empty otadata starts it, and the page can switch to XiaoZhi', async () => {
+  const release = { ...jcVariants[0], version: '1.0.12' };
+  const regions = [[0x2000, game], [0x8000, jcTable], [0x80000, app('0.9.0', 7)], [0x200000, app('1.0.12', 2)], [0xa00000, game]];
+  const report = await inspectBoard(fakeBoard(regions), release, jcVariants);
+  assert.equal(report.boot, 'mini', 'no entry in otadata: the bootloader starts the factory application');
+  assert.deepEqual(report.slots.map((slot) => slot.label), ['xiaozhi']);
+  assert.deepEqual(report.parts.map((e) => [e.part.name, e.same, e.version, e.language]), [
+    ['bootloader', true, null, null],
+    ['mini-os', false, null, null],
+    ['xiaozhi', false, '1.0.12', 'EN'],
+    ['assets', true, null, null],
+  ]);
+
+  const sector = switchBoot(report.otadata, report.otadataAddress, 0, 1);
+  assert.equal(sector.address, 0x69000);
+  const written = blank.slice();
+  written.set(sector.data, 0);
+  const after = await inspectBoard(fakeBoard([...regions, [0x69000, written]]), release, jcVariants);
+  assert.equal(after.boot, 'xiaozhi');
+});
+
+test('warnings for the one XiaoZhi slot of the JC4880 board', () => {
+  const entry = (name, same, version = '1.0.11') => ({ part: { name }, same, version });
+  const report = { parts: [entry('mini-os', false, null), entry('xiaozhi', false), entry('assets', false, null)] };
+  assert.deepEqual(warnings(report, ['mini-os'], 'mini'), [], 'the mini OS alone may be written');
+  assert.deepEqual(warnings(report, ['xiaozhi'], 'xiaozhi'), ['assets']);
+  assert.deepEqual(warnings(report, ['xiaozhi', 'assets'], 'mini'), []);
+  const empty = { parts: [entry('mini-os', true, null), entry('xiaozhi', false, null), entry('assets', true, null)] };
+  assert.deepEqual(warnings(empty, ['mini-os'], 'xiaozhi'), ['emptySlot']);
 });

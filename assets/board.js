@@ -80,7 +80,10 @@ export async function inspectBoard(loader, release, variants, onPart = () => {})
   if (!table?.md5 || !otadata) throw new FlashProblem('layout');
   if (!(await matches(table))) throw new FlashProblem('layout'); // other partitions: only a clean install fits
 
-  const slots = appSlots(parsePartitions(await loader.readFlash(table.address, table.size)));
+  const partitions = parsePartitions(await loader.readFlash(table.address, table.size));
+  const slots = appSlots(partitions);
+  // with no valid entry in "otadata" the bootloader starts the factory application (the mini OS of the JC4880 board)
+  const fallback = partitions.find((p) => p.type === 0 && p.subtype === 0) || slots[0];
   const boardOtadata = await loader.readFlash(otadata.address, otadata.size);
   const parts = [];
   for (const part of release.parts.filter((p) => !p.fullOnly && p.name !== 'partition-table')) {
@@ -106,7 +109,7 @@ export async function inspectBoard(loader, release, variants, onPart = () => {})
   return {
     parts,
     slots,
-    boot: slots[bootSlot(boardOtadata, slots.length)]?.label,
+    boot: (bootEntry(boardOtadata) ? slots[bootSlot(boardOtadata, slots.length)] : fallback)?.label,
     otadata: boardOtadata,
     otadataAddress: otadata.address,
   };
@@ -121,15 +124,16 @@ export function blankParts(parts) {
     .map((p) => ({ name: 'erase', address: p.address, data: new Uint8Array(p.size).fill(0xff) }));
 }
 
-// the partitions that hold XiaoZhi, as the P4 board and the ES3C boards name them -> the part of the release
-export const XIAOZHI_SLOTS = { xiaozhi_a: 'xiaozhi-a', xiaozhi_b: 'xiaozhi-b', ota_0: 'xiaozhi-a', ota_1: 'xiaozhi-b' };
+// the partitions that hold XiaoZhi, as the P4 board, the ES3C boards and the JC4880 board (one slot) name them
+// -> the part of the release
+export const XIAOZHI_SLOTS = { xiaozhi_a: 'xiaozhi-a', xiaozhi_b: 'xiaozhi-b', ota_0: 'xiaozhi-a', ota_1: 'xiaozhi-b', xiaozhi: 'xiaozhi' };
 
 // What the visitor should know before writing the chosen parts; `startLabel` is the slot the board will start.
 export function warnings(report, chosen, startLabel) {
   const found = [];
   const entry = (name) => report.parts.find((e) => e.part.name === name);
   const started = XIAOZHI_SLOTS[startLabel];
-  const writesApp = chosen.includes('xiaozhi-a') || chosen.includes('xiaozhi-b');
+  const writesApp = chosen.some((name) => name.startsWith('xiaozhi'));
   if (started) {
     const state = entry(started);
     if (state && !chosen.includes(started)) {

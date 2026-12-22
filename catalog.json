@@ -528,6 +528,25 @@
       }
     },
     {
+      "id": "guition-jc4880p443c",
+      "pages": "jc",
+      "name": "Guition JC4880P443C 4.3\"",
+      "info": "ESP32-P4 + ESP32-C6",
+      "chip": "ESP32-P4",
+      "needsSdArchive": true,
+      "minRevision": 301,
+      "picture": "screen-43",
+      "photos": [
+        "assets/boards/guition-jc4880p443c.svg"
+      ],
+      "languages": [
+        "RU",
+        "EN",
+        "PL",
+        "UK"
+      ]
+    },
+    {
       "id": "es3c40p",
       "pages": "s3",
       "caseAnchor": "case",

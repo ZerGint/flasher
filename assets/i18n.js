@@ -40,7 +40,8 @@ export const TEXT = {
     kilobytes: 'КБ',
     parts: { bootloader: 'Загрузчик', 'xiaozhi-a': 'XiaoZhi, слот A', 'xiaozhi-b': 'XiaoZhi, слот B', assets: 'Модели и ресурсы',
       'game-os': 'Game OS', snes: 'SNES', md: 'Mega Drive', gba: 'Game Boy Advance', gbc: 'Game Boy / Color', otadata: 'Выбор слота',
-      nvs: 'Настройки', erase: 'Очистка настроек', 'partition-table': 'Разметка памяти', 'bt-module': 'Прошивка модуля' },
+      nvs: 'Настройки', erase: 'Очистка настроек', 'partition-table': 'Разметка памяти', 'bt-module': 'Прошивка модуля',
+      'mini-os': 'Мини-ОС', xiaozhi: 'XiaoZhi' },
     warnings: {
       bootSlot: 'Плата загружается из слота XiaoZhi, который вы не обновляете: изменения не будут видны. Отметьте этот слот или переключите загрузку.',
       emptySlot: 'В слоте, из которого будет загружаться плата, нет прошивки. Отметьте его или выберите другой.',
@@ -62,6 +63,7 @@ export const TEXT = {
     files: 'Файлы и исходный код',
     sdArchive: 'Файлы для SD-карты',
     sdHint: 'Отдельно от прошивки по USB. Аватары, Game OS и прошивка Wi-Fi модуля: распакуйте архив на компьютере в корень карты памяти (FAT32) и вставьте её в плату.',
+    sdHintJc: 'Отдельно от прошивки по USB. Аватары и прошивка Wi-Fi модуля: распакуйте архив на компьютере в корень карты памяти (FAT32) и вставьте её в плату.',
     download: 'Скачать архив',
     sdNone: 'архив для SD-карты появится вместе с прошивкой',
     licenses: 'Лицензии компонентов',
@@ -72,6 +74,7 @@ export const TEXT = {
     statsBy: 'Счётчик GoatCounter, без cookie',
     footer: 'Прошивка бесплатная и поставляется без каких-либо гарантий. Эмуляторы Mega Drive и SNES разрешено распространять только некоммерчески. Проект не связан с Waveshare, Freenove, Nintendo и Sega. Игры и BIOS приставок не прилагаются.',
     footerPlain: 'Прошивка бесплатная и поставляется без каких-либо гарантий. Проект не связан с Freenove.',
+    footerJc: 'Прошивка бесплатная и поставляется без каких-либо гарантий. Проект не связан с Guition.',
     errors: {
       download: 'Не удалось скачать файл прошивки',
       checksum: 'Скачанный файл повреждён',
@@ -140,7 +143,8 @@ export const TEXT = {
     kilobytes: 'KB',
     parts: { bootloader: 'Bootloader', 'xiaozhi-a': 'XiaoZhi, slot A', 'xiaozhi-b': 'XiaoZhi, slot B', assets: 'Models and assets',
       'game-os': 'Game OS', snes: 'SNES', md: 'Mega Drive', gba: 'Game Boy Advance', gbc: 'Game Boy / Color', otadata: 'Boot choice',
-      nvs: 'Settings', erase: 'Clearing settings', 'partition-table': 'Partition table', 'bt-module': 'Module firmware' },
+      nvs: 'Settings', erase: 'Clearing settings', 'partition-table': 'Partition table', 'bt-module': 'Module firmware',
+      'mini-os': 'Mini OS', xiaozhi: 'XiaoZhi' },
     warnings: {
       bootSlot: 'The board starts a XiaoZhi slot that you are not updating, so you will not see the change. Tick that slot or switch the boot choice.',
       emptySlot: 'The slot the board will start holds no firmware. Tick it or choose another.',
@@ -162,6 +166,7 @@ export const TEXT = {
     files: 'Files and source code',
     sdArchive: 'Files for the SD card',
     sdHint: 'Separate from the USB flashing. Avatars, Game OS and the Wi-Fi module firmware: unpack the archive on a computer into the root of a memory card (FAT32) and put it into the board.',
+    sdHintJc: 'Separate from the USB flashing. Avatars and the Wi-Fi module firmware: unpack the archive on a computer into the root of a memory card (FAT32) and put it into the board.',
     download: 'Download archive',
     sdNone: 'the SD card archive will come with the firmware',
     licenses: 'Component licences',
@@ -172,6 +177,7 @@ export const TEXT = {
     statsBy: 'Counted by GoatCounter, no cookies',
     footer: 'The firmware is free and comes with no warranty of any kind. The Mega Drive and SNES emulators may only be distributed non-commercially. This project is not affiliated with Waveshare, Freenove, Nintendo or Sega. No games or console BIOS are included.',
     footerPlain: 'The firmware is free and comes with no warranty of any kind. This project is not affiliated with Freenove.',
+    footerJc: 'The firmware is free and comes with no warranty of any kind. This project is not affiliated with Guition.',
     errors: {
       download: 'A firmware file could not be downloaded',
       checksum: 'A downloaded file is damaged',

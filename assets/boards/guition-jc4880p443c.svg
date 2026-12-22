@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 220" role="img" aria-label="Guition JC4880P443C">
+  <!-- a drawing, until there is a photograph of the board -->
+  <rect x="8" y="6" width="124" height="208" rx="9" fill="#23292e"/>
+  <rect x="16" y="20" width="108" height="180" rx="3" fill="#0b1114"/>
+  <rect x="24" y="30" width="92" height="46" rx="5" fill="#1f6f66"/>
+  <rect x="24" y="84" width="43" height="34" rx="5" fill="#2a3a44"/>
+  <rect x="73" y="84" width="43" height="34" rx="5" fill="#2a3a44"/>
+  <rect x="24" y="126" width="43" height="34" rx="5" fill="#2a3a44"/>
+  <rect x="73" y="126" width="43" height="34" rx="5" fill="#2a3a44"/>
+  <rect x="24" y="170" width="92" height="20" rx="5" fill="#1a252c"/>
+  <circle cx="70" cy="13" r="1.8" fill="#55626b"/>
+</svg>

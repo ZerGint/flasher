@@ -122,7 +122,7 @@ function link(href, text) {
   return item;
 }
 
-const SLOT_PARTS = { ...XIAOZHI_SLOTS, game_os: 'game-os' };
+const SLOT_PARTS = { ...XIAOZHI_SLOTS, game_os: 'game-os', mini: 'mini-os' };
 const partName = (name) => t().parts[SLOT_PARTS[name] || name] || name;
 
 function element(tag, text = '') {
@@ -197,8 +197,12 @@ function renderStats() {
 function render() {
   document.documentElement.lang = lang;
   document.title = t().docTitle;
-  const variant = hasGames() ? '' : 'Plain'; // a text may have a second wording for the boards without games
-  for (const node of document.querySelectorAll('[data-t]')) node.textContent = t()[node.dataset.t + variant] ?? t()[node.dataset.t];
+  // a text may have a wording of its own for one family of boards (Jc) or one for every board without games (Plain)
+  const family = board()?.pages || 'p4';
+  const wordings = hasGames() ? [''] : [family[0].toUpperCase() + family.slice(1), 'Plain', ''];
+  for (const node of document.querySelectorAll('[data-t]')) {
+    node.textContent = wordings.map((wording) => t()[node.dataset.t + wording]).find((text) => text !== undefined);
+  }
   for (const button of document.querySelectorAll('[data-lang]')) {
     button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
   }

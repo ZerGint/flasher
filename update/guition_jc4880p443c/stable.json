@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "channel": "stable",
+  "board": "guition-jc4880p443c",
+  "chip": "esp32p4",
+  "variants": {
+    "RU": {
+      "language": "RU",
+      "name": "Русский",
+      "release_id": "1.0.11-RU-a312d088",
+      "version": "1.0.11",
+      "build": "1778425ceeba994dfbe42f17946d20fc4794d8af-RU",
+      "board": "guition-jc4880p443c",
+      "chip": "esp32p4",
+      "size": 6835920,
+      "sha256": "a312d08839df29efa655344b222e33dbfd91408df47382881fda31eedbc14a7c",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.0.11/RU/firmware.bin",
+      "notes": "Обновление теперь скачивает и устанавливает мини-ОС: окно с описанием, прогресс загрузки и записи.\nФайл обновления остаётся на SD-карте: в мини-ОС («Обновить с SD») его можно установить заново или удалить.\nПерезагрузки из мини-ОС идут через затемнение экрана.\nУстройство не просит регистрацию заново, если модуль Wi-Fi не ответил при запуске."
+    }
+  }
+}

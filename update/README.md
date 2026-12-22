@@ -39,5 +39,8 @@ version alone, then its changes, the newest version first, at most 8 KiB. From t
 every version newer than its own. Without the file, or while it does not know the offered version yet, the device shows
 `notes` of the variant, so `notes` is still filled in.
 
+`guition_jc4880p443c` (Guition JC4880P443C, ESP32-P4): the assistant only leaves a request; the board's mini OS downloads the
+file to the SD card, checks its size and SHA-256 and writes it. The application partition there is 8 MB.
+
 `variants` is empty until the first update of a board is published; a device reading it has nothing to install and reports that it could not check.
 `node --test` checks every manifest against the rules of the device and the files it names.

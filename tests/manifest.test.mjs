@@ -8,6 +8,7 @@ const root = new URL('../', import.meta.url);
 const raw = 'https://raw.githubusercontent.com/ZerGint/flasher/main/';
 const boards = {
   'waveshare_p4_4.3': { board: 'waveshare-p4-4.3', chip: 'esp32p4', slot: 0x700000 },
+  guition_jc4880p443c: { board: 'guition-jc4880p443c', chip: 'esp32p4', slot: 0x800000 },
   ES3C40P: { board: 'es3c40p', chip: 'esp32s3' },
   ES3C28P: { board: 'es3c28p', chip: 'esp32s3' },
 };

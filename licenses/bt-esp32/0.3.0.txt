@@ -1,4 +1,4 @@
-Third-party software in the Bluetooth coprocessor firmware (ESP32 DevKit) for the ESP32-P4 4.3" board, release 0.2.0
+Third-party software in the Bluetooth coprocessor firmware (ESP32 DevKit) for the ESP32-P4 4.3" board, release 0.3.0
 
 Bluetooth: the Bluedroid host stack of ESP-IDF (A2DP, AVRCP, HFP) and the Espressif Bluetooth controller library,
 licensed for use on Espressif chips.

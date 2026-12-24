@@ -493,23 +493,23 @@
       "coprocessor": {
         "name": "ESP32 DevKit (Bluetooth)",
         "chip": "ESP32",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "flashSize": "4MB",
-        "licenses": "licenses/bt-esp32/0.2.0.txt",
+        "licenses": "licenses/bt-esp32/0.3.0.txt",
         "parts": [
           {
             "name": "bootloader",
             "address": 4096,
-            "url": "factory/bt_esp32/bt_esp32_0.2.0_full_0x0.bin",
+            "url": "factory/bt_esp32/bt_esp32_0.3.0_full_0x0.bin",
             "offset": 4096,
             "size": 26176,
-            "sha256": "c60940e714d66ee93d260fe2d1974298df6a875b5751ce55ad4e982f8a2937aa",
-            "md5": "92e6a2f9396a741347b65cab3e8e441d"
+            "sha256": "ac46c555416249d3944da7c2f98ec4f05bed1ada4bc220a3b07e9bda95ea50f5",
+            "md5": "15ae207d2389b0334f640293ae24bc3a"
           },
           {
             "name": "partition-table",
             "address": 32768,
-            "url": "factory/bt_esp32/bt_esp32_0.2.0_full_0x0.bin",
+            "url": "factory/bt_esp32/bt_esp32_0.3.0_full_0x0.bin",
             "offset": 32768,
             "size": 3072,
             "sha256": "5295e8c42d6fb5f95e4e8a185932c6191d27cfc5078322475347e40e71af815a",
@@ -518,11 +518,11 @@
           {
             "name": "bt-module",
             "address": 65536,
-            "url": "factory/bt_esp32/bt_esp32_0.2.0_full_0x0.bin",
+            "url": "factory/bt_esp32/bt_esp32_0.3.0_full_0x0.bin",
             "offset": 65536,
-            "size": 817232,
-            "sha256": "3c649d708c7ca2c3e1143211b2de567e7cf62da1c6f18ea1789244d7765caa14",
-            "md5": "585fd1c44e94a1687ae937b1625e8d22"
+            "size": 817712,
+            "sha256": "77afcef55bb48bf292fcd188a407b2c34752c59460d8cae3f0a555e74b24d935",
+            "md5": "09ed14a41567e9a5c483f566c138e8ee"
           }
         ]
       }

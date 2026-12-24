@@ -33,6 +33,30 @@
   <main data-in="ru">
     <p>Прошивка для Waveshare ESP32-P4 4.3". Новые версии сверху.</p>
 
+    <h2>1.1.0 <small>24 декабря 2026</small></h2>
+    <p><strong>Нужен новый файл на карте памяти.</strong> Скачайте архив «Файлы для SD-карты» на странице <a href="./">прошивки</a> и скопируйте на карту папку <code>animeface5</code>: без неё новый аватар не включится. Игровые части (Game OS, SNES, Mega Drive, GBA, GBC) и модуль Bluetooth обновление по Wi-Fi не меняет: запишите их на странице прошивки.</p>
+    <ul>
+      <li>Новое: аватар AnimeFace5 вместо AnimeFaceC. Плата сама собирает персонажа из набора на карте памяти: девушка или парень, 24 причёски, 22 варианта одежды, 21 аксессуар, 21 фон, свои цвета. 27 эмоций, под музыку персонаж танцует. Редактор: настройки, страница «Аватар».</li>
+      <li>Новое: будильники. Один раз, каждый день, по будням, по выходным или по выбранным дням; будит сигнал, радиостанция, песня или плейлист; громкость нарастает; кнопка «Ещё 10 минут». Нажатие на время на главном экране открывает список, долгое нажатие в плеере ставит на будильник то, что играет. После будильника плеер возвращает прежнюю музыку.</li>
+      <li>Новое: задания. В заданное время включают станцию, плейлист или трек (можно вперемешку и с повтором) либо выключают музыку. Задание на включение пропускается, если что-то уже играет.</li>
+      <li>Новое: заметки, напоминания и таймер голосом, например: «Сделай заметку: в 15:40 покормить кота».</li>
+      <li>Новое: текстовые файлы. Ассистент находит и читает вслух файлы из папки <code>texts</code> на карте памяти и записывает в них под диктовку; файл можно открыть и на экране.</li>
+      <li>Новое: веб-портал, страница устройства в браузере компьютера или телефона. Файлы на карте памяти (загрузка, скачивание, папки), плейлисты, тексты с правкой, будильники, задания, заметки, свои радиостанции, Home Assistant. Открывается в настройках сети кнопкой «Веб-портал: файлы и радио».</li>
+      <li>Музыка с карты: файлы FLAC (перемотка, теги, обложка), песни из вложенных папок, избранное (сердечки) и плейлисты .m3u. Ассистент включает их по просьбе: «включи избранное», «включи плейлист».</li>
+      <li>Эквалайзер: кнопка EQ в плеере, шесть полос, готовые настройки (рок, поп, джаз, классика, бас, вокал) и свои.</li>
+      <li>Музыка с Bandcamp: вкладка BC рядом с Audius. Если в Audius песни нет, голосовой поиск продолжается в Bandcamp.</li>
+      <li>Погода: отдельная страница с давлением, УФ-индексом, восходом и закатом, облачностью, порывами ветра и прогнозом на 7 дней.</li>
+      <li>Оформление: у каждой из четырёх тем появился светлый вид и режим «Авто»; новая заставка «Перекидные часы».</li>
+      <li>Первый запуск: мастер спрашивает слово активации и внешний вид помощника.</li>
+      <li>Голос: эхоподавление работает и во время музыки; у каждого слова активации свой порог срабатывания; усиление микрофона можно поднять выше 36 дБ.</li>
+      <li>Bluetooth (нужна прошивка модуля 0.3.0): наушники остаются подключёнными при переходе в Game OS и эмуляторы и играют звук игр; музыка идёт на наушники в стерео; в режиме колонки работает светомузыка, заставка показывает трек телефона.</li>
+      <li>Светомузыка на одном, двух или четырёх светодиодах, эффекты повторяют стиль визуализатора. Число светодиодов задаётся в служебном меню.</li>
+      <li>Внешний усилитель: моно или стерео и в ассистенте, не только в играх.</li>
+      <li>Game OS и эмуляторы: доработан повторный поиск геймпада после обрыва связи.</li>
+      <li>Окно обновления показывает, что нового во всех версиях после установленной.</li>
+      <li>Выпуск приходит обновлением по Wi-Fi и устанавливается чистой установкой на странице прошивки.</li>
+    </ul>
+
     <h2>1.0.10 <small>6 декабря 2026</small></h2>
     <ul>
       <li>Исправлено (19 декабря): эмуляторы и Game OS играют на внешнем усилителе, если он включён в служебном меню (моно или стерео). Уже установленную прошивку обновите на этой странице: части Game OS, SNES, Mega Drive, GBA и GBC.</li>
@@ -131,6 +155,30 @@
 
   <main data-in="en" hidden>
     <p>Firmware for the Waveshare ESP32-P4 4.3". The newest version is on top.</p>
+
+    <h2>1.1.0 <small>December 24, 2026</small></h2>
+    <p><strong>A new file is needed on the memory card.</strong> Download the "Files for the SD card" archive on the <a href="./">flasher</a> page and copy the <code>animeface5</code> folder to the card: without it the new avatar does not start. The game parts (Game OS, SNES, Mega Drive, GBA, GBC) and the Bluetooth module are not changed by the Wi-Fi update: write them on the flasher page.</p>
+    <ul>
+      <li>New: the AnimeFace5 avatar in place of AnimeFaceC. The board builds the character itself from a set on the memory card: a girl or a boy, 24 hairstyles, 22 outfits, 21 accessories, 21 backgrounds, your own colours. 27 emotions, and the character dances to music. The editor: Settings, the Avatar page.</li>
+      <li>New: alarms. Once, every day, on weekdays, on weekends or on chosen days; a signal, a radio station, a song or a playlist wakes you; the volume rises; a "10 minutes more" button. A tap on the time on the home screen opens the list, a long press in the player sets what is playing as the alarm. After the alarm the player returns to the music that was on.</li>
+      <li>New: tasks. At a set time they start a station, a playlist or a track (shuffle and repeat if you like) or stop the music. A task that starts music is skipped when something is already playing.</li>
+      <li>New: notes, reminders and a timer by voice, for example: "Make a note: feed the cat at 15:40".</li>
+      <li>New: text files. The assistant finds the files of the <code>texts</code> folder on the memory card, reads them aloud and writes to them from dictation; a file can be opened on the screen too.</li>
+      <li>New: the web portal, a page of the device in the browser of a computer or phone. The files on the memory card (upload, download, folders), playlists, texts with editing, alarms, tasks, notes, your own radio stations, Home Assistant. It opens from the network settings with the "Web portal: files and radio" button.</li>
+      <li>Music from the card: FLAC files (seeking, tags, cover), songs of nested folders, favourites (hearts) and .m3u playlists. The assistant starts them on request: "play my favourites", "play the playlist".</li>
+      <li>Equalizer: the EQ button in the player, six bands, ready settings (rock, pop, jazz, classical, bass, vocal) and your own.</li>
+      <li>Music from Bandcamp: a BC tab beside Audius. When Audius has no such song, the voice search goes on to Bandcamp.</li>
+      <li>Weather: a page of its own with pressure, UV index, sunrise and sunset, cloud cover, wind gusts and a 7-day forecast.</li>
+      <li>Look: each of the four themes got a light version and an Auto mode; a new "Flip clock" screensaver.</li>
+      <li>First start: a wizard asks for the wake word and the look of the assistant.</li>
+      <li>Voice: echo cancellation works during music too; each wake word has its own threshold; the microphone gain can go above 36 dB.</li>
+      <li>Bluetooth (needs module firmware 0.3.0): headphones stay connected when you go to Game OS and the emulators and play the game sound; music goes to the headphones in stereo; in speaker mode the light show works and the screensaver shows the phone's track.</li>
+      <li>Light show on one, two or four LEDs, the effects follow the visualizer style. The number of LEDs is set in the service menu.</li>
+      <li>External amplifier: mono or stereo in the assistant too, not only in the games.</li>
+      <li>Game OS and the emulators: the gamepad is searched for again more reliably after the link drops.</li>
+      <li>The update window shows what is new in every version since the installed one.</li>
+      <li>The release comes as a Wi-Fi update and as a clean installation on the flasher page.</li>
+    </ul>
 
     <h2>1.0.10 <small>December 6, 2026</small></h2>
     <ul>

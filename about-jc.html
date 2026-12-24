@@ -53,7 +53,7 @@
     <ul>
       <li>Нет Game OS, эмуляторов и геймпадов.</li>
       <li>Камера платы пока не поддерживается.</li>
-      <li>Нет Bluetooth-модуля.</li>
+      <li>Нет Bluetooth-модуля, адресных светодиодов и светомузыки.</li>
       <li>Один раздел прошивки и мини-ОС вместо двух разделов A/B. Обновление скачивает и записывает мини-ОС, для
         него нужна карта памяти: <a href="#update">как проходит обновление</a>.</li>
     </ul>
@@ -61,27 +61,31 @@
     <h2>ИИ-помощник</h2>
     <ul>
       <li>Разговор голосом: сервер XiaoZhi в облаке или локальный сервер в вашей сети (выбирается в настройках). Локальный сервер — собственная реализация, пока в разработке.</li>
-      <li>Семь слов активации на выбор: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis.</li>
+      <li>Семь слов активации на выбор: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis. У каждого слова свой порог срабатывания.</li>
       <li>Включено эхоподавление: звук динамика вычитается из сигнала микрофона.</li>
-      <li>Команды голосом: музыка, радио, видео, погода, громкость, яркость.</li>
+      <li>Команды голосом: музыка, плейлисты, радио, видео, погода, громкость, яркость, будильники, задания, таймер.</li>
+      <li>Заметки и напоминания голосом, например: «Сделай заметку: в 15:40 покормить кота». В назначенное время устройство показывает напоминание и подаёт сигнал.</li>
+      <li>Текстовые файлы: ассистент находит и читает вслух файлы из папки <code>texts</code> на карте памяти и записывает в них под диктовку. Текст уходит на сервер ассистента: кладите туда только то, чем можно поделиться.</li>
       <li>Управление Home Assistant.</li>
       <li>Остановить ответ ИИ: коснитесь экрана.</li>
+      <li>При первом запуске мастер спрашивает слово активации и внешний вид помощника.</li>
     </ul>
 
     <h2>Аватары</h2>
     <ul>
       <li>AnimeFace: аниме-персонаж из видеороликов с карты памяти.</li>
-      <li>AnimeFaceC: аниме-лицо из слоёв с редактором внешности.</li>
+      <li>AnimeFace5: аниме-персонаж, которого плата сама собирает из набора на карте памяти. В редакторе выбираются девушка или парень, причёска (24), одежда (22), аксессуар (21), фон (21) и цвета. 27 эмоций, под музыку персонаж танцует. Нужен файл <code>animeface5/animeface5.af5s</code> из <a href="#sd-card">архива для SD-карты</a>.</li>
       <li>PixelStyle: пиксельный персонаж с редактором.</li>
       <li>Неоновые глаза.</li>
     </ul>
 
     <h2>Музыка, радио и видео</h2>
     <ul>
-      <li>Плеер MP3, WAV и FLAC с карты памяти, обложки. Плейлисты создаются на <a href="#portal">веб-портале</a>.</li>
-      <li>Интернет-радио: поиск станций, избранное, значки станций, свои станции (имя и адрес потока) через веб-страницу устройства, потоки HLS, название песни, которое сообщает станция.</li>
+      <li>Плеер MP3, WAV и FLAC с карты памяти: обложки, песни из вложенных папок, избранное и плейлисты .m3u, перемешивание и повтор. Плейлисты составляются на <a href="#portal">веб-портале</a>; ассистент включает их по просьбе.</li>
+      <li>Эквалайзер: кнопка EQ в плеере, шесть полос, готовые настройки (рок, поп, джаз, классика, бас, вокал) и свои.</li>
+      <li>Интернет-радио: поиск станций, избранное, значки станций, свои станции (имя и адрес потока) через веб-портал, потоки HLS, название песни, которое сообщает станция.</li>
       <li>Музыка из <a href="https://audius.co/">Audius</a>: бесплатные треки независимых исполнителей по настроению и жанру, очередь с перемешиванием и повтором, запуск голосом. Играет только из интернета, на карту ничего не сохраняется. Условия сервиса: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">конфиденциальность</a>.</li>
-      <li>Музыка с <a href="https://bandcamp.com/">Bandcamp</a>, вкладка BC: подборка по настроению и жанру, песни исполнителя, которого вы назвали ассистенту.</li>
+      <li>Музыка с <a href="https://bandcamp.com/">Bandcamp</a>, вкладка BC: подборка по настроению и жанру, песни исполнителя, которого вы назвали ассистенту. Если в Audius песни нет, голосовой поиск продолжается в Bandcamp.</li>
       <li>Анализатор спектра и волна звука в нескольких стилях; двойное нажатие открывает визуализатор на весь экран.</li>
       <li>Видео AVI с карты памяти, на весь экран и в окне.</li>
       <li>Музыка с компьютера, созданные ИИ треки и преобразование видео — через программу
@@ -102,15 +106,18 @@
       <li>В файлах больше 1 ГБ перемотка может не работать: длинные фильмы делите на части.</li>
     </ul>
 
-    <h2>Дом и погода</h2>
+    <h2>Время, погода и дом</h2>
     <ul>
-      <li>Погода сейчас и на три дня, источник на выбор: Open-Meteo или MET Norway.</li>
-      <li>Цветовые темы, заставка с экономией энергии.</li>
-      <li>Будильники: один раз, каждый день, по будням, по выходным или по выбранным дням недели; будит сигнал или радио.</li>
-      <li>Заметки и напоминания голосом, например: «Сделай заметку: в 15:40 покормить кота».</li>
+      <li>Будильники: один раз, каждый день, по будням, по выходным или по выбранным дням недели. Будит сигнал, радиостанция, песня или плейлист; громкость нарастает; кнопка «Ещё 10 минут». Нажатие на время на главном экране открывает список, долгое нажатие в плеере ставит на будильник то, что играет.</li>
+      <li>Задания: в заданное время включают радиостанцию, плейлист или трек (можно вперемешку и с повтором) либо выключают музыку. Задание на включение пропускается, если что-то уже играет; на выключение — если ничего не играет.</li>
+      <li>Таймер голосом, обратный отсчёт виден на экране.</li>
+      <li>Погода на главном экране и отдельная страница: давление, УФ-индекс, восход и закат, облачность, порывы ветра, прогноз на 7 дней. Источник на выбор: Open-Meteo или MET Norway.</li>
+      <li>Четыре цветовые темы, у каждой тёмный и светлый вид и режим «Авто». Заставка с экономией энергии: часы и погода или перекидные часы.</li>
       <li id="portal">Веб-портал: страница устройства, которая открывается в браузере компьютера или телефона в той же
-        сети. На ней файлы на карте памяти, плейлисты, будильники, свои радиостанции и Home Assistant. Включается в
-        настройках, вкладка «Сеть», кнопка «Веб-портал».</li>
+        сети. Вкладки: файлы на карте памяти (загрузка, скачивание, папки), плейлисты, тексты (открыть, править, создать),
+        будильники, задания, заметки, свои радиостанции, Home Assistant, настройки. Включается в настройках, вкладка
+        «Сеть», кнопка «Веб-портал: файлы и радио»; адрес страницы показывается на экране. Страница закрывается сама
+        через 10 минут без действий.</li>
     </ul>
 
     <h2>Обновления и языки</h2>
@@ -118,6 +125,7 @@
       <li>Русский, английский, польский и украинский язык интерфейса. При смене языка в настройках плата ставит сборку на этом
         языке так же, как обновление.</li>
       <li>Обновление по Wi-Fi через мини-ОС. <strong>Для обновления нужна карта памяти.</strong></li>
+      <li>Номер версии общий с платой Waveshare ESP32-P4 4.3": одинаковый номер значит одинаковый набор функций.</li>
       <li>Установка и восстановление по USB на странице <a href="./">прошивки</a>.</li>
     </ul>
 
@@ -173,10 +181,12 @@
       корень карты microSD (FAT32) и вставьте карту в плату.</p>
     <div class="scroll"><table>
       <tr><th>На карте</th><th>Для чего</th></tr>
-      <tr><td><code>avatar</code>, <code>animefacec</code></td><td>Графика аватаров.</td></tr>
+      <tr><td><code>avatar</code></td><td>Ролики аватара AnimeFace.</td></tr>
+      <tr><td><code>animeface5</code></td><td>Набор аватара AnimeFace5, файл <code>animeface5.af5s</code>.</td></tr>
       <tr><td><code>c6/network_adapter.bin</code></td><td>Прошивка сопроцессора Wi-Fi (ESP-Hosted 2.13.0).</td></tr>
-      <tr><td><code>music</code></td><td>Ваша музыка.</td></tr>
+      <tr><td><code>music</code></td><td>Ваша музыка, можно во вложенных папках. Плейлисты лежат в <code>music/playlists</code>.</td></tr>
       <tr><td><code>video</code></td><td>Ваши ролики, смотрите <a href="#video-format">формат видео</a>.</td></tr>
+      <tr><td><code>texts</code></td><td>Текстовые файлы для ассистента: .txt, .md, .csv, .json, .log.</td></tr>
       <tr><td><code>update</code></td><td>Файлы обновлений: сюда их сохраняет мини-ОС.</td></tr>
     </table></div>
     <ul>
@@ -190,7 +200,25 @@
       <li>Карта microSD (FAT32) с <a href="#sd-card">файлами для SD-карты</a>: для аватаров, вашей музыки и
         обновлений.</li>
       <li>Динамик: подключается к разъёму динамика на плате.</li>
-      <li>По желанию: аккумулятор, внешний усилитель MAX98357A (<a href="#service">служебное меню</a>).</li>
+      <li>По желанию: аккумулятор, <a href="#amp">внешний усилитель MAX98357A</a>.</li>
+    </ul>
+
+    <h2 id="amp">Внешний усилитель MAX98357A</h2>
+    <p><strong>На плате пока не проверено.</strong> Номера ниже — это номера выводов гребёнки платы. Подключайте только при отключённом питании.</p>
+    <div class="scroll"><table>
+      <tr><th>Вывод модуля</th><th>Вывод гребёнки</th><th>Сигнал платы</th></tr>
+      <tr><td>VIN (5V)</td><td>2 или 4</td><td>5V</td></tr>
+      <tr><td>BCLK</td><td>13</td><td>GPIO49</td></tr>
+      <tr><td>LRC (LRCLK)</td><td>11</td><td>GPIO50</td></tr>
+      <tr><td>DIN</td><td>9</td><td>GPIO51</td></tr>
+      <tr><td>SD</td><td>1 или 3</td><td>3,3 В</td></tr>
+      <tr><td>GND</td><td>5 или 6</td><td>GND</td></tr>
+    </table></div>
+    <ul>
+      <li><strong>В версии 1.1.0 подключение изменилось:</strong> вывод SD усилителя идёт на 3,3 В. Раньше он шёл на вывод 7 гребёнки.</li>
+      <li>Динамик подключается только к выходам + и − усилителя, не соединяйте их с GND.</li>
+      <li>Включается пунктом «Внешний усилитель» в <a href="#service">служебном меню</a>: выключен, моно или стерео. При включении встроенный усилитель платы замолкает.</li>
+      <li>Моно: один модуль MAX98357A. Стерео: стереомодуль MAX98357A (две микросхемы на одной плате) на тех же линиях.</li>
     </ul>
 
     <h2 id="service">Служебное меню</h2>
@@ -198,9 +226,10 @@
     <div class="scroll"><table>
       <tr><th>Пункт</th><th>Что делает</th></tr>
       <tr><td>Предел громкости</td><td>От 50 до 100 %: какой настоящей громкости соответствуют «100» в системе.</td></tr>
-      <tr><td>Внешний усилитель</td><td>Выключен, моно или стерео: переключает звук на усилитель MAX98357A, подключённый к выводам 13, 11, 9 и 7 гребёнки (GPIO49–52). При включении показывает памятку по подключению. На плате пока не проверено.</td></tr>
+      <tr><td>Внешний усилитель</td><td>Выключен, моно или стерео: переключает звук на <a href="#amp">усилитель MAX98357A</a>. При включении показывает памятку по подключению.</td></tr>
+      <tr><td>Батарея: Нет / Подключена</td><td>Отметка, что к плате подключён аккумулятор. Без неё процент заряда не показывается: без аккумулятора показание случайное.</td></tr>
       <tr><td>Обновить прошивку C6 (SD)</td><td>Прошивает сопроцессор Wi-Fi из файла <code>c6/network_adapter.bin</code> на карте памяти, после подтверждения. Не отключайте питание во время обновления.</td></tr>
-      <tr><td>Анализатор микрофона</td><td>Уровень звука на входе микрофона.</td></tr>
+      <tr><td>Микрофон</td><td>Анализатор: уровень звука на входе микрофона.</td></tr>
     </table></div>
   </main>
 
@@ -227,9 +256,9 @@
 
     <h2>How it differs from the Waveshare P4 firmware</h2>
     <ul>
-      <li>No Game OS, no emulators and no gamepads.</li>
+      <li>No Game OS, emulators or gamepads.</li>
       <li>The camera of the board is not supported yet.</li>
-      <li>No Bluetooth module.</li>
+      <li>No Bluetooth module, no addressable LEDs and no light show.</li>
       <li>One firmware slot and a mini OS instead of two A/B slots. The mini OS downloads and writes an update, and
         it needs a memory card: <a href="#update-en">how an update goes</a>.</li>
     </ul>
@@ -237,27 +266,31 @@
     <h2>AI assistant</h2>
     <ul>
       <li>Voice conversation through the XiaoZhi cloud or a local server in your network (chosen in Settings). The local server is the author's own implementation, still in development.</li>
-      <li>Seven wake words to choose from: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis.</li>
+      <li>Seven wake words to choose from: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis. Each word has its own threshold.</li>
       <li>Echo cancellation is on: the sound of the speaker is subtracted from the microphone signal.</li>
-      <li>Voice commands for music, radio, video, weather, volume and brightness.</li>
+      <li>Voice commands for music, playlists, radio, video, weather, volume, brightness, alarms, tasks and a timer.</li>
+      <li>Notes and reminders by voice, for example: "Make a note: feed the cat at 15:40". At the set time the device shows the reminder and plays a sound.</li>
+      <li>Text files: the assistant finds the files of the <code>texts</code> folder on the memory card, reads them aloud and writes to them from dictation. The text goes to the assistant's server: put there only what may be shared.</li>
       <li>Home Assistant control.</li>
       <li>To stop the AI's answer, touch the screen.</li>
+      <li>At the first start a wizard asks for the wake word and the look of the assistant.</li>
     </ul>
 
     <h2>Avatars</h2>
     <ul>
       <li>AnimeFace: an anime character from video clips on the SD card.</li>
-      <li>AnimeFaceC: a layered anime face with an appearance editor.</li>
+      <li>AnimeFace5: an anime character the board builds itself from a set on the memory card. The editor offers a girl or a boy, a hairstyle (24), an outfit (22), an accessory (21), a background (21) and colours. 27 emotions, and the character dances to music. It needs the file <code>animeface5/animeface5.af5s</code> of the <a href="#sd-card-en">SD card archive</a>.</li>
       <li>PixelStyle: a pixel character with an editor.</li>
       <li>Neon eyes.</li>
     </ul>
 
     <h2>Music, radio and video</h2>
     <ul>
-      <li>MP3, WAV and FLAC player for the SD card, with covers. Playlists are made on the <a href="#portal-en">web portal</a>.</li>
-      <li>Internet radio: station search, favourites, station pictures, your own stations (name and stream address) from the device's web page, HLS streams, the song title the station reports.</li>
+      <li>MP3, WAV and FLAC player for the SD card: covers, songs of nested folders, favourites and .m3u playlists, shuffle and repeat. Playlists are put together on the <a href="#portal-en">web portal</a>; the assistant starts them on request.</li>
+      <li>Equalizer: the EQ button in the player, six bands, ready settings (rock, pop, jazz, classical, bass, vocal) and your own.</li>
+      <li>Internet radio: station search, favourites, station pictures, your own stations (name and stream address) from the web portal, HLS streams, the song title the station reports.</li>
       <li>Music from <a href="https://audius.co/">Audius</a>: free tracks of independent artists by mood and genre, a queue with shuffle and repeat, voice start. It plays from the internet only; nothing is saved on the card. Service terms: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">privacy</a>.</li>
-      <li>Music from <a href="https://bandcamp.com/">Bandcamp</a>, the BC tab: picks by mood and genre, and the songs of an artist you name to the assistant.</li>
+      <li>Music from <a href="https://bandcamp.com/">Bandcamp</a>, the BC tab: picks by mood and genre, and the songs of an artist you name to the assistant. When Audius has no such song, the voice search goes on to Bandcamp.</li>
       <li>Spectrum analyser and sound wave in several styles; a double tap opens the visualizer over the whole screen.</li>
       <li>AVI video from the SD card, full screen or in a window.</li>
       <li>Music from your computer, AI-generated tracks and video conversion through
@@ -278,15 +311,18 @@
       <li>Seeking may not work in files over 1 GB: split long films into parts.</li>
     </ul>
 
-    <h2>Home and weather</h2>
+    <h2>Time, weather and home</h2>
     <ul>
-      <li>Current weather and a three-day forecast from Open-Meteo or MET Norway.</li>
-      <li>Colour themes and a power-saving screensaver.</li>
-      <li>Alarms: once, every day, on weekdays, at the weekend or on chosen days of the week; a signal or the radio wakes you.</li>
-      <li>Notes and reminders by voice, for example: "Make a note: feed the cat at 15:40".</li>
+      <li>Alarms: once, every day, on weekdays, at the weekend or on chosen days of the week. A signal, a radio station, a song or a playlist wakes you; the volume rises; a "10 minutes more" button. A tap on the time on the home screen opens the list, a long press in the player sets what is playing as the alarm.</li>
+      <li>Tasks: at a set time they start a radio station, a playlist or a track (shuffle and repeat if you like) or stop the music. A task that starts music is skipped when something is already playing; one that stops it, when nothing is playing.</li>
+      <li>A timer by voice, the countdown shows on the screen.</li>
+      <li>Weather on the home screen and a page of its own: pressure, UV index, sunrise and sunset, cloud cover, wind gusts, a 7-day forecast. The source is your choice: Open-Meteo or MET Norway.</li>
+      <li>Four colour themes, each with a dark and a light version and an Auto mode. A power-saving screensaver: clock and weather, or a flip clock.</li>
       <li id="portal-en">Web portal: a page of the device that opens in the browser of a computer or phone in the same
-        network. It has the files on the memory card, playlists, alarms, your own radio stations and Home Assistant.
-        Turn it on in the settings: the Network tab, the "Web portal" button.</li>
+        network. Tabs: the files on the memory card (upload, download, folders), playlists, texts (open, edit, create),
+        alarms, tasks, notes, your own radio stations, Home Assistant, settings. Turn it on in the settings: the Network
+        tab, the "Web portal: files and radio" button; the address of the page is shown on the screen. The page closes
+        itself after 10 minutes without activity.</li>
     </ul>
 
     <h2>Updates and languages</h2>
@@ -294,6 +330,7 @@
       <li>Russian, English, Polish and Ukrainian interface. When you change the language in the settings, the board installs the
         build in that language the same way as an update.</li>
       <li>Updates over Wi-Fi through the mini OS. <strong>An update needs a memory card.</strong></li>
+      <li>The version number is shared with the Waveshare ESP32-P4 4.3" board: the same number means the same set of functions.</li>
       <li>Installation and recovery over USB on the <a href="./">flasher page</a>.</li>
     </ul>
 
@@ -350,10 +387,12 @@
       into the root of a microSD card (FAT32) and put the card into the board.</p>
     <div class="scroll"><table>
       <tr><th>On the card</th><th>What it is for</th></tr>
-      <tr><td><code>avatar</code>, <code>animefacec</code></td><td>Avatar graphics.</td></tr>
+      <tr><td><code>avatar</code></td><td>Clips of the AnimeFace avatar.</td></tr>
+      <tr><td><code>animeface5</code></td><td>The set of the AnimeFace5 avatar, the file <code>animeface5.af5s</code>.</td></tr>
       <tr><td><code>c6/network_adapter.bin</code></td><td>Firmware of the Wi-Fi coprocessor (ESP-Hosted 2.13.0).</td></tr>
-      <tr><td><code>music</code></td><td>Your music.</td></tr>
+      <tr><td><code>music</code></td><td>Your music, nested folders are fine. Playlists live in <code>music/playlists</code>.</td></tr>
       <tr><td><code>video</code></td><td>Your clips, see the <a href="#video-format-en">video format</a>.</td></tr>
+      <tr><td><code>texts</code></td><td>Text files for the assistant: .txt, .md, .csv, .json, .log.</td></tr>
       <tr><td><code>update</code></td><td>Update files: the mini OS saves them here.</td></tr>
     </table></div>
     <ul>
@@ -367,7 +406,25 @@
       <li>A microSD card (FAT32) with the <a href="#sd-card-en">SD card files</a>: for avatars, your music and
         updates.</li>
       <li>A speaker: it goes to the speaker connector of the board.</li>
-      <li>Optional: a battery, an external MAX98357A amplifier (<a href="#service-en">service menu</a>).</li>
+      <li>Optional: a battery, an <a href="#amp-en">external MAX98357A amplifier</a>.</li>
+    </ul>
+
+    <h2 id="amp-en">MAX98357A external amplifier</h2>
+    <p><strong>Not yet tried on a board.</strong> The numbers below are pin numbers of the board header. Wire it with the power off.</p>
+    <div class="scroll"><table>
+      <tr><th>Module pin</th><th>Header pin</th><th>Board signal</th></tr>
+      <tr><td>VIN (5V)</td><td>2 or 4</td><td>5V</td></tr>
+      <tr><td>BCLK</td><td>13</td><td>GPIO49</td></tr>
+      <tr><td>LRC (LRCLK)</td><td>11</td><td>GPIO50</td></tr>
+      <tr><td>DIN</td><td>9</td><td>GPIO51</td></tr>
+      <tr><td>SD</td><td>1 or 3</td><td>3.3 V</td></tr>
+      <tr><td>GND</td><td>5 or 6</td><td>GND</td></tr>
+    </table></div>
+    <ul>
+      <li><strong>The wiring changed in version 1.1.0:</strong> the SD pin of the amplifier goes to 3.3 V. It used to go to header pin 7.</li>
+      <li>The speaker goes to the + and − outputs of the amplifier only; do not connect them to GND.</li>
+      <li>Turn it on with External amplifier in the <a href="#service-en">service menu</a>: off, mono or stereo. While it is on, the amplifier of the board is silent.</li>
+      <li>Mono: one MAX98357A module. Stereo: a stereo MAX98357A module (two chips on one board) on the same lines.</li>
     </ul>
 
     <h2 id="service-en">Service menu</h2>
@@ -375,9 +432,10 @@
     <div class="scroll"><table>
       <tr><th>Item</th><th>What it does</th></tr>
       <tr><td>Volume limit</td><td>50 to 100 %: the real volume that the system "100" stands for.</td></tr>
-      <tr><td>External amplifier</td><td>Off, mono or stereo: sends the sound to a MAX98357A amplifier wired to header pins 13, 11, 9 and 7 (GPIO49–52). Shows a wiring note when switched on. Not verified on the board yet.</td></tr>
+      <tr><td>External amplifier</td><td>Off, mono or stereo: moves the sound to the <a href="#amp-en">MAX98357A amplifier</a>. Turning it on shows a wiring note.</td></tr>
+      <tr><td>Battery: None / Connected</td><td>Marks that a battery is connected to the board. Without it the charge percentage is not shown: with no battery the reading is random.</td></tr>
       <tr><td>Update C6 firmware (SD)</td><td>Flashes the Wi-Fi coprocessor from <code>c6/network_adapter.bin</code> on the memory card after a confirmation. Keep the power on during the update.</td></tr>
-      <tr><td>Microphone analyzer</td><td>The sound level at the microphone input.</td></tr>
+      <tr><td>Microphone</td><td>Analyser: the sound level at the microphone input.</td></tr>
     </table></div>
   </main>
 

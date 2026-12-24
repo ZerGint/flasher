@@ -20,7 +20,7 @@
         "UK"
       ],
       "release": {
-        "version": "1.0.10",
+        "version": "1.1.0",
         "flashSize": "32MB",
         "variants": [
           {
@@ -29,7 +29,7 @@
               {
                 "name": "bootloader",
                 "address": 8192,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_RU_full_0x0.bin",
                 "offset": 8192,
                 "size": 19472,
                 "sha256": "63090e295b2e7777ce2fdebd4cbe426140429c75ba4a935ed4ae2a0ebe446763",
@@ -38,7 +38,7 @@
               {
                 "name": "partition-table",
                 "address": 32768,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_RU_full_0x0.bin",
                 "offset": 32768,
                 "size": 3072,
                 "sha256": "71620699b9d90192b58f20939dbd1e40e4412bc3b5d2466050e13ad8a38ceea0",
@@ -47,7 +47,7 @@
               {
                 "name": "nvs",
                 "address": 241664,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_RU_full_0x0.bin",
                 "offset": 241664,
                 "size": 860160,
                 "sha256": "148b5adf5889f635ad478ea2bbf0ff6e8e1bdf8d494c494f4969d5829b52df29",
@@ -57,7 +57,7 @@
               {
                 "name": "otadata",
                 "address": 1101824,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_RU_full_0x0.bin",
                 "offset": 1101824,
                 "size": 8192,
                 "sha256": "8ba3b110139f45443d4f268d1a3373ef99a1718b71d51664531b83ee2d4b91a3",
@@ -67,25 +67,25 @@
               {
                 "name": "xiaozhi-a",
                 "address": 2097152,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_RU_full_0x0.bin",
                 "offset": 2097152,
-                "size": 7082208,
-                "sha256": "53ff5e00e4cc58bbb0f58a30c16a72c9ea3cb401083a6ad75875cbc38a5f1665",
-                "md5": "931395c3c67a5025ed304f192c8795cd"
+                "size": 7101984,
+                "sha256": "473d2098fca27e9b653dc1d1097f2b4dc2f710ba3cb0bfd0bdcc178792b742d1",
+                "md5": "0fef7a7c2127a0e0ced9a36280cf414f"
               },
               {
                 "name": "xiaozhi-b",
                 "address": 9437184,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_RU_full_0x0.bin",
                 "offset": 9437184,
-                "size": 7082208,
-                "sha256": "53ff5e00e4cc58bbb0f58a30c16a72c9ea3cb401083a6ad75875cbc38a5f1665",
-                "md5": "931395c3c67a5025ed304f192c8795cd"
+                "size": 7101984,
+                "sha256": "473d2098fca27e9b653dc1d1097f2b4dc2f710ba3cb0bfd0bdcc178792b742d1",
+                "md5": "0fef7a7c2127a0e0ced9a36280cf414f"
               },
               {
                 "name": "assets",
                 "address": 16777216,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_RU_full_0x0.bin",
                 "offset": 16777216,
                 "size": 3412207,
                 "sha256": "38595ce4831d0718ecdbf1c478e74b6ea4a893f1953f7c2308886dfd96aa6c97",
@@ -94,47 +94,47 @@
               {
                 "name": "game-os",
                 "address": 23068672,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_RU_full_0x0.bin",
                 "offset": 23068672,
-                "size": 1379120,
-                "sha256": "4d65bfc14ebfb533059271f2627bbd859c2433591a9ea53af668a8c08743c8f2",
-                "md5": "58f7c819d855746acba92ea33bf64e20"
+                "size": 1409760,
+                "sha256": "b103881e1d31a5f99e91b474a9674ef03b468bc350141743f97f4e86d2707db0",
+                "md5": "f4dc663fa6aa9b8324e5dbeaea5004ad"
               },
               {
                 "name": "snes",
                 "address": 25165824,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_RU_full_0x0.bin",
                 "offset": 25165824,
-                "size": 1278416,
-                "sha256": "393408ee570048f6b3b8024b9359b84b71b9056df62bd8f9b1f8f27ee19ed023",
-                "md5": "0b0355ab08817aba43b52c866c7e90c1"
+                "size": 1302832,
+                "sha256": "6c9db2e2a3f974f5854a10ccb484d2e33acaa168446a508d3e2279995255d5ff",
+                "md5": "55c55e6d1e3bf55e92e0bc13206f979c"
               },
               {
                 "name": "md",
                 "address": 27262976,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_RU_full_0x0.bin",
                 "offset": 27262976,
-                "size": 1862896,
-                "sha256": "ad5b2f7d8ae76572e479943d2a2f9d1b33f1e7b705915ca9c6283c4d28cf50b7",
-                "md5": "7b14714e5f427a6b4d94969b6b464fc4"
+                "size": 1892976,
+                "sha256": "99cd413018f8ea524171aba13a236e5220ebc57465570d8406eea4a3054d067a",
+                "md5": "2c3c1373df4427716090bc7fed204fd7"
               },
               {
                 "name": "gba",
                 "address": 29360128,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_RU_full_0x0.bin",
                 "offset": 29360128,
-                "size": 1673264,
-                "sha256": "1515f464dd469486e52c66ee539a19e114fa24ef3ee5da5e69ebdc7bea1b9be2",
-                "md5": "33837bad7dba531cfb75370378594a96"
+                "size": 1697840,
+                "sha256": "59959a5816759b8ec266b92bfa46719bc0aeb002aadca1dcf672d13d9dde2ca4",
+                "md5": "20b3f5fb11cafa6b2d8357eaa39a58b1"
               },
               {
                 "name": "gbc",
                 "address": 31457280,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_RU_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_RU_full_0x0.bin",
                 "offset": 31457280,
-                "size": 1058960,
-                "sha256": "423e332ecdec34147e867089eec9e1542154bae5003deac5add15374c018f18a",
-                "md5": "950aaca0bd8edde821ed83d5a48c0cc9"
+                "size": 1083392,
+                "sha256": "70f0a268bc40ccd337fb43457f9f179a91c59839f729eff6a68561ba3b75aa85",
+                "md5": "63732dc223519d78125c8d2076b58261"
               }
             ]
           },
@@ -144,7 +144,7 @@
               {
                 "name": "bootloader",
                 "address": 8192,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_EN_full_0x0.bin",
                 "offset": 8192,
                 "size": 19472,
                 "sha256": "63090e295b2e7777ce2fdebd4cbe426140429c75ba4a935ed4ae2a0ebe446763",
@@ -153,7 +153,7 @@
               {
                 "name": "partition-table",
                 "address": 32768,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_EN_full_0x0.bin",
                 "offset": 32768,
                 "size": 3072,
                 "sha256": "71620699b9d90192b58f20939dbd1e40e4412bc3b5d2466050e13ad8a38ceea0",
@@ -162,7 +162,7 @@
               {
                 "name": "nvs",
                 "address": 241664,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_EN_full_0x0.bin",
                 "offset": 241664,
                 "size": 860160,
                 "sha256": "148b5adf5889f635ad478ea2bbf0ff6e8e1bdf8d494c494f4969d5829b52df29",
@@ -172,7 +172,7 @@
               {
                 "name": "otadata",
                 "address": 1101824,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_EN_full_0x0.bin",
                 "offset": 1101824,
                 "size": 8192,
                 "sha256": "8ba3b110139f45443d4f268d1a3373ef99a1718b71d51664531b83ee2d4b91a3",
@@ -182,25 +182,25 @@
               {
                 "name": "xiaozhi-a",
                 "address": 2097152,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_EN_full_0x0.bin",
                 "offset": 2097152,
-                "size": 7063824,
-                "sha256": "1d698d57eb71ef93531cd2a86149f739fcff704ca203df5c0001349b27a3b3a8",
-                "md5": "99a50ecb8ac7ab31f4c84ef66a9c9f8f"
+                "size": 7081104,
+                "sha256": "85f2a0222d5a5fc0fd60ce5e1b07d5beca9716574c27ba41dc9fac7011584afe",
+                "md5": "c0ef10fcc7ecf77bf93312ce22c238eb"
               },
               {
                 "name": "xiaozhi-b",
                 "address": 9437184,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_EN_full_0x0.bin",
                 "offset": 9437184,
-                "size": 7063824,
-                "sha256": "1d698d57eb71ef93531cd2a86149f739fcff704ca203df5c0001349b27a3b3a8",
-                "md5": "99a50ecb8ac7ab31f4c84ef66a9c9f8f"
+                "size": 7081104,
+                "sha256": "85f2a0222d5a5fc0fd60ce5e1b07d5beca9716574c27ba41dc9fac7011584afe",
+                "md5": "c0ef10fcc7ecf77bf93312ce22c238eb"
               },
               {
                 "name": "assets",
                 "address": 16777216,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_EN_full_0x0.bin",
                 "offset": 16777216,
                 "size": 3412207,
                 "sha256": "38595ce4831d0718ecdbf1c478e74b6ea4a893f1953f7c2308886dfd96aa6c97",
@@ -209,47 +209,47 @@
               {
                 "name": "game-os",
                 "address": 23068672,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_EN_full_0x0.bin",
                 "offset": 23068672,
-                "size": 1379120,
-                "sha256": "4d65bfc14ebfb533059271f2627bbd859c2433591a9ea53af668a8c08743c8f2",
-                "md5": "58f7c819d855746acba92ea33bf64e20"
+                "size": 1409760,
+                "sha256": "b103881e1d31a5f99e91b474a9674ef03b468bc350141743f97f4e86d2707db0",
+                "md5": "f4dc663fa6aa9b8324e5dbeaea5004ad"
               },
               {
                 "name": "snes",
                 "address": 25165824,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_EN_full_0x0.bin",
                 "offset": 25165824,
-                "size": 1278416,
-                "sha256": "393408ee570048f6b3b8024b9359b84b71b9056df62bd8f9b1f8f27ee19ed023",
-                "md5": "0b0355ab08817aba43b52c866c7e90c1"
+                "size": 1302832,
+                "sha256": "6c9db2e2a3f974f5854a10ccb484d2e33acaa168446a508d3e2279995255d5ff",
+                "md5": "55c55e6d1e3bf55e92e0bc13206f979c"
               },
               {
                 "name": "md",
                 "address": 27262976,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_EN_full_0x0.bin",
                 "offset": 27262976,
-                "size": 1862896,
-                "sha256": "ad5b2f7d8ae76572e479943d2a2f9d1b33f1e7b705915ca9c6283c4d28cf50b7",
-                "md5": "7b14714e5f427a6b4d94969b6b464fc4"
+                "size": 1892976,
+                "sha256": "99cd413018f8ea524171aba13a236e5220ebc57465570d8406eea4a3054d067a",
+                "md5": "2c3c1373df4427716090bc7fed204fd7"
               },
               {
                 "name": "gba",
                 "address": 29360128,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_EN_full_0x0.bin",
                 "offset": 29360128,
-                "size": 1673264,
-                "sha256": "1515f464dd469486e52c66ee539a19e114fa24ef3ee5da5e69ebdc7bea1b9be2",
-                "md5": "33837bad7dba531cfb75370378594a96"
+                "size": 1697840,
+                "sha256": "59959a5816759b8ec266b92bfa46719bc0aeb002aadca1dcf672d13d9dde2ca4",
+                "md5": "20b3f5fb11cafa6b2d8357eaa39a58b1"
               },
               {
                 "name": "gbc",
                 "address": 31457280,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_EN_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_EN_full_0x0.bin",
                 "offset": 31457280,
-                "size": 1058960,
-                "sha256": "423e332ecdec34147e867089eec9e1542154bae5003deac5add15374c018f18a",
-                "md5": "950aaca0bd8edde821ed83d5a48c0cc9"
+                "size": 1083392,
+                "sha256": "70f0a268bc40ccd337fb43457f9f179a91c59839f729eff6a68561ba3b75aa85",
+                "md5": "63732dc223519d78125c8d2076b58261"
               }
             ]
           },
@@ -259,7 +259,7 @@
               {
                 "name": "bootloader",
                 "address": 8192,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_PL_full_0x0.bin",
                 "offset": 8192,
                 "size": 19472,
                 "sha256": "63090e295b2e7777ce2fdebd4cbe426140429c75ba4a935ed4ae2a0ebe446763",
@@ -268,7 +268,7 @@
               {
                 "name": "partition-table",
                 "address": 32768,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_PL_full_0x0.bin",
                 "offset": 32768,
                 "size": 3072,
                 "sha256": "71620699b9d90192b58f20939dbd1e40e4412bc3b5d2466050e13ad8a38ceea0",
@@ -277,7 +277,7 @@
               {
                 "name": "nvs",
                 "address": 241664,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_PL_full_0x0.bin",
                 "offset": 241664,
                 "size": 860160,
                 "sha256": "148b5adf5889f635ad478ea2bbf0ff6e8e1bdf8d494c494f4969d5829b52df29",
@@ -287,7 +287,7 @@
               {
                 "name": "otadata",
                 "address": 1101824,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_PL_full_0x0.bin",
                 "offset": 1101824,
                 "size": 8192,
                 "sha256": "8ba3b110139f45443d4f268d1a3373ef99a1718b71d51664531b83ee2d4b91a3",
@@ -297,25 +297,25 @@
               {
                 "name": "xiaozhi-a",
                 "address": 2097152,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_PL_full_0x0.bin",
                 "offset": 2097152,
-                "size": 7072672,
-                "sha256": "a97a982be67b005a6437e1625d879f7e7e882ca36c6abee536a6b3e1e16040a1",
-                "md5": "3c683aa7c63170db0970283606850a34"
+                "size": 7090224,
+                "sha256": "f673865c845f2f5a52ce34482bed40104a0d0b54e1d290d9187d96115edc9242",
+                "md5": "02166377a1a9fb8da2149a413bf3ca14"
               },
               {
                 "name": "xiaozhi-b",
                 "address": 9437184,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_PL_full_0x0.bin",
                 "offset": 9437184,
-                "size": 7072672,
-                "sha256": "a97a982be67b005a6437e1625d879f7e7e882ca36c6abee536a6b3e1e16040a1",
-                "md5": "3c683aa7c63170db0970283606850a34"
+                "size": 7090224,
+                "sha256": "f673865c845f2f5a52ce34482bed40104a0d0b54e1d290d9187d96115edc9242",
+                "md5": "02166377a1a9fb8da2149a413bf3ca14"
               },
               {
                 "name": "assets",
                 "address": 16777216,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_PL_full_0x0.bin",
                 "offset": 16777216,
                 "size": 3412207,
                 "sha256": "38595ce4831d0718ecdbf1c478e74b6ea4a893f1953f7c2308886dfd96aa6c97",
@@ -324,47 +324,47 @@
               {
                 "name": "game-os",
                 "address": 23068672,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_PL_full_0x0.bin",
                 "offset": 23068672,
-                "size": 1379120,
-                "sha256": "4d65bfc14ebfb533059271f2627bbd859c2433591a9ea53af668a8c08743c8f2",
-                "md5": "58f7c819d855746acba92ea33bf64e20"
+                "size": 1409760,
+                "sha256": "b103881e1d31a5f99e91b474a9674ef03b468bc350141743f97f4e86d2707db0",
+                "md5": "f4dc663fa6aa9b8324e5dbeaea5004ad"
               },
               {
                 "name": "snes",
                 "address": 25165824,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_PL_full_0x0.bin",
                 "offset": 25165824,
-                "size": 1278416,
-                "sha256": "393408ee570048f6b3b8024b9359b84b71b9056df62bd8f9b1f8f27ee19ed023",
-                "md5": "0b0355ab08817aba43b52c866c7e90c1"
+                "size": 1302832,
+                "sha256": "6c9db2e2a3f974f5854a10ccb484d2e33acaa168446a508d3e2279995255d5ff",
+                "md5": "55c55e6d1e3bf55e92e0bc13206f979c"
               },
               {
                 "name": "md",
                 "address": 27262976,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_PL_full_0x0.bin",
                 "offset": 27262976,
-                "size": 1862896,
-                "sha256": "ad5b2f7d8ae76572e479943d2a2f9d1b33f1e7b705915ca9c6283c4d28cf50b7",
-                "md5": "7b14714e5f427a6b4d94969b6b464fc4"
+                "size": 1892976,
+                "sha256": "99cd413018f8ea524171aba13a236e5220ebc57465570d8406eea4a3054d067a",
+                "md5": "2c3c1373df4427716090bc7fed204fd7"
               },
               {
                 "name": "gba",
                 "address": 29360128,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_PL_full_0x0.bin",
                 "offset": 29360128,
-                "size": 1673264,
-                "sha256": "1515f464dd469486e52c66ee539a19e114fa24ef3ee5da5e69ebdc7bea1b9be2",
-                "md5": "33837bad7dba531cfb75370378594a96"
+                "size": 1697840,
+                "sha256": "59959a5816759b8ec266b92bfa46719bc0aeb002aadca1dcf672d13d9dde2ca4",
+                "md5": "20b3f5fb11cafa6b2d8357eaa39a58b1"
               },
               {
                 "name": "gbc",
                 "address": 31457280,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_PL_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_PL_full_0x0.bin",
                 "offset": 31457280,
-                "size": 1058960,
-                "sha256": "423e332ecdec34147e867089eec9e1542154bae5003deac5add15374c018f18a",
-                "md5": "950aaca0bd8edde821ed83d5a48c0cc9"
+                "size": 1083392,
+                "sha256": "70f0a268bc40ccd337fb43457f9f179a91c59839f729eff6a68561ba3b75aa85",
+                "md5": "63732dc223519d78125c8d2076b58261"
               }
             ]
           },
@@ -374,7 +374,7 @@
               {
                 "name": "bootloader",
                 "address": 8192,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_UK_full_0x0.bin",
                 "offset": 8192,
                 "size": 19472,
                 "sha256": "63090e295b2e7777ce2fdebd4cbe426140429c75ba4a935ed4ae2a0ebe446763",
@@ -383,7 +383,7 @@
               {
                 "name": "partition-table",
                 "address": 32768,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_UK_full_0x0.bin",
                 "offset": 32768,
                 "size": 3072,
                 "sha256": "71620699b9d90192b58f20939dbd1e40e4412bc3b5d2466050e13ad8a38ceea0",
@@ -392,7 +392,7 @@
               {
                 "name": "nvs",
                 "address": 241664,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_UK_full_0x0.bin",
                 "offset": 241664,
                 "size": 860160,
                 "sha256": "148b5adf5889f635ad478ea2bbf0ff6e8e1bdf8d494c494f4969d5829b52df29",
@@ -402,7 +402,7 @@
               {
                 "name": "otadata",
                 "address": 1101824,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_UK_full_0x0.bin",
                 "offset": 1101824,
                 "size": 8192,
                 "sha256": "8ba3b110139f45443d4f268d1a3373ef99a1718b71d51664531b83ee2d4b91a3",
@@ -412,25 +412,25 @@
               {
                 "name": "xiaozhi-a",
                 "address": 2097152,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_UK_full_0x0.bin",
                 "offset": 2097152,
-                "size": 7085632,
-                "sha256": "08383c1f8160e5c5780c78aace985d98aba98b227a3d13f828d40e687227b14a",
-                "md5": "be26f550016939574480de1789ac407d"
+                "size": 7105488,
+                "sha256": "e7e20c4fd7fa7cbb192679e422207c2e99117681dbf78f1badb6b543ac418d47",
+                "md5": "43d79230634bd9b947b35d279ae97fae"
               },
               {
                 "name": "xiaozhi-b",
                 "address": 9437184,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_UK_full_0x0.bin",
                 "offset": 9437184,
-                "size": 7085632,
-                "sha256": "08383c1f8160e5c5780c78aace985d98aba98b227a3d13f828d40e687227b14a",
-                "md5": "be26f550016939574480de1789ac407d"
+                "size": 7105488,
+                "sha256": "e7e20c4fd7fa7cbb192679e422207c2e99117681dbf78f1badb6b543ac418d47",
+                "md5": "43d79230634bd9b947b35d279ae97fae"
               },
               {
                 "name": "assets",
                 "address": 16777216,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_UK_full_0x0.bin",
                 "offset": 16777216,
                 "size": 3412207,
                 "sha256": "38595ce4831d0718ecdbf1c478e74b6ea4a893f1953f7c2308886dfd96aa6c97",
@@ -439,56 +439,56 @@
               {
                 "name": "game-os",
                 "address": 23068672,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_UK_full_0x0.bin",
                 "offset": 23068672,
-                "size": 1379120,
-                "sha256": "4d65bfc14ebfb533059271f2627bbd859c2433591a9ea53af668a8c08743c8f2",
-                "md5": "58f7c819d855746acba92ea33bf64e20"
+                "size": 1409760,
+                "sha256": "b103881e1d31a5f99e91b474a9674ef03b468bc350141743f97f4e86d2707db0",
+                "md5": "f4dc663fa6aa9b8324e5dbeaea5004ad"
               },
               {
                 "name": "snes",
                 "address": 25165824,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_UK_full_0x0.bin",
                 "offset": 25165824,
-                "size": 1278416,
-                "sha256": "393408ee570048f6b3b8024b9359b84b71b9056df62bd8f9b1f8f27ee19ed023",
-                "md5": "0b0355ab08817aba43b52c866c7e90c1"
+                "size": 1302832,
+                "sha256": "6c9db2e2a3f974f5854a10ccb484d2e33acaa168446a508d3e2279995255d5ff",
+                "md5": "55c55e6d1e3bf55e92e0bc13206f979c"
               },
               {
                 "name": "md",
                 "address": 27262976,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_UK_full_0x0.bin",
                 "offset": 27262976,
-                "size": 1862896,
-                "sha256": "ad5b2f7d8ae76572e479943d2a2f9d1b33f1e7b705915ca9c6283c4d28cf50b7",
-                "md5": "7b14714e5f427a6b4d94969b6b464fc4"
+                "size": 1892976,
+                "sha256": "99cd413018f8ea524171aba13a236e5220ebc57465570d8406eea4a3054d067a",
+                "md5": "2c3c1373df4427716090bc7fed204fd7"
               },
               {
                 "name": "gba",
                 "address": 29360128,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_UK_full_0x0.bin",
                 "offset": 29360128,
-                "size": 1673264,
-                "sha256": "1515f464dd469486e52c66ee539a19e114fa24ef3ee5da5e69ebdc7bea1b9be2",
-                "md5": "33837bad7dba531cfb75370378594a96"
+                "size": 1697840,
+                "sha256": "59959a5816759b8ec266b92bfa46719bc0aeb002aadca1dcf672d13d9dde2ca4",
+                "md5": "20b3f5fb11cafa6b2d8357eaa39a58b1"
               },
               {
                 "name": "gbc",
                 "address": 31457280,
-                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.10_UK_full_0x0.bin",
+                "url": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_UK_full_0x0.bin",
                 "offset": 31457280,
-                "size": 1058960,
-                "sha256": "423e332ecdec34147e867089eec9e1542154bae5003deac5add15374c018f18a",
-                "md5": "950aaca0bd8edde821ed83d5a48c0cc9"
+                "size": 1083392,
+                "sha256": "70f0a268bc40ccd337fb43457f9f179a91c59839f729eff6a68561ba3b75aa85",
+                "md5": "63732dc223519d78125c8d2076b58261"
               }
             ]
           }
         ],
-        "date": "2026-12-19",
-        "licenses": "licenses/waveshare-p4-4.3/1.0.10.txt",
-        "sources": "https://github.com/ZerGint/esp32-p4-emulator-cores/tree/p4-1.0.10-extamp",
-        "sdArchive": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.0.5_sd.zip",
-        "sdSize": 58791755
+        "date": "2026-12-24",
+        "licenses": "licenses/waveshare-p4-4.3/1.1.0.txt",
+        "sources": "https://github.com/ZerGint/esp32-p4-emulator-cores/tree/p4-1.1.0",
+        "sdArchive": "factory/waveshare_p4_4.3/waveshare_p4_4.3_1.1.0_sd.zip",
+        "sdSize": 82354673
       },
       "coprocessor": {
         "name": "ESP32 DevKit (Bluetooth)",
@@ -547,7 +547,7 @@
         "UK"
       ],
       "release": {
-        "version": "1.0.12",
+        "version": "1.1.0",
         "flashSize": "16MB",
         "variants": [
           {
@@ -556,7 +556,7 @@
               {
                 "name": "bootloader",
                 "address": 8192,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_RU_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_RU_full_0x0.bin",
                 "offset": 8192,
                 "size": 18992,
                 "sha256": "3fc1265fda62649b8f917f0016e1fcdd221149720cc956e5ef1237aa80e3140e",
@@ -565,7 +565,7 @@
               {
                 "name": "partition-table",
                 "address": 32768,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_RU_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_RU_full_0x0.bin",
                 "offset": 32768,
                 "size": 3072,
                 "sha256": "67adbfab754295d17de3f7464d1fed2ef833461e0dd91dc10ded84b2488e957e",
@@ -574,7 +574,7 @@
               {
                 "name": "otadata",
                 "address": 430080,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_RU_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_RU_full_0x0.bin",
                 "offset": 430080,
                 "size": 8192,
                 "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
@@ -584,25 +584,25 @@
               {
                 "name": "mini-os",
                 "address": 524288,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_RU_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_RU_full_0x0.bin",
                 "offset": 524288,
-                "size": 1401520,
-                "sha256": "9e2bb630e1bee129023c0d1777de945020f8f18a6fe8ee0d58e917fde5a913e8",
-                "md5": "aa27980d490f8aa486b542829abedc15"
+                "size": 1401648,
+                "sha256": "2a0eb3a931d076daa119ede9d4627ca6e049e3cfcc528e8fab807a71e2b73cb7",
+                "md5": "0ef4823a123ebd708f41a03d8349916a"
               },
               {
                 "name": "xiaozhi",
                 "address": 2097152,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_RU_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_RU_full_0x0.bin",
                 "offset": 2097152,
-                "size": 6836384,
-                "sha256": "80e9adacbb22d2469d84115807f54208f7c8e64d5ff1b843b849379e8a4f1303",
-                "md5": "d068e1d92491374260f17db59db437de"
+                "size": 6799648,
+                "sha256": "b349752a5817516f0c8a29bd03fa3d12327cbfcb04a2ac1cd022648598c9e7a4",
+                "md5": "2e5c94e17ec613fe94be5cc259129f01"
               },
               {
                 "name": "assets",
                 "address": 10485760,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_RU_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_RU_full_0x0.bin",
                 "offset": 10485760,
                 "size": 3412207,
                 "sha256": "38595ce4831d0718ecdbf1c478e74b6ea4a893f1953f7c2308886dfd96aa6c97",
@@ -616,7 +616,7 @@
               {
                 "name": "bootloader",
                 "address": 8192,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_EN_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_EN_full_0x0.bin",
                 "offset": 8192,
                 "size": 18992,
                 "sha256": "3fc1265fda62649b8f917f0016e1fcdd221149720cc956e5ef1237aa80e3140e",
@@ -625,7 +625,7 @@
               {
                 "name": "partition-table",
                 "address": 32768,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_EN_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_EN_full_0x0.bin",
                 "offset": 32768,
                 "size": 3072,
                 "sha256": "67adbfab754295d17de3f7464d1fed2ef833461e0dd91dc10ded84b2488e957e",
@@ -634,7 +634,7 @@
               {
                 "name": "otadata",
                 "address": 430080,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_EN_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_EN_full_0x0.bin",
                 "offset": 430080,
                 "size": 8192,
                 "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
@@ -644,25 +644,25 @@
               {
                 "name": "mini-os",
                 "address": 524288,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_EN_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_EN_full_0x0.bin",
                 "offset": 524288,
-                "size": 1401520,
-                "sha256": "9e2bb630e1bee129023c0d1777de945020f8f18a6fe8ee0d58e917fde5a913e8",
-                "md5": "aa27980d490f8aa486b542829abedc15"
+                "size": 1401648,
+                "sha256": "2a0eb3a931d076daa119ede9d4627ca6e049e3cfcc528e8fab807a71e2b73cb7",
+                "md5": "0ef4823a123ebd708f41a03d8349916a"
               },
               {
                 "name": "xiaozhi",
                 "address": 2097152,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_EN_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_EN_full_0x0.bin",
                 "offset": 2097152,
-                "size": 6816688,
-                "sha256": "90ac68d1b57db152a000746f8277d7c2e133f827a906ff58a986d3929b13a9a1",
-                "md5": "cc324e5efca1f1c592bdc2241d37998d"
+                "size": 6778768,
+                "sha256": "bd12f5189a64ac271909c726653b52a6774622238759595deb64e9793acf78cc",
+                "md5": "85bfcafe8b617176a4ed73aa66d07299"
               },
               {
                 "name": "assets",
                 "address": 10485760,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_EN_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_EN_full_0x0.bin",
                 "offset": 10485760,
                 "size": 3412207,
                 "sha256": "38595ce4831d0718ecdbf1c478e74b6ea4a893f1953f7c2308886dfd96aa6c97",
@@ -676,7 +676,7 @@
               {
                 "name": "bootloader",
                 "address": 8192,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_PL_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_PL_full_0x0.bin",
                 "offset": 8192,
                 "size": 18992,
                 "sha256": "3fc1265fda62649b8f917f0016e1fcdd221149720cc956e5ef1237aa80e3140e",
@@ -685,7 +685,7 @@
               {
                 "name": "partition-table",
                 "address": 32768,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_PL_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_PL_full_0x0.bin",
                 "offset": 32768,
                 "size": 3072,
                 "sha256": "67adbfab754295d17de3f7464d1fed2ef833461e0dd91dc10ded84b2488e957e",
@@ -694,7 +694,7 @@
               {
                 "name": "otadata",
                 "address": 430080,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_PL_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_PL_full_0x0.bin",
                 "offset": 430080,
                 "size": 8192,
                 "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
@@ -704,25 +704,25 @@
               {
                 "name": "mini-os",
                 "address": 524288,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_PL_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_PL_full_0x0.bin",
                 "offset": 524288,
-                "size": 1401520,
-                "sha256": "9e2bb630e1bee129023c0d1777de945020f8f18a6fe8ee0d58e917fde5a913e8",
-                "md5": "aa27980d490f8aa486b542829abedc15"
+                "size": 1401648,
+                "sha256": "2a0eb3a931d076daa119ede9d4627ca6e049e3cfcc528e8fab807a71e2b73cb7",
+                "md5": "0ef4823a123ebd708f41a03d8349916a"
               },
               {
                 "name": "xiaozhi",
                 "address": 2097152,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_PL_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_PL_full_0x0.bin",
                 "offset": 2097152,
-                "size": 6825536,
-                "sha256": "91a1797dde34d617c73b8bacde78df301202bbbdda6a24c5e99194cbc8c076f9",
-                "md5": "644e8d8f86aed039eaaa58efdaf7d19c"
+                "size": 6787968,
+                "sha256": "d2ab8ffca8c82d34cce028b2b7d03c535013fb97f867ddd34fd0c1b6da595089",
+                "md5": "b31517fa96ec39151edccf069b3a6c07"
               },
               {
                 "name": "assets",
                 "address": 10485760,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_PL_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_PL_full_0x0.bin",
                 "offset": 10485760,
                 "size": 3412207,
                 "sha256": "38595ce4831d0718ecdbf1c478e74b6ea4a893f1953f7c2308886dfd96aa6c97",
@@ -736,7 +736,7 @@
               {
                 "name": "bootloader",
                 "address": 8192,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_UK_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_UK_full_0x0.bin",
                 "offset": 8192,
                 "size": 18992,
                 "sha256": "3fc1265fda62649b8f917f0016e1fcdd221149720cc956e5ef1237aa80e3140e",
@@ -745,7 +745,7 @@
               {
                 "name": "partition-table",
                 "address": 32768,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_UK_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_UK_full_0x0.bin",
                 "offset": 32768,
                 "size": 3072,
                 "sha256": "67adbfab754295d17de3f7464d1fed2ef833461e0dd91dc10ded84b2488e957e",
@@ -754,7 +754,7 @@
               {
                 "name": "otadata",
                 "address": 430080,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_UK_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_UK_full_0x0.bin",
                 "offset": 430080,
                 "size": 8192,
                 "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
@@ -764,25 +764,25 @@
               {
                 "name": "mini-os",
                 "address": 524288,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_UK_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_UK_full_0x0.bin",
                 "offset": 524288,
-                "size": 1401520,
-                "sha256": "9e2bb630e1bee129023c0d1777de945020f8f18a6fe8ee0d58e917fde5a913e8",
-                "md5": "aa27980d490f8aa486b542829abedc15"
+                "size": 1401648,
+                "sha256": "2a0eb3a931d076daa119ede9d4627ca6e049e3cfcc528e8fab807a71e2b73cb7",
+                "md5": "0ef4823a123ebd708f41a03d8349916a"
               },
               {
                 "name": "xiaozhi",
                 "address": 2097152,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_UK_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_UK_full_0x0.bin",
                 "offset": 2097152,
-                "size": 6839856,
-                "sha256": "fd1ed3943f0fda29ba64075e2ddbcfc0cf6f126c17737571bcca7588c7e6aedc",
-                "md5": "f36abcb3094db61ff5826bd5dc9faf9d"
+                "size": 6803216,
+                "sha256": "b65b954972b712e22dcf8cd1ecc8be927b89902cb0641acd2cbe9f25d9f05537",
+                "md5": "2abafeb9d327301294ed2f922f7488bc"
               },
               {
                 "name": "assets",
                 "address": 10485760,
-                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_UK_full_0x0.bin",
+                "url": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_UK_full_0x0.bin",
                 "offset": 10485760,
                 "size": 3412207,
                 "sha256": "38595ce4831d0718ecdbf1c478e74b6ea4a893f1953f7c2308886dfd96aa6c97",
@@ -791,10 +791,10 @@
             ]
           }
         ],
-        "date": "2026-12-23",
-        "licenses": "licenses/guition-jc4880p443c/1.0.12.txt",
-        "sdArchive": "factory/guition_jc4880p443c/guition_jc4880p443c_1.0.12_sd.zip",
-        "sdSize": 58293227
+        "date": "2026-12-24",
+        "licenses": "licenses/guition-jc4880p443c/1.1.0.txt",
+        "sdArchive": "factory/guition_jc4880p443c/guition_jc4880p443c_1.1.0_sd.zip",
+        "sdSize": 81855910
       }
     },
     {

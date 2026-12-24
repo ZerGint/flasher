@@ -1,0 +1,9 @@
+1.1.0
+Potrzebny jest nowy plik na karcie: folder animeface5 z archiwum karty SD na stronie.
+Awatar AnimeFace5 z edytorem zamiast AnimeFaceC.
+Budziki, zadania, notatki, przypomnienia i minutnik.
+Pliki tekstowe: czytanie na głos i dyktowanie.
+Muzyka: FLAC, playlisty, ulubione, korektor, Bandcamp.
+Portal WWW: pliki, playlisty, teksty, budziki, zadania.
+Strona pogody na 7 dni, jasne motywy, zegar klapkowy.
+Słuchawki Bluetooth w grach: potrzebny moduł 0.3.0 i części gier ze strony.

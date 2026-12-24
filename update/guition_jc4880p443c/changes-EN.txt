@@ -1,3 +1,14 @@
+1.1.0
+A new file is needed on the memory card: the animeface5 folder of the SD card archive on the site.
+AnimeFace5 avatar with an editor in place of AnimeFaceC.
+Tasks: start a radio station, a playlist or a track at a set time, or stop the music.
+Equalizer in the player.
+Web portal: alarms, tasks and notes on tabs of their own, a Texts tab.
+First-start wizard; each wake word has its own threshold.
+Battery charge: switch on "Battery: Fitted" in the service menu.
+External amplifier: its SD pin now goes to 3.3 V.
+Update the mini OS over USB on the site: the touch reset is fixed.
+
 1.0.12
 The visualizer also works while FLAC is playing.
 The assistant starts a playlist by its name.

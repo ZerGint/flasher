@@ -1,0 +1,9 @@
+1.1.0
+A new file is needed on the memory card: the animeface5 folder of the SD card archive on the site.
+AnimeFace5 avatar with an editor in place of AnimeFaceC.
+Alarms, tasks, notes, reminders and a timer.
+Text files: reading aloud and dictation.
+Music: FLAC, playlists, favourites, equalizer, Bandcamp.
+Web portal: files, playlists, texts, alarms, tasks.
+A weather page with 7 days, light themes, a flip clock.
+Bluetooth headphones in the games: module 0.3.0 and the game parts from the site are needed.

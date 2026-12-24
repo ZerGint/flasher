@@ -1,3 +1,14 @@
+1.1.0
+Potrzebny jest nowy plik na karcie: folder animeface5 z archiwum karty SD na stronie.
+Awatar AnimeFace5 z edytorem zamiast AnimeFaceC.
+Zadania: włącz radio, playlistę lub utwór o ustalonej porze albo wyłącz muzykę.
+Korektor w odtwarzaczu.
+Portal WWW: osobne karty budzików, zadań i notatek, karta Teksty.
+Kreator pierwszego uruchomienia; każde słowo aktywacji ma własny próg.
+Poziom baterii: włącz "Bateria: Jest" w menu serwisowym.
+Wzmacniacz zewnętrzny: wyprowadzenie SD idzie teraz do 3,3 V.
+Mini OS zaktualizuj przez USB na stronie: poprawiono reset dotyku.
+
 1.0.12
 Wizualizator działa także podczas odtwarzania FLAC.
 Asystent włącza playlistę po nazwie.

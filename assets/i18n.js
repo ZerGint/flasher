@@ -208,7 +208,7 @@ export const TEXT = {
 };
 
 // firmware languages, each written in itself
-export const LANGUAGE_NAMES = { RU: 'Русский', EN: 'English', PL: 'Polski', UK: 'Українська' };
+export const LANGUAGE_NAMES = { RU: 'Русский', EN: 'English', PL: 'Polski', UK: 'Українська', DE: 'Deutsch' };
 
 // The language a page opens in: the one chosen before, else the browser's, when the page has it; else English.
 // A page lists its languages; most have Russian and English only.

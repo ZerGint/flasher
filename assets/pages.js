@@ -41,3 +41,61 @@ for (const button of document.querySelectorAll('button.copy')) {
     setTimeout(() => { button.textContent = button.dataset.label; }, 1500);
   });
 }
+
+// Screens of the device: a click on a small copy opens the full picture over the page.
+// Without this script the link simply opens the picture.
+const shots = [...document.querySelectorAll('.shots a')];
+if (shots.length && typeof HTMLDialogElement === 'function') {
+  const words = {
+    ru: { back: 'Назад', next: 'Дальше', close: 'Закрыть' },
+    en: { back: 'Back', next: 'Next', close: 'Close' },
+  };
+  const make = (tag, parent) => parent.appendChild(document.createElement(tag));
+  const viewer = make('dialog', document.body);
+  viewer.className = 'viewer';
+  const picture = make('img', viewer);
+  picture.width = 800;
+  picture.height = 480;
+  const bar = make('div', viewer);
+  bar.className = 'bar';
+  const caption = make('p', bar);
+  const back = make('button', bar);
+  const next = make('button', bar);
+  const close = make('button', bar);
+  for (const button of [back, next, close]) button.type = 'button';
+  let group = [];
+  let at = 0;
+
+  function showShot(index) {
+    at = (index + group.length) % group.length;
+    const link = group[at];
+    picture.src = link.href;
+    picture.alt = link.querySelector('img').alt;
+    caption.textContent = link.textContent.trim();
+    make('small', caption).textContent = `${at + 1} / ${group.length}`;
+  }
+
+  for (const link of shots) {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;   // a new tab was asked for
+      event.preventDefault();
+      const text = words[document.documentElement.lang] ?? words.en;
+      back.textContent = text.back;
+      next.textContent = text.next;
+      close.textContent = text.close;
+      group = [...link.closest('main').querySelectorAll('.shots a')];   // the pictures of the language on screen
+      showShot(group.indexOf(link));
+      viewer.showModal();
+      close.focus();
+    });
+  }
+  back.addEventListener('click', () => showShot(at - 1));
+  next.addEventListener('click', () => showShot(at + 1));
+  picture.addEventListener('click', () => showShot(at + 1));
+  close.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', (event) => { if (event.target === viewer) viewer.close(); });   // the dimmed page around
+  viewer.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') showShot(at - 1);
+    if (event.key === 'ArrowRight') showShot(at + 1);
+  });
+}

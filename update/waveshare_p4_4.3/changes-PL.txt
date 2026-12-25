@@ -1,3 +1,10 @@
+1.1.1
+Home Assistant: polecenia są wykonywane, lista urządzeń jest czytana przy każdej wielkości domu, "wszystko naraz" dopiero po potwierdzeniu.
+Słowo aktywujące: próg jest znów łagodniejszy, urządzenie pewniej reaguje na głos.
+Nowe słowo aktywujące Sophia: pojawi się po wgraniu oprogramowania ze strony przez USB (aktualizacja z ustawień go nie dodaje).
+Portal WWW urządzenia w pięciu językach.
+Niemiecki język interfejsu: osobne oprogramowanie na stronie.
+
 1.1.0
 Potrzebny jest nowy plik na karcie: folder animeface5 z archiwum karty SD na stronie.
 Awatar AnimeFace5 z edytorem zamiast AnimeFaceC.

@@ -1,3 +1,9 @@
+1.1.1
+Home Assistant: commands are carried out, the device list is read at any size of the house, "everything at once" only after a confirmation.
+Wake word: the threshold is softer again, the device answers a voice more reliably.
+New wake word Sophia: it appears after flashing from the site over USB (an update from the settings does not add it).
+Web portal of the device in five languages.
+
 1.1.0
 A new file is needed on the memory card: the animeface5 folder of the SD card archive on the site.
 AnimeFace5 avatar with an editor in place of AnimeFaceC.

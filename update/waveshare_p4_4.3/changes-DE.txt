@@ -1,0 +1,6 @@
+1.1.1
+Home Assistant: Befehle werden ausgeführt, die Geräteliste wird bei jeder Größe des Hauses gelesen, "alles auf einmal" erst nach Bestätigung.
+Aktivierungswort: Die Schwelle ist wieder weicher, das Gerät reagiert sicherer auf die Stimme.
+Neues Aktivierungswort Sophia: Es erscheint nach dem Flashen von der Website über USB (ein Update aus den Einstellungen fügt es nicht hinzu).
+Webportal des Geräts in fünf Sprachen.
+Deutsche Oberfläche: eine eigene Firmware auf der Website.

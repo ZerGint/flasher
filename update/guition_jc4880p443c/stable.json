@@ -7,54 +7,54 @@
     "RU": {
       "language": "RU",
       "name": "Русский",
-      "release_id": "1.1.0-RU-b349752a",
-      "version": "1.1.0",
-      "build": "5efba9441eec2438516b8319183d6638fd68a0b0-RU",
+      "release_id": "1.1.1-RU-1c442f54",
+      "version": "1.1.1",
+      "build": "bcc55cffc7d83a58fbba6ce5726fb20652dd3eae-RU",
       "board": "guition-jc4880p443c",
       "chip": "esp32p4",
-      "size": 6799648,
-      "sha256": "b349752a5817516f0c8a29bd03fa3d12327cbfcb04a2ac1cd022648598c9e7a4",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.1.0/RU/firmware.bin",
-      "notes": "Нужен новый файл на карте памяти: папка animeface5 из архива для SD-карты на сайте.\nАватар AnimeFace5 с редактором вместо AnimeFaceC.\nЗадания: включить радио, плейлист или трек по времени либо выключить музыку.\nЭквалайзер в плеере.\nВеб-портал: отдельные вкладки будильников, заданий и заметок, вкладка «Тексты».\nМастер первой настройки; свой порог у каждого слова активации.\nЗаряд батареи: включите «Батарея: Подключена» в служебном меню.\nВнешний усилитель: вывод SD теперь идёт на 3,3 В.\nМини-ОС обновите по USB на сайте: исправлен сброс сенсора."
+      "size": 6839472,
+      "sha256": "1c442f54fcc646e54b44c0e8896623ac849fe56293d7b74265e8dab6a6842346",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.1.1/RU/firmware.bin",
+      "notes": "Home Assistant: команды выполняются, список устройств читается при любом размере дома, «всё сразу» только после подтверждения.\nСлово активации: порог снова мягче, на голос отзывается увереннее.\nНовое слово активации Sophia: появится после прошивки с сайта по USB (обновление из настроек его не добавляет).\nВеб-портал устройства на пяти языках."
     },
     "EN": {
       "language": "EN",
       "name": "English",
-      "release_id": "1.1.0-EN-bd12f518",
-      "version": "1.1.0",
-      "build": "5efba9441eec2438516b8319183d6638fd68a0b0-EN",
+      "release_id": "1.1.1-EN-2050c2ec",
+      "version": "1.1.1",
+      "build": "bcc55cffc7d83a58fbba6ce5726fb20652dd3eae-EN",
       "board": "guition-jc4880p443c",
       "chip": "esp32p4",
-      "size": 6778768,
-      "sha256": "bd12f5189a64ac271909c726653b52a6774622238759595deb64e9793acf78cc",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.1.0/EN/firmware.bin",
-      "notes": "A new file is needed on the memory card: the animeface5 folder of the SD card archive on the site.\nAnimeFace5 avatar with an editor in place of AnimeFaceC.\nTasks: start a radio station, a playlist or a track at a set time, or stop the music.\nEqualizer in the player.\nWeb portal: alarms, tasks and notes on tabs of their own, a Texts tab.\nFirst-start wizard; each wake word has its own threshold.\nBattery charge: switch on \"Battery: Fitted\" in the service menu.\nExternal amplifier: its SD pin now goes to 3.3 V.\nUpdate the mini OS over USB on the site: the touch reset is fixed."
+      "size": 6818576,
+      "sha256": "2050c2ec2c744ba9b16e375d35adda85a403ad0770dfdabd6448c19730526d92",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.1.1/EN/firmware.bin",
+      "notes": "Home Assistant: commands are carried out, the device list is read at any size of the house, \"everything at once\" only after a confirmation.\nWake word: the threshold is softer again, the device answers a voice more reliably.\nNew wake word Sophia: it appears after flashing from the site over USB (an update from the settings does not add it).\nWeb portal of the device in five languages."
     },
     "PL": {
       "language": "PL",
       "name": "Polski",
-      "release_id": "1.1.0-PL-d2ab8ffc",
-      "version": "1.1.0",
-      "build": "5efba9441eec2438516b8319183d6638fd68a0b0-PL",
+      "release_id": "1.1.1-PL-b4d3cfc5",
+      "version": "1.1.1",
+      "build": "bcc55cffc7d83a58fbba6ce5726fb20652dd3eae-PL",
       "board": "guition-jc4880p443c",
       "chip": "esp32p4",
-      "size": 6787968,
-      "sha256": "d2ab8ffca8c82d34cce028b2b7d03c535013fb97f867ddd34fd0c1b6da595089",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.1.0/PL/firmware.bin",
-      "notes": "Potrzebny jest nowy plik na karcie: folder animeface5 z archiwum karty SD na stronie.\nAwatar AnimeFace5 z edytorem zamiast AnimeFaceC.\nZadania: włącz radio, playlistę lub utwór o ustalonej porze albo wyłącz muzykę.\nKorektor w odtwarzaczu.\nPortal WWW: osobne karty budzików, zadań i notatek, karta Teksty.\nKreator pierwszego uruchomienia; każde słowo aktywacji ma własny próg.\nPoziom baterii: włącz \"Bateria: Jest\" w menu serwisowym.\nWzmacniacz zewnętrzny: wyprowadzenie SD idzie teraz do 3,3 V.\nMini OS zaktualizuj przez USB na stronie: poprawiono reset dotyku."
+      "size": 6827648,
+      "sha256": "b4d3cfc5bf7f935d424282d819caf4a9b957e7da8922e20f6557b4b1a4607091",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.1.1/PL/firmware.bin",
+      "notes": "Home Assistant: polecenia są wykonywane, lista urządzeń jest czytana przy każdej wielkości domu, \"wszystko naraz\" dopiero po potwierdzeniu.\nSłowo aktywujące: próg jest znów łagodniejszy, urządzenie pewniej reaguje na głos.\nNowe słowo aktywujące Sophia: pojawi się po wgraniu oprogramowania ze strony przez USB (aktualizacja z ustawień go nie dodaje).\nPortal WWW urządzenia w pięciu językach."
     },
     "UK": {
       "language": "UK",
       "name": "Українська",
-      "release_id": "1.1.0-UK-b65b9549",
-      "version": "1.1.0",
-      "build": "5efba9441eec2438516b8319183d6638fd68a0b0-UK",
+      "release_id": "1.1.1-UK-d58f1911",
+      "version": "1.1.1",
+      "build": "bcc55cffc7d83a58fbba6ce5726fb20652dd3eae-UK",
       "board": "guition-jc4880p443c",
       "chip": "esp32p4",
-      "size": 6803216,
-      "sha256": "b65b954972b712e22dcf8cd1ecc8be927b89902cb0641acd2cbe9f25d9f05537",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.1.0/UK/firmware.bin",
-      "notes": "Потрібен новий файл на карті пам'яті: папка animeface5 з архіву для SD-карти на сайті.\nАватар AnimeFace5 з редактором замість AnimeFaceC.\nЗавдання: увімкнути радіо, плейлист або трек у заданий час чи вимкнути музику.\nЕквалайзер у плеєрі.\nВебпортал: окремі вкладки будильників, завдань і нотаток, вкладка «Тексти».\nМайстер першого запуску; свій поріг у кожного слова активації.\nЗаряд батареї: увімкніть «Батарея: Підключена» у службовому меню.\nЗовнішній підсилювач: вивід SD тепер іде на 3,3 В.\nМіні-ОС оновіть через USB на сайті: виправлено скидання сенсора."
+      "size": 6843040,
+      "sha256": "d58f19110d54834a32042fe80a3f4456a5e08c154d20063d72062d05fd6ae2be",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.1.1/UK/firmware.bin",
+      "notes": "Home Assistant: команди виконуються, список пристроїв читається за будь-якого розміру дому, «все одразу» лише після підтвердження.\nСлово активації: поріг знову м'якший, на голос відгукується впевненіше.\nНове слово активації Sophia: з'явиться після прошивки з сайту через USB (оновлення з налаштувань його не додає).\nВеб-портал пристрою п'ятьма мовами."
     }
   }
 }

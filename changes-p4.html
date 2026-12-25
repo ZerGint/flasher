@@ -36,6 +36,17 @@
   <main data-in="ru">
     <p>Прошивка для Waveshare ESP32-P4 4.3". Новые версии сверху.</p>
 
+    <h2>1.1.1 <small>25 декабря 2026</small></h2>
+    <ul>
+      <li>Home Assistant: исправлено управление устройствами. В 1.1.0 ассистент знал названия устройств, но команды не выполнялись, а о состоянии устройства он ответить не мог. Теперь команда доходит до устройства, даже если ассистент записал её параметры неточно; устройства находятся по названиям на вашем языке; после команды плата сверяет состояние и говорит, сработало ли.</li>
+      <li>Home Assistant: список устройств читается при любом размере дома. Раньше ответ сервера больше 256 КБ не помещался, и ассистент «не видел» состояний.</li>
+      <li>Home Assistant: «включи всё» и «выключи всё» выполняются только после вашего подтверждения.</li>
+      <li>Слово активации: порог срабатывания снова общий для всех слов и мягче, чем в 1.1.0, где плата могла не отзываться. Слова английские: произносите их по-английски.</li>
+      <li>Новое слово активации: Sophia. Оно появляется после прошивки по USB на странице <a href="./">прошивки</a>: вместе с программой записывается раздел с моделями слов. Обновление по Wi-Fi из настроек платы этот раздел не меняет, в списке остаются семь прежних слов.</li>
+      <li>Веб-портал устройства на пяти языках: добавлены польский, немецкий и украинский.</li>
+      <li>Новое: немецкий язык интерфейса, пятая прошивка в списке языков.</li>
+    </ul>
+
     <h2>1.1.0 <small>24 декабря 2026</small></h2>
     <p><strong>Нужен новый файл на карте памяти.</strong> Скачайте архив «Файлы для SD-карты» на странице <a href="./">прошивки</a> и скопируйте на карту папку <code>animeface5</code>: без неё новый аватар не включится. Игровые части (Game OS, SNES, Mega Drive, GBA, GBC) и модуль Bluetooth обновление по Wi-Fi не меняет: запишите их на странице прошивки.</p>
     <ul>
@@ -160,6 +171,17 @@
   <main data-in="en" hidden>
     <p>Firmware for the Waveshare ESP32-P4 4.3". The newest version is on top.</p>
 
+    <h2>1.1.1 <small>December 25, 2026</small></h2>
+    <ul>
+      <li>Home Assistant: device control is fixed. In 1.1.0 the assistant knew the names of the devices, but commands were not carried out and it could not tell the state of a device. Now a command reaches the device even when the assistant writes its parameters loosely; devices are found by their names in your language; after a command the board checks the state and says whether it worked.</li>
+      <li>Home Assistant: the device list is read at any size of the house. Before, a server answer above 256 KB did not fit and the assistant "saw" no states.</li>
+      <li>Home Assistant: "turn everything on" and "turn everything off" run only after your confirmation.</li>
+      <li>Wake word: the threshold is shared by all words again and softer than in 1.1.0, where the board could stay silent. The words are English: say them the English way.</li>
+      <li>New wake word: Sophia. It appears after flashing over USB on the <a href="./">flasher</a> page: the partition with the word models is written together with the program. A Wi-Fi update from the settings of the board does not change that partition, and the list keeps the seven earlier words.</li>
+      <li>The web portal of the device in five languages: Polish, German and Ukrainian added.</li>
+      <li>New: German interface language, the fifth firmware in the language list.</li>
+    </ul>
+
     <h2>1.1.0 <small>December 24, 2026</small></h2>
     <p><strong>A new file is needed on the memory card.</strong> Download the "Files for the SD card" archive on the <a href="./">flasher</a> page and copy the <code>animeface5</code> folder to the card: without it the new avatar does not start. The game parts (Game OS, SNES, Mega Drive, GBA, GBC) and the Bluetooth module are not changed by the Wi-Fi update: write them on the flasher page.</p>
     <ul>
@@ -281,6 +303,17 @@
 
   <main data-in="pl" hidden>
     <p>Firmware dla Waveshare ESP32-P4 4.3". Najnowsza wersja jest na górze.</p>
+
+    <h2>1.1.1 <small>25 grudnia 2026</small></h2>
+    <ul>
+      <li>Home Assistant: naprawiono sterowanie urządzeniami. W 1.1.0 asystent znał nazwy urządzeń, ale polecenia nie były wykonywane, a o stanie urządzenia nie umiał powiedzieć. Teraz polecenie dociera do urządzenia także wtedy, gdy asystent zapisze jego parametry niedokładnie; urządzenia są wyszukiwane po nazwach w twoim języku; po poleceniu płytka sprawdza stan i mówi, czy zadziałało.</li>
+      <li>Home Assistant: lista urządzeń jest czytana przy każdej wielkości domu. Wcześniej odpowiedź serwera powyżej 256 KB się nie mieściła i asystent „nie widział” stanów.</li>
+      <li>Home Assistant: „włącz wszystko” i „wyłącz wszystko” wykonują się dopiero po twoim potwierdzeniu.</li>
+      <li>Słowo aktywujące: próg zadziałania jest znów wspólny dla wszystkich słów i łagodniejszy niż w 1.1.0, gdzie płytka mogła nie reagować. Słowa są angielskie: wymawiaj je po angielsku.</li>
+      <li>Nowe słowo aktywujące: Sophia. Pojawia się po wgraniu przez USB na stronie <a href="./">flashera</a>: razem z programem zapisywana jest partycja z modelami słów. Aktualizacja przez Wi-Fi z ustawień płytki tej partycji nie zmienia, na liście zostaje siedem dotychczasowych słów.</li>
+      <li>Portal WWW urządzenia w pięciu językach: doszły polski, niemiecki i ukraiński.</li>
+      <li>Nowość: niemiecki język interfejsu, piąte oprogramowanie na liście języków.</li>
+    </ul>
 
     <h2>1.1.0 <small>24 grudnia 2026</small></h2>
     <p><strong>Na karcie pamięci potrzebny jest nowy plik.</strong> Pobierz archiwum „Pliki na kartę SD” na stronie <a href="./">flashera</a> i skopiuj folder <code>animeface5</code> na kartę: bez niego nowy awatar się nie uruchomi. Aktualizacja przez Wi-Fi nie zmienia części z grami (Game OS, SNES, Mega Drive, GBA, GBC) ani modułu Bluetooth: wgraj je na stronie flashera.</p>
@@ -404,6 +437,17 @@
   <main data-in="de" hidden>
     <p>Firmware für das Waveshare ESP32-P4 4.3". Die neueste Version steht oben.</p>
 
+    <h2>1.1.1 <small>25. Dezember 2026</small></h2>
+    <ul>
+      <li>Home Assistant: Die Gerätesteuerung ist repariert. In 1.1.0 kannte der Assistent die Namen der Geräte, aber Befehle wurden nicht ausgeführt, und den Zustand eines Geräts konnte er nicht nennen. Jetzt erreicht ein Befehl das Gerät auch dann, wenn der Assistent seine Parameter ungenau schreibt; Geräte werden über ihre Namen in Ihrer Sprache gefunden; nach einem Befehl prüft das Board den Zustand und sagt, ob es geklappt hat.</li>
+      <li>Home Assistant: Die Geräteliste wird bei jeder Größe des Hauses gelesen. Früher passte eine Serverantwort über 256 KB nicht, und der Assistent „sah“ keine Zustände.</li>
+      <li>Home Assistant: „Alles einschalten“ und „alles ausschalten“ laufen erst nach Ihrer Bestätigung.</li>
+      <li>Aktivierungswort: Die Auslöseschwelle gilt wieder für alle Wörter gemeinsam und ist weicher als in 1.1.0, wo das Board stumm bleiben konnte. Die Wörter sind englisch: Sprechen Sie sie englisch aus.</li>
+      <li>Neues Aktivierungswort: Sophia. Es erscheint nach dem Flashen über USB auf der <a href="./">Flasher</a>-Seite: Zusammen mit dem Programm wird die Partition mit den Wortmodellen geschrieben. Ein Wi-Fi-Update aus den Einstellungen des Boards ändert diese Partition nicht, in der Liste bleiben die sieben bisherigen Wörter.</li>
+      <li>Das Webportal des Geräts in fünf Sprachen: Polnisch, Deutsch und Ukrainisch sind neu.</li>
+      <li>Neu: Deutsch als Sprache der Oberfläche, die fünfte Firmware in der Sprachliste.</li>
+    </ul>
+
     <h2>1.1.0 <small>24. Dezember 2026</small></h2>
     <p><strong>Auf der Speicherkarte ist eine neue Datei nötig.</strong> Laden Sie auf der <a href="./">Flasher</a>-Seite das Archiv „Dateien für die SD-Karte“ herunter und kopieren Sie den Ordner <code>animeface5</code> auf die Karte: Ohne ihn startet der neue Avatar nicht. Die Spiele-Teile (Game OS, SNES, Mega Drive, GBA, GBC) und das Bluetooth-Modul ändert das Wi-Fi-Update nicht: Schreiben Sie sie auf der Flasher-Seite.</p>
     <ul>
@@ -525,6 +569,17 @@
 
   <main data-in="uk" hidden>
     <p>Прошивка для Waveshare ESP32-P4 4.3". Найновіша версія вгорі.</p>
+
+    <h2>1.1.1 <small>25 грудня 2026</small></h2>
+    <ul>
+      <li>Home Assistant: виправлено керування пристроями. У 1.1.0 асистент знав назви пристроїв, але команди не виконувалися, а про стан пристрою він відповісти не міг. Тепер команда доходить до пристрою, навіть якщо асистент записав її параметри неточно; пристрої знаходяться за назвами вашою мовою; після команди плата звіряє стан і каже, чи спрацювало.</li>
+      <li>Home Assistant: список пристроїв читається за будь-якого розміру дому. Раніше відповідь сервера понад 256 КБ не вміщалася, і асистент «не бачив» станів.</li>
+      <li>Home Assistant: «увімкни все» і «вимкни все» виконуються лише після вашого підтвердження.</li>
+      <li>Слово активації: поріг спрацювання знову спільний для всіх слів і м'якший, ніж у 1.1.0, де плата могла не відгукуватися. Слова англійські: вимовляйте їх англійською.</li>
+      <li>Нове слово активації: Sophia. Воно з'являється після прошивки через USB на сторінці <a href="./">прошивальника</a>: разом із програмою записується розділ із моделями слів. Оновлення через Wi-Fi з налаштувань плати цей розділ не змінює, у списку залишаються сім попередніх слів.</li>
+      <li>Веб-портал пристрою п'ятьма мовами: додано польську, німецьку та українську.</li>
+      <li>Нове: німецька мова інтерфейсу, п'ята прошивка у списку мов.</li>
+    </ul>
 
     <h2>1.1.0 <small>24 грудня 2026</small></h2>
     <p><strong>На карті пам'яті потрібен новий файл.</strong> Завантажте архів «Файли для SD-карти» на сторінці <a href="./">прошивальника</a> і скопіюйте папку <code>animeface5</code> на карту: без неї новий аватар не запускається. Ігрові частини (Game OS, SNES, Mega Drive, GBA, GBC) і модуль Bluetooth оновлення через Wi-Fi не змінює: запишіть їх на сторінці прошивальника.</p>

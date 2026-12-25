@@ -10,18 +10,21 @@
 </head>
 <body>
   <header>
-    <h1><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span></h1>
+    <h1><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span><span data-in="pl" hidden>Co nowego</span><span data-in="de" hidden>Neuigkeiten</span><span data-in="uk" hidden>Що нового</span></h1>
     <nav aria-label="Language">
       <button type="button" data-lang="ru">RU</button>
       <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="pl">PL</button>
+      <button type="button" data-lang="de">DE</button>
+      <button type="button" data-lang="uk">UA</button>
     </nav>
   </header>
   <nav class="pages" aria-label="Pages">
-    <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span></a>
-    <a href="about-p4.html"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span></a>
-    <a href="changes-p4.html" aria-current="page"><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span></a>
-    <a href="bridge.html"><span data-in="ru">Программа для ПК</span><span data-in="en" hidden>PC program</span></a>
-    <a href="support.html"><span data-in="ru">Поддержать</span><span data-in="en" hidden>Support</span></a>
+    <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span><span data-in="pl" hidden>Flasher</span><span data-in="de" hidden>Flasher</span><span data-in="uk" hidden>Прошивка</span></a>
+    <a href="about-p4.html"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span><span data-in="pl" hidden>Możliwości</span><span data-in="de" hidden>Funktionen</span><span data-in="uk" hidden>Можливості</span></a>
+    <a href="changes-p4.html" aria-current="page"><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span><span data-in="pl" hidden>Co nowego</span><span data-in="de" hidden>Neuigkeiten</span><span data-in="uk" hidden>Що нового</span></a>
+    <a href="bridge.html"><span data-in="ru">Программа для ПК</span><span data-in="en" hidden>PC program</span><span data-in="pl" hidden>Program na PC</span><span data-in="de" hidden>PC-Programm</span><span data-in="uk" hidden>Програма для ПК</span></a>
+    <a href="support.html"><span data-in="ru">Поддержать</span><span data-in="en" hidden>Support</span><span data-in="pl" hidden>Wesprzyj</span><span data-in="de" hidden>Unterstützen</span><span data-in="uk" hidden>Підтримати</span></a>
   </nav>
   <nav class="family" aria-label="Board">
     <a href="changes-p4.html" aria-current="page">Waveshare ESP32-P4 4.3"</a>
@@ -276,9 +279,378 @@
     </ul>
   </main>
 
+  <main data-in="pl" hidden>
+    <p>Firmware dla Waveshare ESP32-P4 4.3". Najnowsza wersja jest na górze.</p>
+
+    <h2>1.1.0 <small>24 grudnia 2026</small></h2>
+    <p><strong>Na karcie pamięci potrzebny jest nowy plik.</strong> Pobierz archiwum „Pliki na kartę SD” na stronie <a href="./">flashera</a> i skopiuj folder <code>animeface5</code> na kartę: bez niego nowy awatar się nie uruchomi. Aktualizacja przez Wi-Fi nie zmienia części z grami (Game OS, SNES, Mega Drive, GBA, GBC) ani modułu Bluetooth: wgraj je na stronie flashera.</p>
+    <ul>
+      <li>Nowość: awatar AnimeFace5 zamiast AnimeFaceC. Płytka sama składa postać z zestawu na karcie pamięci: dziewczyna lub chłopak, 24 fryzury, 22 stroje, 21 dodatków, 21 teł, własne kolory. 27 emocji, a przy muzyce postać tańczy. Edytor: ustawienia, strona „Awatar”.</li>
+      <li>Nowość: budziki. Jednorazowo, codziennie, w dni robocze, w weekendy albo w wybrane dni; budzi sygnał, stacja radiowa, utwór lub playlista; głośność narasta; przycisk „Jeszcze 10 minut”. Dotknięcie godziny na ekranie głównym otwiera listę, a długie naciśnięcie w odtwarzaczu ustawia grany utwór jako budzik. Po budziku odtwarzacz wraca do muzyki, która grała wcześniej.</li>
+      <li>Nowość: zadania. O ustawionej porze włączają stację, playlistę lub utwór (jeśli chcesz, losowo i w pętli) albo wyłączają muzykę. Zadanie, które włącza muzykę, jest pomijane, gdy coś już gra.</li>
+      <li>Nowość: notatki, przypomnienia i minutnik głosem, na przykład: „Zrób notatkę: o 15:40 nakarmić kota”.</li>
+      <li>Nowość: pliki tekstowe. Asystent znajduje pliki z folderu <code>texts</code> na karcie pamięci, czyta je na głos i zapisuje w nich tekst pod dyktando; plik można też otworzyć na ekranie.</li>
+      <li>Nowość: portal WWW, strona urządzenia w przeglądarce komputera lub telefonu. Pliki na karcie pamięci (wysyłanie, pobieranie, foldery), playlisty, teksty z edycją, budziki, zadania, notatki, własne stacje radiowe, Home Assistant. Otwiera się go z ustawień sieci przyciskiem „Portal WWW: pliki i radio”.</li>
+      <li>Muzyka z karty: pliki FLAC (przewijanie, tagi, okładka), utwory z zagnieżdżonych folderów, ulubione (serduszka) i playlisty .m3u. Asystent włącza je na prośbę: „włącz moje ulubione”, „włącz playlistę”.</li>
+      <li>Korektor: przycisk EQ w odtwarzaczu, sześć pasm, gotowe ustawienia (rock, pop, jazz, klasyka, bas, wokal) i własne.</li>
+      <li>Muzyka z Bandcamp: zakładka BC obok Audius. Gdy Audius nie ma takiego utworu, wyszukiwanie głosowe przechodzi do Bandcamp.</li>
+      <li>Pogoda: osobna strona z ciśnieniem, indeksem UV, wschodem i zachodem słońca, zachmurzeniem, porywami wiatru i prognozą na 7 dni.</li>
+      <li>Wygląd: każdy z czterech motywów ma teraz wersję jasną i tryb „Auto”; nowy wygaszacz „Zegar klapkowy”.</li>
+      <li>Pierwsze uruchomienie: kreator pyta o słowo aktywujące i wygląd asystenta.</li>
+      <li>Głos: usuwanie echa działa także podczas muzyki; każde słowo aktywujące ma własny próg zadziałania; wzmocnienie mikrofonu można ustawić powyżej 36 dB.</li>
+      <li>Bluetooth (wymaga firmware modułu 0.3.0): słuchawki pozostają połączone po przejściu do Game OS i emulatorów i odtwarzają dźwięk gry; muzyka trafia do słuchawek w stereo; w trybie głośnika działa pokaz świetlny, a wygaszacz pokazuje utwór z telefonu.</li>
+      <li>Pokaz świetlny na jednej, dwóch lub czterech diodach, efekty zależą od stylu wizualizatora. Liczbę diod ustawia się w menu serwisowym.</li>
+      <li>Wzmacniacz zewnętrzny: mono lub stereo także w asystencie, nie tylko w grach.</li>
+      <li>Game OS i emulatory: po zerwaniu połączenia gamepad jest ponownie wyszukiwany pewniej niż dotąd.</li>
+      <li>Poprawiono: wizualizator na całym ekranie zamyka się sam po zatrzymaniu muzyki i nie blokuje już wygaszacza ekranu.</li>
+      <li>Okno aktualizacji pokazuje, co nowego w każdej wersji od zainstalowanej.</li>
+      <li>Wydanie jest dostępne jako aktualizacja przez Wi-Fi i jako czysta instalacja na stronie flashera.</li>
+    </ul>
+
+    <h2>1.0.10 <small>6 grudnia 2026</small></h2>
+    <ul>
+      <li>Nowość (dodano 11 grudnia): wersja z ukraińskim interfejsem (Українська). Za pierwszym razem instaluje się ją z tej strony; lista języków w pozostałych wersjach 1.0.10 jeszcze jej nie proponuje. Tłumaczenie powstało bez udziału rodzimego użytkownika języka: prosimy o zgłaszanie błędów.</li>
+      <li>Nowość: polski język interfejsu (Polski). Wybiera się go w ustawieniach; na tej stronie jest też osobna wersja. Tłumaczenie powstało bez udziału rodzimego użytkownika języka: prosimy o zgłaszanie błędów.</li>
+      <li>Nowość: Bluetooth przez opcjonalną płytkę ESP32 DevKit. Tryb słuchawek: dźwięk odtwarzacza, radia i asystenta trafia do słuchawek bezprzewodowych, ich przyciski sterują odtwarzaczem, głośność jest osobna. Tryb głośnika: telefon gra przez urządzenie, tytuł utworu i przyciski widać w odtwarzaczu na ekranie głównym. Ikona Bluetooth na pasku stanu, przycisk na stronie ustawień sieci pod adresem IP. Podłączenie: <a href="about-p4.html#bluetooth-pl">Możliwości</a>. <strong>W trybie głośnika możliwe są zakłócenia</strong> (trzaski, stuki), a moduł <strong>nie działa jako zestaw słuchawkowy</strong> (mikrofon słuchawek jest wyłączony).</li>
+      <li>Wizualizator: osiem stylów fali (fala, lustro, echo, pierścień, każdy zwykły i tęczowy); podwójne dotknięcie otwiera go na cały ekran z tytułem utworu. Awatar reaguje na muzykę odtwarzaną z telefonu.</li>
+      <li>Radio: tytuł utworu podawany przez stację, na ekranie radia i w widżecie. Własne stacje (nazwa i adres strumienia) dodaje się na stronie WWW urządzenia; zakładka „Moje”, ulubione, wyszukiwanie głosem, usuwanie długim naciśnięciem. Strumienie HLS (.m3u8). Strona WWW ma teraz zakładki „Home Assistant” i „Radio” oraz przełącznik RU/EN.</li>
+      <li>Ustawienia: strona „Awatar” (awatar, dioda AI, przerywanie głosem, słowo aktywujące); pozycja „Kamera” tylko wtedy, gdy zamontowano kamerę; w menu serwisowym „Dioda: jest”.</li>
+      <li>Edytory awatarów zawsze używają czcionki Roboto: w czcionce motywu mogło brakować polskich liter i „ё”.</li>
+      <li>Wydanie jest dostępne jako aktualizacja przez Wi-Fi i jako czysta instalacja na tej stronie.</li>
+    </ul>
+
+    <h2>1.0.9 <small>3 grudnia 2026</small></h2>
+    <ul>
+      <li>Nowa czcionka interfejsu, Roboto, na wszystkich ekranach: gładsza i wyraźniejsza, cyrylica i cyfry są czytelniejsze.</li>
+      <li>Wzmacniacz zewnętrzny: głos asystenta i sygnał aktywacji już nie chrypią ani nie brzęczą, dźwięk jest stabilny.</li>
+      <li>Widżet muzyki na ekranie głównym: duże okrągłe przyciski „poprzedni”, „pauza/odtwarzanie” i „następny” pośrodku, bez
+        paska zapełnienia bufora.</li>
+      <li>Ekrany radia i muzyki: większe przyciski sterowania, umieszczone w połowie odległości między paskiem przewijania a dolną krawędzią
+        odtwarzacza, oraz większe ikony losowania i pętli.</li>
+      <li>Audius: gdy kilka utworów z rzędu się nie uruchamia, na liście pojawia się komunikat „Audius nie odpowiada. Dotknij, aby spróbować
+        ponownie”.</li>
+      <li>To wydanie jest dostępne jako aktualizacja przez Wi-Fi i jako czysta instalacja na tej stronie.</li>
+    </ul>
+
+    <h2>1.0.8 <small>2 grudnia 2026</small></h2>
+    <ul>
+      <li>Nowość: muzyka z <a href="https://audius.co/">Audius</a> w odtwarzaczu, zakładka <code>Audius</code>. Darmowe utwory
+        niezależnych wykonawców według nastroju i gatunku, kolejka z losowaniem i pętlą, następne utwory przesunięciem palca. Grają
+        z internetu, a na karcie nic się nie zapisuje. Głosem: „włącz coś spokojnego”, „włącz jazz”. Warunki serwisu:
+        <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">prywatność</a>.</li>
+      <li>Dioda obok kamery pokazuje stan asystenta: słucha (niebieski), myśli (bursztynowy), mówi (zielony,
+        jasność podąża za głosem), błąd (czerwony). Ustawienie „Dioda AI”: wyłączona, przyciemniona lub jasna; znajduje się w ustawieniach
+        na zakładce „Ekran”. Lampa kamery ma pierwszeństwo przed diodą AI, a dioda AI przed pokazem świetlnym.</li>
+      <li>Kamera: komunikaty („Robienie zdjęcia…”, „Zapisano”, błędy) pojawiają się pośrodku obrazu i same znikają.</li>
+      <li>Ekrany radia i muzyki nie mają suwaków głośności, a widżet nie ma przycisku wyciszenia: głośność ustawia się
+        ikoną głośnika na górnym pasku i w ustawieniach dźwięku.</li>
+      <li>Paski przewijania list i ustawień w kolorze motywu.</li>
+      <li>Pogoda: temperatura bliska zera jest pokazywana jako „0°”, bez znaku.</li>
+      <li>To wydanie jest dostępne jako aktualizacja przez Wi-Fi i jako czysta instalacja na tej stronie.</li>
+    </ul>
+
+    <h2>1.0.7 <small>30 listopada 2026</small></h2>
+    <ul>
+      <li>Neonowe oczy znacznie mniej obciążają procesor: bez poświaty wokół linii, około 22 klatek na sekundę.</li>
+      <li>Awatar nie jest rysowany, gdy otwarta jest inna strona.</li>
+      <li>Odtwarzacz przyjmuje rozszerzenia .mp3 i .wav pisane literami dowolnej wielkości.</li>
+      <li>Poproszony głosem o zmianę motywu asystent odpowiada, że motyw kolorów wybiera się w ustawieniach.</li>
+      <li>To wydanie jest dostępne jako aktualizacja przez Wi-Fi. Czysta instalacja ze strony nadal wgrywa 1.0.5: potem zaktualizuj w ustawieniach.</li>
+    </ul>
+
+    <h2>1.0.5 <small>30 listopada 2026</small></h2>
+    <ul>
+      <li>Nowe awatary: PixelStyle i AnimeFaceC z edytorami, Neonowe oczy.</li>
+      <li>Wybór słowa aktywującego i analizator mikrofonu.</li>
+      <li>Wybór serwera AI: chmura albo lokalny serwer w Twojej sieci (własna implementacja autora, nadal w rozwoju).</li>
+      <li>Pogoda: drugie źródło (MET Norway); źródło danych jest podane na zakładce pogody i w ustawieniach.</li>
+      <li>Ustawienia ekranu można przewijać; aktualizacja C6 przeniesiona do menu serwisowego.</li>
+      <li>Poprawiono ulubione stacje radiowe i natychmiastowe usypianie; spokojniejszy start Wi-Fi i naprawione zawieszanie się przy uruchamianiu.</li>
+      <li>Game OS: karta aplikacji, data i godzina na pasku stanu.</li>
+      <li>Emulatory: nowe sterowanie dotykowe, pytanie przed wczytaniem stanu lub restartem, pewniejsze ponowne łączenie gamepada.</li>
+      <li>Usunięto SMS / Game Gear oraz wyszukiwanie i pobieranie muzyki z internetu.</li>
+      <li>Aktualizacje przez Wi-Fi pochodzą z nowego repozytorium.</li>
+    </ul>
+
+    <h2>1.0.4 <small>21 listopada 2026</small></h2>
+    <ul>
+      <li>Przebudowany analizator widma, style „Neon” i „Węzły”.</li>
+      <li>Karta temperatury w pokoju i zegar z podtrzymaniem bateryjnym (moduł DS3231).</li>
+      <li>Obrazki stacji radiowych, filtr wszystkie / ulubione.</li>
+      <li>Menu serwisowe z limitem głośności.</li>
+      <li>Zakładka kamery jest ukryta, gdy nie ma kamery.</li>
+    </ul>
+
+    <h2>1.0.3 <small>16 listopada 2026</small></h2>
+    <ul>
+      <li>Wybór języka firmware w ustawieniach.</li>
+      <li>Zakładki wideo i kamery, motywy kolorów, wygaszacz ekranu.</li>
+      <li>Home Assistant, pokaz świetlny z diodą adresowalną.</li>
+      <li>Game Boy i Game Boy Color; aktualizacja firmware koprocesora ESP32-C6 z karty SD.</li>
+      <li>Poprawiono aktualizację przez Wi-Fi.</li>
+    </ul>
+
+    <h2>1.0.2 <small>11 listopada 2026</small></h2>
+    <ul>
+      <li>Poprawiono awarię po naciśnięciu „Aktualizuj” w ustawieniach. Z wersji 1.0.0 i 1.0.1 trzeba raz wgrać firmware przez USB.</li>
+    </ul>
+
+    <h2>1.0.1 <small>11 listopada 2026</small></h2>
+    <ul>
+      <li>Rosyjskie napisy interfejsu.</li>
+    </ul>
+  </main>
+
+  <main data-in="de" hidden>
+    <p>Firmware für das Waveshare ESP32-P4 4.3". Die neueste Version steht oben.</p>
+
+    <h2>1.1.0 <small>24. Dezember 2026</small></h2>
+    <p><strong>Auf der Speicherkarte ist eine neue Datei nötig.</strong> Laden Sie auf der <a href="./">Flasher</a>-Seite das Archiv „Dateien für die SD-Karte“ herunter und kopieren Sie den Ordner <code>animeface5</code> auf die Karte: Ohne ihn startet der neue Avatar nicht. Die Spiele-Teile (Game OS, SNES, Mega Drive, GBA, GBC) und das Bluetooth-Modul ändert das Wi-Fi-Update nicht: Schreiben Sie sie auf der Flasher-Seite.</p>
+    <ul>
+      <li>Neu: der Avatar AnimeFace5 anstelle von AnimeFaceC. Das Board setzt die Figur selbst aus einem Satz auf der Speicherkarte zusammen: Mädchen oder Junge, 24 Frisuren, 22 Outfits, 21 Accessoires, 21 Hintergründe, eigene Farben. 27 Emotionen, zur Musik tanzt die Figur. Der Editor: Einstellungen, Seite „Avatar“.</li>
+      <li>Neu: Wecker. Einmalig, täglich, an Werktagen, am Wochenende oder an gewählten Tagen; geweckt wird mit einem Signal, einem Radiosender, einem Titel oder einer Playlist; die Lautstärke steigt an; eine Taste „10 more minutes“. Ein Tipp auf die Uhrzeit auf dem Startbildschirm öffnet die Liste, ein langer Druck im Player macht den laufenden Titel zum Wecker. Nach dem Wecker kehrt der Player zu der Musik zurück, die vorher lief.</li>
+      <li>Neu: Aufgaben. Zur eingestellten Zeit starten sie einen Sender, eine Playlist oder einen Titel (auf Wunsch mit Zufallswiedergabe und Wiederholung) oder stoppen die Musik. Eine Aufgabe, die Musik startet, wird übersprungen, wenn schon etwas läuft.</li>
+      <li>Neu: Notizen, Erinnerungen und ein Timer per Stimme, zum Beispiel: „Mach eine Notiz: um 15:40 die Katze füttern“.</li>
+      <li>Neu: Textdateien. Der Assistent findet die Dateien im Ordner <code>texts</code> auf der Speicherkarte, liest sie vor und schreibt nach Diktat hinein; eine Datei lässt sich auch auf dem Bildschirm öffnen.</li>
+      <li>Neu: das Webportal, eine Seite des Geräts im Browser eines Computers oder Telefons. Die Dateien auf der Speicherkarte (Hochladen, Herunterladen, Ordner), Playlists, Texte mit Bearbeitung, Wecker, Aufgaben, Notizen, eigene Radiosender, Home Assistant. Geöffnet wird es in den Netzwerkeinstellungen mit der Taste „Web portal: files and radio“.</li>
+      <li>Musik von der Karte: FLAC-Dateien (Spulen, Tags, Cover), Titel aus Unterordnern, Favoriten (Herzen) und .m3u-Playlists. Der Assistent startet sie auf Wunsch: „spiel meine Favoriten“, „spiel die Playlist“.</li>
+      <li>Equalizer: die Taste EQ im Player, sechs Bänder, fertige Einstellungen (Rock, Pop, Jazz, Klassik, Bass, Gesang) und eigene.</li>
+      <li>Musik von Bandcamp: ein Reiter BC neben Audius. Hat Audius einen Titel nicht, sucht die Sprachsuche bei Bandcamp weiter.</li>
+      <li>Wetter: eine eigene Seite mit Luftdruck, UV-Index, Sonnenauf- und -untergang, Bewölkung, Windböen und einer Vorhersage für 7 Tage.</li>
+      <li>Aussehen: Jedes der vier Themen hat eine helle Fassung bekommen, dazu kommt ein Auto-Modus; ein neuer Bildschirmschoner „Flip clock“.</li>
+      <li>Erster Start: Die Einrichtungshilfe fragt nach dem Aktivierungswort und dem Aussehen des Assistenten.</li>
+      <li>Stimme: Die Echounterdrückung arbeitet auch, während Musik läuft; jedes Aktivierungswort hat seine eigene Auslöseschwelle; die Mikrofonverstärkung lässt sich über 36 dB stellen.</li>
+      <li>Bluetooth (nötig ist die Modul-Firmware 0.3.0): Die Kopfhörer bleiben verbunden, wenn man zu Game OS und den Emulatoren wechselt, und geben den Spielton wieder; Musik geht in Stereo auf die Kopfhörer; im Lautsprechermodus funktioniert die Lichtorgel und der Bildschirmschoner zeigt den Titel vom Telefon.</li>
+      <li>Lichtorgel auf einer, zwei oder vier LEDs, die Effekte folgen dem Stil des Visualizers. Die Zahl der LEDs wird im Servicemenü eingestellt.</li>
+      <li>Externer Verstärker: Mono oder Stereo auch im Assistenten, nicht nur in den Spielen.</li>
+      <li>Game OS und die Emulatoren: Nach einem Verbindungsabbruch wird das Gamepad zuverlässiger wieder gesucht.</li>
+      <li>Behoben: Der Vollbild-Visualizer schließt sich von selbst, wenn die Musik gestoppt hat, und verhindert den Bildschirmschoner nicht mehr.</li>
+      <li>Das Update-Fenster zeigt, was in jeder Version seit der installierten neu ist.</li>
+      <li>Das Release kommt als Wi-Fi-Update und als Neuinstallation auf der Flasher-Seite.</li>
+    </ul>
+
+    <h2>1.0.10 <small>6. Dezember 2026</small></h2>
+    <ul>
+      <li>Neu (ergänzt am 11. Dezember): eine Fassung mit ukrainischer Oberfläche (Українська). Beim ersten Mal wird sie von dieser Seite installiert; die Sprachliste der anderen Fassungen von 1.0.10 bietet sie noch nicht an. Die Übersetzung entstand ohne Muttersprachler: Bitte melden Sie uns jeden Fehler.</li>
+      <li>Neu: Polnisch als Sprache der Oberfläche (Polski). Auswahl in den Einstellungen; auf dieser Seite gibt es auch eine eigene Fassung. Die Übersetzung entstand ohne Muttersprachler: Bitte melden Sie uns jeden Fehler.</li>
+      <li>Neu: Bluetooth über ein optionales ESP32-DevKit-Board. Kopfhörermodus: Der Ton von Player, Radio und Assistent geht auf kabellose Kopfhörer, ihre Tasten steuern den Player, die Lautstärke ist getrennt. Lautsprechermodus: Ein Telefon spielt über das Gerät, der Titel und die Tasten stehen im Player auf dem Startbildschirm. Ein Bluetooth-Symbol in der Statusleiste, eine Taste auf der Seite der Netzwerkeinstellungen unter der IP-Adresse. Anschluss: <a href="about-p4.html#bluetooth-de">Funktionen</a>. <strong>Im Lautsprechermodus sind Störungen möglich</strong> (Knistern, Knacken), und <strong>es arbeitet nicht als Headset</strong> (das Mikrofon der Kopfhörer ist aus).</li>
+      <li>Visualizer: acht Wellenstile (Welle, Spiegel, Echo, Ring, jeweils einfarbig und als Regenbogen); ein Doppeltipp öffnet ihn im Vollbild mit dem Titel des Stücks. Der Avatar reagiert auf Musik, die ein Telefon spielt.</li>
+      <li>Radio: der Songtitel, den der Sender meldet, auf dem Radiobildschirm und im Widget. Eigene Sender (Name und Stream-Adresse) werden über die Webseite des Geräts hinzugefügt, ein Reiter „Mine“, Favoriten, Sprachsuche, Löschen durch langen Druck. HLS-Streams (.m3u8). Die Webseite hat jetzt die Reiter „Home Assistant“ und „Radio“ und einen Umschalter RU/EN.</li>
+      <li>Einstellungen: eine Seite „Avatar“ (Avatar, KI-LED, Unterbrechen per Stimme, Aktivierungswort); der Punkt „Camera“ nur, wenn eine Kamera eingebaut ist; im Servicemenü „LED fitted“.</li>
+      <li>Die Avatar-Editoren verwenden immer die Schrift Roboto: Der Schrift des Themas konnten polnische Buchstaben und „ё“ fehlen.</li>
+      <li>Das Release kommt als Wi-Fi-Update und wird als Neuinstallation auf dieser Seite installiert.</li>
+    </ul>
+
+    <h2>1.0.9 <small>3. Dezember 2026</small></h2>
+    <ul>
+      <li>Eine neue Schrift der Oberfläche, Roboto, auf allen Bildschirmen: glatter und schärfer, kyrillische Buchstaben und Ziffern sind besser lesbar.</li>
+      <li>Externer Verstärker: Die Stimme des Assistenten und der Aktivierungston kratzen und brummen nicht mehr, der Ton ist gleichmäßig.</li>
+      <li>Das Musik-Widget auf dem Startbildschirm: große runde Tasten „zurück“, „Pause/Wiedergabe“ und „weiter“ in der Mitte, ohne
+        den Füllbalken des Puffers.</li>
+      <li>Die Bildschirme für Radio und Musik: größere Steuertasten, in der Mitte zwischen der Bildlaufleiste und dem unteren Rand des
+        Players, und größere Symbole für Zufallswiedergabe und Wiederholung.</li>
+      <li>Audius: Starten mehrere Titel hintereinander nicht, erscheint in der Liste der Hinweis „Audius is not responding. Tap to try
+        again“.</li>
+      <li>Dieses Release kommt als Wi-Fi-Update und als Neuinstallation auf dieser Seite.</li>
+    </ul>
+
+    <h2>1.0.8 <small>2. Dezember 2026</small></h2>
+    <ul>
+      <li>Neu: Musik von <a href="https://audius.co/">Audius</a> im Player, ein Reiter <code>Audius</code>. Kostenlose Titel
+        unabhängiger Künstler nach Stimmung und Genre, eine Warteschlange mit Zufallswiedergabe und Wiederholung, die nächsten Titel durch Wischen. Sie werden aus
+        dem Internet gespielt, auf der Karte wird nichts gespeichert. Per Stimme: „spiel etwas Ruhiges“, „spiel etwas Jazz“. Bedingungen des Dienstes:
+        <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">Datenschutz</a>.</li>
+      <li>Die LED neben der Kamera zeigt den Zustand des Assistenten: hört zu (blau), denkt (bernsteinfarben), spricht (grün,
+        die Helligkeit folgt der Stimme), Fehler (rot). Die Einstellung „AI LED“: aus, gedimmt oder hell; sie steht in den Einstellungen auf
+        dem Reiter „Screen“. Die Kameralampe hat Vorrang vor ihr, und sie hat Vorrang vor der Lichtorgel.</li>
+      <li>Kamera: Meldungen („Taking a photo“, „Saved“, Fehler) erscheinen in der Bildmitte und verschwinden von selbst.</li>
+      <li>Die Bildschirme für Radio und Musik haben keine Lautstärkeregler und das Widget hat keine Stummtaste: Die Lautstärke wird mit dem
+        Lautsprechersymbol in der oberen Leiste und in den Toneinstellungen eingestellt.</li>
+      <li>Bildlaufleisten von Listen und Einstellungen in der Farbe des Themas.</li>
+      <li>Wetter: Eine Temperatur nahe null wird als „0°“ gezeigt, ohne Vorzeichen.</li>
+      <li>Dieses Release kommt als Wi-Fi-Update und als Neuinstallation auf dieser Seite.</li>
+    </ul>
+
+    <h2>1.0.7 <small>30. November 2026</small></h2>
+    <ul>
+      <li>Die Neon-Augen belasten den Prozessor viel weniger: kein Leuchten um die Linien, etwa 22 Bilder pro Sekunde.</li>
+      <li>Der Avatar wird nicht gezeichnet, solange eine andere Seite geöffnet ist.</li>
+      <li>Der Player akzeptiert die Endungen .mp3 und .wav in jeder Groß- und Kleinschreibung.</li>
+      <li>Wird der Assistent per Stimme gebeten, das Thema zu wechseln, antwortet er, dass das Farbthema in den Einstellungen gewählt wird.</li>
+      <li>Dieses Release kommt als Wi-Fi-Update. Eine Neuinstallation von der Website bringt weiterhin 1.0.5: Aktualisieren Sie danach in den Einstellungen.</li>
+    </ul>
+
+    <h2>1.0.5 <small>30. November 2026</small></h2>
+    <ul>
+      <li>Neue Avatare: PixelStyle und AnimeFaceC mit Editoren, Neon-Augen.</li>
+      <li>Auswahl des Aktivierungsworts und ein Mikrofon-Analysator.</li>
+      <li>Auswahl des KI-Servers: die Cloud oder ein lokaler Server im eigenen Netzwerk (eine eigene Implementierung des Autors, noch in Entwicklung).</li>
+      <li>Wetter: eine zweite Quelle (MET Norway); die Quelle der Daten wird auf dem Wetter-Reiter und in den Einstellungen genannt.</li>
+      <li>Die Anzeigeeinstellungen lassen sich scrollen; das C6-Update ist ins Servicemenü umgezogen.</li>
+      <li>Behoben: die Radio-Favoriten und das sofortige Einschlafen; ein ruhigerer Wi-Fi-Start und ein behobener Hänger beim Booten.</li>
+      <li>Game OS: eine Karte für Apps, Datum und Uhrzeit in der Statusleiste.</li>
+      <li>Emulatoren: eine neue Touch-Steuerung, eine Rückfrage vor dem Laden eines Spielstands oder einem Neustart, zuverlässigere Wiederverbindung des Gamepads.</li>
+      <li>Entfernt: SMS / Game Gear sowie Suche und Download von Musik aus dem Internet.</li>
+      <li>Updates über Wi-Fi kommen aus einem neuen Repository.</li>
+    </ul>
+
+    <h2>1.0.4 <small>21. November 2026</small></h2>
+    <ul>
+      <li>Überarbeiteter Spektrumanalysator, die Stile Neon und Nodes.</li>
+      <li>Karte mit der Raumtemperatur und eine batteriegepufferte Uhr (Modul DS3231).</li>
+      <li>Bilder der Radiosender, ein Filter alle / Favoriten.</li>
+      <li>Servicemenü mit einer Lautstärkegrenze.</li>
+      <li>Der Kamera-Reiter ist ausgeblendet, wenn keine Kamera vorhanden ist.</li>
+    </ul>
+
+    <h2>1.0.3 <small>16. November 2026</small></h2>
+    <ul>
+      <li>Auswahl der Firmware-Sprache in den Einstellungen.</li>
+      <li>Reiter für Video und Kamera, Farbthemen, Bildschirmschoner.</li>
+      <li>Home Assistant, Lichtorgel mit einer adressierbaren LED.</li>
+      <li>Game Boy und Game Boy Color; Update der Firmware des Koprozessors ESP32-C6 von der SD-Karte.</li>
+      <li>Behoben: das Update über Wi-Fi.</li>
+    </ul>
+
+    <h2>1.0.2 <small>11. November 2026</small></h2>
+    <ul>
+      <li>Behoben: ein Absturz beim Drücken von „Update“ in den Einstellungen. Die Versionen 1.0.0 und 1.0.1 müssen einmal über USB geflasht werden.</li>
+    </ul>
+
+    <h2>1.0.1 <small>11. November 2026</small></h2>
+    <ul>
+      <li>Russische Beschriftungen der Oberfläche.</li>
+    </ul>
+  </main>
+
+  <main data-in="uk" hidden>
+    <p>Прошивка для Waveshare ESP32-P4 4.3". Найновіша версія вгорі.</p>
+
+    <h2>1.1.0 <small>24 грудня 2026</small></h2>
+    <p><strong>На карті пам'яті потрібен новий файл.</strong> Завантажте архів «Файли для SD-карти» на сторінці <a href="./">прошивальника</a> і скопіюйте папку <code>animeface5</code> на карту: без неї новий аватар не запускається. Ігрові частини (Game OS, SNES, Mega Drive, GBA, GBC) і модуль Bluetooth оновлення через Wi-Fi не змінює: запишіть їх на сторінці прошивальника.</p>
+    <ul>
+      <li>Нове: аватар AnimeFace5 замість AnimeFaceC. Плата сама складає персонажа з набору на карті пам'яті: дівчина або хлопець, 24 зачіски, 22 варіанти одягу, 21 аксесуар, 21 тло, власні кольори. 27 емоцій, під музику персонаж танцює. Редактор: налаштування, сторінка «Аватар».</li>
+      <li>Нове: будильники. Один раз, щодня, у будні, у вихідні або в обрані дні; будить сигнал, радіостанція, пісня чи плейлист; гучність наростає; кнопка «Ще 10 хвилин». Дотик до часу на головному екрані відкриває список, довге натискання у плеєрі ставить те, що грає, на будильник. Після будильника плеєр повертається до музики, яка грала раніше.</li>
+      <li>Нове: завдання. У призначений час вмикають станцію, плейлист або трек (за бажанням із перемішуванням і повтором) чи вимикають музику. Завдання, яке вмикає музику, пропускається, якщо щось уже грає.</li>
+      <li>Нове: нотатки, нагадування і таймер голосом, наприклад: «Зроби нотатку: о 15:40 погодувати кота».</li>
+      <li>Нове: текстові файли. Асистент знаходить файли з папки <code>texts</code> на карті пам'яті, читає їх уголос і записує в них під диктування; файл можна відкрити й на екрані.</li>
+      <li>Нове: вебпортал, сторінка пристрою в браузері комп'ютера або телефона. Файли на карті пам'яті (завантаження, скачування, папки), плейлисти, тексти з редагуванням, будильники, завдання, нотатки, власні радіостанції, Home Assistant. Відкривається з налаштувань мережі кнопкою «Вебпортал: файли та радіо».</li>
+      <li>Музика з карти: файли FLAC (перемотування, теги, обкладинка), пісні з вкладених папок, обране (сердечка) і плейлисти .m3u. Асистент вмикає їх на прохання: «увімкни обране», «увімкни плейлист».</li>
+      <li>Еквалайзер: кнопка EQ у плеєрі, шість смуг, готові налаштування (рок, поп, джаз, класика, бас, вокал) і власні.</li>
+      <li>Музика з Bandcamp: вкладка BC поруч з Audius. Якщо в Audius пісні немає, голосовий пошук продовжується в Bandcamp.</li>
+      <li>Погода: окрема сторінка з тиском, УФ-індексом, сходом і заходом сонця, хмарністю, поривами вітру та прогнозом на 7 днів.</li>
+      <li>Вигляд: кожна з чотирьох тем отримала світлий варіант і режим «Авто»; нова заставка «Перекидний годинник».</li>
+      <li>Перший запуск: майстер запитує слово активації та зовнішній вигляд помічника.</li>
+      <li>Голос: придушення відлуння працює і під час музики; кожне слово активації має власний поріг спрацювання; підсилення мікрофона можна підняти вище 36 дБ.</li>
+      <li>Bluetooth (потрібна прошивка модуля 0.3.0): навушники залишаються підключеними під час переходу в Game OS та емулятори і відтворюють звук ігор; музика йде на навушники в стерео; у режимі колонки працює світломузика, а заставка показує трек із телефона.</li>
+      <li>Світломузика на одному, двох або чотирьох світлодіодах, ефекти залежать від стилю візуалізатора. Кількість світлодіодів задається в службовому меню.</li>
+      <li>Зовнішній підсилювач: моно або стерео тепер і в асистенті, а не лише в іграх.</li>
+      <li>Game OS та емулятори: після втрати зв'язку геймпад надійніше шукається знову.</li>
+      <li>Виправлено: візуалізатор на весь екран сам закривається, коли музика зупинилася, і більше не заважає заставці ввімкнутися.</li>
+      <li>Вікно оновлення показує, що нового в кожній версії після встановленої.</li>
+      <li>Випуск доступний як оновлення через Wi-Fi і як чисте встановлення на сторінці прошивальника.</li>
+    </ul>
+
+    <h2>1.0.10 <small>6 грудня 2026</small></h2>
+    <ul>
+      <li>Нове (додано 11 грудня): збірка з українським інтерфейсом (Українська). Уперше вона встановлюється з цієї сторінки; у списку мов інших збірок 1.0.10 її ще немає. Переклад зроблено без носія мови: будь ласка, повідомляйте про помилки.</li>
+      <li>Нове: польська мова інтерфейсу (Polski). Обирається в налаштуваннях; на цій сторінці є й окрема збірка. Переклад зроблено без носія мови: будь ласка, повідомляйте про помилки.</li>
+      <li>Нове: Bluetooth через необов'язкову плату ESP32 DevKit. Режим навушників: звук плеєра, радіо й асистента йде на бездротові навушники, їхні кнопки керують плеєром, гучність окрема. Режим колонки: телефон грає через пристрій, назву треку й кнопки видно у плеєрі на головному екрані. Значок Bluetooth у рядку стану, кнопка на сторінці налаштувань мережі під IP-адресою. Підключення: <a href="about-p4.html#bluetooth-uk">Можливості</a>. <strong>У режимі колонки можливі завади</strong> (тріск, клацання), і <strong>як гарнітура він не працює</strong> (мікрофон навушників вимкнено).</li>
+      <li>Візуалізатор: вісім стилів хвилі (хвиля, дзеркало, відлуння, кільце, кожен звичайний і райдужний); подвійний дотик відкриває його на весь екран із назвою треку. Аватар реагує на музику, яку грає телефон.</li>
+      <li>Радіо: назва пісні, яку повідомляє станція, на екрані радіо та у віджеті. Власні станції (назва й адреса потоку) додаються з вебсторінки пристрою, вкладка «Мої», обране, голосовий пошук, видалення довгим натисканням. Потоки HLS (.m3u8). На вебсторінці тепер є вкладки «Home Assistant» і «Радіо» та перемикач RU/EN.</li>
+      <li>Налаштування: сторінка «Аватар» (аватар, світлодіод ШІ, переривання голосом, слово активації); пункт «Камера» лише тоді, коли камеру встановлено; у службовому меню «Світлодіод: є».</li>
+      <li>Редактори аватарів завжди використовують шрифт Roboto: у шрифті теми могло бракувати польських літер і «ё».</li>
+      <li>Випуск надходить як оновлення через Wi-Fi і встановлюється начисто на цій сторінці.</li>
+    </ul>
+
+    <h2>1.0.9 <small>3 грудня 2026</small></h2>
+    <ul>
+      <li>Новий шрифт інтерфейсу, Roboto, на всіх екранах: плавніший і чіткіший, кирилиця та цифри читаються краще.</li>
+      <li>Зовнішній підсилювач: голос асистента і сигнал активації більше не хриплять і не дзижчать, звук рівний.</li>
+      <li>Віджет музики на головному екрані: великі круглі кнопки «назад», «пауза/відтворення» і «далі» посередині, без
+        смуги заповнення буфера.</li>
+      <li>Екрани радіо та музики: більші кнопки керування, розташовані посередині між смугою прокручування і нижнім краєм
+        плеєра, та більші значки перемішування і повтору.</li>
+      <li>Audius: якщо кілька треків поспіль не запускаються, у списку з'являється напис «Audius не відповідає. Натисніть,
+        щоб повторити».</li>
+      <li>Цей випуск доступний як оновлення через Wi-Fi і як чисте встановлення на цій сторінці.</li>
+    </ul>
+
+    <h2>1.0.8 <small>2 грудня 2026</small></h2>
+    <ul>
+      <li>Нове: музика з <a href="https://audius.co/">Audius</a> у плеєрі, вкладка <code>Audius</code>. Безкоштовні треки
+        незалежних виконавців за настроєм і жанром, черга з перемішуванням і повтором, наступні треки відкриваються гортанням.
+        Вони грають з інтернету, на карту нічого не зберігається. Голосом: «увімкни щось спокійне», «увімкни джаз». Умови сервісу:
+        <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">конфіденційність</a>.</li>
+      <li>Світлодіод біля камери показує стан асистента: слухає (синій), думає (бурштиновий), говорить (зелений,
+        яскравість змінюється разом із голосом), помилка (червоний). Налаштування «Світлодіод ШІ»: вимкнено, тьмяно або яскраво;
+        воно в налаштуваннях на вкладці «Екран». Лампа камери має пріоритет над ним, а він — над світломузикою.</li>
+      <li>Камера: повідомлення («Знімок…», «Збережено», помилки) з'являються посередині зображення і зникають самі.</li>
+      <li>На екранах радіо та музики більше немає повзунків гучності, а у віджеті — кнопки вимкнення звуку: гучність змінюється
+        значком динаміка у верхньому рядку та в налаштуваннях звуку.</li>
+      <li>Смуги прокручування списків і налаштувань мають колір теми.</li>
+      <li>Погода: температура біля нуля показується як «0°», без знака.</li>
+      <li>Цей випуск доступний як оновлення через Wi-Fi і як чисте встановлення на цій сторінці.</li>
+    </ul>
+
+    <h2>1.0.7 <small>30 листопада 2026</small></h2>
+    <ul>
+      <li>Неонові очі значно менше навантажують процесор: немає світіння навколо ліній, близько 22 кадрів за секунду.</li>
+      <li>Аватар не малюється, поки відкрито іншу сторінку.</li>
+      <li>Плеєр приймає розширення .mp3 і .wav, написані великими чи малими літерами.</li>
+      <li>На прохання змінити тему голосом асистент відповідає, що кольорова тема обирається в налаштуваннях.</li>
+      <li>Цей випуск доступний як оновлення через Wi-Fi. Чисте встановлення із сайту поки що ставить 1.0.5: після нього оновіться в налаштуваннях.</li>
+    </ul>
+
+    <h2>1.0.5 <small>30 листопада 2026</small></h2>
+    <ul>
+      <li>Нові аватари: PixelStyle і AnimeFaceC з редакторами, неонові очі.</li>
+      <li>Вибір слова активації та аналізатор мікрофона.</li>
+      <li>Вибір сервера ШІ: хмара або локальний сервер у вашій мережі (власна реалізація автора, поки що в розробці).</li>
+      <li>Погода: друге джерело (MET Norway); джерело даних указано на вкладці погоди та в налаштуваннях.</li>
+      <li>Налаштування екрана прокручуються; оновлення C6 перенесено до службового меню.</li>
+      <li>Виправлено обране радіо та миттєве засинання; менше навантаження на Wi-Fi під час запуску, усунено зависання під час запуску.</li>
+      <li>Game OS: картка застосунків, дата й час у рядку стану.</li>
+      <li>Емулятори: нове сенсорне керування, запит перед завантаженням стану або перезапуском, надійніше повторне підключення геймпада.</li>
+      <li>Вилучено SMS / Game Gear, а також пошук і завантаження музики з інтернету.</li>
+      <li>Оновлення через Wi-Fi надходять із нового репозиторію.</li>
+    </ul>
+
+    <h2>1.0.4 <small>21 листопада 2026</small></h2>
+    <ul>
+      <li>Перероблений аналізатор спектра, стилі «Неон» і «Вузли».</li>
+      <li>Картка температури в кімнаті та годинник із батарейкою (модуль DS3231).</li>
+      <li>Значки радіостанцій, фільтр «усі / обране».</li>
+      <li>Службове меню з межею гучності.</li>
+      <li>Вкладку камери приховано, якщо камери немає.</li>
+    </ul>
+
+    <h2>1.0.3 <small>16 листопада 2026</small></h2>
+    <ul>
+      <li>Вибір мови прошивки в налаштуваннях.</li>
+      <li>Вкладки відео й камери, кольорові теми, заставка.</li>
+      <li>Home Assistant, світломузика з адресним світлодіодом.</li>
+      <li>Game Boy і Game Boy Color; оновлення прошивки співпроцесора ESP32-C6 з SD-карти.</li>
+      <li>Виправлено оновлення через Wi-Fi.</li>
+    </ul>
+
+    <h2>1.0.2 <small>11 листопада 2026</small></h2>
+    <ul>
+      <li>Виправлено збій після натискання «Оновити» в налаштуваннях. Версії 1.0.0 і 1.0.1 потрібно один раз прошити через USB.</li>
+    </ul>
+
+    <h2>1.0.1 <small>11 листопада 2026</small></h2>
+    <ul>
+      <li>Написи інтерфейсу російською мовою.</li>
+    </ul>
+  </main>
+
   <footer>
     <span data-in="ru"><a href="licenses/">Лицензии компонентов</a></span>
     <span data-in="en" hidden><a href="licenses/">Component licences</a></span>
+    <span data-in="pl" hidden><a href="licenses/">Licencje komponentów</a></span>
+    <span data-in="de" hidden><a href="licenses/">Lizenzen der Komponenten</a></span>
+    <span data-in="uk" hidden><a href="licenses/">Ліцензії компонентів</a></span>
   </footer>
   <script type="module" src="assets/pages.js"></script>
 </body>

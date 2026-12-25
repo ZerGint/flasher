@@ -8,13 +8,18 @@ function show(lang) {
   for (const button of document.querySelectorAll('[data-lang]')) {
     button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
   }
+  // the tab title in the language on screen: the heading, and the board the page is about
+  const heading = document.querySelector('h1');
+  const shown = [...heading.querySelectorAll('[data-in]')].find((node) => !node.hidden) ?? heading;
+  const board = document.querySelector('nav.family [aria-current]');
+  document.title = board ? `${shown.textContent} — ${board.textContent}` : shown.textContent;
 }
 
 for (const button of document.querySelectorAll('[data-lang]')) {
   button.addEventListener('click', () => { rememberLanguage(button.dataset.lang); show(button.dataset.lang); });
 }
+countVisit();   // before the title follows the language: the counter keeps one title for a page
 show(initialLanguage([...document.querySelectorAll('[data-lang]')].map((button) => button.dataset.lang)));
-countVisit();
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
 // The "Copy" buttons of the wallet addresses.

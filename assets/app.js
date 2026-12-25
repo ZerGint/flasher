@@ -236,8 +236,8 @@ function render() {
   const files = [];
   files.push(link(release?.licenses || 'licenses/', t().licenses));
   if (hasGames()) files.push(link(release?.sources || 'https://github.com/ZerGint/esp32-p4-emulator-cores', t().sources));
-  if (board()?.caseAnchor) { // the section of the features page; its English half has the anchor with -en
-    files.push(link(`about-${board().pages}.html#${board().caseAnchor}${lang === 'en' ? '-en' : ''}`, t().caseModels));
+  if (board()?.caseAnchor) { // the section of the features page; every language but Russian has the anchor with its code
+    files.push(link(`about-${board().pages}.html#${board().caseAnchor}${lang === 'ru' ? '' : `-${lang}`}`, t().caseModels));
   }
   if (release && board().needsSdArchive && !release.sdArchive) {
     const note = document.createElement('li');

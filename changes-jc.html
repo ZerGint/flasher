@@ -10,18 +10,21 @@
 </head>
 <body>
   <header>
-    <h1><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span></h1>
+    <h1><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span><span data-in="pl" hidden>Co nowego</span><span data-in="de" hidden>Neuigkeiten</span><span data-in="uk" hidden>Що нового</span></h1>
     <nav aria-label="Language">
       <button type="button" data-lang="ru">RU</button>
       <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="pl">PL</button>
+      <button type="button" data-lang="de">DE</button>
+      <button type="button" data-lang="uk">UA</button>
     </nav>
   </header>
   <nav class="pages" aria-label="Pages">
-    <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span></a>
-    <a href="about-jc.html"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span></a>
-    <a href="changes-jc.html" aria-current="page"><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span></a>
-    <a href="bridge.html"><span data-in="ru">Программа для ПК</span><span data-in="en" hidden>PC program</span></a>
-    <a href="support.html"><span data-in="ru">Поддержать</span><span data-in="en" hidden>Support</span></a>
+    <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span><span data-in="pl" hidden>Flasher</span><span data-in="de" hidden>Flasher</span><span data-in="uk" hidden>Прошивка</span></a>
+    <a href="about-jc.html"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span><span data-in="pl" hidden>Możliwości</span><span data-in="de" hidden>Funktionen</span><span data-in="uk" hidden>Можливості</span></a>
+    <a href="changes-jc.html" aria-current="page"><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span><span data-in="pl" hidden>Co nowego</span><span data-in="de" hidden>Neuigkeiten</span><span data-in="uk" hidden>Що нового</span></a>
+    <a href="bridge.html"><span data-in="ru">Программа для ПК</span><span data-in="en" hidden>PC program</span><span data-in="pl" hidden>Program na PC</span><span data-in="de" hidden>PC-Programm</span><span data-in="uk" hidden>Програма для ПК</span></a>
+    <a href="support.html"><span data-in="ru">Поддержать</span><span data-in="en" hidden>Support</span><span data-in="pl" hidden>Wesprzyj</span><span data-in="de" hidden>Unterstützen</span><span data-in="uk" hidden>Підтримати</span></a>
   </nav>
   <nav class="family" aria-label="Board">
     <a href="changes-p4.html">Waveshare ESP32-P4 4.3"</a>
@@ -94,9 +97,108 @@
     </ul>
   </main>
 
+  <main data-in="pl" hidden>
+    <p>Firmware dla Guition JC4880P443C. Najnowsza wersja jest na górze.</p>
+
+    <h2>1.1.0 <small>24 grudnia 2026</small></h2>
+    <p><strong>Na karcie pamięci potrzebny jest nowy plik.</strong> Pobierz archiwum „Pliki na kartę SD” na stronie <a href="./">flashera</a> i skopiuj folder <code>animeface5</code> na kartę: bez niego nowy awatar się nie uruchomi. Numer wersji jest teraz wspólny z płytką Waveshare ESP32-P4 4.3": ten sam numer oznacza ten sam zestaw funkcji.</p>
+    <ul>
+      <li>Nowość: awatar AnimeFace5 zamiast AnimeFaceC. Płytka sama składa postać z zestawu na karcie pamięci: dziewczyna lub chłopak, 24 fryzury, 22 stroje, 21 dodatków, 21 teł, własne kolory. 27 emocji, a przy muzyce postać tańczy. Edytor: ustawienia, strona „Awatar”.</li>
+      <li>Nowość: zadania. O ustawionej porze włączają stację, playlistę lub utwór (jeśli chcesz, losowo i w pętli) albo wyłączają muzykę. Zadanie, które włącza muzykę, jest pomijane, gdy coś już gra.</li>
+      <li>Nowość: korektor. Przycisk EQ w odtwarzaczu, sześć pasm, gotowe ustawienia (rock, pop, jazz, klasyka, bas, wokal) i własne.</li>
+      <li>Portal WWW: budziki, zadania i notatki na osobnych zakładkach; nowa zakładka „Texts”, na której pliki tekstowe czytane przez asystenta można otwierać, edytować, tworzyć, wysyłać i usuwać.</li>
+      <li>Pierwsze uruchomienie: kreator pyta o słowo aktywujące i wygląd asystenta.</li>
+      <li>Każde słowo aktywujące ma własny próg zadziałania.</li>
+      <li>Kod aktywacyjny i długi tekst asystenta na ekranie głównym zostają w jednym wierszu i przewijają się, gdy się nie mieszczą; wcześniej kod był ucinany.</li>
+      <li>Poziom naładowania baterii jest odczytywany z właściwego pinu płytki. Procent jest pokazywany po włączeniu „Bateria: Jest” w <a href="about-jc.html#service-pl">menu serwisowym</a>: bez baterii odczyt jest przypadkowy.</li>
+      <li><strong>Zmieniło się podłączenie wzmacniacza zewnętrznego:</strong> BCLK, LRC i DIN zostają na pinach 13, 11 i 9 złącza, a pin SD wzmacniacza podłącza się teraz do 3,3 V, a nie do pinu 7. Podłączenie: <a href="about-jc.html#amp-pl">Możliwości</a>.</li>
+      <li>Poprawiono: reset ekranu dotykowego (w firmware i w mini OS). Aktualizacja przez Wi-Fi nie zmienia mini OS: wgraj część „Mini OS” na stronie flashera. Nowy mini OS pokazuje w tytule wersję 1.0.1.</li>
+      <li>Poprawiono: stacja radiowa AAC włączana przez budzik mogła nie zagrać.</li>
+      <li>Poprawiono: wizualizator na całym ekranie zamyka się sam po zatrzymaniu muzyki i nie blokuje już wygaszacza ekranu.</li>
+      <li>Wydanie jest dostępne jako aktualizacja przez Wi-Fi i jako czysta instalacja na stronie flashera.</li>
+    </ul>
+
+    <h2>1.0.12 <small>23 grudnia 2026</small></h2>
+    <ul>
+      <li>Pierwsza publiczna wersja dla tej płytki.</li>
+      <li>Firmware asystenta z funkcjami płytki Waveshare ESP32-P4 4.3", poza grami, kamerą
+        i Bluetooth: <a href="about-jc.html">Możliwości</a>.</li>
+      <li>Mini OS: aktualizacje przez Wi-Fi i z karty pamięci. Jak to działa:
+        <a href="about-jc.html#update-pl">Możliwości</a>.</li>
+      <li>Interfejs po rosyjsku, angielsku, polsku i ukraińsku.</li>
+    </ul>
+  </main>
+
+  <main data-in="de" hidden>
+    <p>Firmware für das Guition JC4880P443C. Die neueste Version steht oben.</p>
+
+    <h2>1.1.0 <small>24. Dezember 2026</small></h2>
+    <p><strong>Auf der Speicherkarte ist eine neue Datei nötig.</strong> Laden Sie auf der <a href="./">Flasher</a>-Seite das Archiv „Dateien für die SD-Karte“ herunter und kopieren Sie den Ordner <code>animeface5</code> auf die Karte: Ohne ihn startet der neue Avatar nicht. Die Versionsnummer ist jetzt dieselbe wie beim Board Waveshare ESP32-P4 4.3": Die gleiche Nummer bedeutet den gleichen Funktionsumfang.</p>
+    <ul>
+      <li>Neu: der Avatar AnimeFace5 anstelle von AnimeFaceC. Das Board setzt die Figur selbst aus einem Satz auf der Speicherkarte zusammen: Mädchen oder Junge, 24 Frisuren, 22 Outfits, 21 Accessoires, 21 Hintergründe, eigene Farben. 27 Emotionen, zur Musik tanzt die Figur. Der Editor: Einstellungen, Seite „Avatar“.</li>
+      <li>Neu: Aufgaben. Zur eingestellten Zeit starten sie einen Sender, eine Playlist oder einen Titel (auf Wunsch mit Zufallswiedergabe und Wiederholung) oder stoppen die Musik. Eine Aufgabe, die Musik startet, wird übersprungen, wenn schon etwas läuft.</li>
+      <li>Neu: ein Equalizer. Die Taste EQ im Player, sechs Bänder, fertige Einstellungen (Rock, Pop, Jazz, Klassik, Bass, Gesang) und eigene.</li>
+      <li>Webportal: Wecker, Aufgaben und Notizen auf eigenen Reitern; ein neuer Reiter „Texts“, auf dem sich die Textdateien, die der Assistent liest, öffnen, bearbeiten, anlegen, hochladen und löschen lassen.</li>
+      <li>Erster Start: Die Einrichtungshilfe fragt nach dem Aktivierungswort und dem Aussehen des Assistenten.</li>
+      <li>Jedes Aktivierungswort hat seine eigene Auslöseschwelle.</li>
+      <li>Der Aktivierungscode und ein langer Text des Assistenten auf dem Startbildschirm bleiben in einer Zeile und laufen durch, wenn sie nicht hineinpassen; früher wurde der Code abgeschnitten.</li>
+      <li>Der Ladestand des Akkus wird vom richtigen Pin des Boards gelesen. Die Prozentanzeige erscheint, nachdem im <a href="about-jc.html#service-de">Servicemenü</a> „Battery: Fitted“ eingeschaltet wurde: Ohne Akku ist der Messwert zufällig.</li>
+      <li><strong>Die Verdrahtung des externen Verstärkers hat sich geändert:</strong> BCLK, LRC und DIN bleiben an den Pins 13, 11 und 9 der Leiste, und der SD-Pin des Verstärkers geht jetzt an 3,3 V, nicht an Pin 7. Anschluss: <a href="about-jc.html#amp-de">Funktionen</a>.</li>
+      <li>Behoben: der Reset des Touchscreens (in der Firmware und im Mini-OS). Das Wi-Fi-Update ändert das Mini-OS nicht: Schreiben Sie den Teil „Mini-OS“ auf der Flasher-Seite. Das neue Mini-OS zeigt im Titel die Version 1.0.1.</li>
+      <li>Behoben: Ein AAC-Radiosender, den ein Wecker startete, spielte manchmal nicht.</li>
+      <li>Behoben: Der Vollbild-Visualizer schließt sich von selbst, wenn die Musik gestoppt hat, und verhindert den Bildschirmschoner nicht mehr.</li>
+      <li>Das Release kommt als Wi-Fi-Update und als Neuinstallation auf der Flasher-Seite.</li>
+    </ul>
+
+    <h2>1.0.12 <small>23. Dezember 2026</small></h2>
+    <ul>
+      <li>Die erste öffentliche Version für dieses Board.</li>
+      <li>Die Firmware des Assistenten mit den Funktionen des Boards Waveshare ESP32-P4 4.3", außer den Spielen, der Kamera
+        und Bluetooth: <a href="about-jc.html">Funktionen</a>.</li>
+      <li>Das Mini-OS: Updates über Wi-Fi und von der Speicherkarte. Wie es funktioniert:
+        <a href="about-jc.html#update-de">Funktionen</a>.</li>
+      <li>Oberfläche auf Russisch, Englisch, Polnisch und Ukrainisch.</li>
+    </ul>
+  </main>
+
+  <main data-in="uk" hidden>
+    <p>Прошивка для Guition JC4880P443C. Найновіша версія вгорі.</p>
+
+    <h2>1.1.0 <small>24 грудня 2026</small></h2>
+    <p><strong>На карті пам'яті потрібен новий файл.</strong> Завантажте архів «Файли для SD-карти» на сторінці <a href="./">прошивальника</a> і скопіюйте папку <code>animeface5</code> на карту: без неї новий аватар не запускається. Номер версії тепер спільний із платою Waveshare ESP32-P4 4.3": однаковий номер означає однаковий набір функцій.</p>
+    <ul>
+      <li>Нове: аватар AnimeFace5 замість AnimeFaceC. Плата сама складає персонажа з набору на карті пам'яті: дівчина або хлопець, 24 зачіски, 22 варіанти одягу, 21 аксесуар, 21 тло, власні кольори. 27 емоцій, під музику персонаж танцює. Редактор: налаштування, сторінка «Аватар».</li>
+      <li>Нове: завдання. У призначений час вмикають станцію, плейлист або трек (за бажанням із перемішуванням і повтором) чи вимикають музику. Завдання, яке вмикає музику, пропускається, якщо щось уже грає.</li>
+      <li>Нове: еквалайзер. Кнопка EQ у плеєрі, шість смуг, готові налаштування (рок, поп, джаз, класика, бас, вокал) і власні.</li>
+      <li>Вебпортал: будильники, завдання і нотатки на окремих вкладках; нова вкладка «Тексти», де текстові файли, які читає асистент, можна відкривати, змінювати, створювати, завантажувати й видаляти.</li>
+      <li>Перший запуск: майстер запитує слово активації та зовнішній вигляд помічника.</li>
+      <li>Кожне слово активації має власний поріг спрацювання.</li>
+      <li>Код активації та довгий текст асистента на головному екрані залишаються в одному рядку і прокручуються, якщо не вміщуються; раніше код обрізався.</li>
+      <li>Заряд батареї зчитується з правильного контакту плати. Відсоток показується після того, як у <a href="about-jc.html#service-uk">службовому меню</a> увімкнено «Батарея: Підключена»: без батареї покази випадкові.</li>
+      <li><strong>Підключення зовнішнього підсилювача змінилося:</strong> BCLK, LRC і DIN залишаються на контактах гребінки 13, 11 і 9, а контакт SD підсилювача тепер іде на 3,3 В, а не на контакт 7. Підключення: <a href="about-jc.html#amp-uk">Можливості</a>.</li>
+      <li>Виправлено: скидання сенсорного екрана (у прошивці та в міні-ОС). Оновлення через Wi-Fi не змінює міні-ОС: запишіть частину «Міні-ОС» на сторінці прошивальника. Нова міні-ОС показує в заголовку версію 1.0.1.</li>
+      <li>Виправлено: радіостанція AAC, яку вмикав будильник, могла не заграти.</li>
+      <li>Виправлено: візуалізатор на весь екран сам закривається, коли музика зупинилася, і більше не заважає заставці ввімкнутися.</li>
+      <li>Випуск доступний як оновлення через Wi-Fi і як чисте встановлення на сторінці прошивальника.</li>
+    </ul>
+
+    <h2>1.0.12 <small>23 грудня 2026</small></h2>
+    <ul>
+      <li>Перша публічна версія для цієї плати.</li>
+      <li>Прошивка асистента з функціями плати Waveshare ESP32-P4 4.3", крім ігор, камери
+        та Bluetooth: <a href="about-jc.html">Можливості</a>.</li>
+      <li>Міні-ОС: оновлення через Wi-Fi і з карти пам'яті. Як це працює:
+        <a href="about-jc.html#update-uk">Можливості</a>.</li>
+      <li>Інтерфейс російською, англійською, польською та українською.</li>
+    </ul>
+  </main>
+
   <footer>
     <span data-in="ru"><a href="licenses/">Лицензии компонентов</a></span>
     <span data-in="en" hidden><a href="licenses/">Component licences</a></span>
+    <span data-in="pl" hidden><a href="licenses/">Licencje komponentów</a></span>
+    <span data-in="de" hidden><a href="licenses/">Lizenzen der Komponenten</a></span>
+    <span data-in="uk" hidden><a href="licenses/">Ліцензії компонентів</a></span>
   </footer>
   <script type="module" src="assets/pages.js"></script>
 </body>

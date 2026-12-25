@@ -10,18 +10,21 @@
 </head>
 <body>
   <header>
-    <h1><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span></h1>
+    <h1><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span><span data-in="pl" hidden>Co nowego</span><span data-in="de" hidden>Neuigkeiten</span><span data-in="uk" hidden>Що нового</span></h1>
     <nav aria-label="Language">
       <button type="button" data-lang="ru">RU</button>
       <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="pl">PL</button>
+      <button type="button" data-lang="de">DE</button>
+      <button type="button" data-lang="uk">UA</button>
     </nav>
   </header>
   <nav class="pages" aria-label="Pages">
-    <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span></a>
-    <a href="about-s3.html"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span></a>
-    <a href="changes-s3.html" aria-current="page"><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span></a>
-    <a href="bridge.html"><span data-in="ru">Программа для ПК</span><span data-in="en" hidden>PC program</span></a>
-    <a href="support.html"><span data-in="ru">Поддержать</span><span data-in="en" hidden>Support</span></a>
+    <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span><span data-in="pl" hidden>Flasher</span><span data-in="de" hidden>Flasher</span><span data-in="uk" hidden>Прошивка</span></a>
+    <a href="about-s3.html"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span><span data-in="pl" hidden>Możliwości</span><span data-in="de" hidden>Funktionen</span><span data-in="uk" hidden>Можливості</span></a>
+    <a href="changes-s3.html" aria-current="page"><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span><span data-in="pl" hidden>Co nowego</span><span data-in="de" hidden>Neuigkeiten</span><span data-in="uk" hidden>Що нового</span></a>
+    <a href="bridge.html"><span data-in="ru">Программа для ПК</span><span data-in="en" hidden>PC program</span><span data-in="pl" hidden>Program na PC</span><span data-in="de" hidden>PC-Programm</span><span data-in="uk" hidden>Програма для ПК</span></a>
+    <a href="support.html"><span data-in="ru">Поддержать</span><span data-in="en" hidden>Support</span><span data-in="pl" hidden>Wesprzyj</span><span data-in="de" hidden>Unterstützen</span><span data-in="uk" hidden>Підтримати</span></a>
   </nav>
   <nav class="family" aria-label="Board">
     <a href="changes-p4.html">Waveshare ESP32-P4 4.3"</a>
@@ -556,9 +559,797 @@
     </ul>
   </main>
 
+  <main data-in="pl" hidden>
+    <p>Firmware dla ES3C40P i ES3C28P. Najnowsza wersja jest na górze.</p>
+
+    <h2>1.3.16 <small>21 grudnia 2026</small></h2>
+    <p>Pilna poprawka. Dostępna przez Wi-Fi z wersji 1.3.15 i starszych: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia
+      zostają zachowane.</p>
+    <ul>
+      <li>Poprawiono: w 1.3.15 płytka uruchamiała się ponownie, gdy pierwszym poleceniem głosowym po włączeniu zasilania było
+        odtworzenie muzyki z karty pamięci.</li>
+    </ul>
+
+    <h2>1.3.15 <small>21 grudnia 2026</small></h2>
+    <p>Dostępna przez Wi-Fi z wersji 1.3.14 i starszych: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
+    <ul>
+      <li>Nowość: słowo aktywujące jest słyszane także podczas muzyki i radia. Płytka odejmuje własny dźwięk od sygnału mikrofonu
+        (usuwanie echa), ze wzmacniaczem wbudowanym i z zewnętrznym MAX98357A. Gdy gra muzyka,
+        mikrofon jest nieco ściszany.</li>
+      <li>Poprawiono: po długim czasie muzyka i radio mogły się urywać, a słowo aktywujące przestawało działać: kończyła się
+        pamięć wewnętrzna płytki. Bufory Wi-Fi i dane programu są teraz w pamięci zewnętrznej (PSRAM).</li>
+      <li>Nowość: playlisty dla karty pamięci. Tworzy się je w portalu WWW płytki, zakładka „Playlists”; na płytce
+        przełączają je strzałki „‹ All tracks / playlist ›” nad listą SD.</li>
+      <li><strong>Ważne:</strong> odtwarzacz SD bierze teraz utwory tylko z folderu <code>music</code> na
+        karcie i jego podfolderów. Jeśli Twoja muzyka jest w innych folderach (na przykład <code>mp3</code>), przenieś ją do
+        <code>music</code>.</li>
+      <li>Portal WWW płytki: zakładki „Files” (muzyka na karcie: wysyłanie, pobieranie, usuwanie, foldery), „Playlists”, „Texts”
+        (pliki czytane przez AI: podgląd i edycja bezpośrednio w przeglądarce) oraz „Notes” (dodawanie, edycja, usuwanie, przypomnienia).</li>
+      <li>Ustawienia systemu: przycisk „Reset” uruchamia płytkę ponownie.</li>
+      <li>Po poleceniach „następny utwór”, „poprzedni” i „wznów” płytka nie czeka na dalszą rozmowę i od razu gra.</li>
+      <li>W ustawieniach dźwięku wiersz „External output” nazywa się teraz po prostu „External”.</li>
+    </ul>
+
+    <h2>1.3.14 <small>20 grudnia 2026</small></h2>
+    <p>Dostępna przez Wi-Fi z wersji 1.3.13 i starszych: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
+    <ul>
+      <li>Poprawiono: zmiana utworu przyciskiem „następny” podczas odtwarzania pliku FLAC powodowała ponowne uruchomienie płytki.</li>
+      <li>Poprawiono: FLAC z karty pamięci zacinał się i urywał z przerwami, zwłaszcza w pierwszych sekundach.
+        Teraz gra płynnie.</li>
+      <li>Nowość: przyciski „Mood” i „Genre” działają na zakładce BC (Bandcamp), tak jak na AS (Audius). Przy poleceniu głosowym („włącz
+        spokojny rock”) wybór pochodzi z Bandcamp, gdy Audius jest wyłączony albo nic nie znajduje.</li>
+      <li>Odtwarzacz i miniodtwarzacz pokazują źródło i format: „SD · FLAC”, „AS · MP3”, „BC · MP3”,
+        „Radio · AAC”. Długi wiersz przewija się w bok.</li>
+    </ul>
+
+    <h2>1.3.13 <small>19 grudnia 2026</small></h2>
+    <p>Dostępna przez Wi-Fi z wersji 1.3.12 i starszych: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
+    <ul>
+      <li>Poprawiono: wypowiedzenie słowa aktywującego, gdy twarz spała z zamkniętymi oczami, mogło zawiesić płytkę: twarz się budziła, ale
+        rozmowa się nie zaczynała, a ustawienia mikrofonu pokazywały „no data” aż do ponownego uruchomienia.</li>
+      <li>Nowość: trzy zakładki w odtwarzaczu: SD, AS (Audius) i BC (Bandcamp). Gdy Audius nie ma utworu, o który poprosisz
+        głosem, płytka szuka go w Bandcamp. Utwory tego wykonawcy pojawiają się na zakładce BC, po 10 na stronie, i zostają
+        po ponownym uruchomieniu.</li>
+      <li>Nowość: Audius i Bandcamp można wyłączyć w ustawieniach dźwięku. Wyłączone źródło znika z odtwarzacza,
+        a AI go nie przeszukuje.</li>
+      <li>Nowość: odtwarzacz gra FLAC z karty microSD (16 i 24 bity, do 48 kHz), z okładką i przewijaniem.</li>
+      <li>Okno aktualizacji pokazuje zmiany z każdej wersji wydanej po zainstalowanej.</li>
+      <li>Pogoda MET Norway: dzień i noc zależą od położenia słońca. Strona pogody nie zamyka się już sama
+        podczas rozmowy.</li>
+      <li>Gwiazdka ulubionych stacji radiowych uwzględnia zmiany wprowadzone głosem i nie gubi już naciśnięć.</li>
+      <li>Kod aktywacyjny pod awatarem przewija się w bok, a nie w górę. Długa nazwa miasta przewija się w swoim wierszu i
+        nie zasłania już pogody.</li>
+      <li>Radio: komunikaty pustych zakładek „Mine” i „★” są czytelne, a między zakładkami nie wystaje już żaden
+        tytuł.</li>
+      <li>Płytka 2.8": dotknięcia przy górnej i dolnej krawędzi ekranu trafiają dokładniej.</li>
+    </ul>
+
+    <h2>1.3.12 <small>13 grudnia 2026</small></h2>
+    <p>Dostępna przez Wi-Fi z wersji 1.3.11 i starszych: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
+    <ul>
+      <li>Poprawiono: z włączoną zakładką GEN (muzyka generowana) płytka z 1.3.11 dawała AI więcej narzędzi, niż przyjmuje serwer
+        XiaoZhi. Podobne narzędzia połączono; żadna z ich możliwości nie została usunięta.</li>
+      <li>AI podaje nazwy plików tekstowych bez „txt” i podkreśleń: „przepis na barszcz”.</li>
+    </ul>
+
+    <h2>1.3.11 <small>13 grudnia 2026</small></h2>
+    <p>Dostępna przez Wi-Fi z wersji 1.3.10: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
+    <ul>
+      <li>Nowość: notatki i przypomnienia głosem. „Zrób notatkę: o 15:40 nakarmić kota”: o tej porze płytka pokazuje okno
+        i odtwarza sygnał. Tylko godzina: codziennie; godzina i dzień: jeden raz; bez godziny: notatka po prostu zostaje na liście.</li>
+      <li>Nowość: minutnik głosem. „Ustaw minutnik na 10 minut”: odlicza na ekranie głównym i na wygaszaczu ekranu
+        w miejscu pogody, a na koniec odtwarza sygnał.</li>
+      <li>Nowość: AI znajduje odpowiedzi w Twoich plikach tekstowych i czyta je na głos z karty microSD. Umieść pliki w folderze
+        <code>texts</code>. Płytka pamięta, gdzie przerwano czytanie: „czytaj dalej” kontynuuje od tego miejsca.
+        <strong>Tekst tych plików jest wysyłany na serwer XiaoZhi</strong>, nie trzymaj tam prywatnych danych.</li>
+      <li>Nowość: przycisk „⋯” w menu ze stronami „Notes” i „Text” (lista plików na karcie).</li>
+      <li>Nowość: częstotliwość ekranu w ustawieniach ekranu: 80 lub 40 MHz na płytce 4.0", 40 lub 20 MHz na płytce 2.8".
+        Jeśli na ekranie migają przypadkowe kreski lub linie, wypróbuj niższą: obraz staje się nieco mniej płynny.
+        Zmiana działa po ponownym uruchomieniu.</li>
+      <li>Zegar jest raz na dobę porównywany z serwerem.</li>
+      <li>Poprawiono na płytce 2.8": dotknięcie dłuższe niż 3 sekundy przełączało ją w tryb konfiguracji Wi-Fi, a AI nie
+        odpowiadało na głos ani dotyk aż do ponownego uruchomienia. Aby zmienić Wi-Fi, naciśnij przycisk BOOT podczas uruchamiania
+        płytki.</li>
+    </ul>
+    <p><a href="about-s3.html#notes-pl">Więcej o notatkach, minutniku i czytaniu</a>. Na płytce 2.8" nowe okna
+      sprawdzono tylko obliczeniowo, nie na samej płytce. Jeśli coś się nie mieści, napisz do nas.</p>
+
+    <h2>1.3.10 <small>13 grudnia 2026</small></h2>
+    <p>Dostępna przez Wi-Fi z wersji 1.3.9: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
+    <ul>
+      <li>Nowość: stereo na wyjściu zewnętrznym. Muzyka i radio grają na dwóch głośnikach przez moduł stereo MAX98357A
+        albo moduł PCM5102A. Ustawienia dźwięku: wzmacniacz „External”, wyjście zewnętrzne „Stereo”.
+        <a href="about-s3.html#stereo-pl">Schematy podłączenia</a>.</li>
+      <li>Nowość: cztery słowa aktywujące: Sophia, Hey Nova, Hey Buddy i „Привет ESP” (Privet ESP, po rosyjsku „Cześć, ESP”).
+        <strong>Wymagają ręcznej aktualizacji części „Modele i zasoby” za pomocą <a href="./">flashera</a></strong>:
+        aktualizacja przez Wi-Fi jej nie zmienia. Podłącz płytkę przez USB, wybierz „Aktualizacja”, zaznacz „Modele i
+        zasoby” oraz XiaoZhi i wgraj. Ustawienia i Wi-Fi zostają. Do tego czasu na liście jest sześć wcześniejszych
+        słów; wszystko inne działa bez tego kroku.</li>
+      <li>Oba wygaszacze ekranu są wyśrodkowane i już się nie przesuwają.</li>
+      <li>Poprawiono: w radiu analizator widma i tańczący awatar wyprzedzały dźwięk o kilka sekund. Teraz podążają za
+        dźwiękiem, który słychać.</li>
+      <li>Poprawiono: na wzmacniaczu zewnętrznym możliwe były krótkie trzaski; teraz trzymany jest dla niego większy zapas dźwięku.</li>
+      <li>Radio: większy bufor sieciowy, czyli mniej przerw przy nierównym połączeniu.</li>
+      <li>Poprawiono: na płytce 2.8" w orientacji pionowej temperatura z minusem zawijała się do drugiego wiersza.</li>
+    </ul>
+
+    <h2>1.3.9 <small>12 grudnia 2026</small></h2>
+    <p>Dostępna przez Wi-Fi z wersji 1.3.8: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
+    <ul>
+      <li>Nowość: ekran pionowy. W ustawieniach ekranu, „Orientation”: poziomo lub pionowo, zmiana działa po ponownym uruchomieniu.
+        W pionie przyciski sekcji są na dole; obrót o 180° też działa. Na płytce 2.8" data
+        przenosi się do widżetu pogody, nad miasto.</li>
+      <li>Nowość: Yandex Weather, trzecie źródło pogody. Wymaga własnego bezpłatnego klucza taryfy
+        <a href="https://yandex.ru/pogoda/b2b/smarthome">API dla inteligentnego domu</a>; wpisz go w portalu WWW
+        płytki, zakładka „Weather”, a potem wybierz Yandex w ustawieniach sieci. Pokazywane są tylko dane Yandex: prognoza
+        na 2 dni, aktualizowana raz na godzinę. Jeśli Yandex nie odpowiada, pogoda pochodzi z innego źródła.</li>
+      <li>Nowość: drugi wygaszacz ekranu, zegar klapkowy z sekundami, datą, pogodą i oznaczeniem tego, co gra.
+        Wybiera się go przyciskami 1 i 2 w ustawieniach ekranu, wiersz „Screensaver”.</li>
+      <li>Strona pogody podaje na dole źródło danych.</li>
+      <li>Szczegółowa pogoda jest przechowywana na karcie pamięci i jest dostępna zaraz po ponownym uruchomieniu.</li>
+    </ul>
+    <p>Widok pionowy na płytce 2.8" sprawdzono tylko na makiecie, nie na samej płytce. Jeśli coś się
+      nie mieści albo dotyk nie zgadza się z obrazem, daj nam znać.</p>
+
+    <h2>1.3.8 <small>11 grudnia 2026</small></h2>
+    <p>Dostępna przez Wi-Fi z wersji 1.3.7: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
+    <ul>
+      <li>Nowość: jasne motywy. W ustawieniach ekranu, „Theme mode”: ciemny, jasny albo „Auto” (jasny w dzień, ciemny w nocy,
+        tak jak słońce i księżyc w pogodzie). Motyw kolorów, jego wygląd i awatar zmieniają się od razu,
+        bez ponownego uruchamiania. Wygaszacz ekranu pozostaje ciemny.</li>
+      <li>Nowość: szczegółowa pogoda. Dotknięcie widżetu pogody otwiera stronę z temperaturą odczuwalną, wilgotnością, wiatrem i
+        porywami, ciśnieniem, zachmurzeniem, opadami, indeksem UV, wschodem i zachodem słońca oraz prognozą na 7 dni. Czas
+        aktualizacji i przycisk odświeżania są teraz na tej stronie.</li>
+      <li>Nowość: miniodtwarzacz na ekranie głównym pod pogodą. Pokazuje, co gra (radio, Audius lub SD),
+        z przyciskami poprzedni / pauza / następny; dotknięcie otwiera zakładkę i listę tego źródła. Ikona
+        grającej zakładki po lewej delikatnie pulsuje.</li>
+      <li>Nowość: ukraiński interfejs (Українська). Wybiera się go w ustawieniach systemu; na tej stronie jest też
+        osobna wersja. Tłumaczenie powstało bez udziału rodzimego użytkownika języka: prosimy o zgłaszanie błędów.</li>
+      <li>Język i słowo aktywujące wybiera się z rozwijanej listy; długa lista się przewija.</li>
+      <li>Z ustawień zniknął wiersz z tytułem sekcji, więc karty mają więcej miejsca. Generowanie muzyki przeniesiono
+        do ustawień dźwięku.</li>
+      <li>Górny pasek, przyciski oraz listy radia i muzyki dopasowują się do wybranego motywu.</li>
+    </ul>
+
+    <h2>1.3.7 <small>8 grudnia 2026</small></h2>
+    <p>Dostępna przez Wi-Fi z wersji 1.3.6: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
+    <ul>
+      <li>Poprawiono: po naciśnięciu przycisku „Check” w ustawieniach systemu płytka mogła się zawiesić. Ekran i
+        przyciski działały dalej, ale słowo aktywujące nic nie robiło, a mikrofon w ustawieniach pokazywał
+        „no data” aż do ponownego uruchomienia. Sprawdzanie aktualizacji nie zatrzymuje już płytki.</li>
+      <li>Poprawiono: okno ze zmianami nie otwierało się po sprawdzeniu. Teraz pojawia się, gdy jest nowa
+        wersja.</li>
+    </ul>
+
+    <h2>1.3.6 <small>8 grudnia 2026</small></h2>
+    <p>Dostępna przez Wi-Fi z wersji 1.3.5: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
+    <ul>
+      <li>Poprawiono: po długiej bezczynności na wygaszaczu ekranu płytka słyszała słowo aktywujące, ale zaczynała słuchać dopiero
+        10–15 sekund później. Teraz zaczyna słuchać w niecałą sekundę. W bezczynności Wi-Fi oszczędza energię
+        łagodniej, a połączenie z serwerem nie zrywa się już niezauważenie.</li>
+      <li>Poprawiono: jeśli w bezczynności mikrofon przestawał słuchać („no data” w ustawieniach), płytka sama
+        włącza słowo aktywujące z powrotem w ciągu kilku sekund. Wcześniej pomagało tylko ponowne uruchomienie albo przełączenie
+        mikrofonu.</li>
+    </ul>
+
+    <h2>1.3.5 <small>7 grudnia 2026</small></h2>
+    <p>Dostępna przez Wi-Fi z wersji 1.3.4: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
+    <ul>
+      <li>Nowość: co nowego w aktualizacji. Gdy przycisk „Check” znajdzie nową wersję, okno pokazuje krótki
+        opis zmian z przyciskami „Update” i „Cancel”. Opis pojawia się od następnych
+        aktualizacji, począwszy od przejścia z 1.3.5 na nowszą wersję.</li>
+      <li>Korekta zegara w ustawieniach systemu: od −10 do +10 godzin zamiast −2…+2. Wybrana korekta jest
+        zapamiętywana.</li>
+    </ul>
+
+    <h2>1.3.4 <small>5 grudnia 2026</small></h2>
+    <p>Dostępna przez Wi-Fi z wersji 1.3.3: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
+    <ul>
+      <li>Nowość: obrót ekranu. Ustawienia, „Screen”, karta „Screen rotation” na dole strony: 0° lub 180°.
+        Obraz i dotyk obracają się od razu, bez ponownego uruchamiania; wybór jest zapamiętywany.</li>
+    </ul>
+
+    <h2>1.3.3 <small>4 grudnia 2026</small></h2>
+    <p>Dostępna przez Wi-Fi z wersji 1.3.2: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
+    <ul>
+      <li>Nowość: własne stacje radiowe. Wpisz nazwę i adres strumienia w portalu WWW płytki:
+        ustawienia, karta „Home Assistant and radio”, przycisk „Web portal” (adres strony jest pokazany na
+        ekranie; otwórz go na komputerze lub telefonie w tej samej sieci). Stacje są przechowywane na karcie SD. Lista
+        radia ma trzy zakładki: „All”, „Mine” i „★” (ulubione z obu list razem); każda lista trzyma swoje ulubione
+        we własnym pliku. Własną stację można włączyć głosem, podając jej nazwę.</li>
+      <li>Nowość: strumienie HLS (adresy .m3u8), na przykład radio na żywo złożone z playlisty i segmentów. MP3 i AAC działają
+        jak dotąd.</li>
+      <li>Portal WWW to teraz jedna strona: zakładki „Home Assistant” i „Radio” oraz przełącznik RU / EN u góry.</li>
+      <li>Radio: dźwięk jest buforowany do 4 sekund zamiast 1,8 (5 dla HLS); odtwarzanie nadal zaczyna się po 1,8
+        sekundy. Pasek bufora w odtwarzaczu liczy od pełnej pojemności.</li>
+    </ul>
+
+    <h2>1.3.2 <small>2 grudnia 2026</small></h2>
+    <p>Dostępna przez Wi-Fi z wersji 1.3.1: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
+    <ul>
+      <li>Nowość: zewnętrzny mikrofon I2S (INMP441), podłączany do 4-pinowego złącza (IO2, IO21, IO3). Wybiera się go w
+        ustawieniach dźwięku, wiersz „Microphone”; zmiana działa po ponownym uruchomieniu. Działa na obu płytkach, ze wzmacniaczem
+        wbudowanym lub zewnętrznym. Podłączenie jest opisane na stronie <a href="about-s3.html#microphone-pl">możliwości</a>.</li>
+      <li>Wzmocnienie mikrofonu zmienia się przyciskami „−” i „+” od razu, krokami po 3&nbsp;dB, i jest zapamiętywane osobno
+        dla mikrofonu wbudowanego (domyślnie 3&nbsp;dB) i zewnętrznego (6&nbsp;dB).</li>
+      <li>Audius: gdy kilka utworów z rzędu się nie uruchamia, na liście pojawia się komunikat „Audius is not responding. Tap to try again”.</li>
+    </ul>
+
+    <h2>1.3.1 <small>2 grudnia 2026</small></h2>
+    <p>Z wersji 1.3.0 aktualizacja jest dostępna przez Wi-Fi: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
+    <ul>
+      <li>Nowość: muzyka z <a href="https://audius.co/">Audius</a> w odtwarzaczu, przełącznik <code>SD</code> |
+        <code>Audius</code>. To darmowe utwory niezależnych wykonawców: grają z internetu, a na płytce nic się
+        nie zapisuje; znanych przebojów przeważnie tam nie ma.</li>
+      <li>Wybór według nastroju i gatunku, przycisk odświeżania, następne 10 utworów przesunięciem palca w lewo lub w prawo. Następny utwór
+        zaczyna się sam; działają poprzedni, następny, losowo i pętla.</li>
+      <li>Głosem: „włącz coś spokojnego”, „włącz jazz”. Podany utwór lub wykonawca jest najpierw wyszukiwany na karcie pamięci,
+        a potem w Audius.</li>
+      <li>Listy radia, muzyki i utworów generowanych: do 10 wierszy z przewijaniem. Wiersz z krótką nazwą jest niższy,
+        panel listy jest szerszy, jego pasek przewijania znajduje się obok wierszy, a przyciski sterowania odtwarzacza są niżej.</li>
+      <li>Motywy kolorów: „Blue night”, „Sunset”, „Emerald” i „Graphite” (domyślnie „Graphite”). Wybiera się je w ustawieniach, na
+        zakładce „Screen”; zmiana działa po ponownym uruchomieniu. Suwak jasności i neonowy awatar zmieniają kolor razem z
+        motywem.</li>
+      <li>Ustawienia: paski przewijania w kolorze motywu, przyciski partycji firmware nie ucinają już tekstu, przycisk „Update”
+        jest czytelny, a wygląd jest spokojniejszy i bardziej płaski.</li>
+      <li>Płynniejszy interfejs: szybsze rysowanie; na płytce 4.0" obraz trafia na ekran cztery razy szybciej
+        (magistrala wyświetlacza 80 MHz), na płytce 2.8" dwa razy szybciej (40 MHz).</li>
+      <li>Stabilniejsza sieć: większe bufory odbiorcze Wi-Fi, bezpieczne połączenia są zestawiane szybciej.</li>
+      <li>Pogoda: „0°” bez minusa; długi komunikat „server unavailable” nie nachodzi już na prognozę.</li>
+      <li>Płytka 2.8": teksty zostają na swoich miejscach.</li>
+      <li>Warunki Audius: <a href="https://audius.co/legal/api-terms">API</a>,
+        <a href="https://audius.co/legal/privacy-policy">prywatność</a>.</li>
+    </ul>
+
+    <h2>1.3.0 <small>30 listopada 2026</small></h2>
+    <p><strong>Przejście z firmware starszego niż 1.3.0 wymaga USB.</strong> 1.3.0 ma nowy układ pamięci, a starsze
+      wersje szukają aktualizacji w innym miejscu, więc 1.3.0 nie dotrze do nich przez Wi-Fi. Wgraj firmware raz na stronie
+      <a href="./">flashera</a>. Pełna instalacja kasuje ustawienia: Wi-Fi i resztę trzeba będzie ustawić
+      od nowa.</p>
+    <ul>
+      <li>Pierwsza wersja w tym serwisie: osobne wersje dla ES3C40P i ES3C28P, każda po rosyjsku i angielsku.</li>
+      <li>Wybór języka w ustawieniach systemu: płytka sama pobiera wersję w drugim języku.</li>
+      <li>Aktualizacje przez Wi-Fi pochodzą z tego serwisu, w języku interfejsu.</li>
+      <li>Wybór wzmacniacza w ustawieniach dźwięku, wbudowany albo zewnętrzny I2S, zamiast osobnych wersji.</li>
+      <li>Więcej miejsca na firmware: nowy układ pamięci.</li>
+      <li>Analizator widma odtwarzacza jest domyślnie włączony.</li>
+      <li>Nowy sygnał, gdy nie można połączyć się ze stacją radiową.</li>
+      <li>Neonowe oczy zastępują wcześniejsze oczy.</li>
+      <li>Wyszukiwanie i odtwarzanie muzyki z internetu usunięto; radio i muzyka z karty pamięci zostają.</li>
+      <li>Listy komponentów i licencji: na stronie <a href="licenses/">licencji</a>.</li>
+    </ul>
+  </main>
+
+  <main data-in="de" hidden>
+    <p>Firmware für das ES3C40P und das ES3C28P. Die neueste Version steht oben.</p>
+
+    <h2>1.3.16 <small>21. Dezember 2026</small></h2>
+    <p>Eine dringende Korrektur. Kommt über Wi-Fi auf Boards mit 1.3.15 und älter: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen
+      bleiben erhalten.</p>
+    <ul>
+      <li>Behoben: In 1.3.15 startete das Board neu, wenn nach dem Einschalten als Erstes per Stimme Musik von der
+        Speicherkarte verlangt wurde.</li>
+    </ul>
+
+    <h2>1.3.15 <small>21. Dezember 2026</small></h2>
+    <p>Kommt über Wi-Fi auf Boards mit 1.3.14 und älter: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
+    <ul>
+      <li>Neu: Das Aktivierungswort wird auch während Musik und Radio gehört. Das Board zieht seinen eigenen Ton vom Mikrofonsignal
+        ab (Echounterdrückung), mit dem eingebauten und mit dem externen Verstärker MAX98357A. Während Musik läuft, wird das
+        Mikrofon etwas heruntergeregelt.</li>
+      <li>Behoben: Nach langer Zeit konnten Musik und Radio abbrechen und das Aktivierungswort reagierte nicht mehr: Der interne Speicher
+        des Boards war aufgebraucht. Die Wi-Fi-Puffer und Programmdaten liegen jetzt im externen Speicher (PSRAM).</li>
+      <li>Neu: Playlists für die Speicherkarte. Sie werden im Webportal des Boards angelegt, Reiter „Playlists“; auf dem Board
+        wechseln die Pfeile „‹ All tracks / playlist ›“ über der SD-Liste zwischen ihnen.</li>
+      <li><strong>Wichtig:</strong> Der SD-Player nimmt Titel jetzt nur aus dem Ordner <code>music</code> der
+        Karte und seinen Unterordnern. Liegt Ihre Musik in anderen Ordnern (zum Beispiel <code>mp3</code>), verschieben Sie sie nach
+        <code>music</code>.</li>
+      <li>Webportal des Boards: die Reiter „Files“ (Musik auf der Karte: Hochladen, Herunterladen, Löschen, Ordner), „Playlists“, „Texts“ (die
+        Dateien, die die KI liest: direkt im Browser ansehen und bearbeiten) und „Notes“ (Hinzufügen, Bearbeiten, Löschen, Erinnerungen).</li>
+      <li>Systemeinstellungen: Die Taste „Reset“ startet das Board neu.</li>
+      <li>Nach „nächster Titel“, „zurück“ und „fortsetzen“ wartet das Board nicht auf weiteres Sprechen und spielt sofort.</li>
+      <li>In den Toneinstellungen heißt die Zeile „External output“ jetzt nur noch „External“.</li>
+    </ul>
+
+    <h2>1.3.14 <small>20. Dezember 2026</small></h2>
+    <p>Kommt über Wi-Fi auf Boards mit 1.3.13 und älter: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
+    <ul>
+      <li>Behoben: Ein Titelwechsel mit der Taste „weiter“ während einer FLAC-Datei ließ das Board neu starten.</li>
+      <li>Behoben: FLAC von der Speicherkarte stotterte und brach mit Pausen ab, besonders in den ersten Sekunden. Jetzt
+        spielt es flüssig.</li>
+      <li>Neu: Die Tasten „Mood“ und „Genre“ funktionieren im Reiter BC (Bandcamp) wie in AS (Audius). Per Stimme („spiel etwas
+        ruhigen Rock“) kommt die Auswahl von Bandcamp, wenn Audius abgeschaltet ist oder nichts findet.</li>
+      <li>Der Player und der Mini-Player zeigen die Quelle und das Format: „SD · FLAC“, „AS · MP3“, „BC · MP3“,
+        „Radio · AAC“. Eine lange Zeile läuft seitlich durch.</li>
+    </ul>
+
+    <h2>1.3.13 <small>19. Dezember 2026</small></h2>
+    <p>Kommt über Wi-Fi auf Boards mit 1.3.12 und älter: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
+    <ul>
+      <li>Behoben: Wurde das Aktivierungswort gesagt, während das Gesicht mit geschlossenen Augen schlief, konnte das Board hängen bleiben: Das Gesicht wachte auf, aber
+        es begann kein Gespräch, und die Mikrofoneinstellungen zeigten bis zu einem Neustart „no data“.</li>
+      <li>Neu: drei Reiter im Player: SD, AS (Audius) und BC (Bandcamp). Hat Audius einen per Stimme gewünschten Titel
+        nicht, sucht das Board bei Bandcamp. Die Titel dieses Künstlers erscheinen im Reiter BC, 10 pro Seite, und bleiben
+        nach einem Neustart erhalten.</li>
+      <li>Neu: Audius und Bandcamp lassen sich in den Toneinstellungen abschalten. Eine abgeschaltete Quelle verschwindet aus dem Player,
+        und die KI sucht dort nicht.</li>
+      <li>Neu: Der Player spielt FLAC von der microSD-Karte (16 und 24 Bit, bis 48 kHz), mit Cover und Spulen.</li>
+      <li>Das Update-Fenster zeigt die Änderungen jeder Version, die nach der installierten erschienen ist.</li>
+      <li>Wetter von MET Norway: Tag und Nacht richten sich nach dem Sonnenstand. Die Wetterseite schließt sich während
+        eines Gesprächs nicht mehr von selbst.</li>
+      <li>Der Favoritenstern im Radio folgt Änderungen per Stimme und verliert keine Tastendrücke mehr.</li>
+      <li>Der Aktivierungscode unter dem Avatar läuft seitlich, nicht nach oben. Ein langer Stadtname läuft in seiner Zeile durch und
+        verdeckt das Wetter nicht mehr.</li>
+      <li>Radio: Die Hinweise der leeren Reiter „Mine“ und „★“ sind gut lesbar, und zwischen den Reitern schaut kein Titel
+        mehr hervor.</li>
+      <li>2,8"-Board: Berührungen nahe dem oberen und unteren Bildschirmrand werden genauer erkannt.</li>
+    </ul>
+
+    <h2>1.3.12 <small>13. Dezember 2026</small></h2>
+    <p>Kommt über Wi-Fi auf Boards mit 1.3.11 und älter: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
+    <ul>
+      <li>Behoben: Bei eingeschaltetem Reiter GEN (generierte Musik) gab ein Board mit 1.3.11 der KI mehr Werkzeuge, als der XiaoZhi-Server
+        annimmt. Ähnliche Werkzeuge sind zusammengelegt; von dem, was sie können, wurde nichts entfernt.</li>
+      <li>Die KI nennt Textdateien ohne „txt“ und Unterstriche: „Rezept für Borschtsch“.</li>
+    </ul>
+
+    <h2>1.3.11 <small>13. Dezember 2026</small></h2>
+    <p>Kommt über Wi-Fi auf Boards mit 1.3.10: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
+    <ul>
+      <li>Neu: Notizen und Erinnerungen per Stimme. „Mach eine Notiz: um 15:40 die Katze füttern“: Zu dieser Zeit zeigt das Board ein Fenster
+        und spielt ein Signal. Nur eine Uhrzeit: jeden Tag; Uhrzeit und Tag: einmal; keine Uhrzeit: bleibt einfach in der Liste.</li>
+      <li>Neu: ein Timer per Stimme. „Stell einen Timer auf 10 Minuten“: Er zählt auf dem Startbildschirm und dem Bildschirmschoner
+        anstelle des Wetters herunter und spielt am Ende ein Signal.</li>
+      <li>Neu: Die KI findet Antworten in Ihren Textdateien und liest sie von der microSD-Karte vor. Legen Sie die Dateien in den Ordner
+        <code>texts</code>. Das Board merkt sich, wo das Vorlesen aufgehört hat: „lies weiter“ setzt dort fort.
+        <strong>Der Text dieser Dateien wird an den XiaoZhi-Server gesendet</strong>, bewahren Sie dort keine privaten Daten auf.</li>
+      <li>Neu: die Taste „⋯“ des Menüs mit den Seiten „Notes“ und „Text“ (die Liste der Dateien auf der Karte).</li>
+      <li>Neu: die Bildschirmfrequenz in den Bildschirmeinstellungen: 80 oder 40 MHz beim 4,0"-Board, 40 oder 20 MHz beim 2,8"-Board.
+        Blitzen auf dem Bildschirm Störstriche oder -linien auf, probieren Sie die niedrigere: Das Bild wird etwas weniger flüssig.
+        Wirksam nach einem Neustart.</li>
+      <li>Die Uhr wird einmal am Tag mit dem Server abgeglichen.</li>
+      <li>Behoben beim 2,8"-Board: Eine Berührung von mehr als 3 Sekunden schaltete es in den Wi-Fi-Einrichtungsmodus, und die KI reagierte
+        bis zu einem Neustart weder auf die Stimme noch auf Berührungen. Um das Wi-Fi zu ändern, drücken Sie die BOOT-Taste, während das Board
+        startet.</li>
+    </ul>
+    <p><a href="about-s3.html#notes-de">Mehr über Notizen, den Timer und das Vorlesen</a>. Beim 2,8"-Board wurden die neuen Fenster
+      nur rechnerisch geprüft, nicht auf dem Board selbst. Wenn etwas nicht passt, schreiben Sie uns.</p>
+
+    <h2>1.3.10 <small>13. Dezember 2026</small></h2>
+    <p>Kommt über Wi-Fi auf Boards mit 1.3.9: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
+    <ul>
+      <li>Neu: Stereo am externen Ausgang. Musik und Radio spielen auf zwei Lautsprechern über ein Stereo-Modul MAX98357A
+        oder ein PCM5102A-Modul. Toneinstellungen: Verstärker „External“, externer Ausgang „Stereo“.
+        <a href="about-s3.html#stereo-de">Anschlusspläne</a>.</li>
+      <li>Neu: vier Aktivierungswörter: Sophia, Hey Nova, Hey Buddy und „Привет ESP“ (Privet ESP, russisch für „Hallo ESP“).
+        <strong>Dafür muss der Teil „Modelle und Assets“ von Hand mit dem <a href="./">Flasher</a> aktualisiert werden</strong>:
+        Ein Update über Wi-Fi ändert ihn nicht. Schließen Sie das Board über USB an, wählen Sie „Update“, setzen Sie die Haken bei „Modelle und
+        Assets“ und XiaoZhi und schreiben Sie. Einstellungen und Wi-Fi bleiben erhalten. Bis dahin enthält die Liste die sechs früheren
+        Wörter; alles andere funktioniert ohne diesen Schritt.</li>
+      <li>Beide Bildschirmschoner sind auf dem Bildschirm zentriert und wandern nicht mehr.</li>
+      <li>Behoben: Im Radio liefen der Spektrumanalysator und der tanzende Avatar einige Sekunden voraus. Jetzt folgen sie dem
+        Ton, den man hört.</li>
+      <li>Behoben: Am externen Verstärker waren kurze Knackser möglich; jetzt wird mehr Ton für ihn bereitgehalten.</li>
+      <li>Radio: ein größerer Netzwerkpuffer, für weniger Pausen bei ungleichmäßiger Verbindung.</li>
+      <li>Behoben: Beim 2,8"-Board im Hochformat brach eine Temperatur mit Minus in eine zweite Zeile um.</li>
+    </ul>
+
+    <h2>1.3.9 <small>12. Dezember 2026</small></h2>
+    <p>Kommt über Wi-Fi auf Boards mit 1.3.8: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
+    <ul>
+      <li>Neu: Hochformat. In den Bildschirmeinstellungen, „Orientation“: Quer- oder Hochformat, wirksam nach einem Neustart.
+        Im Hochformat liegen die Tasten der Bereiche unten; die Drehung um 180° funktioniert ebenfalls. Beim 2,8"-Board wandert das Datum
+        ins Wetter-Widget, über die Stadt.</li>
+      <li>Neu: Yandex Weather, eine dritte Wetterquelle. Nötig ist ein eigener kostenloser Schlüssel für den Tarif
+        <a href="https://yandex.ru/pogoda/b2b/smarthome">Smart-Home-API</a>; tragen Sie ihn im Webportal des
+        Boards ein, Reiter „Weather“, und wählen Sie dann in den Netzwerkeinstellungen „Yandex“. Gezeigt werden nur Daten von Yandex: eine Vorhersage
+        für 2 Tage, einmal pro Stunde aktualisiert. Antwortet Yandex nicht, kommt das Wetter aus einer anderen Quelle.</li>
+      <li>Neu: ein zweiter Bildschirmschoner, eine Klappuhr mit Sekunden, Datum, Wetter und einem Zeichen dafür, was läuft.
+        Auswahl mit den Tasten 1 und 2 in den Bildschirmeinstellungen, Zeile „Screensaver“.</li>
+      <li>Die Wetterseite nennt unten die Quelle der Daten.</li>
+      <li>Das ausführliche Wetter wird auf der Speicherkarte gespeichert und ist gleich nach einem Neustart da.</li>
+    </ul>
+    <p>Das Hochformat des 2,8"-Boards wurde nur an einem Mock-up geprüft, nicht auf dem Board selbst. Wenn etwas nicht
+      passt oder eine Berührung nicht zum Bild passt, melden Sie es uns bitte.</p>
+
+    <h2>1.3.8 <small>11. Dezember 2026</small></h2>
+    <p>Kommt über Wi-Fi auf Boards mit 1.3.7: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
+    <ul>
+      <li>Neu: helle Themen. In den Bildschirmeinstellungen, „Theme mode“: dunkel, hell oder „Auto“ (tagsüber hell, nachts dunkel,
+        wie Sonne und Mond im Wetter). Das Farbthema, seine Fassung und der Avatar wechseln sofort,
+        ohne Neustart. Der Bildschirmschoner bleibt dunkel.</li>
+      <li>Neu: ausführliches Wetter. Ein Tipp auf das Wetter-Widget öffnet eine Seite mit gefühlter Temperatur, Luftfeuchtigkeit, Wind und
+        Böen, Luftdruck, Bewölkung, Niederschlag, UV-Index, Sonnenauf- und -untergang und einer Vorhersage für 7 Tage. Die Zeit der Aktualisierung
+        und die Taste zum Aktualisieren stehen jetzt auf dieser Seite.</li>
+      <li>Neu: ein Mini-Player auf dem Startbildschirm unter dem Wetter. Er zeigt, was läuft (Radio, Audius oder SD),
+        mit den Tasten zurück / Pause / weiter; ein Tipp öffnet den Reiter und die Liste dieser Quelle. Das Symbol des
+        spielenden Reiters links pulsiert sanft.</li>
+      <li>Neu: ukrainische Oberfläche (Українська). Auswahl in den Systemeinstellungen; auf dieser Seite gibt es auch eine eigene
+        Fassung. Die Übersetzung entstand ohne Muttersprachler: Bitte melden Sie uns jeden Fehler.</li>
+      <li>Die Sprache und das Aktivierungswort werden aus einer aufklappenden Liste gewählt; eine lange Liste lässt sich scrollen.</li>
+      <li>Die Einstellungen haben die Zeile mit dem Bereichstitel verloren, so haben die Karten mehr Platz. Die Musikgenerierung ist in die
+        Toneinstellungen umgezogen.</li>
+      <li>Die obere Leiste, die Tasten und die Listen von Radio und Musik folgen dem gewählten Thema.</li>
+    </ul>
+
+    <h2>1.3.7 <small>8. Dezember 2026</small></h2>
+    <p>Kommt über Wi-Fi auf Boards mit 1.3.6: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
+    <ul>
+      <li>Behoben: Nach der Taste „Check“ in den Systemeinstellungen konnte das Board hängen bleiben. Der Bildschirm und die
+        Tasten arbeiteten weiter, aber das Aktivierungswort bewirkte nichts und das Mikrofon zeigte in den Einstellungen
+        bis zu einem Neustart „no data“. Die Suche nach Updates hält das Board nicht mehr an.</li>
+      <li>Behoben: Das Fenster mit den Änderungen öffnete sich nach einer Prüfung nicht. Jetzt erscheint es, wenn es eine neue
+        Version gibt.</li>
+    </ul>
+
+    <h2>1.3.6 <small>8. Dezember 2026</small></h2>
+    <p>Kommt über Wi-Fi auf Boards mit 1.3.5: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
+    <ul>
+      <li>Behoben: Nach langem Leerlauf auf dem Bildschirmschoner hörte das Board das Aktivierungswort, begann aber erst
+        10–15 Sekunden später zuzuhören. Jetzt beginnt es in weniger als einer Sekunde. Im Leerlauf spart das Wi-Fi schonender
+        Strom, und die Verbindung zum Server bricht nicht mehr unbemerkt ab.</li>
+      <li>Behoben: Hörte das Mikrofon im Leerlauf auf zuzuhören („no data“ in den Einstellungen), schaltet das Board das
+        Aktivierungswort innerhalb weniger Sekunden von selbst wieder ein. Früher half nur ein Neustart oder das Umschalten
+        des Mikrofons.</li>
+    </ul>
+
+    <h2>1.3.5 <small>7. Dezember 2026</small></h2>
+    <p>Kommt über Wi-Fi auf Boards mit 1.3.4: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
+    <ul>
+      <li>Neu: die Neuerungen eines Updates. Findet die Taste „Check“ eine neue Version, zeigt ein Fenster eine kurze
+        Beschreibung der Änderungen mit den Tasten „Update“ und „Cancel“. Die Beschreibung erscheint ab den nächsten
+        Updates, beginnend mit dem Wechsel von 1.3.5 auf eine neuere Version.</li>
+      <li>Korrektur der Uhrzeit in den Systemeinstellungen: von −10 bis +10 Stunden statt −2…+2. Die gewählte Korrektur bleibt
+        erhalten.</li>
+    </ul>
+
+    <h2>1.3.4 <small>5. Dezember 2026</small></h2>
+    <p>Kommt über Wi-Fi auf Boards mit 1.3.3: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
+    <ul>
+      <li>Neu: Bildschirmdrehung. Einstellungen, „Screen“, die Karte „Screen rotation“ unten auf der Seite: 0° oder 180°.
+        Bild und Touch drehen sich sofort, ohne Neustart; die Auswahl bleibt erhalten.</li>
+    </ul>
+
+    <h2>1.3.3 <small>4. Dezember 2026</small></h2>
+    <p>Kommt über Wi-Fi auf Boards mit 1.3.2: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
+    <ul>
+      <li>Neu: eigene Radiosender. Tragen Sie einen Namen und die Adresse des Streams im Webportal des Boards ein:
+        Einstellungen, Karte „Home Assistant and radio“, Taste „Web portal“ (die Adresse der Seite steht auf dem
+        Bildschirm; öffnen Sie sie auf einem Computer oder Telefon im selben Netzwerk). Die Sender werden auf der SD-Karte gespeichert. Die Radioliste
+        hat drei Reiter: „All“, „Mine“ und „★“ (die Favoriten beider Listen zusammen); jede Liste führt ihre Favoriten
+        in einer eigenen Datei. Einen eigenen Sender können Sie per Stimme mit seinem Namen starten.</li>
+      <li>Neu: HLS-Streams (.m3u8-Adressen), zum Beispiel Live-Radio aus einer Playlist und Segmenten. MP3 und AAC funktionieren wie
+        bisher.</li>
+      <li>Das Webportal ist jetzt eine einzige Seite: die Reiter „Home Assistant“ und „Radio“ und oben ein Umschalter RU / EN.</li>
+      <li>Radio: Der Ton wird bis zu 4 Sekunden gepuffert statt 1,8 (5 bei HLS); die Wiedergabe beginnt weiterhin nach 1,8
+        Sekunden. Der Pufferbalken des Players zählt von der vollen Kapazität.</li>
+    </ul>
+
+    <h2>1.3.2 <small>2. Dezember 2026</small></h2>
+    <p>Kommt über Wi-Fi auf Boards mit 1.3.1: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
+    <ul>
+      <li>Neu: ein externes I2S-Mikrofon (INMP441), angeschlossen am 4-poligen Anschluss (IO2, IO21, IO3). Wählen Sie es in den
+        Toneinstellungen, Zeile „Microphone“; es gilt nach einem Neustart. Es funktioniert auf beiden Boards, mit dem eingebauten oder
+        dem externen Verstärker. Der Anschluss steht auf der Seite <a href="about-s3.html#microphone-de">Funktionen</a>.</li>
+      <li>Die Mikrofonverstärkung ändert sich mit den Tasten „−“ und „+“ sofort in Schritten von 3&nbsp;dB und wird getrennt gemerkt
+        für das eingebaute Mikrofon (ab Werk 3&nbsp;dB) und das externe (6&nbsp;dB).</li>
+      <li>Audius: Starten mehrere Titel hintereinander nicht, erscheint in der Liste der Hinweis „Audius is not responding. Tap to try
+        again“.</li>
+    </ul>
+
+    <h2>1.3.1 <small>2. Dezember 2026</small></h2>
+    <p>Auf Boards mit 1.3.0 kommt das Update über Wi-Fi: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
+    <ul>
+      <li>Neu: Musik von <a href="https://audius.co/">Audius</a> im Player, ein Umschalter <code>SD</code> |
+        <code>Audius</code>. Das sind kostenlose Titel unabhängiger Künstler: Sie werden aus dem Internet gespielt, auf dem Board
+        wird nichts gespeichert; bekannte Hits gibt es dort meist nicht.</li>
+      <li>Eine Auswahl nach Stimmung und Genre, eine Taste zum Aktualisieren, die nächsten 10 Titel durch Wischen nach links oder rechts. Der nächste Titel
+        startet von selbst; zurück, weiter, Zufallswiedergabe und Wiederholung funktionieren.</li>
+      <li>Per Stimme: „spiel etwas Ruhiges“, „spiel etwas Jazz“. Ein genannter Titel oder Interpret wird zuerst auf der Speicherkarte
+        gesucht, dann bei Audius.</li>
+      <li>Listen für Radio, Musik und generierte Titel: bis zu 10 Zeilen mit Scrollen. Eine Zeile mit kurzem Namen ist niedriger, das
+        Listenfeld ist breiter, seine Bildlaufleiste sitzt neben den Zeilen, und die Steuertasten des Players liegen tiefer.</li>
+      <li>Farbthemen: „Blue night“, „Sunset“, „Emerald“ und „Graphite“ (ab Werk „Graphite“). Die Auswahl steht in den Einstellungen auf
+        dem Reiter „Screen“; sie gilt nach einem Neustart. Der Helligkeitsregler und der Neon-Avatar wechseln mit dem
+        Thema die Farbe.</li>
+      <li>Einstellungen: Bildlaufleisten in der Farbe des Themas, die Tasten der Firmware-Slots schneiden ihren Text nicht mehr ab, die Taste
+        „Update“ ist lesbar, und das Aussehen ist ruhiger und flacher.</li>
+      <li>Eine flüssigere Oberfläche: schnelleres Zeichnen; beim 4,0"-Board erreicht das Bild den Bildschirm viermal so schnell
+        (Display-Bus mit 80 MHz), beim 2,8"-Board doppelt so schnell (40 MHz).</li>
+      <li>Ein stabileres Netzwerk: größere Wi-Fi-Empfangspuffer, sichere Verbindungen werden schneller aufgebaut.</li>
+      <li>Wetter: „0°“ ohne Minus; die lange Meldung „server unavailable“ läuft nicht mehr in die Vorhersage hinein.</li>
+      <li>2,8"-Board: Die Texte bleiben an ihrem Platz.</li>
+      <li>Bedingungen von Audius: <a href="https://audius.co/legal/api-terms">API</a>,
+        <a href="https://audius.co/legal/privacy-policy">Datenschutz</a>.</li>
+    </ul>
+
+    <h2>1.3.0 <small>30. November 2026</small></h2>
+    <p><strong>Der Wechsel von einer Firmware älter als 1.3.0 braucht USB.</strong> 1.3.0 hat eine neue Speicheraufteilung, und ältere
+      Versionen suchen Updates an anderer Stelle, deshalb erreicht 1.3.0 sie nicht über Wi-Fi. Flashen Sie das Board einmal auf der
+      <a href="./">Flasher</a>-Seite. Eine vollständige Installation löscht die Einstellungen: Wi-Fi und alles Übrige richten Sie
+      neu ein.</p>
+    <ul>
+      <li>Erste Version auf dieser Website: eigene Fassungen für das ES3C40P und das ES3C28P, jede auf Russisch und Englisch.</li>
+      <li>Sprachauswahl in den Systemeinstellungen: Das Board lädt die Fassung in der anderen Sprache selbst herunter.</li>
+      <li>Updates über Wi-Fi kommen von dieser Website, in der Sprache der Oberfläche.</li>
+      <li>Auswahl des Verstärkers in den Toneinstellungen, eingebaut oder extern über I2S, statt getrennter Fassungen.</li>
+      <li>Mehr Platz für die Firmware: eine neue Speicheraufteilung.</li>
+      <li>Der Spektrumanalysator des Players ist ab Werk eingeschaltet.</li>
+      <li>Ein neuer Signalton, wenn ein Radiosender nicht erreichbar ist.</li>
+      <li>Neon-Augen ersetzen die früheren Augen.</li>
+      <li>Suche und Wiedergabe von Musik aus dem Internet sind entfernt; Radio und Musik von der Speicherkarte bleiben.</li>
+      <li>Listen der Komponenten und Lizenzen: auf der Seite <a href="licenses/">Lizenzen</a>.</li>
+    </ul>
+  </main>
+
+  <main data-in="uk" hidden>
+    <p>Прошивка для ES3C40P і ES3C28P. Найновіша версія вгорі.</p>
+
+    <h2>1.3.16 <small>21 грудня 2026</small></h2>
+    <p>Термінове виправлення. Встановлюється через Wi-Fi з версії 1.3.15 і раніших: системні налаштування, перевірка оновлень. Ваші
+      налаштування зберігаються.</p>
+    <ul>
+      <li>Виправлено: у версії 1.3.15 плата перезавантажувалася, якщо першим голосовим проханням після ввімкнення було заграти
+        музику з карти пам'яті.</li>
+    </ul>
+
+    <h2>1.3.15 <small>21 грудня 2026</small></h2>
+    <p>Встановлюється через Wi-Fi з версії 1.3.14 і раніших: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
+    <ul>
+      <li>Нове: плата чує слово активації й під час музики та радіо. Вона віднімає власний звук від сигналу мікрофона
+        (придушення відлуння), з вбудованим і з зовнішнім підсилювачем MAX98357A. Поки грає музика,
+        чутливість мікрофона трохи знижується.</li>
+      <li>Виправлено: через тривалий час музика і радіо могли обриватися, а слово активації переставало працювати: закінчувалася
+        внутрішня пам'ять плати. Буфери Wi-Fi і дані програми тепер розміщено в зовнішній пам'яті (PSRAM).</li>
+      <li>Нове: плейлисти для карти пам'яті. Вони складаються на вебпорталі плати, вкладка «Плейлисти»; на платі
+        їх перемикають стрілки «‹ Усі треки / плейлист ›» над списком SD.</li>
+      <li><strong>Важливо:</strong> плеєр SD тепер бере пісні лише з папки <code>music</code> на карті
+        та її вкладених папок. Якщо ваша музика лежить в інших папках (наприклад, <code>mp3</code>), перенесіть її в
+        <code>music</code>.</li>
+      <li>Вебпортал плати: вкладки «Файли» (музика на карті: завантаження, скачування, видалення, папки), «Плейлисти», «Тексти»
+        (файли, які читає ШІ: перегляд і редагування просто в браузері) і «Нотатки» (додавання, зміна, видалення, нагадування).</li>
+      <li>Системні налаштування: кнопка «Reset» перезавантажує плату.</li>
+      <li>Після команд «наступний трек», «попередній» і «продовжити» плата не чекає продовження розмови і грає одразу.</li>
+      <li>У налаштуваннях звуку рядок «Зовнішній вихід» тепер називається просто «Зовнішній».</li>
+    </ul>
+
+    <h2>1.3.14 <small>20 грудня 2026</small></h2>
+    <p>Встановлюється через Wi-Fi з версії 1.3.13 і раніших: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
+    <ul>
+      <li>Виправлено: перемикання треку кнопкою «далі» під час відтворення файлу FLAC перезавантажувало плату.</li>
+      <li>Виправлено: FLAC із карти пам'яті заїкався й обривався з паузами, особливо в перші секунди. Тепер
+        він грає рівно.</li>
+      <li>Нове: кнопки «Настрій» і «Жанр» працюють на вкладці BC (Bandcamp), як і на AS (Audius). Голосом («увімкни
+        спокійний рок») добірка береться з Bandcamp, якщо Audius вимкнено або він нічого не знайшов.</li>
+      <li>Плеєр і мініплеєр показують джерело і формат: «SD · FLAC», «AS · MP3», «BC · MP3»,
+        «Радіо · AAC». Довгий рядок прокручується вбік.</li>
+    </ul>
+
+    <h2>1.3.13 <small>19 грудня 2026</small></h2>
+    <p>Встановлюється через Wi-Fi з версії 1.3.12 і раніших: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
+    <ul>
+      <li>Виправлено: слово активації, сказане, коли обличчя спало із заплющеними очима, могло спричинити зависання плати: обличчя
+        прокидалося, але розмова не починалася, а налаштування мікрофона показували «немає даних» до перезавантаження.</li>
+      <li>Нове: три вкладки у плеєрі: SD, AS (Audius) і BC (Bandcamp). Якщо в Audius немає пісні, яку ви попросили
+        голосом, плата шукає її на Bandcamp. Пісні цього виконавця з'являються на вкладці BC, по 10 на сторінці, і залишаються
+        після перезавантаження.</li>
+      <li>Нове: Audius і Bandcamp можна вимкнути в налаштуваннях звуку. Вимкнене джерело зникає з плеєра,
+        і ШІ в ньому не шукає.</li>
+      <li>Нове: плеєр відтворює FLAC із карти microSD (16 і 24 біт, до 48 кГц), з обкладинкою і перемотуванням.</li>
+      <li>Вікно оновлення показує зміни кожної версії, випущеної після встановленої.</li>
+      <li>Погода MET Norway: день і ніч визначаються за положенням сонця. Сторінка погоди більше не закривається
+        сама під час розмови.</li>
+      <li>Зірочка обраного радіо враховує зміни, зроблені голосом, і більше не пропускає натискань.</li>
+      <li>Код активації під аватаром прокручується вбік, а не вгору. Довга назва міста прокручується у своєму рядку
+        і більше не закриває погоду.</li>
+      <li>Радіо: написи порожніх вкладок «Мої» і «★» добре видно, і між вкладками не визирає
+        заголовок.</li>
+      <li>Плата 2.8": дотики біля верхнього і нижнього країв екрана розпізнаються точніше.</li>
+    </ul>
+
+    <h2>1.3.12 <small>13 грудня 2026</small></h2>
+    <p>Встановлюється через Wi-Fi з версії 1.3.11 і раніших: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
+    <ul>
+      <li>Виправлено: з увімкненою вкладкою GEN (створена музика) плата з 1.3.11 давала ШІ більше інструментів, ніж приймає
+        сервер XiaoZhi. Схожі інструменти об'єднано; жодної можливості не прибрано.</li>
+      <li>ШІ називає текстові файли без «txt» і підкреслень: «рецепт борщу».</li>
+    </ul>
+
+    <h2>1.3.11 <small>13 грудня 2026</small></h2>
+    <p>Встановлюється через Wi-Fi з версії 1.3.10: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
+    <ul>
+      <li>Нове: нотатки й нагадування голосом. «Зроби нотатку: о 15:40 погодувати кота»: у цей час плата показує вікно
+        і подає сигнал. Лише час: щодня; час і день: один раз; без часу: просто зберігається у списку.</li>
+      <li>Нове: таймер голосом. «Постав таймер на 10 хвилин»: відлік іде на головному екрані й на заставці
+        замість погоди, наприкінці лунає сигнал.</li>
+      <li>Нове: ШІ знаходить відповіді у ваших текстових файлах і читає їх уголос із карти microSD. Покладіть файли в папку
+        <code>texts</code>. Плата запам'ятовує, де зупинилося читання: «читай далі» продовжує з того місця.
+        <strong>Текст цих файлів надсилається на сервер XiaoZhi</strong>, не тримайте там особистих даних.</li>
+      <li>Нове: кнопка «⋯» у меню зі сторінками «Нотатки» і «Текст» (список файлів на карті).</li>
+      <li>Нове: частота екрана в налаштуваннях екрана: 80 або 40 МГц на платі 4.0", 40 або 20 МГц на платі 2.8".
+        Якщо на екрані миготять сторонні риски чи лінії, спробуйте нижчу: зображення стає трохи менш плавним.
+        Застосовується після перезавантаження.</li>
+      <li>Годинник звіряється із сервером раз на добу.</li>
+      <li>Виправлено на платі 2.8": дотик, довший за 3 секунди, перемикав її в режим налаштування Wi-Fi, і ШІ не
+        відповідав на голос і дотики до перезавантаження. Щоб змінити Wi-Fi, натисніть кнопку BOOT під час запуску
+        плати.</li>
+    </ul>
+    <p><a href="about-s3.html#notes-uk">Докладніше про нотатки, таймер і читання</a>. На платі 2.8" нові вікна
+      перевірено лише розрахунком, а не на самій платі. Якщо щось не вміщується, напишіть нам.</p>
+
+    <h2>1.3.10 <small>13 грудня 2026</small></h2>
+    <p>Встановлюється через Wi-Fi з версії 1.3.9: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
+    <ul>
+      <li>Нове: стерео на зовнішньому виході. Музика й радіо грають на двох динаміках через стереомодуль MAX98357A
+        або модуль PCM5102A. Налаштування звуку: підсилювач «Зовнішній», зовнішній вихід «Стерео».
+        <a href="about-s3.html#stereo-uk">Схеми підключення</a>.</li>
+      <li>Нове: чотири слова активації: Sophia, Hey Nova, Hey Buddy і «Привет ESP» (російською «Привіт, ESP»).
+        <strong>Для них потрібно вручну оновити частину «Моделі та ресурси» за допомогою <a href="./">прошивальника</a></strong>:
+        оновлення через Wi-Fi її не змінює. Підключіть плату через USB, оберіть «Оновити», позначте «Моделі та
+        ресурси» і XiaoZhi та запишіть. Налаштування і Wi-Fi зберігаються. До цього у списку залишаються шість попередніх
+        слів; усе інше працює і без цього кроку.</li>
+      <li>Обидві заставки розташовані по центру екрана і більше не рухаються.</li>
+      <li>Виправлено: на радіо аналізатор спектра і аватар, що танцює, випереджали звук на кілька секунд. Тепер вони відповідають
+        звуку, який ви чуєте.</li>
+      <li>Виправлено: на зовнішньому підсилювачі були можливі короткі клацання; запас звуку для нього збільшено.</li>
+      <li>Радіо: більший мережевий буфер, щоб було менше пауз за нестабільного з'єднання.</li>
+      <li>Виправлено: на платі 2.8" у вертикальній орієнтації температура з мінусом переносилася на другий рядок.</li>
+    </ul>
+
+    <h2>1.3.9 <small>12 грудня 2026</small></h2>
+    <p>Встановлюється через Wi-Fi з версії 1.3.8: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
+    <ul>
+      <li>Нове: вертикальний екран. У налаштуваннях екрана пункт «Орієнтація»: горизонтальна або вертикальна, застосовується після перезавантаження.
+        У вертикальній орієнтації кнопки розділів розташовані внизу; поворот на 180° теж працює. На платі 2.8" дата
+        переходить у віджет погоди, над містом.</li>
+      <li>Нове: Яндекс Погода, третє джерело погоди. Потрібен власний безкоштовний ключ тарифу
+        <a href="https://yandex.ru/pogoda/b2b/smarthome">«API розумного дому»</a>; введіть його на вебпорталі
+        плати, вкладка «Погода», потім оберіть «Яндекс» у налаштуваннях мережі. Показуються лише дані Яндекса: прогноз
+        на 2 дні, оновлюється раз на годину. Якщо Яндекс не відповідає, погода береться з іншого джерела.</li>
+      <li>Нове: друга заставка, перекидний годинник із секундами, датою, погодою і позначкою того, що грає.
+        Обирається кнопками 1 і 2 в налаштуваннях екрана, рядок «Заставка».</li>
+      <li>Сторінка погоди вказує джерело даних унизу.</li>
+      <li>Докладна погода зберігається на карті пам'яті й доступна одразу після перезавантаження.</li>
+    </ul>
+    <p>Вертикальний вигляд плати 2.8" перевірено лише на макеті, а не на самій платі. Якщо щось
+      не вміщується або дотик не збігається із зображенням, будь ласка, повідомте нам.</p>
+
+    <h2>1.3.8 <small>11 грудня 2026</small></h2>
+    <p>Встановлюється через Wi-Fi з версії 1.3.7: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
+    <ul>
+      <li>Нове: світлі теми. У налаштуваннях екрана пункт «Вигляд теми»: темна, світла або «Авто» (світла вдень, темна вночі,
+        як сонце і місяць у погоді). Кольорова тема, її вигляд і аватар змінюються одразу,
+        без перезавантаження. Заставка залишається темною.</li>
+      <li>Нове: докладна погода. Дотик до віджета погоди відкриває сторінку: температура за відчуттям, вологість, вітер
+        і пориви, тиск, хмарність, опади, УФ-індекс, схід і захід сонця та прогноз на 7 днів. Час оновлення
+        і кнопка оновлення тепер на цій сторінці.</li>
+      <li>Нове: мініплеєр на головному екрані під погодою. Він показує, що грає (радіо, Audius або SD),
+        і має кнопки назад / пауза / далі; дотик відкриває вкладку і список цього джерела. Значок
+        вкладки, що грає, ліворуч м'яко пульсує.</li>
+      <li>Нове: український інтерфейс (Українська). Обирається в системних налаштуваннях; на цій сторінці є й окрема
+        збірка. Переклад зроблено без носія мови: будь ласка, повідомляйте про помилки.</li>
+      <li>Мова і слово активації обираються зі спливного списку; довгий список прокручується.</li>
+      <li>У налаштуваннях прибрано рядок із назвою розділу, тож карткам стало просторіше. Генерацію музики перенесено
+        до налаштувань звуку.</li>
+      <li>Верхній рядок, кнопки і списки радіо та музики відповідають обраній темі.</li>
+    </ul>
+
+    <h2>1.3.7 <small>8 грудня 2026</small></h2>
+    <p>Встановлюється через Wi-Fi з версії 1.3.6: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
+    <ul>
+      <li>Виправлено: після кнопки «Перевірити» в системних налаштуваннях плата могла зависнути. Екран і
+        кнопки працювали далі, але слово активації нічого не робило, а мікрофон у налаштуваннях показував
+        «немає даних» до перезавантаження. Перевірка оновлень більше не зупиняє плату.</li>
+      <li>Виправлено: вікно зі змінами не відкривалося після перевірки. Тепер воно з'являється, коли є нова
+        версія.</li>
+    </ul>
+
+    <h2>1.3.6 <small>8 грудня 2026</small></h2>
+    <p>Встановлюється через Wi-Fi з версії 1.3.5: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
+    <ul>
+      <li>Виправлено: після тривалого простою на заставці плата чула слово активації, але починала слухати лише
+        через 10–15 секунд. Тепер вона починає слухати менш ніж за секунду. Під час простою Wi-Fi заощаджує енергію
+        м'якше, а зв'язок із сервером більше не обривається непомітно.</li>
+      <li>Виправлено: якщо під час простою мікрофон переставав слухати («немає даних» у налаштуваннях), плата сама
+        знову вмикає слово активації за кілька секунд. Раніше допомагало лише перезавантаження або перемикання
+        мікрофона.</li>
+    </ul>
+
+    <h2>1.3.5 <small>7 грудня 2026</small></h2>
+    <p>Встановлюється через Wi-Fi з версії 1.3.4: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
+    <ul>
+      <li>Нове: що нового в оновленні. Коли кнопка «Перевірити» знаходить нову версію, вікно показує короткий
+        опис змін із кнопками «Оновити» і «Скасувати». Опис з'являється, починаючи з наступних
+        оновлень, тобто з переходу з 1.3.5 на новішу версію.</li>
+      <li>Поправка годинника в системних налаштуваннях: від −10 до +10 годин замість −2…+2. Обрана поправка
+        зберігається.</li>
+    </ul>
+
+    <h2>1.3.4 <small>5 грудня 2026</small></h2>
+    <p>Встановлюється через Wi-Fi з версії 1.3.3: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
+    <ul>
+      <li>Нове: поворот екрана. Налаштування, «Екран», картка «Поворот екрана» внизу сторінки: 0° або 180°.
+        Зображення і сенсор повертаються одразу, без перезавантаження; вибір зберігається.</li>
+    </ul>
+
+    <h2>1.3.3 <small>4 грудня 2026</small></h2>
+    <p>Встановлюється через Wi-Fi з версії 1.3.2: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
+    <ul>
+      <li>Нове: власні радіостанції. Введіть назву й адресу потоку на вебпорталі плати:
+        налаштування, картка «Home Assistant і радіо», кнопка «Веб-портал» (адресу сторінки показано на
+        екрані; відкрийте її на комп'ютері або телефоні в тій самій мережі). Станції зберігаються на SD-карті. У списку
+        радіо три вкладки: «Усі», «Мої» і «★» (обране з обох списків разом); кожен список зберігає своє обране
+        у власному файлі. Власну станцію можна ввімкнути голосом за її назвою.</li>
+      <li>Нове: потоки HLS (адреси .m3u8), наприклад прямий ефір, що складається з плейлиста і сегментів. MP3 і AAC працюють,
+        як і раніше.</li>
+      <li>Вебпортал тепер — одна сторінка: вкладки «Home Assistant» і «Радіо» та перемикач RU / EN угорі.</li>
+      <li>Радіо: звук буферизується до 4 секунд замість 1,8 (5 для HLS); відтворення, як і раніше, починається через 1,8
+        секунди. Смуга буфера у плеєрі відлічується від повної місткості.</li>
+    </ul>
+
+    <h2>1.3.2 <small>2 грудня 2026</small></h2>
+    <p>Встановлюється через Wi-Fi з версії 1.3.1: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
+    <ul>
+      <li>Нове: зовнішній мікрофон I2S (INMP441), який підключається до 4-контактного роз'єму (IO2, IO21, IO3). Оберіть його в
+        налаштуваннях звуку, рядок «Мікрофон»; застосовується після перезавантаження. Працює на обох платах, із вбудованим або
+        зовнішнім підсилювачем. Підключення описано на сторінці <a href="about-s3.html#microphone-uk">можливостей</a>.</li>
+      <li>Підсилення мікрофона змінюється кнопками «−» і «+» кроками по 3&nbsp;дБ одразу і запам'ятовується окремо
+        для вбудованого мікрофона (типово 3&nbsp;дБ) і зовнішнього (6&nbsp;дБ).</li>
+      <li>Audius: якщо кілька треків поспіль не запускаються, у списку з'являється напис «Audius не відповідає. Натисніть, щоб
+        повторити».</li>
+    </ul>
+
+    <h2>1.3.1 <small>2 грудня 2026</small></h2>
+    <p>З версії 1.3.0 оновлення встановлюється через Wi-Fi: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
+    <ul>
+      <li>Нове: музика з <a href="https://audius.co/">Audius</a> у плеєрі, перемикач <code>SD</code> |
+        <code>Audius</code>. Це безкоштовні треки незалежних виконавців: вони грають з інтернету, на плату нічого
+        не зберігається; відомих хітів там здебільшого немає.</li>
+      <li>Добірка за настроєм і жанром, кнопка оновлення, наступні 10 треків — гортанням ліворуч або праворуч. Наступний трек
+        запускається сам; працюють «назад», «далі», перемішування і повтор.</li>
+      <li>Голосом: «увімкни щось спокійне», «увімкни джаз». Названу пісню або виконавця плата спершу шукає на карті пам'яті,
+        потім в Audius.</li>
+      <li>Списки радіо, музики і створених треків: до 10 рядків із прокручуванням. Рядок із короткою назвою нижчий,
+        панель списку ширша, її смуга прокручування розташована поруч із рядками, а кнопки керування плеєром опущено нижче.</li>
+      <li>Кольорові теми: «Синя ніч», «Захід сонця», «Смарагд» і «Графіт» (типово «Графіт»). Оберіть тему в налаштуваннях, на
+        вкладці «Екран»; вона застосовується після перезавантаження. Повзунок яскравості та неоновий аватар змінюють колір разом
+        із темою.</li>
+      <li>Налаштування: смуги прокручування в кольорі теми, кнопки розділів прошивки більше не обрізають текст, напис на кнопці
+        «Оновити» добре читається, а вигляд став спокійнішим і пласкішим.</li>
+      <li>Плавніший інтерфейс: швидше малювання; на платі 4.0" зображення потрапляє на екран учетверо швидше
+        (шина дисплея 80 МГц), на платі 2.8" — удвічі швидше (40 МГц).</li>
+      <li>Стабільніша мережа: більші буфери приймання Wi-Fi, захищені з'єднання встановлюються швидше.</li>
+      <li>Погода: «0°» без мінуса; довге повідомлення «Сервер недоступний» більше не наповзає на прогноз.</li>
+      <li>Плата 2.8": тексти залишаються на своїх місцях.</li>
+      <li>Умови Audius: <a href="https://audius.co/legal/api-terms">API</a>,
+        <a href="https://audius.co/legal/privacy-policy">конфіденційність</a>.</li>
+    </ul>
+
+    <h2>1.3.0 <small>30 листопада 2026</small></h2>
+    <p><strong>Для переходу з прошивки, старішої за 1.3.0, потрібен USB.</strong> У 1.3.0 нова розмітка пам'яті, а старіші
+      версії шукають оновлення в іншому місці, тому через Wi-Fi 1.3.0 до них не дійде. Прошийте плату один раз на сторінці
+      <a href="./">прошивальника</a>. Повне встановлення стирає налаштування: Wi-Fi та решту доведеться налаштувати
+      заново.</p>
+    <ul>
+      <li>Перша версія на цьому сайті: окремі збірки для ES3C40P і ES3C28P, кожна російською та англійською.</li>
+      <li>Вибір мови в системних налаштуваннях: плата сама завантажує збірку іншою мовою.</li>
+      <li>Оновлення через Wi-Fi надходять із цього сайту, мовою інтерфейсу.</li>
+      <li>Вибір підсилювача в налаштуваннях звуку, вбудований або зовнішній I2S, замість окремих збірок.</li>
+      <li>Більше місця для прошивки: нова розмітка пам'яті.</li>
+      <li>Аналізатор спектра у плеєрі типово ввімкнено.</li>
+      <li>Новий сигнал, якщо радіостанція недоступна.</li>
+      <li>Неонові очі замінили попередні очі.</li>
+      <li>Пошук і відтворення музики з інтернету вилучено; радіо і музика з карти пам'яті залишаються.</li>
+      <li>Списки компонентів і ліцензій: на сторінці <a href="licenses/">ліцензій</a>.</li>
+    </ul>
+  </main>
+
   <footer>
     <span data-in="ru"><a href="licenses/">Лицензии компонентов</a> · <a href="https://github.com/ZerGint/aiXiaozhiFNK0104">Исходный код (ES3C)</a></span>
     <span data-in="en" hidden><a href="licenses/">Component licences</a> · <a href="https://github.com/ZerGint/aiXiaozhiFNK0104">Source code (ES3C)</a></span>
+    <span data-in="pl" hidden><a href="licenses/">Licencje komponentów</a> · <a href="https://github.com/ZerGint/aiXiaozhiFNK0104">Kod źródłowy (ES3C)</a></span>
+    <span data-in="de" hidden><a href="licenses/">Lizenzen der Komponenten</a> · <a href="https://github.com/ZerGint/aiXiaozhiFNK0104">Quellcode (ES3C)</a></span>
+    <span data-in="uk" hidden><a href="licenses/">Ліцензії компонентів</a> · <a href="https://github.com/ZerGint/aiXiaozhiFNK0104">Вихідний код (ES3C)</a></span>
   </footer>
   <script type="module" src="assets/pages.js"></script>
 </body>

@@ -14,14 +14,17 @@
     <nav aria-label="Language">
       <button type="button" data-lang="ru">RU</button>
       <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="pl">PL</button>
+      <button type="button" data-lang="de">DE</button>
+      <button type="button" data-lang="uk">UA</button>
     </nav>
   </header>
   <nav class="pages" aria-label="Pages">
-    <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span></a>
-    <a href="about-p4.html"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span></a>
-    <a href="changes-p4.html"><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span></a>
-    <a href="bridge.html" aria-current="page"><span data-in="ru">Программа для ПК</span><span data-in="en" hidden>PC program</span></a>
-    <a href="support.html"><span data-in="ru">Поддержать</span><span data-in="en" hidden>Support</span></a>
+    <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span><span data-in="pl" hidden>Flasher</span><span data-in="de" hidden>Flasher</span><span data-in="uk" hidden>Прошивка</span></a>
+    <a href="about-p4.html"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span><span data-in="pl" hidden>Możliwości</span><span data-in="de" hidden>Funktionen</span><span data-in="uk" hidden>Можливості</span></a>
+    <a href="changes-p4.html"><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span><span data-in="pl" hidden>Co nowego</span><span data-in="de" hidden>Neuigkeiten</span><span data-in="uk" hidden>Що нового</span></a>
+    <a href="bridge.html" aria-current="page"><span data-in="ru">Программа для ПК</span><span data-in="en" hidden>PC program</span><span data-in="pl" hidden>Program na PC</span><span data-in="de" hidden>PC-Programm</span><span data-in="uk" hidden>Програма для ПК</span></a>
+    <a href="support.html"><span data-in="ru">Поддержать</span><span data-in="en" hidden>Support</span><span data-in="pl" hidden>Wesprzyj</span><span data-in="de" hidden>Unterstützen</span><span data-in="uk" hidden>Підтримати</span></a>
   </nav>
 
   <main data-in="ru">
@@ -102,9 +105,129 @@
     <p>Free software: GNU GPL version 3 or later. <a href="tools/music-bridge/FNKMusicBridge-source.zip" download>Source code</a>, <a href="tools/music-bridge/THIRD-PARTY.txt">third-party components and their licences</a>. No warranty of any kind.</p>
   </main>
 
+  <main data-in="pl" hidden>
+    <p>Program dla Windows, który uzupełnia firmware: muzyka z komputera dla płytek ES3C i konwerter wideo dla płytki P4.</p>
+    <div class="download">
+      <span><strong>FNKMusicBridge.zip, 75 MB</strong><small>Rozpakuj archiwum do dowolnego folderu i uruchom FNKMusicBridge.exe. Nic się nie instaluje. Interfejs samego programu jest po rosyjsku.</small></span>
+      <a class="button" href="tools/music-bridge/FNKMusicBridge.zip" download>Pobierz</a>
+    </div>
+
+    <p><strong>Płytka P4 nie współpracuje jeszcze z tym programem przez sieć.</strong> Przydaje się jej tylko konwerter
+      wideo: wyniki skopiuj na kartę pamięci.</p>
+
+    <h2>Co robi</h2>
+    <ul>
+      <li><strong>Konwerter wideo</strong> dla płytki P4: tworzy plik <code>.avi</code>, który odtwarza zakładka „WIDEO” (<a href="about-p4.html#video-format-pl">format</a>). Wyniki skopiuj do folderu <code>video</code> na karcie pamięci.</li>
+      <li><strong>Muzyka generowana przez AI</strong> (tylko płytki ES3C): przyjmuje zamówienie z płytki, przekazuje je do WanGP (model YuE2) na Twoim komputerze, zapisuje MP3 i wysyła na płytkę przez Wi-Fi. Nowy utwór można zamówić głosem.</li>
+      <li><strong>Własna muzyka</strong> (tylko płytki ES3C): płytki znajdują pliki MP3 z folderu <code>data\music_library</code> i pobierają je na kartę pamięci.</li>
+      <li>Odtwarzacz wygenerowanych utworów oraz ikona w zasobniku systemowym.</li>
+    </ul>
+
+    <h2>Co będzie potrzebne</h2>
+    <ul>
+      <li>Windows 10 lub 11 (64-bitowy).</li>
+      <li><code>ffmpeg</code> do konwersji wideo i wygenerowanej muzyki: nie ma go w zestawie, pobiera się go do folderu programu przyciskiem „Скачать ffmpeg…” (około 115 MB, z <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>).</li>
+      <li>Do generowania muzyki: WanGP z modelem YuE2, zainstalowany i uruchomiony osobno, oraz odpowiednia karta graficzna. Konwerter wideo nie potrzebuje żadnego z nich.</li>
+      <li>Do połączenia z płytką ES3C: ta sama sieć lokalna i reguła Zapory systemu Windows, która zezwala na połączenia przychodzące na port TCP 8765.</li>
+    </ul>
+
+    <h2>Pierwsze kroki</h2>
+    <ol>
+      <li>Rozpakuj archiwum i uruchom <code>FNKMusicBridge.exe</code>.</li>
+      <li>Naciśnij „Скачать ffmpeg…” (Pobierz ffmpeg). Program używa <code>ffmpeg</code> tylko z własnego folderu; zainstalowany gdzie indziej nie jest używany.</li>
+      <li>Wideo: „Конвертер видео…” (Konwerter wideo), wybierz plik, naciśnij „Конвертировать” (Konwertuj).</li>
+      <li>Muzyka: uruchom WanGP; program pokazuje READY obok dostawcy. Płytka ES3C sama znajduje program w sieci.</li>
+    </ol>
+    <p>Program przyjmuje połączenia z sieci lokalnej bez hasła: uruchamiaj go tylko w sieci domowej.</p>
+
+    <h2>Licencje</h2>
+    <p>Wolne oprogramowanie: GNU GPL w wersji 3 lub nowszej. <a href="tools/music-bridge/FNKMusicBridge-source.zip" download>Kod źródłowy</a>, <a href="tools/music-bridge/THIRD-PARTY.txt">komponenty innych autorów i ich licencje</a>. Bez jakiejkolwiek gwarancji.</p>
+  </main>
+
+  <main data-in="de" hidden>
+    <p>Ein Windows-Programm, das die Firmware ergänzt: Musik vom PC für die ES3C-Boards und ein Videokonverter für das P4-Board.</p>
+    <div class="download">
+      <span><strong>FNKMusicBridge.zip, 75 MB</strong><small>Entpacken Sie das Archiv in einen beliebigen Ordner und starten Sie FNKMusicBridge.exe. Es wird nichts installiert. Die Oberfläche des Programms selbst ist auf Russisch.</small></span>
+      <a class="button" href="tools/music-bridge/FNKMusicBridge.zip" download>Herunterladen</a>
+    </div>
+
+    <p><strong>Mit dem P4-Board arbeitet das Programm noch nicht über das Netzwerk.</strong> Für dieses Board ist nur der
+      Videokonverter da: Kopieren Sie die Ergebnisse auf die Speicherkarte.</p>
+
+    <h2>Was es tut</h2>
+    <ul>
+      <li><strong>Videokonverter</strong> für das P4-Board: erzeugt die <code>.avi</code>-Datei, die der Reiter „Video“ abspielt (<a href="about-p4.html#video-format-de">Format</a>). Kopieren Sie die Ergebnisse in den Ordner <code>video</code> der Speicherkarte.</li>
+      <li><strong>KI-generierte Musik</strong> (nur ES3C-Boards): nimmt eine Anfrage vom Board entgegen, gibt sie an WanGP (das Modell YuE2) auf Ihrem Computer weiter, speichert die MP3-Datei und sendet sie über Wi-Fi an das Board. Ein neuer Titel lässt sich per Stimme bestellen.</li>
+      <li><strong>Eigene Musik</strong> (nur ES3C-Boards): Die Boards finden die MP3-Dateien in <code>data\music_library</code> und laden sie auf die Speicherkarte.</li>
+      <li>Ein Player für die generierten Titel und ein Symbol im Infobereich der Taskleiste.</li>
+    </ul>
+
+    <h2>Was Sie brauchen</h2>
+    <ul>
+      <li>Windows 10 oder 11 (64 Bit).</li>
+      <li><code>ffmpeg</code> für die Konvertierung von Video und generierter Musik: nicht enthalten, wird mit der Taste «Скачать ffmpeg…» in den Programmordner heruntergeladen (etwa 115 MB, von <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>).</li>
+      <li>Für die Musikgenerierung: WanGP mit dem Modell YuE2, getrennt installiert und gestartet, und eine geeignete Grafikkarte. Der Videokonverter braucht beides nicht.</li>
+      <li>Um ein ES3C-Board zu erreichen: dasselbe lokale Netzwerk und eine Regel der Windows-Firewall, die eingehende Verbindungen auf TCP-Port 8765 erlaubt.</li>
+    </ul>
+
+    <h2>Erste Schritte</h2>
+    <ol>
+      <li>Entpacken Sie das Archiv und starten Sie <code>FNKMusicBridge.exe</code>.</li>
+      <li>Drücken Sie «Скачать ffmpeg…» (ffmpeg herunterladen). Das Programm verwendet nur <code>ffmpeg</code> aus seinem eigenen Ordner; ein anderswo installiertes wird nicht verwendet.</li>
+      <li>Video: «Конвертер видео…» (Videokonverter), eine Datei wählen, «Конвертировать» (Konvertieren) drücken.</li>
+      <li>Musik: Starten Sie WanGP; das Programm zeigt READY neben dem Anbieter. Ein ES3C-Board findet das Programm im Netzwerk von selbst.</li>
+    </ol>
+    <p>Das Programm nimmt Verbindungen aus dem lokalen Netzwerk ohne Passwort an: Betreiben Sie es nur im eigenen Heimnetzwerk.</p>
+
+    <h2>Lizenzen</h2>
+    <p>Freie Software: GNU GPL Version 3 oder später. <a href="tools/music-bridge/FNKMusicBridge-source.zip" download>Quellcode</a>, <a href="tools/music-bridge/THIRD-PARTY.txt">Komponenten Dritter und ihre Lizenzen</a>. Ohne jede Gewährleistung.</p>
+  </main>
+
+  <main data-in="uk" hidden>
+    <p>Програма для Windows, яка доповнює прошивку: музика з ПК для плат ES3C і конвертер відео для плати P4.</p>
+    <div class="download">
+      <span><strong>FNKMusicBridge.zip, 75 МБ</strong><small>Розпакуйте архів у будь-яку папку і запустіть FNKMusicBridge.exe. Встановлювати нічого не потрібно. Інтерфейс самої програми російською мовою.</small></span>
+      <a class="button" href="tools/music-bridge/FNKMusicBridge.zip" download>Завантажити</a>
+    </div>
+
+    <p><strong>Плата P4 поки що не працює з цією програмою через мережу.</strong> Для неї призначений лише
+      конвертер відео: готові файли скопіюйте на карту пам'яті.</p>
+
+    <h2>Що вона вміє</h2>
+    <ul>
+      <li><strong>Конвертер відео</strong> для плати P4: створює файл <code>.avi</code>, який відтворює вкладка «Відео» (<a href="about-p4.html#video-format-uk">формат</a>). Готові файли скопіюйте в папку <code>video</code> на карті пам'яті.</li>
+      <li><strong>Музика, створена ШІ</strong> (лише плати ES3C): приймає запит від плати, передає його у WanGP (модель YuE2) на вашому комп'ютері, зберігає MP3 і надсилає його на плату через Wi-Fi. Новий трек можна замовити голосом.</li>
+      <li><strong>Власна музика</strong> (лише плати ES3C): плати знаходять файли MP3 у папці <code>data\music_library</code> і завантажують їх на карту пам'яті.</li>
+      <li>Плеєр для створених треків і значок в області сповіщень.</li>
+    </ul>
+
+    <h2>Що знадобиться</h2>
+    <ul>
+      <li>Windows 10 або 11 (64-розрядна).</li>
+      <li><code>ffmpeg</code> для перетворення відео і створеної музики: у комплект не входить, завантажується в папку програми кнопкою «Скачать ffmpeg…» (близько 115 МБ, з <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>).</li>
+      <li>Для створення музики: WanGP із моделлю YuE2, встановлений і запущений окремо, та відповідна відеокарта. Конвертеру відео нічого з цього не потрібно.</li>
+      <li>Для зв'язку з платою ES3C: та сама локальна мережа і правило брандмауера Windows, яке дозволяє вхідні підключення на порт TCP 8765.</li>
+    </ul>
+
+    <h2>Початок роботи</h2>
+    <ol>
+      <li>Розпакуйте архів і запустіть <code>FNKMusicBridge.exe</code>.</li>
+      <li>Натисніть «Скачать ffmpeg…» (завантажити ffmpeg). Програма використовує <code>ffmpeg</code> лише зі своєї папки; встановлений в іншому місці не використовується.</li>
+      <li>Відео: «Конвертер видео…» (конвертер відео), оберіть файл, натисніть «Конвертировать» (перетворити).</li>
+      <li>Музика: запустіть WanGP; програма показує READY навпроти провайдера. Плата ES3C сама знаходить програму в мережі.</li>
+    </ol>
+    <p>Програма приймає підключення з локальної мережі без пароля: запускайте її лише у своїй домашній мережі.</p>
+
+    <h2>Ліцензії</h2>
+    <p>Вільне програмне забезпечення: GNU GPL версії 3 або новішої. <a href="tools/music-bridge/FNKMusicBridge-source.zip" download>Вихідний код</a>, <a href="tools/music-bridge/THIRD-PARTY.txt">сторонні компоненти та їхні ліцензії</a>. Без жодних гарантій.</p>
+  </main>
+
   <footer>
     <span data-in="ru">Проект не связан с Waveshare, Freenove, Nintendo и Sega. <a href="licenses/">Лицензии компонентов</a>.</span>
     <span data-in="en" hidden>Not affiliated with Waveshare, Freenove, Nintendo or Sega. <a href="licenses/">Component licences</a>.</span>
+    <span data-in="pl" hidden>Projekt nie jest powiązany z Waveshare, Freenove, Nintendo ani Sega. <a href="licenses/">Licencje komponentów</a>.</span>
+    <span data-in="de" hidden>Das Projekt steht in keiner Verbindung zu Waveshare, Freenove, Nintendo oder Sega. <a href="licenses/">Lizenzen der Komponenten</a>.</span>
+    <span data-in="uk" hidden>Проєкт не пов'язаний із Waveshare, Freenove, Nintendo та Sega. <a href="licenses/">Ліцензії компонентів</a>.</span>
   </footer>
   <script type="module" src="assets/pages.js"></script>
 </body>

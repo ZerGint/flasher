@@ -1,14 +1,18 @@
-// The text pages: every picture they show is in the repository, in every language alike.
+// The pages: every language a page offers is complete, its pictures exist and its links lead somewhere.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir, access } from 'node:fs/promises';
-import { initialLanguage } from '../assets/i18n.js';
+import { TEXT, initialLanguage } from '../assets/i18n.js';
 
 const root = new URL('../', import.meta.url);
+const pages = {};
+for (const name of (await readdir(root)).filter((file) => file.endsWith('.html'))) {
+  pages[name] = await readFile(new URL(name, root), 'utf8');
+}
+const buttons = (html) => [...html.matchAll(/data-lang="(\w+)"/g)].map((match) => match[1]);
 
 test('every screen of a features page exists, as a small copy and in full size, in every language', async () => {
-  for (const name of (await readdir(root)).filter((file) => file.endsWith('.html'))) {
-    const html = await readFile(new URL(name, root), 'utf8');
+  for (const [name, html] of Object.entries(pages)) {
     const links = [...html.matchAll(/<a href="(assets\/screens\/[^"]+)"><img src="(assets\/screens\/[^"]+)"/g)];
     for (const [, full, small] of links) {
       await access(new URL(full, root));
@@ -16,11 +20,47 @@ test('every screen of a features page exists, as a small copy and in full size, 
     }
     if (!links.length) continue;
     const mains = [...html.matchAll(/<main data-in="(\w+)"[^>]*>([\s\S]*?)<\/main>/g)];
-    const buttons = [...html.matchAll(/data-lang="(\w+)"/g)].map((match) => match[1]);
-    assert.deepEqual(mains.map((match) => match[1]), buttons, `${name}: a button for every language and a text for every button`);
+    assert.deepEqual(mains.map((match) => match[1]), buttons(html), `${name}: a text for every button`);
     const screens = (text) => (text.match(/assets\/screens\/[^"]+\.png/g) ?? []).join();
     for (const [, lang, text] of mains) {
       assert.equal(screens(text), screens(mains[0][2]), `${name}: ${lang} shows other screens than ${mains[0][1]}`);
+    }
+  }
+});
+
+test('a page has every text in each language of its buttons', () => {
+  for (const [name, html] of Object.entries(pages)) {
+    const count = {};
+    for (const [, lang] of html.matchAll(/\bdata-in="(\w+)"/g)) count[lang] = (count[lang] ?? 0) + 1;
+    if (!Object.keys(count).length) continue;          // the flasher page takes its texts from the table
+    assert.deepEqual(Object.keys(count).sort(), buttons(html).sort(), `${name}: languages of the texts and of the buttons`);
+    for (const lang of Object.keys(count)) assert.equal(count[lang], count.ru, `${name}: ${lang} has ${count[lang]} texts, ru has ${count.ru}`);
+  }
+});
+
+test('the flasher page has a text table for each of its buttons, with the same keys', () => {
+  assert.deepEqual(buttons(pages['index.html']), Object.keys(TEXT));
+  const keys = (table) => Object.keys(table).join();
+  for (const [lang, table] of Object.entries(TEXT)) {
+    assert.equal(keys(table), keys(TEXT.en), `${lang}: other keys than English`);
+    for (const [key, value] of Object.entries(table)) {
+      assert.equal(typeof value, typeof TEXT.en[key], `${lang}.${key}`);
+      if (value && typeof value === 'object') assert.equal(keys(value), keys(TEXT.en[key]), `${lang}.${key}`);
+    }
+  }
+});
+
+test('a link to a section leads to a section that exists', () => {
+  const ids = {};
+  for (const [name, html] of Object.entries(pages)) {
+    ids[name] = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+    assert.equal(new Set(ids[name]).size, ids[name].length, `${name}: an id is used twice`);
+  }
+  for (const [name, html] of Object.entries(pages)) {
+    for (const [, target, section] of html.matchAll(/href="([^"#:]*)#([^"]+)"/g)) {
+      const page = target === '' ? name : target === './' ? 'index.html' : target;
+      if (!(page in ids)) continue;                    // a page outside this folder
+      assert.ok(ids[page].includes(section), `${name}: ${target}#${section}`);
     }
   }
 });
@@ -30,9 +70,9 @@ test('a page opens in the chosen language when it has it, else in English', () =
   try {
     chosen('pl');
     assert.equal(initialLanguage(['ru', 'en', 'pl', 'de', 'uk']), 'pl');
-    assert.equal(initialLanguage(), 'en');          // a page with Russian and English only
+    assert.equal(initialLanguage(['ru', 'en']), 'en');
     chosen('ru');
-    assert.equal(initialLanguage(), 'ru');
+    assert.equal(initialLanguage(['ru', 'en']), 'ru');
     chosen('xx');
     assert.equal(initialLanguage(['ru', 'en', 'pl']), 'en');
   } finally {

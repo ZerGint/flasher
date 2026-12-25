@@ -10,18 +10,21 @@
 </head>
 <body>
   <header>
-    <h1><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span></h1>
+    <h1><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span><span data-in="pl" hidden>Możliwości</span><span data-in="de" hidden>Funktionen</span><span data-in="uk" hidden>Можливості</span></h1>
     <nav aria-label="Language">
       <button type="button" data-lang="ru">RU</button>
       <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="pl">PL</button>
+      <button type="button" data-lang="de">DE</button>
+      <button type="button" data-lang="uk">UA</button>
     </nav>
   </header>
   <nav class="pages" aria-label="Pages">
-    <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span></a>
-    <a href="about-s3.html" aria-current="page"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span></a>
-    <a href="changes-s3.html"><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span></a>
-    <a href="bridge.html"><span data-in="ru">Программа для ПК</span><span data-in="en" hidden>PC program</span></a>
-    <a href="support.html"><span data-in="ru">Поддержать</span><span data-in="en" hidden>Support</span></a>
+    <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span><span data-in="pl" hidden>Flasher</span><span data-in="de" hidden>Flasher</span><span data-in="uk" hidden>Прошивка</span></a>
+    <a href="about-s3.html" aria-current="page"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span><span data-in="pl" hidden>Możliwości</span><span data-in="de" hidden>Funktionen</span><span data-in="uk" hidden>Можливості</span></a>
+    <a href="changes-s3.html"><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span><span data-in="pl" hidden>Co nowego</span><span data-in="de" hidden>Neuigkeiten</span><span data-in="uk" hidden>Що нового</span></a>
+    <a href="bridge.html"><span data-in="ru">Программа для ПК</span><span data-in="en" hidden>PC program</span><span data-in="pl" hidden>Program na PC</span><span data-in="de" hidden>PC-Programm</span><span data-in="uk" hidden>Програма для ПК</span></a>
+    <a href="support.html"><span data-in="ru">Поддержать</span><span data-in="en" hidden>Support</span><span data-in="pl" hidden>Wesprzyj</span><span data-in="de" hidden>Unterstützen</span><span data-in="uk" hidden>Підтримати</span></a>
   </nav>
   <nav class="family" aria-label="Board">
     <a href="about-p4.html">Waveshare ESP32-P4 4.3"</a>
@@ -470,9 +473,672 @@
     </ul>
   </main>
 
+  <main data-in="pl" hidden>
+    <p>Jedna strona dla płytek <strong>4.0" ES3C40P</strong> i <strong>2.8" ES3C28P</strong> (ESP32-S3).</p>
+    <div class="gallery">
+      <img src="assets/boards/es3c40p-front.jpg" alt="Płytka 4.0 cala">
+      <img src="assets/boards/es3c28p-front.jpg" alt="Płytka 2.8 cala">
+    </div>
+    <p>Asystent głosowy AI XiaoZhi z awatarem anime, radio internetowe, odtwarzacz muzyki z karty pamięci
+      i pogoda. Opis dotyczy wersji 1.3.16.</p>
+
+    <h2>Asystent AI</h2>
+    <ul>
+      <li>Rozmowa głosem przez serwer XiaoZhi.</li>
+      <li>Dziesięć słów aktywujących do wyboru: Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy, Sophia, Hey Nova,
+        Hey Buddy, „Привет ESP” (Privet ESP, po rosyjsku „Cześć, ESP”).</li>
+      <li id="wake-words-pl">Cztery ostatnie słowa wymagają jednorazowej ręcznej aktualizacji części „Modele i zasoby” za pomocą
+        <a href="./">flashera</a>: aktualizacja przez Wi-Fi jej nie zmienia. Podłącz płytkę przez USB, wybierz
+        „Aktualizacja”, zaznacz „Modele i zasoby” oraz XiaoZhi i wgraj. Ustawienia i Wi-Fi zostają. Do tego czasu na liście
+        jest sześć wcześniejszych słów.</li>
+      <li>Polecenia głosowe: radio, muzyka, pogoda, głośność, jasność, notatki, minutnik, czytanie plików.</li>
+      <li>Słowo aktywujące jest słyszane także podczas muzyki i radia: płytka odejmuje własny dźwięk od sygnału mikrofonu
+        (usuwanie echa), zarówno ze wzmacniaczem wbudowanym, jak i zewnętrznym.</li>
+      <li>Sterowanie Home Assistant; adres serwera ustawia się w portalu WWW płytki: ustawienia, przycisk „Web portal”,
+        strona otwiera się na komputerze lub telefonie w tej samej sieci.</li>
+      <li id="portal-pl">W portalu WWW są też: własne stacje radiowe, pogoda, muzyka na karcie (wysyłanie,
+        pobieranie, usuwanie, foldery), playlisty, pliki tekstowe (podgląd i edycja w przeglądarce) oraz notatki.</li>
+    </ul>
+
+    <h2 id="notes-pl">Notatki, minutnik i czytanie na głos</h2>
+    <ul>
+      <li>Notatki głosem: „Zrób notatkę: o 15:40 nakarmić kota”. Gdy podasz tylko godzinę, płytka przypomina codziennie; gdy podasz
+        też dzień — jeden raz; bez godziny notatka po prostu zostaje na liście. Do 30 notatek, zachowywanych po ponownym uruchomieniu.
+        Powtarzanie w wybrane dni tygodnia nie jest jeszcze obsługiwane.</li>
+      <li>O ustawionej porze płytka pokazuje okno z notatką i odtwarza sygnał. Dopóki nie naciśniesz OK, sygnał powtarza się
+        raz na minutę, łącznie pięć razy, a okno zostaje. Radio i muzyka zatrzymują się na czas sygnału. Jednorazowe
+        przypomnienie, którego pora minęła, gdy płytka była wyłączona, pojawia się po uruchomieniu z oznaczeniem „missed”.</li>
+      <li>Minutnik głosem: „Ustaw minutnik na 10 minut”, do 24 godzin. Zajmuje miejsce pogody na ekranie głównym i
+        na wygaszaczu ekranu, a na koniec odtwarza sygnał. Dotknięcie minutnika pozwala go zatrzymać. Ponowne uruchomienie kasuje
+        minutnik.</li>
+      <li id="texts-pl">Pliki tekstowe z karty microSD: umieść je w folderze <code>texts</code> w katalogu głównym
+        karty (.txt, .md, .csv, .json, .log). AI znajduje w nich odpowiedź („Jak wyczyścić ekspres do kawy?”) albo
+        czyta je na głos („Przeczytaj dziennik podróży”). Płytka pamięta, gdzie skończyła czytać długi tekst: powiedz „czytaj
+        dalej”.</li>
+      <li><strong>Tekst pliku, który AI przeszukuje lub czyta, jest wysyłany na serwer XiaoZhi.</strong> Nie umieszczaj
+        w tym folderze haseł ani innych prywatnych danych.</li>
+      <li>Notatki i pliki z folderu <code>texts</code> można też dodawać, edytować i usuwać w portalu WWW
+        płytki, zakładki „Notes” i „Texts”.</li>
+      <li>Przycisk „⋯” w menu otwiera listę notatek i listę plików tekstowych; strzałka cofa.</li>
+    </ul>
+
+    <h2>Awatary</h2>
+    <ul>
+      <li>Twarz anime, która reaguje na rozmowę i na muzykę.</li>
+      <li>Neonowe oczy.</li>
+    </ul>
+
+    <h2>Radio i muzyka</h2>
+    <ul>
+      <li>Radio internetowe: wyszukiwanie stacji, ulubione; własne stacje (nazwa i adres strumienia, także HLS .m3u8) dodaje się w portalu WWW płytki.</li>
+      <li>Muzyka z <a href="https://audius.co/">Audius</a>: darmowe utwory niezależnych wykonawców według nastroju i gatunku,
+        kolejka z losowaniem i pętlą, uruchamianie głosem. Gra tylko strumieniowo, na płytce nic się nie zapisuje. Warunki
+        serwisu: <a href="https://audius.co/legal/api-terms">API</a>,
+        <a href="https://audius.co/legal/privacy-policy">prywatność</a>.</li>
+      <li>Gdy Audius nie ma utworu, o który poprosisz głosem, jest on wyszukiwany w <a href="https://bandcamp.com/">Bandcamp</a>:
+        utwory wykonawcy pojawiają się na zakładce BC, na której jest też wybór według nastroju i gatunku. Audius i Bandcamp
+        wyłącza się w ustawieniach dźwięku.</li>
+      <li>Odtwarzacz MP3, WAV i FLAC z karty microSD: utwory z folderu <code>music</code> i jego podfolderów,
+        okładki z plików. Playlisty tworzy się w portalu WWW (zakładka „Playlists”) i przełącza strzałkami nad
+        listą SD.</li>
+      <li>Analizator widma obok tytułu utworu; dotknięcie przełącza na okładkę.</li>
+      <li>Krótki sygnał, gdy nie można połączyć się ze stacją.</li>
+      <li>Muzyka z komputera i utwory generowane przez AI przez <a href="bridge.html">FNK Music Bridge</a>.</li>
+    </ul>
+
+    <h2>Pogoda i ekran</h2>
+    <ul>
+      <li>Pogoda na ekranie głównym: miasto, ikona, temperatura i stan nieba. Dotknięcie otwiera stronę ze szczegółami: temperatura
+        odczuwalna, wilgotność, wiatr i porywy, ciśnienie, zachmurzenie, opady, indeks UV, wschód i zachód słońca, prognoza
+        na 7 dni. Dane z Open-Meteo, MET Norway albo Yandex Weather (do wyboru); źródło jest podane na dole
+        strony. Wartości i liczba dni zależą od źródła.</li>
+      <li>Yandex Weather wymaga własnego bezpłatnego klucza taryfy
+        <a href="https://yandex.ru/pogoda/b2b/smarthome">API dla inteligentnego domu</a>, wpisywanego w portalu WWW
+        płytki, zakładka „Weather”. Prognoza na 2 dni, aktualizowana raz na godzinę.</li>
+      <li>Miniodtwarzacz na ekranie głównym: co gra, źródło oraz przyciski poprzedni / pauza / następny;
+        dotknięcie otwiera listę tego źródła.</li>
+      <li>Poziomo lub pionowo: „Orientation” w ustawieniach ekranu, zmiana działa po ponownym uruchomieniu.</li>
+      <li>Częstotliwość ekranu w ustawieniach ekranu: wybierz niższą, jeśli na ekranie migają przypadkowe linie.</li>
+      <li>Jasność; dwa wygaszacze ekranu do wyboru, z godziną, datą, pogodą i oznaczeniem grającego
+        radia lub muzyki: duży zegar albo zegar klapkowy z sekundami; wyłączanie ekranu po ustawionym czasie.</li>
+      <li>Zegar na górnym pasku; korekta zegara w ustawieniach systemu od −10 do +10 godzin.</li>
+      <li>Obrót ekranu o 180° w ustawieniach ekranu, od razu, bez ponownego uruchamiania.</li>
+      <li>Cztery motywy kolorów do wyboru: „Blue night”, „Sunset”, „Emerald”, „Graphite”, każdy ciemny lub jasny; „Auto”
+        używa jasnego w dzień i ciemnego w nocy. Motyw, jego wygląd i awatar zmieniają się od razu, bez ponownego
+        uruchamiania.</li>
+    </ul>
+
+    <h2>Dźwięk</h2>
+    <ul>
+      <li>Głośność, poziom mikrofonu, odtwarzanie po uruchomieniu.</li>
+      <li>Wzmacniacz wybiera się w ustawieniach dźwięku: wbudowany albo zewnętrzny I2S (zgodny z MAX98357A) na BCLK GPIO2,
+        WS GPIO21, DIN GPIO14. Zmiana działa po ponownym uruchomieniu.</li>
+      <li>Mono lub stereo na wyjściu zewnętrznym: muzyka i radio na dwóch głośnikach przez moduł stereo MAX98357A albo
+        moduł PCM5102A. <a href="#stereo-pl">Schematy podłączenia</a>.</li>
+      <li>Mikrofon wybiera się w ustawieniach dźwięku: wbudowany albo zewnętrzny I2S (INMP441) na SCK GPIO2, WS GPIO21,
+        SD GPIO3. Zmiana działa po ponownym uruchomieniu. Wzmocnienie mikrofonu zmienia się od razu, krokami po 3&nbsp;dB, i jest
+        zapamiętywane osobno dla mikrofonu wbudowanego i zewnętrznego.</li>
+    </ul>
+
+    <h2 id="amplifier-pl">Podłączenie zewnętrznego wzmacniacza i mikrofonu</h2>
+    <p>Zewnętrzny wzmacniacz (moduł I2S MAX98357A i głośnik 4 Ω) oraz zewnętrzny mikrofon (moduł I2S INMP441) można podłączyć razem albo osobno. Rysunek pokazuje płytkę 4.0"; płytkę 2.8" podłącza się tak samo: ma takie samo 4-pinowe złącze. Linia BCLK (SCK) na IO2 i linia LRCLK (WS) na IO21 są wspólne i biegną równolegle; różnią się tylko DIN wzmacniacza (IO14) i SD mikrofonu (IO3). Wzmacniacz bierze 5 V ze złącza UART, mikrofon tylko 3,3 V ze złącza I2C. Dotknij schematu, aby otworzyć go w pełnym rozmiarze.</p>
+    <a href="assets/boards/es3c-audio.jpg"><img class="wiring" src="assets/boards/es3c-audio.jpg" alt="Podłączenie: wzmacniacz MAX98357A z głośnikiem i mikrofon INMP441 podłączone do płytki"></a>
+    <h3 id="amplifier-wiring-pl">Wzmacniacz</h3>
+    <div class="scroll"><table>
+      <tr><th>Płytka</th><th>Moduł wzmacniacza</th></tr>
+      <tr><td>IO21</td><td>LRCLK (WS)</td></tr>
+      <tr><td>IO2</td><td>BCLK</td></tr>
+      <tr><td>IO14</td><td>DIN</td></tr>
+      <tr><td>5V i GND (złącze UART) albo 3.3V i GND (złącze I2C)</td><td>zasilanie 2,5–5,5 V i GND</td></tr>
+      <tr><td>—</td><td>wyjścia + i − do głośnika; GAIN i SD zostają niepodłączone</td></tr>
+    </table></div>
+    <ul>
+      <li>Podłączaj przy wyłączonym zasilaniu i sprawdź oznaczenia na swojej płytce i na module: kolejność pinów różni się między modułami.</li>
+      <li>Lepsze jest zasilanie 5 V (złącze UART, jak na schemacie): głośniejszy dźwięk i mniejsze obciążenie stabilizatora 3,3 V płytki. Nie zasilaj wzmacniacza z linii 3,3 V razem z mikrofonem.</li>
+      <li>Przewody głośnika podłącza się tylko do wyjść wzmacniacza; nie łącz ich z GND.</li>
+      <li>Następnie wybierz wzmacniacz zewnętrzny w ustawieniach dźwięku i uruchom płytkę ponownie.</li>
+    </ul>
+
+    <h3 id="microphone-pl">Mikrofon</h3>
+    <div class="scroll"><table>
+      <tr><th>Płytka</th><th>Moduł mikrofonu</th></tr>
+      <tr><td>IO2</td><td>SCK (BCLK)</td></tr>
+      <tr><td>IO21</td><td>WS (LRCLK)</td></tr>
+      <tr><td>IO3</td><td>SD (DOUT)</td></tr>
+      <tr><td>3.3V (złącze I2C)</td><td>VDD (zasilanie 3,3 V)</td></tr>
+      <tr><td>GND</td><td>GND</td></tr>
+      <tr><td>—</td><td>pin L/R połącz z GND (kanał lewy)</td></tr>
+    </table></div>
+    <ul>
+      <li>Zasilanie tylko 3,3 V: nigdy nie podawaj 5 V na INMP441.</li>
+      <li>SCK (IO2) i WS (IO21) są wspólne ze wzmacniaczem zewnętrznym: mikrofon i wzmacniacz można podłączyć jednocześnie. Mikrofon zewnętrzny działa także z wbudowanym głośnikiem.</li>
+      <li>IO3 to pin konfiguracji startu (strapping) płytki; na standardowych płytkach nie wpływa na uruchamianie.</li>
+      <li>Podłączaj przy wyłączonym zasilaniu i sprawdź oznaczenia na swojej płytce i na module: kolejność pinów różni się między modułami.</li>
+      <li>Następnie wybierz „External” w wierszu „Microphone” ustawień dźwięku i uruchom płytkę ponownie. Wzmocnienie wynosi domyślnie 6&nbsp;dB i zmienia się przyciskami „−” i „+” na tej samej zakładce.</li>
+    </ul>
+
+    <h3 id="stereo-pl">Stereo</h3>
+    <p>Muzyka i radio mogą grać w stereo. Co wybrać w ustawieniach dźwięku, zależy od tego, co jest podłączone do wyjścia zewnętrznego:</p>
+    <div class="scroll"><table>
+      <tr><th>Podłączono</th><th>Wyjście zewnętrzne</th></tr>
+      <tr><td>Jeden MAX98357A z jednym głośnikiem</td><td>Mono</td></tr>
+      <tr><td>Moduł stereo MAX98357A z dwoma głośnikami</td><td>Stereo</td></tr>
+      <tr><td>Moduł PCM5102A ze wzmacniaczem lub głośnikami aktywnymi</td><td>Stereo</td></tr>
+    </table></div>
+    <ul>
+      <li>Wiersz „External” (wyjście) działa tylko wtedy, gdy wybrano wzmacniacz zewnętrzny. Zmiana działa po ponownym uruchomieniu.</li>
+      <li>Głos asystenta i dźwięki systemowe pozostają mono: są takie same w obu kanałach.</li>
+      <li>Mikrofon zewnętrzny działa razem ze stereo i podłącza się go jak na schemacie powyżej.</li>
+      <li>Płytki 4.0" i 2.8" podłącza się tak samo. Podłączaj przy wyłączonym zasilaniu.</li>
+    </ul>
+    <h4 id="stereo-max98357a-pl">Moduł stereo MAX98357A</h4>
+    <p>Wzmacniacz jest na module, więc głośniki podłącza się bezpośrednio do niego, każdy dwoma przewodami do własnego wyjścia. Nigdy nie łącz przewodów minusowych głośników ze sobą ani z GND. Jeśli lewy i prawy kanał są zamienione, zamień głośniki miejscami. Dotknij schematu, aby otworzyć go w pełnym rozmiarze.</p>
+    <a href="assets/boards/es3c-stereo-max98357a-en.svg"><img class="wiring" src="assets/boards/es3c-stereo-max98357a-en.svg" loading="lazy" alt="Podłączenie: moduł stereo MAX98357A, VIN do 5V, GND do GND, BCLK do IO2, LRC do IO21, DIN do IO14, dwa głośniki"></a>
+    <h4 id="stereo-pcm5102a-pl">Moduł PCM5102A</h4>
+    <p>Ma wyjście liniowe: potrzebuje osobnego wzmacniacza albo głośników aktywnych, nigdy nie podłączaj głośnika bezpośrednio do niego. Połącz SCK z GND, inaczej może pojawić się szum albo cisza. FMT, FLT i DEMP podłącza się do GND, a XSMT do 3.3V; na wielu modułach robią to już zworki lutownicze.</p>
+    <a href="assets/boards/es3c-stereo-pcm5102a-en.svg"><img class="wiring" src="assets/boards/es3c-stereo-pcm5102a-en.svg" loading="lazy" alt="Podłączenie: moduł PCM5102A, VIN do 5V, GND i SCK do GND, BCK do IO2, LCK do IO21, DIN do IO14, wyjście liniowe do wzmacniacza"></a>
+
+    <h2>Aktualizacje i języki</h2>
+    <ul>
+      <li>Interfejs po rosyjsku, angielsku i ukraińsku. Po zmianie języka w ustawieniach systemu płytka pobiera przez Wi-Fi
+        wersję w tym języku.</li>
+      <li>Aktualizacje przez Wi-Fi trafiają do zapasowej partycji: poprzednia wersja zostaje na płytce. Część „Modele i zasoby”
+        (słowa aktywujące, czcionki) nie jest aktualizowana w ten sposób, tylko przez USB.</li>
+      <li>Gdy sprawdzenie znajdzie nową wersję, płytka pokazuje, co się zmieniło, i pyta, czy aktualizować.</li>
+      <li>Instalacja i odzyskiwanie przez USB na stronie <a href="./">flashera</a>.</li>
+      <li>Przycisk „Reset” w ustawieniach systemu uruchamia płytkę ponownie.</li>
+    </ul>
+
+    <h2>Czym różnią się płytki</h2>
+    <div class="scroll"><table>
+      <tr><th></th><th>ES3C40P</th><th>ES3C28P</th></tr>
+      <tr><td>Ekran</td><td>4.0", 480 × 320</td><td>2.8", 320 × 240</td></tr>
+      <tr><td>Interfejs</td><td>w pełnym rozmiarze</td><td>ten sam, pomniejszony: mniejsze czcionki i awatar</td></tr>
+    </table></div>
+    <p>Obie płytki mają te same funkcje, ale każda ma własny firmware: wybierz swoją płytkę na stronie flashera.</p>
+
+    <h2 id="case-pl">Obudowa do płytki 4.0"</h2>
+    <div class="download">
+      <span><strong>ES3C40P_case_V22.zip, 6,4 MB</strong><small>Modele do druku 3D: STL do druku, STEP do modyfikacji i złożenie 3MF.</small></span>
+      <a class="button" href="factory/ES3C40P/ES3C40P_case_V22.zip" download>Pobierz</a>
+    </div>
+    <details>
+      <summary>Jak wygląda obudowa</summary>
+      <a href="assets/boards/es3c40p-case-v21.png"><img class="wiring" src="assets/boards/es3c40p-case-v21.png" loading="lazy" alt="Obudowa: ścianka boczna z otworem na złącze, ta sama ścianka od środka, przód z ekranem i kratką głośnika, wnętrze"></a>
+    </details>
+    <p><strong>Obudowa nie była drukowana ani fizycznie sprawdzana.</strong> Przed drukiem porównaj modele ze swoją płytką i głośnikiem.</p>
+    <ul>
+      <li>Obudowa: 180 × 73 × 45 mm (<code>FNK0104S_case_V22</code>).</li>
+      <li>Tylna pokrywa, wpuszczana w obudowę: 174,6 × 67,6 mm (<code>FNK0104S_back_cover_V22</code>).</li>
+      <li>Docisk do okrągłego głośnika, 58 × 58 mm (<code>YD50_clamp_V22</code>).</li>
+      <li>Na ściance bocznej zaznaczono okno 13 × 8,6 mm na miniaturowy przełącznik kołyskowy z ramką 15 × 10,5 mm. Zamyka je zaślepka na cienkich mostkach: wytnij ją, jeśli montujesz przełącznik.</li>
+      <li>Tylko do ES3C40P: ta obudowa nie pasuje do płytki 2.8".</li>
+    </ul>
+
+    <h3>Rozmiary głośników, do których zaprojektowano obudowę</h3>
+    <div class="scroll"><table>
+      <tr><th></th><th>Okrągły YD50</th><th>Z kwadratowym kołnierzem</th></tr>
+      <tr><td>Moc i impedancja</td><td>3 W, 4 Ω</td><td>3 W, 4 Ω</td></tr>
+      <tr><td>Rozmiar</td><td>średnica 50 mm</td><td>membrana 47 mm (bez uszczelki)</td></tr>
+      <tr><td>Wysokość</td><td>18 mm</td><td>30 mm</td></tr>
+      <tr><td>Mocowanie</td><td>dociskiem z archiwum, 4 śruby</td><td>otwory kołnierza 43 × 43 ± 2 mm (60 ± 2 mm po przekątnej)</td></tr>
+    </table></div>
+    <p>Otwory na śruby głośnika w modelu tworzą kwadrat 42,4 × 42,4 mm.</p>
+
+    <h2>Co będzie potrzebne</h2>
+    <ul>
+      <li>Płytka ES3C40P lub ES3C28P (ESP32-S3, 16 MB flash) i kabel USB.</li>
+      <li>Sieć Wi-Fi 2,4 GHz.</li>
+      <li>Opcjonalnie: karta microSD (FAT32) z Twoją muzyką i plikami tekstowymi, zewnętrzny wzmacniacz I2S, zewnętrzny mikrofon I2S (INMP441).</li>
+    </ul>
+  </main>
+
+  <main data-in="de" hidden>
+    <p>Eine Seite für die Boards <strong>4,0" ES3C40P</strong> und <strong>2,8" ES3C28P</strong> (ESP32-S3).</p>
+    <div class="gallery">
+      <img src="assets/boards/es3c40p-front.jpg" alt="Das 4,0-Zoll-Board">
+      <img src="assets/boards/es3c28p-front.jpg" alt="Das 2,8-Zoll-Board">
+    </div>
+    <p>Der KI-Sprachassistent XiaoZhi mit einem Anime-Avatar, Internetradio, ein Musikplayer für die Speicherkarte und das
+      Wetter. Beschrieben ist die Version 1.3.16.</p>
+
+    <h2>KI-Assistent</h2>
+    <ul>
+      <li>Gespräch per Stimme über den XiaoZhi-Server.</li>
+      <li>Zehn Aktivierungswörter zur Auswahl: Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy, Sophia, Hey Nova,
+        Hey Buddy, „Привет ESP“ (Privet ESP, russisch für „Hallo ESP“).</li>
+      <li id="wake-words-de">Für die letzten vier Wörter muss der Teil „Modelle und Assets“ einmal von Hand mit dem
+        <a href="./">Flasher</a> aktualisiert werden: Ein Update über Wi-Fi ändert ihn nicht. Schließen Sie das Board über USB an, wählen Sie
+        „Update“, setzen Sie die Haken bei „Modelle und Assets“ und XiaoZhi und schreiben Sie. Einstellungen und Wi-Fi bleiben erhalten. Bis dahin
+        enthält die Liste die sechs früheren Wörter.</li>
+      <li>Sprachbefehle: Radio, Musik, Wetter, Lautstärke, Helligkeit, Notizen, Timer, Vorlesen von Dateien.</li>
+      <li>Das Aktivierungswort wird auch während Musik und Radio gehört: Das Board zieht seinen eigenen Ton vom Mikrofonsignal
+        ab (Echounterdrückung), mit dem eingebauten und mit dem externen Verstärker.</li>
+      <li>Steuerung von Home Assistant; die Serveradresse wird im Webportal des Boards eingetragen: Einstellungen, Taste „Web portal“,
+        die Seite öffnet sich auf einem Computer oder Telefon im selben Netzwerk.</li>
+      <li id="portal-de">Im Webportal gibt es außerdem: eigene Radiosender, das Wetter, Musik auf der Karte (Hochladen,
+        Herunterladen, Löschen, Ordner), Playlists, Textdateien (im Browser ansehen und bearbeiten) und Notizen.</li>
+    </ul>
+
+    <h2 id="notes-de">Notizen, Timer und Vorlesen</h2>
+    <ul>
+      <li>Notizen per Stimme: „Mach eine Notiz: um 15:40 die Katze füttern“. Nur mit einer Uhrzeit erinnert das Board jeden Tag; mit
+        einem Tag dazu einmal; ohne Uhrzeit bleibt die Notiz einfach in der Liste. Bis zu 30 Notizen, sie bleiben nach einem Neustart erhalten.
+        Wiederholungen an gewählten Wochentagen werden noch nicht unterstützt.</li>
+      <li>Zur eingestellten Zeit zeigt das Board ein Fenster mit der Notiz und spielt ein Signal. Bis Sie OK drücken, wiederholt sich das Signal
+        einmal pro Minute, insgesamt fünfmal, und das Fenster bleibt. Radio und Musik pausieren für das Signal. Eine einmalige
+        Erinnerung, deren Zeit verstrichen ist, während das Board aus war, wird nach dem Start gezeigt, mit dem Vermerk „missed“.</li>
+      <li>Ein Timer per Stimme: „Stell einen Timer auf 10 Minuten“, bis zu 24 Stunden. Er steht anstelle des Wetters auf dem Startbildschirm und
+        dem Bildschirmschoner und spielt am Ende ein Signal. Ein Tipp auf den Timer bietet an, ihn zu stoppen. Ein Neustart löscht den
+        Timer.</li>
+      <li id="texts-de">Textdateien von der microSD-Karte: Legen Sie sie in den Ordner <code>texts</code> im Stammverzeichnis der
+        Karte (.txt, .md, .csv, .json, .log). Die KI findet darin eine Antwort („Wie reinige ich die Kaffeemaschine?“) oder
+        liest sie vor („Lies das Reisetagebuch vor“). Bei einem langen Text merkt sich das Board, wo es aufgehört hat: Sagen Sie „lies
+        weiter“.</li>
+      <li><strong>Der Text einer Datei, die die KI durchsucht oder vorliest, wird an den XiaoZhi-Server gesendet.</strong> Legen Sie keine
+        Passwörter oder anderen privaten Daten in diesen Ordner.</li>
+      <li>Notizen und die Dateien des Ordners <code>texts</code> lassen sich auch im Webportal des Boards hinzufügen, bearbeiten
+        und löschen, Reiter „Notes“ und „Texts“.</li>
+      <li>Die Taste „⋯“ des Menüs öffnet die Liste der Notizen und die Liste der Textdateien; der Pfeil führt zurück.</li>
+    </ul>
+
+    <h2>Avatare</h2>
+    <ul>
+      <li>Ein Anime-Gesicht, das auf das Gespräch und auf Musik reagiert.</li>
+      <li>Neon-Augen.</li>
+    </ul>
+
+    <h2>Radio und Musik</h2>
+    <ul>
+      <li>Internetradio: Sendersuche, Favoriten; eigene Sender (Name und Stream-Adresse, auch HLS .m3u8) werden im Webportal des Boards hinzugefügt.</li>
+      <li>Musik von <a href="https://audius.co/">Audius</a>: kostenlose Titel unabhängiger Künstler nach Stimmung und Genre, eine
+        Warteschlange mit Zufallswiedergabe und Wiederholung, Start per Stimme. Es wird nur gestreamt, auf dem Board wird nichts gespeichert. Bedingungen des
+        Dienstes: <a href="https://audius.co/legal/api-terms">API</a>,
+        <a href="https://audius.co/legal/privacy-policy">Datenschutz</a>.</li>
+      <li>Hat Audius einen per Stimme gewünschten Titel nicht, wird er bei <a href="https://bandcamp.com/">Bandcamp</a> gesucht:
+        Die Titel des Künstlers erscheinen im Reiter BC, der auch eine Auswahl nach Stimmung und Genre bietet. Audius und Bandcamp
+        lassen sich in den Toneinstellungen abschalten.</li>
+      <li>Player für MP3, WAV und FLAC von der microSD-Karte: Titel aus dem Ordner <code>music</code> und seinen Unterordnern,
+        Cover aus den Dateien. Playlists werden im Webportal angelegt (Reiter „Playlists“) und mit den Pfeilen über
+        der SD-Liste gewechselt.</li>
+      <li>Spektrumanalysator neben dem Titel des Stücks; ein Tipp wechselt zum Cover.</li>
+      <li>Ein kurzer Signalton, wenn ein Sender nicht erreichbar ist.</li>
+      <li>Musik vom Computer und KI-generierte Titel mit <a href="bridge.html">FNK Music Bridge</a>.</li>
+    </ul>
+
+    <h2>Wetter und Bildschirm</h2>
+    <ul>
+      <li>Das Wetter auf dem Startbildschirm: Stadt, Symbol, Temperatur und Himmel. Ein Tipp öffnet eine ausführliche Seite: gefühlte
+        Temperatur, Luftfeuchtigkeit, Wind und Böen, Luftdruck, Bewölkung, Niederschlag, UV-Index, Sonnenauf- und -untergang, Vorhersage
+        für 7 Tage. Von Open-Meteo, MET Norway oder Yandex Weather (nach Wahl); die Seite nennt die Quelle
+        unten. Die Werte und die Zahl der Tage hängen von der Quelle ab.</li>
+      <li>Yandex Weather braucht einen eigenen kostenlosen Schlüssel für den Tarif
+        <a href="https://yandex.ru/pogoda/b2b/smarthome">Smart-Home-API</a>; er wird im Webportal des
+        Boards eingetragen, Reiter „Weather“. Vorhersage für 2 Tage, einmal pro Stunde aktualisiert.</li>
+      <li>Ein Mini-Player auf dem Startbildschirm: was läuft, die Quelle und die Tasten zurück / Pause / weiter; ein
+        Tipp öffnet die Liste dieser Quelle.</li>
+      <li>Quer- oder Hochformat: „Orientation“ in den Bildschirmeinstellungen, wirksam nach einem Neustart.</li>
+      <li>Bildschirmfrequenz in den Bildschirmeinstellungen: Wählen Sie die niedrigere, wenn auf dem Bildschirm Störlinien aufblitzen.</li>
+      <li>Helligkeit; zwei Bildschirmschoner zur Auswahl, mit Uhrzeit, Datum, Wetter und einem Zeichen für laufendes
+        Radio oder laufende Musik: eine große Uhr oder eine Klappuhr mit Sekunden; Bildschirm aus nach einer eingestellten Zeit.</li>
+      <li>Eine Uhr in der oberen Leiste; Korrektur der Uhrzeit in den Systemeinstellungen von −10 bis +10 Stunden.</li>
+      <li>Bildschirmdrehung um 180° in den Bildschirmeinstellungen, sofort, ohne Neustart.</li>
+      <li>Vier Farbthemen zur Auswahl: „Blue night“, „Sunset“, „Emerald“, „Graphite“, jedes dunkel oder hell; „Auto“
+        nimmt tagsüber die helle und nachts die dunkle Fassung. Das Thema, seine Fassung und der Avatar wechseln sofort, ohne
+        Neustart.</li>
+    </ul>
+
+    <h2>Ton</h2>
+    <ul>
+      <li>Lautstärke, Mikrofonpegel, Wiedergabe beim Start.</li>
+      <li>Der Verstärker wird in den Toneinstellungen gewählt: der eingebaute oder ein externer I2S-Verstärker (MAX98357A-kompatibel) an BCLK GPIO2,
+        WS GPIO21, DIN GPIO14. Die Änderung gilt nach einem Neustart.</li>
+      <li>Mono oder Stereo am externen Ausgang: Musik und Radio auf zwei Lautsprechern über ein Stereo-Modul MAX98357A oder
+        ein PCM5102A-Modul. <a href="#stereo-de">Anschlusspläne</a>.</li>
+      <li>Das Mikrofon wird in den Toneinstellungen gewählt: das eingebaute oder ein externes I2S-Mikrofon (INMP441) an SCK GPIO2, WS GPIO21,
+        SD GPIO3. Die Änderung gilt nach einem Neustart. Die Mikrofonverstärkung ändert sich sofort in Schritten von 3&nbsp;dB und wird
+        für das eingebaute und das externe Mikrofon getrennt gemerkt.</li>
+    </ul>
+
+    <h2 id="amplifier-de">Externen Verstärker und externes Mikrofon anschließen</h2>
+    <p>Ein externer Verstärker (ein I2S-Modul MAX98357A und ein Lautsprecher mit 4 Ω) und ein externes Mikrofon (ein I2S-Modul INMP441) lassen sich zusammen oder einzeln anschließen. Das Bild zeigt das 4,0"-Board; das 2,8"-Board wird genauso verdrahtet: Es hat denselben 4-poligen Anschluss. Die Leitung BCLK (SCK) an IO2 und die Leitung LRCLK (WS) an IO21 werden gemeinsam genutzt und laufen parallel; nur DIN des Verstärkers (IO14) und SD des Mikrofons (IO3) unterscheiden sich. Der Verstärker bekommt 5 V vom UART-Anschluss, das Mikrofon nur 3,3 V vom I2C-Anschluss. Ein Tipp auf den Plan öffnet ihn in voller Größe.</p>
+    <a href="assets/boards/es3c-audio.jpg"><img class="wiring" src="assets/boards/es3c-audio.jpg" alt="Anschluss: ein Verstärker MAX98357A mit Lautsprecher und ein Mikrofon INMP441 am Board"></a>
+    <h3 id="amplifier-wiring-de">Verstärker</h3>
+    <div class="scroll"><table>
+      <tr><th>Board</th><th>Verstärkermodul</th></tr>
+      <tr><td>IO21</td><td>LRCLK (WS)</td></tr>
+      <tr><td>IO2</td><td>BCLK</td></tr>
+      <tr><td>IO14</td><td>DIN</td></tr>
+      <tr><td>5V und GND (UART-Anschluss) oder 3.3V und GND (I2C-Anschluss)</td><td>Versorgung 2,5–5,5 V und GND</td></tr>
+      <tr><td>—</td><td>Ausgänge + und − zum Lautsprecher; GAIN und SD bleiben unbeschaltet</td></tr>
+    </table></div>
+    <ul>
+      <li>Nur bei ausgeschalteter Stromversorgung verdrahten und die Beschriftung auf Ihrem Board und auf dem Modul prüfen: Die Reihenfolge der Pins ist je nach Modul verschieden.</li>
+      <li>Die Versorgung mit 5 V (der UART-Anschluss, wie im Plan) ist besser: lauterer Ton und weniger Last für den 3,3-V-Regler des Boards. Speisen Sie den Verstärker nicht zusammen mit dem Mikrofon aus der 3,3-V-Leitung.</li>
+      <li>Die Lautsprecherleitungen kommen nur an die Ausgänge des Verstärkers; verbinden Sie sie nicht mit GND.</li>
+      <li>Wählen Sie danach in den Toneinstellungen den externen Verstärker und starten Sie das Board neu.</li>
+    </ul>
+
+    <h3 id="microphone-de">Mikrofon</h3>
+    <div class="scroll"><table>
+      <tr><th>Board</th><th>Mikrofonmodul</th></tr>
+      <tr><td>IO2</td><td>SCK (BCLK)</td></tr>
+      <tr><td>IO21</td><td>WS (LRCLK)</td></tr>
+      <tr><td>IO3</td><td>SD (DOUT)</td></tr>
+      <tr><td>3.3V (I2C-Anschluss)</td><td>VDD (Versorgung 3,3 V)</td></tr>
+      <tr><td>GND</td><td>GND</td></tr>
+      <tr><td>—</td><td>den Pin L/R mit GND verbinden (linker Kanal)</td></tr>
+    </table></div>
+    <ul>
+      <li>Nur 3,3 V Versorgung: Legen Sie niemals 5 V an das INMP441.</li>
+      <li>SCK (IO2) und WS (IO21) werden mit dem externen Verstärker geteilt: Mikrofon und Verstärker können gleichzeitig angeschlossen sein. Das externe Mikrofon arbeitet auch mit dem eingebauten Lautsprecher.</li>
+      <li>IO3 ist ein Boot-Strapping-Pin des Boards; bei Standardboards beeinflusst das den Start nicht.</li>
+      <li>Nur bei ausgeschalteter Stromversorgung verdrahten und die Beschriftung auf Ihrem Board und auf dem Modul prüfen: Die Reihenfolge der Pins ist je nach Modul verschieden.</li>
+      <li>Wählen Sie danach in den Toneinstellungen in der Zeile „Microphone“ den Wert „External“ und starten Sie das Board neu. Die Verstärkung beträgt ab Werk 6&nbsp;dB und wird mit den Tasten „−“ und „+“ auf demselben Reiter geändert.</li>
+    </ul>
+
+    <h3 id="stereo-de">Stereo</h3>
+    <p>Musik und Radio können in Stereo spielen. Was in den Toneinstellungen zu wählen ist, hängt davon ab, was am externen Ausgang angeschlossen ist:</p>
+    <div class="scroll"><table>
+      <tr><th>Angeschlossen</th><th>Externer Ausgang</th></tr>
+      <tr><td>Ein MAX98357A mit einem Lautsprecher</td><td>Mono</td></tr>
+      <tr><td>Ein Stereo-Modul MAX98357A mit zwei Lautsprechern</td><td>Stereo</td></tr>
+      <tr><td>Ein PCM5102A-Modul mit einem Verstärker oder Aktivlautsprechern</td><td>Stereo</td></tr>
+    </table></div>
+    <ul>
+      <li>Die Zeile „External“ (Ausgang) wirkt nur, wenn der externe Verstärker gewählt ist. Die Änderung gilt nach einem Neustart.</li>
+      <li>Die Stimme des Assistenten und die Systemtöne bleiben mono: Sie sind in beiden Kanälen gleich.</li>
+      <li>Das externe Mikrofon arbeitet auch zusammen mit Stereo und wird wie im Plan oben angeschlossen.</li>
+      <li>Die Boards 4,0" und 2,8" werden gleich verdrahtet. Nur bei ausgeschalteter Stromversorgung verdrahten.</li>
+    </ul>
+    <h4 id="stereo-max98357a-de">Stereo-Modul MAX98357A</h4>
+    <p>Der Verstärker sitzt auf dem Modul, die Lautsprecher werden also direkt daran angeschlossen, jeder mit zwei Leitungen an seinen eigenen Ausgang. Verbinden Sie die Minusleitungen der Lautsprecher niemals miteinander oder mit GND. Sind links und rechts vertauscht, tauschen Sie die Lautsprecher. Ein Tipp auf den Plan öffnet ihn in voller Größe.</p>
+    <a href="assets/boards/es3c-stereo-max98357a-en.svg"><img class="wiring" src="assets/boards/es3c-stereo-max98357a-en.svg" loading="lazy" alt="Anschluss: ein Stereo-Modul MAX98357A, VIN an 5V, GND an GND, BCLK an IO2, LRC an IO21, DIN an IO14, zwei Lautsprecher"></a>
+    <h4 id="stereo-pcm5102a-de">PCM5102A-Modul</h4>
+    <p>Es hat einen Line-Ausgang: Es braucht einen eigenen Verstärker oder Aktivlautsprecher, niemals einen direkt angeschlossenen Lautsprecher. Verbinden Sie SCK mit GND, sonst kann es Rauschen oder Stille geben. FMT, FLT und DEMP gehen an GND und XSMT an 3.3V; auf vielen Modulen erledigen das bereits Lötbrücken.</p>
+    <a href="assets/boards/es3c-stereo-pcm5102a-en.svg"><img class="wiring" src="assets/boards/es3c-stereo-pcm5102a-en.svg" loading="lazy" alt="Anschluss: ein PCM5102A-Modul, VIN an 5V, GND und SCK an GND, BCK an IO2, LCK an IO21, DIN an IO14, der Line-Ausgang an einen Verstärker"></a>
+
+    <h2>Updates und Sprachen</h2>
+    <ul>
+      <li>Oberfläche auf Russisch, Englisch und Ukrainisch. Wird die Sprache in den Systemeinstellungen gewechselt, lädt das Board
+        die Fassung in dieser Sprache über Wi-Fi.</li>
+      <li>Updates über Wi-Fi gehen in den Reserve-Slot: Die vorige Version bleibt auf dem Board. Der Teil „Modelle und Assets“
+        (Aktivierungswörter, Schriften) wird auf diesem Weg nicht aktualisiert, nur über USB.</li>
+      <li>Findet eine Prüfung eine neue Version, zeigt das Board, was sich geändert hat, und fragt, ob aktualisiert werden soll.</li>
+      <li>Installation und Wiederherstellung über USB auf der <a href="./">Flasher</a>-Seite.</li>
+      <li>Die Taste „Reset“ in den Systemeinstellungen startet das Board neu.</li>
+    </ul>
+
+    <h2>Unterschiede der Boards</h2>
+    <div class="scroll"><table>
+      <tr><th></th><th>ES3C40P</th><th>ES3C28P</th></tr>
+      <tr><td>Bildschirm</td><td>4,0", 480 × 320</td><td>2,8", 320 × 240</td></tr>
+      <tr><td>Oberfläche</td><td>volle Größe</td><td>dieselbe, verkleinert: kleinere Schriften und kleinerer Avatar</td></tr>
+    </table></div>
+    <p>Beide Boards haben dieselben Funktionen, aber jedes hat seine eigene Firmware: Wählen Sie Ihr Board auf der Flasher-Seite.</p>
+
+    <h2 id="case-de">Ein Gehäuse für das 4,0"-Board</h2>
+    <div class="download">
+      <span><strong>ES3C40P_case_V22.zip, 6,4 MB</strong><small>Modelle für den 3D-Druck: STL zum Drucken, STEP zum Ändern und eine 3MF-Baugruppe.</small></span>
+      <a class="button" href="factory/ES3C40P/ES3C40P_case_V22.zip" download>Herunterladen</a>
+    </div>
+    <details>
+      <summary>So sieht das Gehäuse aus</summary>
+      <a href="assets/boards/es3c40p-case-v21.png"><img class="wiring" src="assets/boards/es3c40p-case-v21.png" loading="lazy" alt="Das Gehäuse: die Stirnseite mit der Öffnung für den Anschluss, dieselbe Stirnseite von innen, die Vorderseite mit dem Bildschirm und dem Lautsprechergitter, die Innenseite"></a>
+    </details>
+    <p><strong>Das Gehäuse wurde weder gedruckt noch praktisch erprobt.</strong> Vergleichen Sie die Modelle vor dem Druck mit Ihrem Board und Ihrem Lautsprecher.</p>
+    <ul>
+      <li>Das Gehäuse: 180 × 73 × 45 mm (<code>FNK0104S_case_V22</code>).</li>
+      <li>Der Rückdeckel, in das Gehäuse eingelassen: 174,6 × 67,6 mm (<code>FNK0104S_back_cover_V22</code>).</li>
+      <li>Eine Halteklammer für den runden Lautsprecher, 58 × 58 mm (<code>YD50_clamp_V22</code>).</li>
+      <li>Die Stirnwand hat ein markiertes Fenster von 13 × 8,6 mm für einen Miniatur-Wippschalter mit einer Blende von 15 × 10,5 mm. Ein Stopfen an dünnen Stegen verschließt es: Schneiden Sie ihn heraus, wenn Sie einen Schalter einbauen.</li>
+      <li>Nur für das ES3C40P: Dieses Gehäuse passt nicht zum 2,8"-Board.</li>
+    </ul>
+
+    <h3>Lautsprechergrößen, für die das Gehäuse ausgelegt ist</h3>
+    <div class="scroll"><table>
+      <tr><th></th><th>Rund, YD50</th><th>Quadratischer Flansch</th></tr>
+      <tr><td>Leistung und Impedanz</td><td>3 W, 4 Ohm</td><td>3 W, 4 Ohm</td></tr>
+      <tr><td>Größe</td><td>Durchmesser 50 mm</td><td>Membran 47 mm (ohne Dichtung)</td></tr>
+      <tr><td>Höhe</td><td>18 mm</td><td>30 mm</td></tr>
+      <tr><td>Befestigung</td><td>mit der Halteklammer aus dem Archiv, 4 Schrauben</td><td>Flanschlöcher 43 × 43 ± 2 mm (60 ± 2 mm diagonal)</td></tr>
+    </table></div>
+    <p>Die Schraublöcher für den Lautsprecher bilden im Modell ein Quadrat von 42,4 × 42,4 mm.</p>
+
+    <h2>Was Sie brauchen</h2>
+    <ul>
+      <li>Ein Board ES3C40P oder ES3C28P (ESP32-S3, 16 MB Flash) und ein USB-Kabel.</li>
+      <li>Ein Wi-Fi-Netzwerk mit 2,4 GHz.</li>
+      <li>Optional: eine microSD-Karte (FAT32) mit Ihrer Musik und Ihren Textdateien, ein externer I2S-Verstärker, ein externes I2S-Mikrofon (INMP441).</li>
+    </ul>
+  </main>
+
+  <main data-in="uk" hidden>
+    <p>Одна сторінка для плат <strong>4.0" ES3C40P</strong> і <strong>2.8" ES3C28P</strong> (ESP32-S3).</p>
+    <div class="gallery">
+      <img src="assets/boards/es3c40p-front.jpg" alt="Плата з екраном 4.0 дюйма">
+      <img src="assets/boards/es3c28p-front.jpg" alt="Плата з екраном 2.8 дюйма">
+    </div>
+    <p>Голосовий ШІ-помічник XiaoZhi з аніме-аватаром, інтернет-радіо, музичний плеєр для карти пам'яті та
+      погода. Тут описано версію 1.3.16.</p>
+
+    <h2>ШІ-помічник</h2>
+    <ul>
+      <li>Розмова голосом через сервер XiaoZhi.</li>
+      <li>Десять слів активації на вибір: Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy, Sophia, Hey Nova,
+        Hey Buddy, «Привет ESP» (російською «Привіт, ESP»).</li>
+      <li id="wake-words-uk">Для останніх чотирьох слів потрібно один раз вручну оновити частину «Моделі та ресурси»
+        за допомогою <a href="./">прошивальника</a>: оновлення через Wi-Fi її не змінює. Підключіть плату через USB, оберіть
+        «Оновити», позначте «Моделі та ресурси» і XiaoZhi та запишіть. Налаштування і Wi-Fi зберігаються. До цього
+        у списку залишаються шість попередніх слів.</li>
+      <li>Команди голосом: радіо, музика, погода, гучність, яскравість, нотатки, таймер, читання файлів.</li>
+      <li>Плата чує слово активації й під час музики та радіо: вона віднімає власний звук від сигналу мікрофона
+        (придушення відлуння), з вбудованим і з зовнішнім підсилювачем.</li>
+      <li>Керування Home Assistant; адреса сервера задається на вебпорталі плати: налаштування, кнопка «Веб-портал»,
+        сторінка відкривається на комп'ютері або телефоні в тій самій мережі.</li>
+      <li id="portal-uk">На вебпорталі також є: власні радіостанції, погода, музика на карті (завантаження,
+        скачування, видалення, папки), плейлисти, текстові файли (перегляд і редагування в браузері) та нотатки.</li>
+    </ul>
+
+    <h2 id="notes-uk">Нотатки, таймер і читання вголос</h2>
+    <ul>
+      <li>Нотатки голосом: «Зроби нотатку: о 15:40 погодувати кота». Якщо вказано лише час, плата нагадує щодня; якщо ще
+        й день — один раз; без часу нотатка просто зберігається у списку. До 30 нотаток, після перезавантаження вони залишаються.
+        Повтор в обрані дні тижня поки що не підтримується.</li>
+      <li>У призначений час плата показує вікно з нотаткою і подає сигнал. Поки ви не натиснете «ОК», сигнал повторюється
+        раз на хвилину, усього п'ять разів, а вікно залишається. Радіо і музика на час сигналу ставляться на паузу. Одноразове
+        нагадування, час якого минув, поки плата була вимкнена, показується після запуску з позначкою «пропущено».</li>
+      <li>Таймер голосом: «Постав таймер на 10 хвилин», до 24 годин. Він займає місце погоди на головному екрані та
+        на заставці й подає сигнал наприкінці. Дотик до таймера пропонує зупинити його. Перезавантаження скидає
+        таймер.</li>
+      <li id="texts-uk">Текстові файли з карти microSD: покладіть їх у папку <code>texts</code> у корені
+        карти (.txt, .md, .csv, .json, .log). ШІ знаходить у них відповідь («Як почистити кавоварку?») або
+        читає їх уголос («Прочитай щоденник подорожі»). Плата запам'ятовує, де зупинилася в довгому тексті: скажіть «читай
+        далі».</li>
+      <li><strong>Текст файлу, у якому ШІ шукає або який читає, надсилається на сервер XiaoZhi.</strong> Не кладіть
+        у цю папку паролі та інші особисті дані.</li>
+      <li>Нотатки і файли з папки <code>texts</code> можна також додавати, змінювати й видаляти на вебпорталі
+        плати, вкладки «Нотатки» і «Тексти».</li>
+      <li>Кнопка «⋯» у меню відкриває список нотаток і список текстових файлів; стрілка повертає назад.</li>
+    </ul>
+
+    <h2>Аватари</h2>
+    <ul>
+      <li>Аніме-обличчя, яке реагує на розмову і на музику.</li>
+      <li>Неонові очі.</li>
+    </ul>
+
+    <h2>Радіо і музика</h2>
+    <ul>
+      <li>Інтернет-радіо: пошук станцій, обране; власні станції (назва й адреса потоку, зокрема HLS .m3u8) додаються на вебпорталі плати.</li>
+      <li>Музика з <a href="https://audius.co/">Audius</a>: безкоштовні треки незалежних виконавців за настроєм і жанром,
+        черга з перемішуванням і повтором, запуск голосом. Музика грає лише з інтернету, на плату нічого не зберігається. Умови
+        сервісу: <a href="https://audius.co/legal/api-terms">API</a>,
+        <a href="https://audius.co/legal/privacy-policy">конфіденційність</a>.</li>
+      <li>Якщо в Audius немає пісні, яку ви попросили голосом, її шукають на <a href="https://bandcamp.com/">Bandcamp</a>:
+        пісні виконавця з'являються на вкладці BC, де є також добірки за настроєм і жанром. Audius і Bandcamp
+        вимикаються в налаштуваннях звуку.</li>
+      <li>Плеєр MP3, WAV і FLAC з карти microSD: пісні з папки <code>music</code> та її вкладених папок,
+        обкладинки з файлів. Плейлисти складаються на вебпорталі (вкладка «Плейлисти») і перемикаються стрілками над
+        списком SD.</li>
+      <li>Аналізатор спектра поруч із назвою треку; дотик перемикає на обкладинку.</li>
+      <li>Короткий сигнал, якщо станція недоступна.</li>
+      <li>Музика з комп'ютера і створені ШІ треки — через програму <a href="bridge.html">FNK Music Bridge</a>.</li>
+    </ul>
+
+    <h2>Погода та екран</h2>
+    <ul>
+      <li>Погода на головному екрані: місто, значок, температура і стан неба. Дотик відкриває докладну сторінку: температура
+        за відчуттям, вологість, вітер і пориви, тиск, хмарність, опади, УФ-індекс, схід і захід сонця, прогноз на
+        7 днів. Дані з Open-Meteo, MET Norway або Яндекс Погоди (на вибір); джерело вказано внизу
+        сторінки. Показники й кількість днів залежать від джерела.</li>
+      <li>Для Яндекс Погоди потрібен власний безкоштовний ключ тарифу
+        <a href="https://yandex.ru/pogoda/b2b/smarthome">«API розумного дому»</a>, який вводиться на вебпорталі
+        плати, вкладка «Погода». Прогноз на 2 дні, оновлюється раз на годину.</li>
+      <li>Мініплеєр на головному екрані: що грає, джерело і кнопки назад / пауза / далі;
+        дотик відкриває список цього джерела.</li>
+      <li>Горизонтальна або вертикальна орієнтація: пункт «Орієнтація» в налаштуваннях екрана, застосовується після перезавантаження.</li>
+      <li>Частота екрана в налаштуваннях екрана: оберіть нижчу, якщо на екрані миготять сторонні лінії.</li>
+      <li>Яскравість; дві заставки на вибір, із часом, датою, погодою і позначкою радіо чи музики,
+        що грає: великий годинник або перекидний годинник із секундами; вимкнення екрана через заданий час.</li>
+      <li>Годинник у верхньому рядку; поправка годинника в системних налаштуваннях від −10 до +10 годин.</li>
+      <li>Поворот екрана на 180° у налаштуваннях екрана, одразу, без перезавантаження.</li>
+      <li>Чотири кольорові теми на вибір: «Синя ніч», «Захід сонця», «Смарагд», «Графіт», кожна темна або світла; «Авто»
+        вмикає світлу вдень і темну вночі. Тема, її вигляд і аватар змінюються одразу, без
+        перезавантаження.</li>
+    </ul>
+
+    <h2>Звук</h2>
+    <ul>
+      <li>Гучність, рівень мікрофона, відтворення одразу після запуску.</li>
+      <li>Вибір підсилювача в налаштуваннях звуку: вбудований або зовнішній I2S (сумісний із MAX98357A) на BCLK GPIO2,
+        WS GPIO21, DIN GPIO14. Зміна застосовується після перезавантаження.</li>
+      <li>Моно або стерео на зовнішньому виході: музика й радіо на двох динаміках через стереомодуль MAX98357A або
+        модуль PCM5102A. <a href="#stereo-uk">Схеми підключення</a>.</li>
+      <li>Вибір мікрофона в налаштуваннях звуку: вбудований або зовнішній I2S (INMP441) на SCK GPIO2, WS GPIO21,
+        SD GPIO3. Зміна застосовується після перезавантаження. Підсилення мікрофона змінюється кроками по 3&nbsp;дБ одразу
+        і запам'ятовується окремо для вбудованого та зовнішнього мікрофона.</li>
+    </ul>
+
+    <h2 id="amplifier-uk">Підключення зовнішнього підсилювача і мікрофона</h2>
+    <p>Зовнішній підсилювач (модуль I2S MAX98357A і динамік 4 Ом) та зовнішній мікрофон (модуль I2S INMP441) можна підключити разом або окремо. На зображенні показано плату 4.0"; плата 2.8" підключається так само: на ній такий самий 4-контактний роз'єм. Лінія BCLK (SCK) на IO2 і лінія LRCLK (WS) на IO21 спільні й ідуть паралельно; відрізняються лише DIN підсилювача (IO14) і SD мікрофона (IO3). Підсилювач бере 5 В із роз'єму UART, мікрофон — лише 3,3 В із роз'єму I2C. Натисніть на схему, щоб відкрити її в повному розмірі.</p>
+    <a href="assets/boards/es3c-audio.jpg"><img class="wiring" src="assets/boards/es3c-audio.jpg" alt="Підключення: підсилювач MAX98357A з динаміком і мікрофон INMP441, приєднані до плати"></a>
+    <h3 id="amplifier-wiring-uk">Підсилювач</h3>
+    <div class="scroll"><table>
+      <tr><th>Плата</th><th>Модуль підсилювача</th></tr>
+      <tr><td>IO21</td><td>LRCLK (WS)</td></tr>
+      <tr><td>IO2</td><td>BCLK</td></tr>
+      <tr><td>IO14</td><td>DIN</td></tr>
+      <tr><td>5V і GND (роз'єм UART) або 3.3V і GND (роз'єм I2C)</td><td>живлення 2,5–5,5 В і GND</td></tr>
+      <tr><td>—</td><td>виходи + і − на динамік; GAIN і SD залишаються непідключеними</td></tr>
+    </table></div>
+    <ul>
+      <li>Підключайте з вимкненим живленням і звіряйтеся з написами на своїй платі та на модулі: порядок контактів у різних модулів відрізняється.</li>
+      <li>Живлення 5 В (роз'єм UART, як на схемі) краще: гучніший звук і менше навантаження на стабілізатор 3,3 В плати. Не живіть підсилювач від лінії 3,3 В разом із мікрофоном.</li>
+      <li>Проводи динаміка йдуть лише до виходів підсилювача; не з'єднуйте їх із GND.</li>
+      <li>Потім оберіть зовнішній підсилювач у налаштуваннях звуку і перезавантажте плату.</li>
+    </ul>
+
+    <h3 id="microphone-uk">Мікрофон</h3>
+    <div class="scroll"><table>
+      <tr><th>Плата</th><th>Модуль мікрофона</th></tr>
+      <tr><td>IO2</td><td>SCK (BCLK)</td></tr>
+      <tr><td>IO21</td><td>WS (LRCLK)</td></tr>
+      <tr><td>IO3</td><td>SD (DOUT)</td></tr>
+      <tr><td>3.3V (роз'єм I2C)</td><td>VDD (живлення 3,3 В)</td></tr>
+      <tr><td>GND</td><td>GND</td></tr>
+      <tr><td>—</td><td>контакт L/R з'єднати з GND (лівий канал)</td></tr>
+    </table></div>
+    <ul>
+      <li>Живлення лише 3,3 В: ніколи не подавайте 5 В на INMP441.</li>
+      <li>SCK (IO2) і WS (IO21) спільні із зовнішнім підсилювачем: мікрофон і підсилювач можна підключити одночасно. Зовнішній мікрофон працює і з вбудованим динаміком.</li>
+      <li>IO3 — службовий контакт, від якого залежить режим запуску плати (strapping); на стандартних платах він на запуск не впливає.</li>
+      <li>Підключайте з вимкненим живленням і звіряйтеся з написами на своїй платі та на модулі: порядок контактів у різних модулів відрізняється.</li>
+      <li>Потім у рядку «Мікрофон» налаштувань звуку оберіть «Зовнішній» і перезавантажте плату. Типове підсилення — 6&nbsp;дБ, воно змінюється кнопками «−» і «+» на тій самій вкладці.</li>
+    </ul>
+
+    <h3 id="stereo-uk">Стерео</h3>
+    <p>Музика й радіо можуть грати в стерео. Що обрати в налаштуваннях звуку, залежить від того, що підключено до зовнішнього виходу:</p>
+    <div class="scroll"><table>
+      <tr><th>Підключено</th><th>Зовнішній вихід</th></tr>
+      <tr><td>Один MAX98357A з одним динаміком</td><td>Моно</td></tr>
+      <tr><td>Стереомодуль MAX98357A з двома динаміками</td><td>Стерео</td></tr>
+      <tr><td>Модуль PCM5102A з підсилювачем або активними колонками</td><td>Стерео</td></tr>
+    </table></div>
+    <ul>
+      <li>Рядок «Зовнішній» (вихід) працює лише тоді, коли обрано зовнішній підсилювач. Зміна застосовується після перезавантаження.</li>
+      <li>Голос асистента і системні звуки залишаються моно: вони однакові в обох каналах.</li>
+      <li>Зовнішній мікрофон працює разом зі стерео і підключається, як на схемі вище.</li>
+      <li>Плати 4.0" і 2.8" підключаються однаково. Підключайте з вимкненим живленням.</li>
+    </ul>
+    <h4 id="stereo-max98357a-uk">Стереомодуль MAX98357A</h4>
+    <p>Підсилювач розташований на модулі, тому динаміки підключаються безпосередньо до нього, кожен двома проводами до свого виходу. Ніколи не з'єднуйте мінусові проводи динаміків між собою або з GND. Якщо лівий і правий канали переплутано, поміняйте динаміки місцями. Натисніть на схему, щоб відкрити її в повному розмірі.</p>
+    <a href="assets/boards/es3c-stereo-max98357a-en.svg"><img class="wiring" src="assets/boards/es3c-stereo-max98357a-en.svg" loading="lazy" alt="Підключення: стереомодуль MAX98357A, VIN до 5V, GND до GND, BCLK до IO2, LRC до IO21, DIN до IO14, два динаміки"></a>
+    <h4 id="stereo-pcm5102a-uk">Модуль PCM5102A</h4>
+    <p>У нього лінійний вихід: потрібен окремий підсилювач або активні колонки, динамік безпосередньо до нього підключати не можна. З'єднайте SCK із GND, інакше можливі шум або тиша. FMT, FLT і DEMP ідуть на GND, а XSMT — на 3.3V; на багатьох модулях це вже зроблено паяними перемичками.</p>
+    <a href="assets/boards/es3c-stereo-pcm5102a-en.svg"><img class="wiring" src="assets/boards/es3c-stereo-pcm5102a-en.svg" loading="lazy" alt="Підключення: модуль PCM5102A, VIN до 5V, GND і SCK до GND, BCK до IO2, LCK до IO21, DIN до IO14, лінійний вихід на підсилювач"></a>
+
+    <h2>Оновлення і мови</h2>
+    <ul>
+      <li>Інтерфейс російською, англійською та українською. Після зміни мови в системних налаштуваннях плата завантажує
+        збірку цією мовою через Wi-Fi.</li>
+      <li>Оновлення через Wi-Fi записуються в запасний розділ: попередня версія залишається на платі. Частина «Моделі
+        та ресурси» (слова активації, шрифти) так не оновлюється, лише через USB.</li>
+      <li>Коли перевірка знаходить нову версію, плата показує, що змінилося, і запитує, чи оновлювати.</li>
+      <li>Встановлення і відновлення через USB на сторінці <a href="./">прошивальника</a>.</li>
+      <li>Кнопка «Reset» у системних налаштуваннях перезавантажує плату.</li>
+    </ul>
+
+    <h2>Чим відрізняються плати</h2>
+    <div class="scroll"><table>
+      <tr><th></th><th>ES3C40P</th><th>ES3C28P</th></tr>
+      <tr><td>Екран</td><td>4.0", 480 × 320</td><td>2.8", 320 × 240</td></tr>
+      <tr><td>Інтерфейс</td><td>повний розмір</td><td>той самий, зменшений: менші шрифти й аватар</td></tr>
+    </table></div>
+    <p>Можливості обох плат однакові, але в кожної своя прошивка: оберіть свою плату на сторінці прошивальника.</p>
+
+    <h2 id="case-uk">Корпус для плати 4.0"</h2>
+    <div class="download">
+      <span><strong>ES3C40P_case_V22.zip, 6,4 МБ</strong><small>Моделі для 3D-друку: STL для друку, STEP для змін і складена модель 3MF.</small></span>
+      <a class="button" href="factory/ES3C40P/ES3C40P_case_V22.zip" download>Завантажити</a>
+    </div>
+    <details>
+      <summary>Який вигляд має корпус</summary>
+      <a href="assets/boards/es3c40p-case-v21.png"><img class="wiring" src="assets/boards/es3c40p-case-v21.png" loading="lazy" alt="Корпус: торець з отвором для роз'єму, той самий торець ізсередини, передня частина з екраном і решіткою динаміка, вигляд ізсередини"></a>
+    </details>
+    <p><strong>Корпус не друкувався і фізично не перевірявся.</strong> Перед друком порівняйте моделі зі своєю платою і динаміком.</p>
+    <ul>
+      <li>Корпус: 180 × 73 × 45 мм (<code>FNK0104S_case_V22</code>).</li>
+      <li>Задня кришка, що вставляється в корпус: 174,6 × 67,6 мм (<code>FNK0104S_back_cover_V22</code>).</li>
+      <li>Притискач для круглого динаміка, 58 × 58 мм (<code>YD50_clamp_V22</code>).</li>
+      <li>У торцевій стінці намічено вікно 13 × 8,6 мм для мініатюрного клавішного вимикача з рамкою 15 × 10,5 мм. Воно закрите заглушкою на тонких перемичках: виріжте її, якщо ставите вимикач.</li>
+      <li>Лише для ES3C40P: до плати 2.8" цей корпус не підходить.</li>
+    </ul>
+
+    <h3>Розміри динаміків, на які розраховано корпус</h3>
+    <div class="scroll"><table>
+      <tr><th></th><th>Круглий YD50</th><th>Із квадратним фланцем</th></tr>
+      <tr><td>Потужність і опір</td><td>3 Вт, 4 Ом</td><td>3 Вт, 4 Ом</td></tr>
+      <tr><td>Розмір</td><td>діаметр 50 мм</td><td>дифузор 47 мм (без прокладки)</td></tr>
+      <tr><td>Висота</td><td>18 мм</td><td>30 мм</td></tr>
+      <tr><td>Кріплення</td><td>притискачем з архіву, 4 гвинти</td><td>отвори фланця 43 × 43 ± 2 мм (60 ± 2 мм по діагоналі)</td></tr>
+    </table></div>
+    <p>Отвори під гвинти динаміка в моделі утворюють квадрат 42,4 × 42,4 мм.</p>
+
+    <h2>Що знадобиться</h2>
+    <ul>
+      <li>Плата ES3C40P або ES3C28P (ESP32-S3, 16 МБ флеш-пам'яті) і кабель USB.</li>
+      <li>Мережа Wi-Fi 2,4 ГГц.</li>
+      <li>За бажанням: карта microSD (FAT32) з вашою музикою і текстовими файлами, зовнішній підсилювач I2S, зовнішній мікрофон I2S (INMP441).</li>
+    </ul>
+  </main>
+
   <footer>
     <span data-in="ru">Проект не связан с Waveshare, Freenove, Nintendo и Sega. <a href="licenses/">Лицензии компонентов</a>. <a href="https://github.com/ZerGint/aiXiaozhiFNK0104">Исходный код (ES3C)</a>.</span>
     <span data-in="en" hidden>Not affiliated with Waveshare, Freenove, Nintendo or Sega. <a href="licenses/">Component licences</a>. <a href="https://github.com/ZerGint/aiXiaozhiFNK0104">Source code (ES3C)</a>.</span>
+    <span data-in="pl" hidden>Projekt nie jest powiązany z Waveshare, Freenove, Nintendo ani Sega. <a href="licenses/">Licencje komponentów</a>. <a href="https://github.com/ZerGint/aiXiaozhiFNK0104">Kod źródłowy (ES3C)</a>.</span>
+    <span data-in="de" hidden>Das Projekt steht in keiner Verbindung zu Waveshare, Freenove, Nintendo oder Sega. <a href="licenses/">Lizenzen der Komponenten</a>. <a href="https://github.com/ZerGint/aiXiaozhiFNK0104">Quellcode (ES3C)</a>.</span>
+    <span data-in="uk" hidden>Проєкт не пов'язаний із Waveshare, Freenove, Nintendo та Sega. <a href="licenses/">Ліцензії компонентів</a>. <a href="https://github.com/ZerGint/aiXiaozhiFNK0104">Вихідний код (ES3C)</a>.</span>
   </footer>
   <script type="module" src="assets/pages.js"></script>
 </body>

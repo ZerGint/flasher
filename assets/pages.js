@@ -1,4 +1,4 @@
-// Text pages carry both languages; the buttons show one. The choice is shared with the flasher page.
+// Text pages carry their languages side by side; the buttons show one. The choice is shared with the other pages.
 import { initialLanguage, rememberLanguage } from './i18n.js';
 import { countVisit } from './stats.js';
 
@@ -13,7 +13,7 @@ function show(lang) {
 for (const button of document.querySelectorAll('[data-lang]')) {
   button.addEventListener('click', () => { rememberLanguage(button.dataset.lang); show(button.dataset.lang); });
 }
-show(initialLanguage());
+show(initialLanguage([...document.querySelectorAll('[data-lang]')].map((button) => button.dataset.lang)));
 countVisit();
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
@@ -49,6 +49,9 @@ if (shots.length && typeof HTMLDialogElement === 'function') {
   const words = {
     ru: { back: 'Назад', next: 'Дальше', close: 'Закрыть' },
     en: { back: 'Back', next: 'Next', close: 'Close' },
+    pl: { back: 'Wstecz', next: 'Dalej', close: 'Zamknij' },
+    de: { back: 'Zurück', next: 'Weiter', close: 'Schließen' },
+    uk: { back: 'Назад', next: 'Далі', close: 'Закрити' },
   };
   const make = (tag, parent) => parent.appendChild(document.createElement(tag));
   const viewer = make('dialog', document.body);

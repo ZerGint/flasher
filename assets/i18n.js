@@ -210,12 +210,13 @@ export const TEXT = {
 // firmware languages, each written in itself
 export const LANGUAGE_NAMES = { RU: 'Русский', EN: 'English', PL: 'Polski', UK: 'Українська' };
 
-export function initialLanguage() {
-  try {
-    const saved = localStorage.getItem('lang');
-    if (saved === 'ru' || saved === 'en') return saved;
-  } catch { /* storage may be unavailable */ }
-  return (navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+// The language a page opens in: the one chosen before, else the browser's, when the page has it; else English.
+// A page lists its languages; most have Russian and English only.
+export function initialLanguage(available = ['ru', 'en']) {
+  let wanted = '';
+  try { wanted = localStorage.getItem('lang') || ''; } catch { /* storage may be unavailable */ }
+  if (!wanted) wanted = (globalThis.navigator?.language || '').toLowerCase().slice(0, 2);
+  return available.includes(wanted) ? wanted : 'en';
 }
 
 export function rememberLanguage(lang) {

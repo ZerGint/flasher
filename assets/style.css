@@ -11,7 +11,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
 header, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-top: 1.5rem; }
 h1 { font-size: 1.6rem; margin: 0; }
 nav.pages { display: flex; flex-wrap: wrap; gap: 1.25rem; max-width: 46rem; margin: .75rem auto 0; padding: 0 16px .5rem;
   border-bottom: 1px solid var(--line); }

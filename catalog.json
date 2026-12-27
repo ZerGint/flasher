@@ -1120,7 +1120,7 @@
         "date": "2026-12-27",
         "licenses": "licenses/es3c40p/1.3.17.txt",
         "sdArchive": "factory/ES3C40P/ES3C40P_1.3.17_sd.zip",
-        "sdSize": 10687544
+        "sdSize": 10684338
       }
     },
     {
@@ -1330,7 +1330,7 @@
         "date": "2026-12-27",
         "licenses": "licenses/es3c28p/1.3.17.txt",
         "sdArchive": "factory/ES3C28P/ES3C28P_1.3.17_sd.zip",
-        "sdSize": 10687544
+        "sdSize": 10684338
       }
     }
   ]

@@ -39,7 +39,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="Плата 2.8 дюйма">
     </div>
     <p>Голосовой ИИ-помощник XiaoZhi с аниме-аватаром, интернет-радио, плеер музыки с карты памяти и погода.
-      Описание версии 1.3.16.</p>
+      Описание версии 1.3.17.</p>
 
     <h2>ИИ-помощник</h2>
     <ul>
@@ -50,13 +50,13 @@
         <a href="./">прошивальщик</a>: обновление по Wi-Fi его не меняет. Подключите плату по USB, выберите режим
         «Обновить», отметьте «Модели и ресурсы» и XiaoZhi и запишите. Настройки и Wi-Fi сохраняются. До этого в
         списке остаются шесть прежних слов.</li>
-      <li>Команды голосом: радио, музыка, погода, громкость, яркость, заметки, таймер, чтение файлов.</li>
+      <li>Команды голосом: радио, музыка, плейлисты, погода, громкость, яркость, заметки, таймер, будильники, задания, чтение файлов и запись под диктовку.</li>
       <li>Слово активации слышно и во время музыки и радио: плата вычитает свой звук из микрофона
         (эхоподавление), со встроенным и с внешним усилителем.</li>
       <li>Управление Home Assistant; адрес сервера задаётся на веб-портале платы: Настройки, кнопка «Веб-портал»,
         страница открывается на компьютере или телефоне в той же сети.</li>
       <li id="portal">На веб-портале также: свои радиостанции, погода, музыка на карте (загрузка, скачивание,
-        удаление, папки), плейлисты, текстовые файлы (просмотр и правка в браузере) и заметки.</li>
+        удаление, папки), плейлисты, текстовые файлы (просмотр и правка в браузере), заметки, будильники и задания.</li>
     </ul>
 
     <h2 id="notes">Заметки, таймер и чтение вслух</h2>
@@ -78,13 +78,26 @@
         папку пароли и другие личные данные.</li>
       <li>Заметки и файлы папки <code>texts</code> можно добавлять, править и удалять и на веб-портале платы,
         вкладки «Заметки» и «Тексты».</li>
-      <li>Кнопка «⋯» в меню открывает список заметок и список текстовых файлов, стрелка возвращает обратно.</li>
+      <li>ИИ записывает и под диктовку: «Запиши в файл покупки: молоко и хлеб». Он создаёт файл в папке <code>texts</code> или дописывает в существующий.</li>
+      <li>Кнопка «⋯» в меню открывает список заметок, список текстовых файлов и страницу «Будильники и задания», стрелка возвращает обратно.</li>
+    </ul>
+
+    <h2 id="alarms">Будильники и задания</h2>
+    <ul>
+      <li>Будильники, до десяти: время и дни недели (без дней будильник сработает один раз). Будит сигнал, все треки карты, плейлист, созданная музыка или избранная радиостанция; громкость нарастает до заданной. Если выбранная музыка не заиграла за 15 секунд, звучит обычный сигнал.</li>
+      <li>Когда будильник звонит, на экране кнопки «+10 мин» и «Стоп»; без ответа он замолкает через 30 минут. Музыка или радио, которые играли до будильника, после него продолжаются.</li>
+      <li>Задания, до десяти: в заданное время включают радиостанцию, плейлист или трек (можно вперемешку и с повтором) либо выключают музыку. Задание на включение пропускается, если что-то уже играет.</li>
+      <li>Ставятся голосом («Разбуди меня в 7 утра», «В 8 утра включи радио»), на экране и на веб-портале платы, вкладки «Будильники» и «Задания».</li>
+      <li>Страница «Будильники и задания» на экране: нажмите на время и дату в верхней строке или на кнопку со значком будильника в меню «⋯». Кнопка «+» добавляет, касание строки открывает редактор, переключатель включает и выключает.</li>
+      <li>Будильники и задания работают, только пока плата включена, и сохраняются после перезагрузки.</li>
     </ul>
 
     <h2>Аватары</h2>
     <ul>
       <li>Аниме-лицо, которое реагирует на разговор и музыку.</li>
       <li>Неоновые глаза.</li>
+      <li>Живые аватары, четыре персонажа: «Она», «Он», «Она 2», «Он 2». 27 выражений лица, моргание и взгляд, рот двигается по звуку речи ассистента; под музыку появляются ноты, без дела персонаж засыпает.</li>
+      <li>Живым аватарам нужны <a href="#sd-card">файлы на карте памяти</a>. Пока их нет, в списке аватаров остаются «Аниме» и «Неон».</li>
     </ul>
 
     <h2>Радио и музыка</h2>
@@ -121,6 +134,8 @@
       <li>Частота экрана в настройках экрана: выберите меньшую, если на экране мелькают чужие полоски.</li>
       <li>Яркость; две заставки на выбор, с часами, датой, погодой и значком играющего радио или музыки: крупные
         часы или перекидные с секундами; отключение экрана через заданное время.</li>
+      <li>На заставке также индикатор батареи с процентами и название того, что играет.</li>
+      <li id="temperature">Температура в комнате: датчик DS18B20 вместо внешнего микрофона. VDD к 3,3 В, GND к GND, DQ к GPIO3 (IO3) и резистор 4,7 кОм между DQ и 3,3 В; на линии один датчик. Включается в настройках звука, строка «Датчик t° (IO3)», после перезагрузки; «Дома 22,5°» появляется на карточке погоды и на заставке.</li>
       <li>Часы в верхней строке; поправка часов в настройках системы от −10 до +10 часов.</li>
       <li>Поворот экрана на 180° в настройках экрана, сразу, без перезагрузки.</li>
       <li>Четыре темы оформления на выбор: «Синяя ночь», «Закат», «Изумруд», «Графит», каждая в тёмном и
@@ -245,11 +260,20 @@
     </table></div>
     <p>Крепёжные отверстия под динамик в модели расположены квадратом 42,4 × 42,4 мм.</p>
 
+    <h2 id="sd-card">Карта памяти</h2>
+    <p>Карта нужна для живых аватаров, вашей музыки и текстовых файлов. Архив с <a href="./">файлами для SD-карты</a> скачивается на странице прошивки. Распакуйте его на компьютере в корень карты microSD (FAT32) и вставьте карту в плату.</p>
+    <div class="scroll"><table>
+      <tr><th>На карте</th><th>Для чего</th></tr>
+      <tr><td><code>avatar</code></td><td>Живые аватары: папки <code>f5</code>, <code>m5</code>, <code>f7</code> и <code>m7</code> из архива.</td></tr>
+      <tr><td><code>music</code></td><td>Ваша музыка (MP3, WAV, FLAC), можно во вложенных папках. Плейлисты лежат в <code>music/playlists</code>.</td></tr>
+      <tr><td><code>texts</code></td><td>Текстовые файлы для ассистента: .txt, .md, .csv, .json, .log.</td></tr>
+    </table></div>
+
     <h2>Что понадобится</h2>
     <ul>
       <li>Плата ES3C40P или ES3C28P (ESP32-S3, флеш-память 16 МБ) и кабель USB.</li>
       <li>Сеть Wi-Fi 2,4 ГГц.</li>
-      <li>По желанию: карта microSD (FAT32) с вашей музыкой и текстовыми файлами, внешний усилитель I2S, внешний микрофон I2S (INMP441).</li>
+      <li>По желанию: карта microSD (FAT32) с <a href="#sd-card">файлами для SD-карты</a> для живых аватаров, вашей музыкой и текстовыми файлами; внешний усилитель I2S; внешний микрофон I2S (INMP441) или датчик температуры DS18B20.</li>
     </ul>
   </main>
 
@@ -260,7 +284,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="The 2.8 inch board">
     </div>
     <p>The XiaoZhi voice AI assistant with an anime avatar, internet radio, a music player for the memory card and the
-      weather. This describes version 1.3.16.</p>
+      weather. This describes version 1.3.17.</p>
 
     <h2>AI assistant</h2>
     <ul>
@@ -271,13 +295,13 @@
         <a href="./">flasher</a>: an update over Wi-Fi does not change it. Connect the board over USB, choose
         "Update", tick "Models and assets" and XiaoZhi, and write. Settings and Wi-Fi are kept. Until then the list
         keeps the six earlier words.</li>
-      <li>Voice commands: radio, music, weather, volume, brightness, notes, timer, reading files.</li>
+      <li>Voice commands: radio, music, playlists, weather, volume, brightness, notes, timer, alarms, tasks, reading files and writing from dictation.</li>
       <li>The wake word is heard during music and radio too: the board subtracts its own sound from the microphone
         (echo cancellation), with the built-in and with the external amplifier.</li>
       <li>Home Assistant control; the server address is set on the web portal of the board: Settings, the "Web portal"
         button, the page opens on a computer or phone in the same network.</li>
       <li id="portal-en">The web portal also has: your own radio stations, the weather, music on the card (upload,
-        download, delete, folders), playlists, text files (view and edit in the browser) and notes.</li>
+        download, delete, folders), playlists, text files (view and edit in the browser), notes, alarms and tasks.</li>
     </ul>
 
     <h2 id="notes-en">Notes, timer and reading aloud</h2>
@@ -299,13 +323,26 @@
         passwords or other private data into this folder.</li>
       <li>Notes and the files of the <code>texts</code> folder can also be added, edited and deleted on the web portal
         of the board, Notes and Texts tabs.</li>
-      <li>The "⋯" button of the menu opens the list of notes and the list of text files; the arrow goes back.</li>
+      <li>The AI also writes from dictation: "Write to the file shopping: milk and bread". It creates a file in the <code>texts</code> folder or adds to an existing one.</li>
+      <li>The "⋯" button of the menu opens the list of notes, the list of text files and the "Alarms and tasks" page; the arrow goes back.</li>
+    </ul>
+
+    <h2 id="alarms-en">Alarms and tasks</h2>
+    <ul>
+      <li>Alarms, up to ten: a time and days of the week (with no days the alarm rings once). A signal, all tracks of the card, a playlist, generated music or a favourite radio station wakes you; the volume rises up to the set one. If the chosen music is not heard within 15 seconds, the standard signal plays.</li>
+      <li>While an alarm rings, the screen shows "+10 min" and "Stop"; with no answer it goes quiet after 30 minutes. Music or radio that played before the alarm goes on afterwards.</li>
+      <li>Tasks, up to ten: at a set time they start a radio station, a playlist or a track (shuffled and on repeat if you like) or stop the music. A task that starts music is skipped when something is already playing.</li>
+      <li>Set them by voice ("Wake me up at 7 in the morning", "Turn the radio on at 8 in the morning"), on the screen and on the web portal of the board, Alarms and Tasks tabs.</li>
+      <li>The "Alarms and tasks" page on the screen: tap the time and date in the top bar or the alarm button in the "⋯" menu. The "+" button adds, a tap on a row opens the editor, the switch turns an entry on and off.</li>
+      <li>Alarms and tasks work only while the board is on; they are kept after a restart.</li>
     </ul>
 
     <h2>Avatars</h2>
     <ul>
       <li>An anime face that reacts to the conversation and to music.</li>
       <li>Neon eyes.</li>
+      <li>Live avatars, four characters: "She", "He", "She 2", "He 2". 27 facial expressions, blinking and glances, the mouth moves with the sound of the assistant's speech; notes appear with music, and an idle character falls asleep.</li>
+      <li>The live avatars need <a href="#sd-card-en">files on the memory card</a>. Until they are there, the avatar list keeps "Anime" and "Neon".</li>
     </ul>
 
     <h2>Radio and music</h2>
@@ -341,6 +378,8 @@
       <li>Screen frequency in the screen settings: choose the lower one if stray lines flash on the screen.</li>
       <li>Brightness; two screensavers to choose from, with the time, the date, the weather and a sign of the
         playing radio or music: a large clock or a flip clock with seconds; screen off after a set time.</li>
+      <li>The screensaver also shows a battery indicator with percent and the name of what is playing.</li>
+      <li id="temperature-en">Room temperature: a DS18B20 sensor in place of the external microphone. VDD to 3.3 V, GND to GND, DQ to GPIO3 (IO3) and a 4.7 kΩ resistor between DQ and 3.3 V; one sensor on the line. Switch it on in the sound settings, the "Temp sensor (IO3)" row, a restart follows; "Home 22.5°" appears on the weather card and on the screensaver.</li>
       <li>A clock in the top bar; clock correction in the system settings from −10 to +10 hours.</li>
       <li>Screen rotation by 180° in the screen settings, at once, without a restart.</li>
       <li>Four colour themes to choose from: Blue night, Sunset, Emerald, Graphite, each dark or light; Auto
@@ -465,11 +504,20 @@
     </table></div>
     <p>The speaker screw holes of the model form a 42.4 × 42.4 mm square.</p>
 
+    <h2 id="sd-card-en">Memory card</h2>
+    <p>The card is needed for the live avatars, your music and text files. The archive with the <a href="./">SD card files</a> is downloaded on the flasher page. Unpack it on a computer into the root of a microSD card (FAT32) and put the card into the board.</p>
+    <div class="scroll"><table>
+      <tr><th>On the card</th><th>What it is for</th></tr>
+      <tr><td><code>avatar</code></td><td>The live avatars: the folders <code>f5</code>, <code>m5</code>, <code>f7</code> and <code>m7</code> from the archive.</td></tr>
+      <tr><td><code>music</code></td><td>Your music (MP3, WAV, FLAC), nested folders are fine. Playlists live in <code>music/playlists</code>.</td></tr>
+      <tr><td><code>texts</code></td><td>Text files for the assistant: .txt, .md, .csv, .json, .log.</td></tr>
+    </table></div>
+
     <h2>What you need</h2>
     <ul>
       <li>An ES3C40P or ES3C28P board (ESP32-S3, 16 MB flash) and a USB cable.</li>
       <li>A 2.4 GHz Wi-Fi network.</li>
-      <li>Optional: a microSD card (FAT32) with your music and text files, an external I2S amplifier, an external I2S microphone (INMP441).</li>
+      <li>Optional: a microSD card (FAT32) with the <a href="#sd-card-en">SD card files</a> for the live avatars, your music and text files; an external I2S amplifier; an external I2S microphone (INMP441) or a DS18B20 temperature sensor.</li>
     </ul>
   </main>
 
@@ -480,7 +528,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="Płytka 2.8 cala">
     </div>
     <p>Asystent głosowy AI XiaoZhi z awatarem anime, radio internetowe, odtwarzacz muzyki z karty pamięci
-      i pogoda. Opis dotyczy wersji 1.3.16.</p>
+      i pogoda. Opis dotyczy wersji 1.3.17.</p>
 
     <h2>Asystent AI</h2>
     <ul>
@@ -491,13 +539,13 @@
         <a href="./">flashera</a>: aktualizacja przez Wi-Fi jej nie zmienia. Podłącz płytkę przez USB, wybierz
         „Aktualizacja”, zaznacz „Modele i zasoby” oraz XiaoZhi i wgraj. Ustawienia i Wi-Fi zostają. Do tego czasu na liście
         jest sześć wcześniejszych słów.</li>
-      <li>Polecenia głosowe: radio, muzyka, pogoda, głośność, jasność, notatki, minutnik, czytanie plików.</li>
+      <li>Polecenia głosowe: radio, muzyka, playlisty, pogoda, głośność, jasność, notatki, minutnik, budziki, zadania, czytanie plików i zapisywanie pod dyktando.</li>
       <li>Słowo aktywujące jest słyszane także podczas muzyki i radia: płytka odejmuje własny dźwięk od sygnału mikrofonu
         (usuwanie echa), zarówno ze wzmacniaczem wbudowanym, jak i zewnętrznym.</li>
       <li>Sterowanie Home Assistant; adres serwera ustawia się w portalu WWW płytki: ustawienia, przycisk „Web portal”,
         strona otwiera się na komputerze lub telefonie w tej samej sieci.</li>
       <li id="portal-pl">W portalu WWW są też: własne stacje radiowe, pogoda, muzyka na karcie (wysyłanie,
-        pobieranie, usuwanie, foldery), playlisty, pliki tekstowe (podgląd i edycja w przeglądarce) oraz notatki.</li>
+        pobieranie, usuwanie, foldery), playlisty, pliki tekstowe (podgląd i edycja w przeglądarce), notatki, budziki i zadania.</li>
     </ul>
 
     <h2 id="notes-pl">Notatki, minutnik i czytanie na głos</h2>
@@ -519,13 +567,26 @@
         w tym folderze haseł ani innych prywatnych danych.</li>
       <li>Notatki i pliki z folderu <code>texts</code> można też dodawać, edytować i usuwać w portalu WWW
         płytki, zakładki „Notes” i „Texts”.</li>
-      <li>Przycisk „⋯” w menu otwiera listę notatek i listę plików tekstowych; strzałka cofa.</li>
+      <li>AI zapisuje też pod dyktando: „Zapisz do pliku zakupy: mleko i chleb”. Tworzy plik w folderze <code>texts</code> albo dopisuje do istniejącego.</li>
+      <li>Przycisk „⋯” w menu otwiera listę notatek, listę plików tekstowych i stronę „Alarms and tasks”; strzałka cofa.</li>
+    </ul>
+
+    <h2 id="alarms-pl">Budziki i zadania</h2>
+    <ul>
+      <li>Budziki, do dziesięciu: godzina i dni tygodnia (bez dni budzik zadzwoni raz). Budzi sygnał, wszystkie utwory z karty, playlista, wygenerowana muzyka albo ulubiona stacja radiowa; głośność narasta do ustawionej. Jeśli wybrana muzyka nie zagra w ciągu 15 sekund, odzywa się zwykły sygnał.</li>
+      <li>Gdy budzik dzwoni, na ekranie są przyciski „+10 min” i „Stop”; bez reakcji cichnie po 30 minutach. Muzyka lub radio, które grały przed budzikiem, potem grają dalej.</li>
+      <li>Zadania, do dziesięciu: o ustawionej godzinie włączają stację radiową, playlistę lub utwór (można losowo i z powtarzaniem) albo wyłączają muzykę. Zadanie włączające muzykę jest pomijane, gdy coś już gra.</li>
+      <li>Ustawia się je głosem („Obudź mnie o 7 rano”, „O 8 rano włącz radio”), na ekranie i w portalu WWW płytki, zakładki „Alarms” i „Tasks”.</li>
+      <li>Strona „Alarms and tasks” na ekranie: dotknij godziny i daty na górnym pasku albo przycisku z ikoną budzika w menu „⋯”. Przycisk „+” dodaje, dotknięcie wiersza otwiera edytor, przełącznik włącza i wyłącza pozycję.</li>
+      <li>Budziki i zadania działają tylko wtedy, gdy płytka jest włączona; po ponownym uruchomieniu zostają zachowane.</li>
     </ul>
 
     <h2>Awatary</h2>
     <ul>
       <li>Twarz anime, która reaguje na rozmowę i na muzykę.</li>
       <li>Neonowe oczy.</li>
+      <li>Żywe awatary, cztery postacie: „She”, „He”, „She 2”, „He 2”. 27 wyrazów twarzy, mruganie i spojrzenia, usta poruszają się zgodnie z mową asystenta; przy muzyce pojawiają się nuty, a bezczynna postać zasypia.</li>
+      <li>Żywe awatary wymagają <a href="#sd-card-pl">plików na karcie pamięci</a>. Dopóki ich nie ma, na liście awatarów zostają „Anime” i „Neon”.</li>
     </ul>
 
     <h2>Radio i muzyka</h2>
@@ -561,6 +622,8 @@
       <li>Częstotliwość ekranu w ustawieniach ekranu: wybierz niższą, jeśli na ekranie migają przypadkowe linie.</li>
       <li>Jasność; dwa wygaszacze ekranu do wyboru, z godziną, datą, pogodą i oznaczeniem grającego
         radia lub muzyki: duży zegar albo zegar klapkowy z sekundami; wyłączanie ekranu po ustawionym czasie.</li>
+      <li>Wygaszacz pokazuje też wskaźnik baterii z procentami i nazwę tego, co gra.</li>
+      <li id="temperature-pl">Temperatura w pokoju: czujnik DS18B20 zamiast zewnętrznego mikrofonu. VDD do 3,3 V, GND do GND, DQ do GPIO3 (IO3) i rezystor 4,7 kΩ między DQ a 3,3 V; jeden czujnik na linii. Włącza się go w ustawieniach dźwięku, wiersz „Temp sensor (IO3)”, potem płytka uruchamia się ponownie; „Home 22.5°” pojawia się na karcie pogody i na wygaszaczu.</li>
       <li>Zegar na górnym pasku; korekta zegara w ustawieniach systemu od −10 do +10 godzin.</li>
       <li>Obrót ekranu o 180° w ustawieniach ekranu, od razu, bez ponownego uruchamiania.</li>
       <li>Cztery motywy kolorów do wyboru: „Blue night”, „Sunset”, „Emerald”, „Graphite”, każdy ciemny lub jasny; „Auto”
@@ -685,11 +748,20 @@
     </table></div>
     <p>Otwory na śruby głośnika w modelu tworzą kwadrat 42,4 × 42,4 mm.</p>
 
+    <h2 id="sd-card-pl">Karta pamięci</h2>
+    <p>Karta jest potrzebna do żywych awatarów, Twojej muzyki i plików tekstowych. Archiwum z <a href="./">plikami na kartę SD</a> pobiera się na stronie flashera. Rozpakuj je na komputerze do katalogu głównego karty microSD (FAT32) i włóż kartę do płytki.</p>
+    <div class="scroll"><table>
+      <tr><th>Na karcie</th><th>Do czego</th></tr>
+      <tr><td><code>avatar</code></td><td>Żywe awatary: foldery <code>f5</code>, <code>m5</code>, <code>f7</code> i <code>m7</code> z archiwum.</td></tr>
+      <tr><td><code>music</code></td><td>Twoja muzyka (MP3, WAV, FLAC), mogą być zagnieżdżone foldery. Playlisty są w <code>music/playlists</code>.</td></tr>
+      <tr><td><code>texts</code></td><td>Pliki tekstowe dla asystenta: .txt, .md, .csv, .json, .log.</td></tr>
+    </table></div>
+
     <h2>Co będzie potrzebne</h2>
     <ul>
       <li>Płytka ES3C40P lub ES3C28P (ESP32-S3, 16 MB flash) i kabel USB.</li>
       <li>Sieć Wi-Fi 2,4 GHz.</li>
-      <li>Opcjonalnie: karta microSD (FAT32) z Twoją muzyką i plikami tekstowymi, zewnętrzny wzmacniacz I2S, zewnętrzny mikrofon I2S (INMP441).</li>
+      <li>Opcjonalnie: karta microSD (FAT32) z <a href="#sd-card-pl">plikami na kartę SD</a> do żywych awatarów, Twoją muzyką i plikami tekstowymi; zewnętrzny wzmacniacz I2S; zewnętrzny mikrofon I2S (INMP441) albo czujnik temperatury DS18B20.</li>
     </ul>
   </main>
 
@@ -700,7 +772,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="Das 2,8-Zoll-Board">
     </div>
     <p>Der KI-Sprachassistent XiaoZhi mit einem Anime-Avatar, Internetradio, ein Musikplayer für die Speicherkarte und das
-      Wetter. Beschrieben ist die Version 1.3.16.</p>
+      Wetter. Beschrieben ist die Version 1.3.17.</p>
 
     <h2>KI-Assistent</h2>
     <ul>
@@ -711,13 +783,13 @@
         <a href="./">Flasher</a> aktualisiert werden: Ein Update über Wi-Fi ändert ihn nicht. Schließen Sie das Board über USB an, wählen Sie
         „Update“, setzen Sie die Haken bei „Modelle und Assets“ und XiaoZhi und schreiben Sie. Einstellungen und Wi-Fi bleiben erhalten. Bis dahin
         enthält die Liste die sechs früheren Wörter.</li>
-      <li>Sprachbefehle: Radio, Musik, Wetter, Lautstärke, Helligkeit, Notizen, Timer, Vorlesen von Dateien.</li>
+      <li>Sprachbefehle: Radio, Musik, Playlists, Wetter, Lautstärke, Helligkeit, Notizen, Timer, Wecker, Aufgaben, Vorlesen von Dateien und Schreiben nach Diktat.</li>
       <li>Das Aktivierungswort wird auch während Musik und Radio gehört: Das Board zieht seinen eigenen Ton vom Mikrofonsignal
         ab (Echounterdrückung), mit dem eingebauten und mit dem externen Verstärker.</li>
       <li>Steuerung von Home Assistant; die Serveradresse wird im Webportal des Boards eingetragen: Einstellungen, Taste „Web portal“,
         die Seite öffnet sich auf einem Computer oder Telefon im selben Netzwerk.</li>
       <li id="portal-de">Im Webportal gibt es außerdem: eigene Radiosender, das Wetter, Musik auf der Karte (Hochladen,
-        Herunterladen, Löschen, Ordner), Playlists, Textdateien (im Browser ansehen und bearbeiten) und Notizen.</li>
+        Herunterladen, Löschen, Ordner), Playlists, Textdateien (im Browser ansehen und bearbeiten), Notizen, Wecker und Aufgaben.</li>
     </ul>
 
     <h2 id="notes-de">Notizen, Timer und Vorlesen</h2>
@@ -739,13 +811,26 @@
         Passwörter oder anderen privaten Daten in diesen Ordner.</li>
       <li>Notizen und die Dateien des Ordners <code>texts</code> lassen sich auch im Webportal des Boards hinzufügen, bearbeiten
         und löschen, Reiter „Notes“ und „Texts“.</li>
-      <li>Die Taste „⋯“ des Menüs öffnet die Liste der Notizen und die Liste der Textdateien; der Pfeil führt zurück.</li>
+      <li>Die KI schreibt auch nach Diktat: „Schreib in die Datei Einkauf: Milch und Brot“. Sie legt eine Datei im Ordner <code>texts</code> an oder ergänzt eine vorhandene.</li>
+      <li>Die Taste „⋯“ des Menüs öffnet die Liste der Notizen, die Liste der Textdateien und die Seite „Alarms and tasks“; der Pfeil führt zurück.</li>
+    </ul>
+
+    <h2 id="alarms-de">Wecker und Aufgaben</h2>
+    <ul>
+      <li>Wecker, bis zu zehn: Uhrzeit und Wochentage (ohne Tage klingelt der Wecker einmal). Geweckt wird mit einem Signal, allen Titeln der Karte, einer Playlist, erzeugter Musik oder einem Lieblingssender; die Lautstärke steigt bis zur eingestellten an. Ist die gewählte Musik nach 15 Sekunden nicht zu hören, ertönt das normale Signal.</li>
+      <li>Während ein Wecker klingelt, zeigt der Bildschirm die Tasten „+10 min“ und „Stop“; ohne Reaktion verstummt er nach 30 Minuten. Musik oder Radio, die vor dem Wecker liefen, laufen danach weiter.</li>
+      <li>Aufgaben, bis zu zehn: Zur eingestellten Zeit starten sie einen Radiosender, eine Playlist oder einen Titel (auf Wunsch gemischt und mit Wiederholung) oder schalten die Musik aus. Eine Aufgabe, die Musik startet, wird übersprungen, wenn schon etwas läuft.</li>
+      <li>Gestellt werden sie per Stimme („Weck mich um 7 Uhr morgens“, „Schalte um 8 Uhr morgens das Radio ein“), auf dem Bildschirm und im Webportal des Boards, Reiter „Alarms“ und „Tasks“.</li>
+      <li>Die Seite „Alarms and tasks“ auf dem Bildschirm: Tippen Sie auf Uhrzeit und Datum in der oberen Leiste oder auf die Wecker-Taste im Menü „⋯“. Die Taste „+“ fügt hinzu, ein Tipp auf eine Zeile öffnet den Editor, der Schalter schaltet einen Eintrag ein und aus.</li>
+      <li>Wecker und Aufgaben arbeiten nur, solange das Board eingeschaltet ist; nach einem Neustart bleiben sie erhalten.</li>
     </ul>
 
     <h2>Avatare</h2>
     <ul>
       <li>Ein Anime-Gesicht, das auf das Gespräch und auf Musik reagiert.</li>
       <li>Neon-Augen.</li>
+      <li>Lebendige Avatare, vier Figuren: „She“, „He“, „She 2“, „He 2“. 27 Gesichtsausdrücke, Blinzeln und Blicke, der Mund bewegt sich zum Ton der Assistentenstimme; bei Musik erscheinen Noten, und eine untätige Figur schläft ein.</li>
+      <li>Die lebendigen Avatare brauchen <a href="#sd-card-de">Dateien auf der Speicherkarte</a>. Solange sie fehlen, bleiben in der Avatar-Liste „Anime“ und „Neon“.</li>
     </ul>
 
     <h2>Radio und Musik</h2>
@@ -781,6 +866,8 @@
       <li>Bildschirmfrequenz in den Bildschirmeinstellungen: Wählen Sie die niedrigere, wenn auf dem Bildschirm Störlinien aufblitzen.</li>
       <li>Helligkeit; zwei Bildschirmschoner zur Auswahl, mit Uhrzeit, Datum, Wetter und einem Zeichen für laufendes
         Radio oder laufende Musik: eine große Uhr oder eine Klappuhr mit Sekunden; Bildschirm aus nach einer eingestellten Zeit.</li>
+      <li>Der Bildschirmschoner zeigt außerdem eine Akkuanzeige mit Prozent und den Namen dessen, was gerade läuft.</li>
+      <li id="temperature-de">Raumtemperatur: ein Sensor DS18B20 anstelle des externen Mikrofons. VDD an 3,3 V, GND an GND, DQ an GPIO3 (IO3) und ein Widerstand von 4,7 kΩ zwischen DQ und 3,3 V; ein Sensor an der Leitung. Eingeschaltet wird er in den Toneinstellungen, Zeile „Temp sensor (IO3)“, danach startet das Board neu; „Home 22.5°“ erscheint auf der Wetterkarte und auf dem Bildschirmschoner.</li>
       <li>Eine Uhr in der oberen Leiste; Korrektur der Uhrzeit in den Systemeinstellungen von −10 bis +10 Stunden.</li>
       <li>Bildschirmdrehung um 180° in den Bildschirmeinstellungen, sofort, ohne Neustart.</li>
       <li>Vier Farbthemen zur Auswahl: „Blue night“, „Sunset“, „Emerald“, „Graphite“, jedes dunkel oder hell; „Auto“
@@ -905,11 +992,20 @@
     </table></div>
     <p>Die Schraublöcher für den Lautsprecher bilden im Modell ein Quadrat von 42,4 × 42,4 mm.</p>
 
+    <h2 id="sd-card-de">Speicherkarte</h2>
+    <p>Die Karte wird für die lebendigen Avatare, Ihre Musik und Ihre Textdateien gebraucht. Das Archiv mit den <a href="./">Dateien für die SD-Karte</a> wird auf der Flasher-Seite heruntergeladen. Entpacken Sie es am Computer in das Stammverzeichnis einer microSD-Karte (FAT32) und stecken Sie die Karte in das Board.</p>
+    <div class="scroll"><table>
+      <tr><th>Auf der Karte</th><th>Wofür</th></tr>
+      <tr><td><code>avatar</code></td><td>Die lebendigen Avatare: die Ordner <code>f5</code>, <code>m5</code>, <code>f7</code> und <code>m7</code> aus dem Archiv.</td></tr>
+      <tr><td><code>music</code></td><td>Ihre Musik (MP3, WAV, FLAC), Unterordner sind möglich. Playlists liegen in <code>music/playlists</code>.</td></tr>
+      <tr><td><code>texts</code></td><td>Textdateien für den Assistenten: .txt, .md, .csv, .json, .log.</td></tr>
+    </table></div>
+
     <h2>Was Sie brauchen</h2>
     <ul>
       <li>Ein Board ES3C40P oder ES3C28P (ESP32-S3, 16 MB Flash) und ein USB-Kabel.</li>
       <li>Ein Wi-Fi-Netzwerk mit 2,4 GHz.</li>
-      <li>Optional: eine microSD-Karte (FAT32) mit Ihrer Musik und Ihren Textdateien, ein externer I2S-Verstärker, ein externes I2S-Mikrofon (INMP441).</li>
+      <li>Optional: eine microSD-Karte (FAT32) mit den <a href="#sd-card-de">Dateien für die SD-Karte</a> für die lebendigen Avatare, Ihrer Musik und Ihren Textdateien; ein externer I2S-Verstärker; ein externes I2S-Mikrofon (INMP441) oder ein Temperatursensor DS18B20.</li>
     </ul>
   </main>
 
@@ -920,7 +1016,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="Плата з екраном 2.8 дюйма">
     </div>
     <p>Голосовий ШІ-помічник XiaoZhi з аніме-аватаром, інтернет-радіо, музичний плеєр для карти пам'яті та
-      погода. Тут описано версію 1.3.16.</p>
+      погода. Тут описано версію 1.3.17.</p>
 
     <h2>ШІ-помічник</h2>
     <ul>
@@ -931,13 +1027,13 @@
         за допомогою <a href="./">прошивальника</a>: оновлення через Wi-Fi її не змінює. Підключіть плату через USB, оберіть
         «Оновити», позначте «Моделі та ресурси» і XiaoZhi та запишіть. Налаштування і Wi-Fi зберігаються. До цього
         у списку залишаються шість попередніх слів.</li>
-      <li>Команди голосом: радіо, музика, погода, гучність, яскравість, нотатки, таймер, читання файлів.</li>
+      <li>Команди голосом: радіо, музика, плейлисти, погода, гучність, яскравість, нотатки, таймер, будильники, завдання, читання файлів і запис під диктовку.</li>
       <li>Плата чує слово активації й під час музики та радіо: вона віднімає власний звук від сигналу мікрофона
         (придушення відлуння), з вбудованим і з зовнішнім підсилювачем.</li>
       <li>Керування Home Assistant; адреса сервера задається на вебпорталі плати: налаштування, кнопка «Веб-портал»,
         сторінка відкривається на комп'ютері або телефоні в тій самій мережі.</li>
       <li id="portal-uk">На вебпорталі також є: власні радіостанції, погода, музика на карті (завантаження,
-        скачування, видалення, папки), плейлисти, текстові файли (перегляд і редагування в браузері) та нотатки.</li>
+        скачування, видалення, папки), плейлисти, текстові файли (перегляд і редагування в браузері), нотатки, будильники і завдання.</li>
     </ul>
 
     <h2 id="notes-uk">Нотатки, таймер і читання вголос</h2>
@@ -959,13 +1055,26 @@
         у цю папку паролі та інші особисті дані.</li>
       <li>Нотатки і файли з папки <code>texts</code> можна також додавати, змінювати й видаляти на вебпорталі
         плати, вкладки «Нотатки» і «Тексти».</li>
-      <li>Кнопка «⋯» у меню відкриває список нотаток і список текстових файлів; стрілка повертає назад.</li>
+      <li>ШІ записує і під диктовку: «Запиши у файл покупки: молоко і хліб». Він створює файл у папці <code>texts</code> або дописує в наявний.</li>
+      <li>Кнопка «⋯» у меню відкриває список нотаток, список текстових файлів і сторінку «Будильники і завдання»; стрілка повертає назад.</li>
+    </ul>
+
+    <h2 id="alarms-uk">Будильники і завдання</h2>
+    <ul>
+      <li>Будильники, до десяти: час і дні тижня (без днів будильник спрацює один раз). Будить сигнал, усі треки карти, плейлист, створена музика або обрана радіостанція; гучність наростає до заданої. Якщо обрана музика не заграла за 15 секунд, звучить звичайний сигнал.</li>
+      <li>Коли будильник дзвонить, на екрані кнопки «+10 хв» і «Стоп»; без відповіді він замовкає через 30 хвилин. Музика або радіо, що грали до будильника, після нього продовжуються.</li>
+      <li>Завдання, до десяти: у заданий час вмикають радіостанцію, плейлист або трек (можна навперемішку і з повтором) або вимикають музику. Завдання на ввімкнення пропускається, якщо щось уже грає.</li>
+      <li>Ставляться голосом («Розбуди мене о 7 ранку», «О 8 ранку ввімкни радіо»), на екрані та на вебпорталі плати, вкладки «Будильники» і «Завдання».</li>
+      <li>Сторінка «Будильники і завдання» на екрані: натисніть на час і дату у верхньому рядку або на кнопку зі значком будильника в меню «⋯». Кнопка «+» додає, дотик до рядка відкриває редактор, перемикач вмикає і вимикає.</li>
+      <li>Будильники і завдання працюють, лише поки плату ввімкнено, і зберігаються після перезавантаження.</li>
     </ul>
 
     <h2>Аватари</h2>
     <ul>
       <li>Аніме-обличчя, яке реагує на розмову і на музику.</li>
       <li>Неонові очі.</li>
+      <li>Живі аватари, чотири персонажі: «Вона», «Він», «Вона 2», «Він 2». 27 виразів обличчя, моргання і погляд, рот рухається за звуком мовлення асистента; під музику з'являються ноти, без діла персонаж засинає.</li>
+      <li>Живим аватарам потрібні <a href="#sd-card-uk">файли на карті пам'яті</a>. Поки їх немає, у списку аватарів залишаються «Аніме» і «Неон».</li>
     </ul>
 
     <h2>Радіо і музика</h2>
@@ -1001,6 +1110,8 @@
       <li>Частота екрана в налаштуваннях екрана: оберіть нижчу, якщо на екрані миготять сторонні лінії.</li>
       <li>Яскравість; дві заставки на вибір, із часом, датою, погодою і позначкою радіо чи музики,
         що грає: великий годинник або перекидний годинник із секундами; вимкнення екрана через заданий час.</li>
+      <li>На заставці також індикатор батареї з відсотками і назва того, що грає.</li>
+      <li id="temperature-uk">Температура в кімнаті: датчик DS18B20 замість зовнішнього мікрофона. VDD до 3,3 В, GND до GND, DQ до GPIO3 (IO3) і резистор 4,7 кОм між DQ і 3,3 В; на лінії один датчик. Вмикається в налаштуваннях звуку, рядок «Датчик t° (IO3)», після перезавантаження; «Вдома 22,5°» з'являється на картці погоди і на заставці.</li>
       <li>Годинник у верхньому рядку; поправка годинника в системних налаштуваннях від −10 до +10 годин.</li>
       <li>Поворот екрана на 180° у налаштуваннях екрана, одразу, без перезавантаження.</li>
       <li>Чотири кольорові теми на вибір: «Синя ніч», «Захід сонця», «Смарагд», «Графіт», кожна темна або світла; «Авто»
@@ -1125,11 +1236,20 @@
     </table></div>
     <p>Отвори під гвинти динаміка в моделі утворюють квадрат 42,4 × 42,4 мм.</p>
 
+    <h2 id="sd-card-uk">Карта пам'яті</h2>
+    <p>Карта потрібна для живих аватарів, вашої музики і текстових файлів. Архів із <a href="./">файлами для SD-карти</a> завантажується на сторінці прошивальника. Розпакуйте його на комп'ютері в корінь карти microSD (FAT32) і вставте карту в плату.</p>
+    <div class="scroll"><table>
+      <tr><th>На карті</th><th>Для чого</th></tr>
+      <tr><td><code>avatar</code></td><td>Живі аватари: папки <code>f5</code>, <code>m5</code>, <code>f7</code> і <code>m7</code> з архіву.</td></tr>
+      <tr><td><code>music</code></td><td>Ваша музика (MP3, WAV, FLAC), можна з вкладеними папками. Плейлисти лежать у <code>music/playlists</code>.</td></tr>
+      <tr><td><code>texts</code></td><td>Текстові файли для асистента: .txt, .md, .csv, .json, .log.</td></tr>
+    </table></div>
+
     <h2>Що знадобиться</h2>
     <ul>
       <li>Плата ES3C40P або ES3C28P (ESP32-S3, 16 МБ флеш-пам'яті) і кабель USB.</li>
       <li>Мережа Wi-Fi 2,4 ГГц.</li>
-      <li>За бажанням: карта microSD (FAT32) з вашою музикою і текстовими файлами, зовнішній підсилювач I2S, зовнішній мікрофон I2S (INMP441).</li>
+      <li>За бажанням: карта microSD (FAT32) з <a href="#sd-card-uk">файлами для SD-карти</a> для живих аватарів, вашою музикою і текстовими файлами; зовнішній підсилювач I2S; зовнішній мікрофон I2S (INMP441) або датчик температури DS18B20.</li>
     </ul>
   </main>
 

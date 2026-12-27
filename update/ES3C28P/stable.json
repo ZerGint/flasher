@@ -6,39 +6,39 @@
   "variants": {
     "RU": {
       "language": "RU",
-      "release_id": "1.3.16-RU-b2b14547",
-      "version": "1.3.16",
-      "build": "4b57b071227c63abd43b7cf3d47fcbf3359c18fc-RU",
+      "release_id": "1.3.17-RU-8e1531d3",
+      "version": "1.3.17",
+      "build": "2370b02e5b6eb4833098d094d0aba490eb93986a-RU",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 4887440,
-      "sha256": "b2b145478fcd2de00d158145875e7137d719e2ff6f7c4deb5aaa35292622e26a",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.16/RU/firmware.bin",
-      "notes": "Версия 1.3.16:\n- Исправлено: плата перезагружалась, если после включения сразу попросить голосом включить музыку.\nНовое в 1.3.15:\n- Слово активации слышно поверх музыки и радио (эхоподавление).\n- Исправлено: музыка и радио могли прерываться из-за нехватки памяти.\n- Плейлисты SD; плеер SD берет песни только из папки music и ее подпапок.\n- Веб-портал: вкладки Файлы, Плейлисты, Тексты и Заметки."
+      "size": 5017328,
+      "sha256": "8e1531d3587c64d7e7201c0824f96ebba4da29be04d382420fe6b8fa12d721f4",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.17/RU/firmware.bin",
+      "notes": "Версия 1.3.17:\n- Живые аватары, 4 персонажа: файлы для карты памяти на странице прошивки.\n- Будильники и задания: голосом, на экране и на веб-портале.\n- Ассистент включает плейлисты и записывает под диктовку.\n- Датчик температуры DS18B20 (IO3).\n- Home Assistant: исправления.\n- Заставка: батарея и название трека."
     },
     "EN": {
       "language": "EN",
-      "release_id": "1.3.16-EN-7f5aaead",
-      "version": "1.3.16",
-      "build": "4b57b071227c63abd43b7cf3d47fcbf3359c18fc-EN",
+      "release_id": "1.3.17-EN-b3aaab5a",
+      "version": "1.3.17",
+      "build": "2370b02e5b6eb4833098d094d0aba490eb93986a-EN",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 4872832,
-      "sha256": "7f5aaeadffd39f1e887c74489d8ccaa57a2fe4b25c27cecc92ead31876db2483",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.16/EN/firmware.bin",
-      "notes": "Version 1.3.16:\n- Fixed: the board restarted when asked by voice to play music right after power-on.\nNew in 1.3.15:\n- The wake word is heard over music and radio (echo cancellation).\n- Fixed: music and radio could break off for lack of memory.\n- SD playlists; the SD player takes songs only from the music folder and its subfolders.\n- Web portal: Files, Playlists, Texts and Notes tabs."
+      "size": 5002224,
+      "sha256": "b3aaab5a796f8b7b58bcfe31e5e38d68017b94c703945bebac37b1120d1c3d13",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.17/EN/firmware.bin",
+      "notes": "Version 1.3.17:\n- Live avatars, 4 characters: the files for the memory card are on the flasher page.\n- Alarms and tasks: by voice, on the screen and on the web portal.\n- The assistant plays playlists and writes from dictation.\n- A DS18B20 temperature sensor (IO3).\n- Home Assistant: fixes.\n- Screensaver: the battery and the track name."
     },
     "UK": {
       "language": "UK",
-      "release_id": "1.3.16-UK-8b4718da",
-      "version": "1.3.16",
-      "build": "4b57b071227c63abd43b7cf3d47fcbf3359c18fc-UK",
+      "release_id": "1.3.17-UK-62a903bb",
+      "version": "1.3.17",
+      "build": "2370b02e5b6eb4833098d094d0aba490eb93986a-UK",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 4890832,
-      "sha256": "8b4718da35aa6587cb1d6b42b24216ed60c88e46c1d4e52361165d1cf478dde9",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.16/UK/firmware.bin",
-      "notes": "Версія 1.3.16:\n- Виправлено: плата перезавантажувалася, якщо одразу після ввімкнення попросити голосом увімкнути музику.\nНове в 1.3.15:\n- Слово активації чути поверх музики і радіо (ехоподавлення).\n- Виправлено: музика і радіо могли перериватися через нестачу пам'яті.\n- Плейлисти SD; плеєр SD бере пісні лише з папки music та її підпапок.\n- Веб-портал: вкладки Файли, Плейлисти, Тексти і Нотатки."
+      "size": 5020736,
+      "sha256": "62a903bb90db09681831286a810b9e8e8b258b23c5244088733972f122d4d0f0",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.17/UK/firmware.bin",
+      "notes": "Версія 1.3.17:\n- Живі аватари, 4 персонажі: файли для карти пам'яті на сторінці прошивання.\n- Будильники і завдання: голосом, на екрані та на веб-порталі.\n- Асистент вмикає плейлисти і записує під диктовку.\n- Датчик температури DS18B20 (IO3).\n- Home Assistant: виправлення.\n- Заставка: батарея і назва треку."
     }
   }
 }

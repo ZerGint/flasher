@@ -36,6 +36,23 @@
   <main data-in="ru">
     <p>Прошивка для ES3C40P и ES3C28P. Новые версии сверху.</p>
 
+    <h2>1.3.17 <small>27 декабря 2026</small></h2>
+    <p>Приходит обновлением по Wi-Fi с 1.3.16 и более ранних: настройки системы, проверка обновления. Настройки сохраняются.</p>
+    <ul>
+      <li>Новое: живые аватары, четыре персонажа: «Она», «Он», «Она 2», «Он 2». Лицо моргает, смотрит по сторонам и меняет выражение по настроению ответа, рот двигается по звуку речи ассистента; под музыку появляются ноты, без дела персонаж засыпает. Файлы персонажей лежат на карте памяти: скачайте архив «Файлы для SD-карты» на <a href="./">странице прошивки</a> и распакуйте его в корень карты. Пока файлов на карте нет, в списке аватаров остаются «Аниме» и «Неон».</li>
+      <li>Новое: будильники, до десяти. Время и дни недели; будит сигнал, все треки карты, плейлист, созданная музыка или избранная радиостанция; громкость нарастает. На экране кнопки «+10 мин» и «Стоп». Музыка, которая играла до будильника, потом продолжается. Ставятся голосом («Разбуди меня в 7 утра»), на экране и на веб-портале. Будильник звонит, только пока плата включена.</li>
+      <li>Новое: задания, до десяти. В заданное время включают радиостанцию, плейлист или трек (можно вперемешку и с повтором) либо выключают музыку. Задание на включение пропускается, если что-то уже играет.</li>
+      <li>Экран: страница «Будильники и задания» со списком и редактором. Открывается нажатием на время и дату в верхней строке или кнопкой со значком будильника в меню «⋯».</li>
+      <li>Веб-портал: вкладки «Будильники» и «Задания»; на вкладке «Радио» теперь список всех сохранённых станций, своих и найденных поиском, со звездой избранного и удалением.</li>
+      <li>Ассистент включает плейлисты по просьбе: «Включи плейлист …», можно вперемешку.</li>
+      <li>Ассистент записывает под диктовку: создаёт текстовый файл в папке <code>texts</code> на карте памяти и дописывает в него. Текст проходит через сервер ассистента.</li>
+      <li>Датчик температуры DS18B20 вместо внешнего микрофона (вывод IO3): включается в настройках звука, «Дома 22,5°» появляется на карточке погоды и на заставке. <a href="about-s3.html#temperature">Подключение</a>.</li>
+      <li>Home Assistant: ассистент больше не говорит «включил», если устройство не отреагировало; устройства находятся по названиям на вашем языке; «включи всё» и «выключи всё» выполняются только после вашего подтверждения.</li>
+      <li>Заставка: индикатор батареи с процентами и название того, что играет.</li>
+      <li>Настройки экрана: аватар и тема выбираются из выпадающего списка.</li>
+      <li>Исправлено: на плате 2.8" в окне с адресом веб-портала кнопка закрывала адрес.</li>
+    </ul>
+
     <h2>1.3.16 <small>21 декабря 2026</small></h2>
     <p>Срочное исправление. Приходит обновлением по Wi-Fi с 1.3.15 и более ранних: настройки системы, проверка
       обновления. Настройки сохраняются.</p>
@@ -300,6 +317,23 @@
   <main data-in="en" hidden>
     <p>Firmware for the ES3C40P and ES3C28P. The newest version is on top.</p>
 
+    <h2>1.3.17 <small>27 December 2026</small></h2>
+    <p>Arrives over Wi-Fi from 1.3.16 and earlier: system settings, check for updates. Your settings are kept.</p>
+    <ul>
+      <li>New: live avatars, four characters: "She", "He", "She 2", "He 2". The face blinks, glances around and changes its expression with the mood of the answer, the mouth moves with the sound of the assistant's speech; notes appear with music, and an idle character falls asleep. The character files are kept on the memory card: download the "Files for the SD card" archive on the <a href="./">flasher page</a> and unpack it into the root of the card. Until the files are on the card, the avatar list keeps "Anime" and "Neon".</li>
+      <li>New: alarms, up to ten. A time and days of the week; a signal, all tracks of the card, a playlist, generated music or a favourite radio station wakes you; the volume rises. The screen shows "+10 min" and "Stop". Music that played before the alarm goes on afterwards. Set them by voice ("Wake me up at 7 in the morning"), on the screen and on the web portal. An alarm rings only while the board is on.</li>
+      <li>New: tasks, up to ten. At a set time they start a radio station, a playlist or a track (shuffled and on repeat if you like) or stop the music. A task that starts music is skipped when something is already playing.</li>
+      <li>Screen: the "Alarms and tasks" page with a list and an editor. Tap the time and date in the top bar or the alarm button in the "⋯" menu.</li>
+      <li>Web portal: Alarms and Tasks tabs; the Radio tab now lists every saved station, your own and those found by search, with a favourite star and delete.</li>
+      <li>The assistant plays playlists on request: "Play the playlist …", shuffled if you ask.</li>
+      <li>The assistant writes from dictation: it creates a text file in the <code>texts</code> folder of the memory card and adds to it. The text passes through the assistant's server.</li>
+      <li>A DS18B20 temperature sensor in place of the external microphone (pin IO3): switched on in the sound settings, "Home 22.5°" appears on the weather card and on the screensaver. <a href="about-s3.html#temperature-en">Wiring</a>.</li>
+      <li>Home Assistant: the assistant no longer says "turned on" when the device did not react; devices are found by their names in your language; "turn everything on" and "turn everything off" run only after your confirmation.</li>
+      <li>Screensaver: a battery indicator with percent and the name of what is playing.</li>
+      <li>Screen settings: the avatar and the theme are chosen from drop-down lists.</li>
+      <li>Fixed: on the 2.8" board the button covered the address in the web portal address window.</li>
+    </ul>
+
     <h2>1.3.16 <small>21 December 2026</small></h2>
     <p>An urgent fix. Arrives over Wi-Fi from 1.3.15 and earlier: system settings, check for updates. Your settings are
       kept.</p>
@@ -562,6 +596,23 @@
   <main data-in="pl" hidden>
     <p>Firmware dla ES3C40P i ES3C28P. Najnowsza wersja jest na górze.</p>
 
+    <h2>1.3.17 <small>27 grudnia 2026</small></h2>
+    <p>Dostępna przez Wi-Fi z wersji 1.3.16 i starszych: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
+    <ul>
+      <li>Nowość: żywe awatary, cztery postacie: „She”, „He”, „She 2”, „He 2”. Twarz mruga, rozgląda się i zmienia wyraz zależnie od nastroju odpowiedzi, usta poruszają się zgodnie z mową asystenta; przy muzyce pojawiają się nuty, a bezczynna postać zasypia. Pliki postaci leżą na karcie pamięci: pobierz archiwum „Pliki na kartę SD” na <a href="./">stronie flashera</a> i rozpakuj je do katalogu głównego karty. Dopóki plików nie ma na karcie, na liście awatarów zostają „Anime” i „Neon”.</li>
+      <li>Nowość: budziki, do dziesięciu. Godzina i dni tygodnia; budzi sygnał, wszystkie utwory z karty, playlista, wygenerowana muzyka albo ulubiona stacja radiowa; głośność narasta. Na ekranie są przyciski „+10 min” i „Stop”. Muzyka, która grała przed budzikiem, potem gra dalej. Ustawia się je głosem („Obudź mnie o 7 rano”), na ekranie i w portalu WWW. Budzik dzwoni tylko wtedy, gdy płytka jest włączona.</li>
+      <li>Nowość: zadania, do dziesięciu. O ustawionej godzinie włączają stację radiową, playlistę lub utwór (można losowo i z powtarzaniem) albo wyłączają muzykę. Zadanie włączające muzykę jest pomijane, gdy coś już gra.</li>
+      <li>Ekran: strona „Alarms and tasks” z listą i edytorem. Otwiera ją dotknięcie godziny i daty na górnym pasku albo przycisk z ikoną budzika w menu „⋯”.</li>
+      <li>Portal WWW: zakładki „Alarms” i „Tasks”; zakładka „Radio” pokazuje teraz wszystkie zapisane stacje, własne i znalezione wyszukiwaniem, z gwiazdką ulubionych i usuwaniem.</li>
+      <li>Asystent włącza playlisty na prośbę: „Włącz playlistę …”, można losowo.</li>
+      <li>Asystent zapisuje pod dyktando: tworzy plik tekstowy w folderze <code>texts</code> na karcie pamięci i dopisuje do niego. Tekst przechodzi przez serwer asystenta.</li>
+      <li>Czujnik temperatury DS18B20 zamiast zewnętrznego mikrofonu (pin IO3): włącza się go w ustawieniach dźwięku, „Home 22.5°” pojawia się na karcie pogody i na wygaszaczu. <a href="about-s3.html#temperature-pl">Podłączenie</a>.</li>
+      <li>Home Assistant: asystent nie mówi już „włączyłem”, gdy urządzenie nie zareagowało; urządzenia są wyszukiwane po nazwach w twoim języku; „włącz wszystko” i „wyłącz wszystko” wykonują się dopiero po twoim potwierdzeniu.</li>
+      <li>Wygaszacz: wskaźnik baterii z procentami i nazwa tego, co gra.</li>
+      <li>Ustawienia ekranu: awatar i motyw wybiera się z listy rozwijanej.</li>
+      <li>Poprawiono: na płytce 2.8" w oknie z adresem portalu WWW przycisk zasłaniał adres.</li>
+    </ul>
+
     <h2>1.3.16 <small>21 grudnia 2026</small></h2>
     <p>Pilna poprawka. Dostępna przez Wi-Fi z wersji 1.3.15 i starszych: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia
       zostają zachowane.</p>
@@ -822,6 +873,23 @@
 
   <main data-in="de" hidden>
     <p>Firmware für das ES3C40P und das ES3C28P. Die neueste Version steht oben.</p>
+
+    <h2>1.3.17 <small>27. Dezember 2026</small></h2>
+    <p>Kommt über Wi-Fi auf Boards mit 1.3.16 und älter: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
+    <ul>
+      <li>Neu: lebendige Avatare, vier Figuren: „She“, „He“, „She 2“, „He 2“. Das Gesicht blinzelt, schaut sich um und wechselt den Ausdruck je nach Stimmung der Antwort, der Mund bewegt sich zum Ton der Assistentenstimme; bei Musik erscheinen Noten, und eine untätige Figur schläft ein. Die Dateien der Figuren liegen auf der Speicherkarte: Laden Sie das Archiv „Dateien für die SD-Karte“ auf der <a href="./">Flasher-Seite</a> herunter und entpacken Sie es in das Stammverzeichnis der Karte. Solange die Dateien nicht auf der Karte sind, bleiben in der Avatar-Liste „Anime“ und „Neon“.</li>
+      <li>Neu: Wecker, bis zu zehn. Uhrzeit und Wochentage; geweckt wird mit einem Signal, allen Titeln der Karte, einer Playlist, erzeugter Musik oder einem Lieblingssender; die Lautstärke steigt an. Auf dem Bildschirm stehen die Tasten „+10 min“ und „Stop“. Musik, die vor dem Wecker lief, läuft danach weiter. Gestellt werden sie per Stimme („Weck mich um 7 Uhr morgens“), auf dem Bildschirm und im Webportal. Ein Wecker klingelt nur, solange das Board eingeschaltet ist.</li>
+      <li>Neu: Aufgaben, bis zu zehn. Zur eingestellten Zeit starten sie einen Radiosender, eine Playlist oder einen Titel (auf Wunsch gemischt und mit Wiederholung) oder schalten die Musik aus. Eine Aufgabe, die Musik startet, wird übersprungen, wenn schon etwas läuft.</li>
+      <li>Bildschirm: die Seite „Alarms and tasks“ mit Liste und Editor. Sie öffnet sich mit einem Tipp auf Uhrzeit und Datum in der oberen Leiste oder mit der Wecker-Taste im Menü „⋯“.</li>
+      <li>Webportal: Reiter „Alarms“ und „Tasks“; der Reiter „Radio“ zeigt jetzt alle gespeicherten Sender, eigene und per Suche gefundene, mit Favoritenstern und Löschen.</li>
+      <li>Der Assistent startet Playlists auf Wunsch: „Spiel die Playlist …“, auch gemischt.</li>
+      <li>Der Assistent schreibt nach Diktat: Er legt eine Textdatei im Ordner <code>texts</code> auf der Speicherkarte an und ergänzt sie. Der Text läuft über den Server des Assistenten.</li>
+      <li>Ein Temperatursensor DS18B20 anstelle des externen Mikrofons (Pin IO3): Er wird in den Toneinstellungen eingeschaltet, „Home 22.5°“ erscheint auf der Wetterkarte und auf dem Bildschirmschoner. <a href="about-s3.html#temperature-de">Anschluss</a>.</li>
+      <li>Home Assistant: Der Assistent sagt nicht mehr „eingeschaltet“, wenn das Gerät nicht reagiert hat; Geräte werden über ihre Namen in Ihrer Sprache gefunden; „alles einschalten“ und „alles ausschalten“ laufen erst nach Ihrer Bestätigung.</li>
+      <li>Bildschirmschoner: eine Akkuanzeige mit Prozent und der Name dessen, was gerade läuft.</li>
+      <li>Bildschirmeinstellungen: Avatar und Thema werden aus Auswahllisten gewählt.</li>
+      <li>Behoben: Auf dem 2,8"-Board verdeckte die Taste die Adresse im Fenster mit der Webportal-Adresse.</li>
+    </ul>
 
     <h2>1.3.16 <small>21. Dezember 2026</small></h2>
     <p>Eine dringende Korrektur. Kommt über Wi-Fi auf Boards mit 1.3.15 und älter: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen
@@ -1084,6 +1152,23 @@
 
   <main data-in="uk" hidden>
     <p>Прошивка для ES3C40P і ES3C28P. Найновіша версія вгорі.</p>
+
+    <h2>1.3.17 <small>27 грудня 2026</small></h2>
+    <p>Приходить оновленням через Wi-Fi з 1.3.16 і раніших: налаштування системи, перевірка оновлення. Налаштування зберігаються.</p>
+    <ul>
+      <li>Нове: живі аватари, чотири персонажі: «Вона», «Він», «Вона 2», «Він 2». Обличчя моргає, дивиться на боки і змінює вираз за настроєм відповіді, рот рухається за звуком мовлення асистента; під музику з'являються ноти, без діла персонаж засинає. Файли персонажів лежать на карті пам'яті: завантажте архів «Файли для SD-карти» на <a href="./">сторінці прошивальника</a> і розпакуйте його в корінь карти. Поки файлів на карті немає, у списку аватарів залишаються «Аніме» і «Неон».</li>
+      <li>Нове: будильники, до десяти. Час і дні тижня; будить сигнал, усі треки карти, плейлист, створена музика або обрана радіостанція; гучність наростає. На екрані кнопки «+10 хв» і «Стоп». Музика, що грала до будильника, потім продовжується. Ставляться голосом («Розбуди мене о 7 ранку»), на екрані та на вебпорталі. Будильник дзвонить, лише поки плату ввімкнено.</li>
+      <li>Нове: завдання, до десяти. У заданий час вмикають радіостанцію, плейлист або трек (можна навперемішку і з повтором) або вимикають музику. Завдання на ввімкнення пропускається, якщо щось уже грає.</li>
+      <li>Екран: сторінка «Будильники і завдання» зі списком і редактором. Відкривається натисканням на час і дату у верхньому рядку або кнопкою зі значком будильника в меню «⋯».</li>
+      <li>Вебпортал: вкладки «Будильники» і «Завдання»; на вкладці «Радіо» тепер список усіх збережених станцій, власних і знайдених пошуком, із зіркою обраного та видаленням.</li>
+      <li>Асистент вмикає плейлисти на прохання: «Увімкни плейлист …», можна навперемішку.</li>
+      <li>Асистент записує під диктовку: створює текстовий файл у папці <code>texts</code> на карті пам'яті й дописує в нього. Текст проходить через сервер асистента.</li>
+      <li>Датчик температури DS18B20 замість зовнішнього мікрофона (вивід IO3): вмикається в налаштуваннях звуку, «Вдома 22,5°» з'являється на картці погоди і на заставці. <a href="about-s3.html#temperature-uk">Підключення</a>.</li>
+      <li>Home Assistant: асистент більше не каже «увімкнув», якщо пристрій не відреагував; пристрої знаходяться за назвами вашою мовою; «увімкни все» і «вимкни все» виконуються лише після вашого підтвердження.</li>
+      <li>Заставка: індикатор батареї з відсотками і назва того, що грає.</li>
+      <li>Налаштування екрана: аватар і тема обираються з випадного списку.</li>
+      <li>Виправлено: на платі 2.8" у вікні з адресою вебпорталу кнопка закривала адресу.</li>
+    </ul>
 
     <h2>1.3.16 <small>21 грудня 2026</small></h2>
     <p>Термінове виправлення. Встановлюється через Wi-Fi з версії 1.3.15 і раніших: системні налаштування, перевірка оновлень. Ваші

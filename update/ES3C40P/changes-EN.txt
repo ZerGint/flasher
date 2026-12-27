@@ -1,3 +1,15 @@
+1.3.17
+- Live avatars: She, He, She 2, He 2. They need files on the memory card: the archive is on the flasher page.
+- Alarms, up to 10: a signal, music from the card, a playlist or radio; "+10 min" and "Stop" buttons.
+- Tasks, up to 10: at a set time start a radio station, a playlist or a track, or stop the music.
+- The "Alarms and tasks" page: tap the time in the top bar or the alarm button in the menu.
+- Web portal: Alarms and Tasks tabs; Radio lists the saved stations with favourites and delete.
+- The assistant plays playlists on request and writes from dictation into the texts folder.
+- A DS18B20 temperature sensor on IO3 in place of the external microphone: sound settings.
+- Home Assistant: the assistant checks that the device reacted; "turn everything on" needs a confirmation.
+- Screensaver: the battery with percent and the name of what is playing.
+- Screen settings: the avatar and the theme are in drop-down lists.
+
 1.3.16
 - Fixed: the board restarted when asked by voice to play music right after power-on.
 

@@ -37,6 +37,25 @@
   <main data-in="ru">
     <p>Прошивка для Guition JC4880P443C. Новые версии сверху.</p>
 
+    <h2>1.1.2 <small>27 декабря 2026</small></h2>
+    <p><strong>Сначала обновите прошивку, потом карту памяти.</strong> В архиве «Файлы для SD-карты» на странице <a href="./">прошивки</a> новые файлы: папка <code>avatar2</code> с персонажами нового аватара и новый набор в папке <code>animeface5</code>. Копируйте их на карту после обновления: прошивки 1.1.0 и 1.1.1 с новым набором <code>animeface5</code> перезагружаются. С прежним набором новая прошивка работает как раньше.</p>
+    <ul>
+      <li>Новый аватар Avatar2: рисованный персонаж, на выбор два женских и два мужских. 27 эмоций; персонаж моргает и смотрит по сторонам, рот двигается по голосу ассистента, под музыку он покачивается и подпевает, а при простое засыпает. Выбирается в настройках аватара; на карте памяти нужна папка <code>avatar2</code>.</li>
+      <li>Пиксельный аватар PixelStyle убран, его место в списке занял Avatar2. Если он был выбран, плата покажет AnimeFace.</li>
+      <li>AnimeFace5: персонаж заполняет карточку главного экрана целиком, без полосок сверху и снизу. Для этого нужен новый набор из архива.</li>
+      <li>Аватары AnimeFace5 и Avatar2: картинка выводится в такт обновлению экрана, движущиеся части больше не «рвутся». Рот быстрее подхватывает голос в песне.</li>
+      <li>Звук: с внешним усилителем музыка идёт на 48 кГц вместо 24 кГц, слышны частоты до 20 кГц. Режим меняется после перезагрузки; без внешнего усилителя всё работает как раньше.</li>
+      <li>Эквалайзер: громкие места при поднятых полосах больше не срезаются, их сглаживает плавный ограничитель.</li>
+      <li>Музыка: при смене трека, паузе и перемотке звук затухает, а не обрывается щелчком.</li>
+      <li>Видео: исправлена ошибка «Не удалось запустить декодер».</li>
+      <li>Визуализатор на весь экран закрывается сам и на паузе, через 30 секунд, и больше не мешает заставке.</li>
+      <li>Будильник: музыка, игравшая до сигнала, продолжается после выключения сигнала и на время «Ещё 10 минут». Возвращается и музыка, которую в момент сигнала приостановил разговор с ассистентом. Отложенный будильник больше не пропадает, если за эти 10 минут прозвонил другой.</li>
+      <li>Заставка: индикатор батареи с процентами в левом верхнем углу, если в служебном меню отмечено, что батарея подключена.</li>
+      <li>Главный экран: у радиостанции в малом плеере пишется просто «Радио», надпись больше не наезжает на заголовок.</li>
+      <li>Служебное меню: новый пункт «Смещение времени», от −10 до +10 часов. Нужен, если сервер сообщает время другого часового пояса.</li>
+      <li>Веб-портал, вкладка «Радио»: список всех сохранённых станций, своих и найденных поиском, с сердечком избранного и удалением.</li>
+    </ul>
+
     <h2>1.1.1 <small>25 декабря 2026</small></h2>
     <ul>
       <li>Home Assistant: исправлено управление устройствами. В 1.1.0 ассистент знал названия устройств, но команды не выполнялись, а о состоянии устройства он ответить не мог. Теперь команда доходит до устройства, даже если ассистент записал её параметры неточно; устройства находятся по названиям на вашем языке; после команды плата сверяет состояние и говорит, сработало ли.</li>
@@ -78,6 +97,25 @@
 
   <main data-in="en" hidden>
     <p>Firmware for the Guition JC4880P443C. The newest version is on top.</p>
+
+    <h2>1.1.2 <small>December 27, 2026</small></h2>
+    <p><strong>Update the firmware first, then the memory card.</strong> The "Files for the SD card" archive on the <a href="./">flasher</a> page has new files: the <code>avatar2</code> folder with the characters of the new avatar and a new set in the <code>animeface5</code> folder. Copy them to the card after the update: firmware 1.1.0 and 1.1.1 restart with the new <code>animeface5</code> set. With the earlier set the new firmware works as before.</p>
+    <ul>
+      <li>New avatar Avatar2: a drawn character, two female and two male ones to choose from. 27 emotions; the character blinks and looks around, the mouth follows the assistant's voice, with music it sways and sings along, and it falls asleep when idle. Choose it in the avatar settings; the <code>avatar2</code> folder is needed on the memory card.</li>
+      <li>The pixel avatar PixelStyle is removed; Avatar2 took its place in the list. If it was selected, the board shows AnimeFace.</li>
+      <li>AnimeFace5: the character fills the whole card of the home screen, without the stripes above and below. This needs the new set from the archive.</li>
+      <li>The AnimeFace5 and Avatar2 avatars: the picture is drawn in step with the screen refresh, moving parts no longer "tear". The mouth picks up the voice in a song faster.</li>
+      <li>Sound: with an external amplifier music plays at 48 kHz instead of 24 kHz, frequencies up to 20 kHz are heard. The mode changes after a restart; without an external amplifier everything works as before.</li>
+      <li>Equalizer: loud passages with raised bands are no longer clipped, a smooth limiter evens them out.</li>
+      <li>Music: on a track change, pause or seek the sound fades out instead of breaking off with a click.</li>
+      <li>Video: fixed the "Could not start the decoder" error.</li>
+      <li>The full-screen visualizer also closes by itself on pause, after 30 seconds, and no longer blocks the screensaver.</li>
+      <li>Alarm clock: the music that played before the signal goes on after the signal is stopped and during "10 more minutes". Music paused by a talk with the assistant at the moment of the signal comes back too. A snoozed alarm is no longer lost when another one rings within those 10 minutes.</li>
+      <li>Screensaver: a battery indicator with the percentage in the top left corner, when the service menu says that a battery is connected.</li>
+      <li>Home screen: for a radio station the small player shows just "Radio"; the label no longer runs into the card title.</li>
+      <li>Service menu: a new item, "Time offset", from −10 to +10 hours. It is needed when the server reports the time of another time zone.</li>
+      <li>Web portal, the "Radio" tab: the list of all saved stations, your own and those found by search, with a favorite heart and delete.</li>
+    </ul>
 
     <h2>1.1.1 <small>December 25, 2026</small></h2>
     <ul>
@@ -121,6 +159,25 @@
   <main data-in="pl" hidden>
     <p>Firmware dla Guition JC4880P443C. Najnowsza wersja jest na górze.</p>
 
+    <h2>1.1.2 <small>27 grudnia 2026</small></h2>
+    <p><strong>Najpierw zaktualizuj oprogramowanie, potem kartę pamięci.</strong> W archiwum „Pliki na kartę SD” na stronie <a href="./">flashera</a> są nowe pliki: folder <code>avatar2</code> z postaciami nowego awatara i nowy zestaw w folderze <code>animeface5</code>. Skopiuj je na kartę po aktualizacji: oprogramowanie 1.1.0 i 1.1.1 z nowym zestawem <code>animeface5</code> restartuje się. Z dotychczasowym zestawem nowe oprogramowanie działa jak dotąd.</p>
+    <ul>
+      <li>Nowy awatar Avatar2: rysowana postać, do wyboru dwie kobiece i dwie męskie. 27 emocji; postać mruga i rozgląda się, usta poruszają się w rytm głosu asystenta, przy muzyce kołysze się i podśpiewuje, a w bezczynności zasypia. Wybiera się go w ustawieniach awatara; na karcie pamięci potrzebny jest folder <code>avatar2</code>.</li>
+      <li>Awatar pikselowy PixelStyle został usunięty, jego miejsce na liście zajął Avatar2. Jeśli był wybrany, płytka pokaże AnimeFace.</li>
+      <li>AnimeFace5: postać wypełnia całą kartę ekranu głównego, bez pasków u góry i u dołu. Potrzebny jest do tego nowy zestaw z archiwum.</li>
+      <li>Awatary AnimeFace5 i Avatar2: obraz jest rysowany w takt odświeżania ekranu, ruchome części już się nie „rwą”. Usta szybciej podchwytują głos w piosence.</li>
+      <li>Dźwięk: z zewnętrznym wzmacniaczem muzyka gra w 48 kHz zamiast 24 kHz, słychać częstotliwości do 20 kHz. Tryb zmienia się po restarcie; bez zewnętrznego wzmacniacza wszystko działa jak dotąd.</li>
+      <li>Korektor: głośne fragmenty przy podniesionych pasmach nie są już obcinane, wygładza je łagodny ogranicznik.</li>
+      <li>Muzyka: przy zmianie utworu, pauzie i przewijaniu dźwięk wycisza się, zamiast urywać się z trzaskiem.</li>
+      <li>Wideo: naprawiono błąd „Nie udało się uruchomić dekodera”.</li>
+      <li>Wizualizator na cały ekran zamyka się sam także przy pauzie, po 30 sekundach, i nie blokuje już wygaszacza.</li>
+      <li>Budzik: muzyka, która grała przed sygnałem, gra dalej po wyłączeniu sygnału i na czas „Jeszcze 10 minut”. Wraca też muzyka, którą w chwili sygnału wstrzymała rozmowa z asystentem. Odłożony budzik nie przepada już, gdy w ciągu tych 10 minut zadzwoni inny.</li>
+      <li>Wygaszacz: wskaźnik baterii z procentami w lewym górnym rogu, jeśli w menu serwisowym zaznaczono, że bateria jest podłączona.</li>
+      <li>Ekran główny: dla stacji radiowej mały odtwarzacz pokazuje po prostu „Radio”, napis nie nachodzi już na tytuł karty.</li>
+      <li>Menu serwisowe: nowa pozycja „Przesunięcie czasu”, od −10 do +10 godzin. Przydaje się, gdy serwer podaje czas innej strefy czasowej.</li>
+      <li>Portal WWW, zakładka „Radio”: lista wszystkich zapisanych stacji, własnych i znalezionych wyszukiwaniem, z sercem ulubionych i usuwaniem.</li>
+    </ul>
+
     <h2>1.1.1 <small>25 grudnia 2026</small></h2>
     <ul>
       <li>Home Assistant: naprawiono sterowanie urządzeniami. W 1.1.0 asystent znał nazwy urządzeń, ale polecenia nie były wykonywane, a o stanie urządzenia nie umiał powiedzieć. Teraz polecenie dociera do urządzenia także wtedy, gdy asystent zapisze jego parametry niedokładnie; urządzenia są wyszukiwane po nazwach w twoim języku; po poleceniu płytka sprawdza stan i mówi, czy zadziałało.</li>
@@ -163,6 +220,25 @@
   <main data-in="de" hidden>
     <p>Firmware für das Guition JC4880P443C. Die neueste Version steht oben.</p>
 
+    <h2>1.1.2 <small>27. Dezember 2026</small></h2>
+    <p><strong>Erst die Firmware aktualisieren, dann die Speicherkarte.</strong> Das Archiv „Dateien für die SD-Karte“ auf der <a href="./">Flasher</a>-Seite enthält neue Dateien: den Ordner <code>avatar2</code> mit den Figuren des neuen Avatars und einen neuen Satz im Ordner <code>animeface5</code>. Kopieren Sie sie nach dem Update auf die Karte: Die Firmware 1.1.0 und 1.1.1 startet mit dem neuen <code>animeface5</code>-Satz immer wieder neu. Mit dem bisherigen Satz arbeitet die neue Firmware wie bisher.</p>
+    <ul>
+      <li>Neuer Avatar Avatar2: eine gezeichnete Figur, zur Auswahl zwei weibliche und zwei männliche. 27 Emotionen; die Figur blinzelt und schaut sich um, der Mund bewegt sich zur Stimme des Assistenten, zur Musik wiegt sie sich und singt mit, und im Leerlauf schläft sie ein. Gewählt wird er in den Avatar-Einstellungen; auf der Speicherkarte ist der Ordner <code>avatar2</code> nötig.</li>
+      <li>Der Pixel-Avatar PixelStyle ist entfernt, seinen Platz in der Liste hat Avatar2 eingenommen. War er gewählt, zeigt das Board AnimeFace.</li>
+      <li>AnimeFace5: Die Figur füllt die ganze Karte des Startbildschirms, ohne Streifen oben und unten. Dafür ist der neue Satz aus dem Archiv nötig.</li>
+      <li>Die Avatare AnimeFace5 und Avatar2: Das Bild wird im Takt der Bildschirmaktualisierung gezeichnet, bewegte Teile „reißen“ nicht mehr. Der Mund nimmt die Stimme in einem Lied schneller auf.</li>
+      <li>Ton: Mit externem Verstärker läuft Musik mit 48 kHz statt 24 kHz, Frequenzen bis 20 kHz sind zu hören. Der Modus wechselt nach einem Neustart; ohne externen Verstärker bleibt alles wie bisher.</li>
+      <li>Equalizer: Laute Stellen bei angehobenen Bändern werden nicht mehr abgeschnitten, ein weicher Begrenzer glättet sie.</li>
+      <li>Musik: Bei Titelwechsel, Pause und Spulen blendet der Ton aus, statt mit einem Knacken abzubrechen.</li>
+      <li>Video: Der Fehler „Could not start the decoder“ ist behoben.</li>
+      <li>Der Visualizer im Vollbild schließt sich auch bei Pause von selbst, nach 30 Sekunden, und blockiert den Bildschirmschoner nicht mehr.</li>
+      <li>Wecker: Die Musik, die vor dem Signal lief, läuft nach dem Ausschalten des Signals und während „10 more minutes“ weiter. Auch Musik, die im Moment des Signals durch ein Gespräch mit dem Assistenten pausiert war, kommt zurück. Ein verschobener Wecker geht nicht mehr verloren, wenn in diesen 10 Minuten ein anderer klingelt.</li>
+      <li>Bildschirmschoner: eine Akkuanzeige mit Prozentwert in der linken oberen Ecke, wenn im Servicemenü vermerkt ist, dass ein Akku angeschlossen ist.</li>
+      <li>Startbildschirm: Bei einem Radiosender zeigt der kleine Player einfach „Radio“, die Beschriftung läuft nicht mehr in den Kartentitel.</li>
+      <li>Servicemenü: ein neuer Punkt „Time offset“, von −10 bis +10 Stunden. Nötig, wenn der Server die Zeit einer anderen Zeitzone meldet.</li>
+      <li>Webportal, Reiter „Radio“: die Liste aller gespeicherten Sender, der eigenen und der über die Suche gefundenen, mit Favoriten-Herz und Löschen.</li>
+    </ul>
+
     <h2>1.1.1 <small>25. Dezember 2026</small></h2>
     <ul>
       <li>Home Assistant: Die Gerätesteuerung ist repariert. In 1.1.0 kannte der Assistent die Namen der Geräte, aber Befehle wurden nicht ausgeführt, und den Zustand eines Geräts konnte er nicht nennen. Jetzt erreicht ein Befehl das Gerät auch dann, wenn der Assistent seine Parameter ungenau schreibt; Geräte werden über ihre Namen in Ihrer Sprache gefunden; nach einem Befehl prüft das Board den Zustand und sagt, ob es geklappt hat.</li>
@@ -204,6 +280,25 @@
 
   <main data-in="uk" hidden>
     <p>Прошивка для Guition JC4880P443C. Найновіша версія вгорі.</p>
+
+    <h2>1.1.2 <small>27 грудня 2026</small></h2>
+    <p><strong>Спочатку оновіть прошивку, потім карту пам'яті.</strong> В архіві «Файли для SD-карти» на сторінці <a href="./">прошивальника</a> нові файли: папка <code>avatar2</code> з персонажами нового аватара й новий набір у папці <code>animeface5</code>. Копіюйте їх на карту після оновлення: прошивки 1.1.0 та 1.1.1 з новим набором <code>animeface5</code> перезавантажуються. З попереднім набором нова прошивка працює як раніше.</p>
+    <ul>
+      <li>Новий аватар Avatar2: мальований персонаж, на вибір два жіночі та два чоловічі. 27 емоцій; персонаж кліпає й дивиться на всі боки, рот рухається за голосом асистента, під музику він погойдується й підспівує, а в простої засинає. Вибирається в налаштуваннях аватара; на карті пам'яті потрібна папка <code>avatar2</code>.</li>
+      <li>Піксельний аватар PixelStyle прибрано, його місце у списку зайняв Avatar2. Якщо його було вибрано, плата покаже AnimeFace.</li>
+      <li>AnimeFace5: персонаж заповнює всю картку головного екрана, без смужок згори та знизу. Для цього потрібен новий набір з архіву.</li>
+      <li>Аватари AnimeFace5 і Avatar2: картинка виводиться в такт оновленню екрана, рухомі частини більше не «рвуться». Рот швидше підхоплює голос у пісні.</li>
+      <li>Звук: із зовнішнім підсилювачем музика грає на 48 кГц замість 24 кГц, чути частоти до 20 кГц. Режим змінюється після перезавантаження; без зовнішнього підсилювача все працює як раніше.</li>
+      <li>Еквалайзер: гучні місця за піднятих смуг більше не зрізаються, їх згладжує плавний обмежувач.</li>
+      <li>Музика: під час зміни треку, паузи та перемотування звук згасає, а не обривається клацанням.</li>
+      <li>Відео: виправлено помилку «Не вдалося запустити декодер».</li>
+      <li>Візуалізатор на весь екран закривається сам і на паузі, через 30 секунд, і більше не заважає заставці.</li>
+      <li>Будильник: музика, що грала до сигналу, продовжується після вимкнення сигналу й на час «Ще 10 хвилин». Повертається й музика, яку в момент сигналу призупинила розмова з асистентом. Відкладений будильник більше не зникає, якщо за ці 10 хвилин продзвонив інший.</li>
+      <li>Заставка: індикатор батареї з відсотками в лівому верхньому куті, якщо у службовому меню позначено, що батарею підключено.</li>
+      <li>Головний екран: для радіостанції малий плеєр показує просто «Радіо», напис більше не налазить на заголовок картки.</li>
+      <li>Службове меню: новий пункт «Зсув часу», від −10 до +10 годин. Потрібен, якщо сервер повідомляє час іншого часового поясу.</li>
+      <li>Веб-портал, вкладка «Радіо»: список усіх збережених станцій, власних і знайдених пошуком, із сердечком обраного та видаленням.</li>
+    </ul>
 
     <h2>1.1.1 <small>25 грудня 2026</small></h2>
     <ul>

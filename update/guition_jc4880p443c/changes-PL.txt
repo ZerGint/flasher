@@ -1,3 +1,10 @@
+1.1.2
+Nowy awatar Avatar2: rysowana postać; pliki są w archiwum na kartę SD na stronie.
+Najpierw zaktualizuj oprogramowanie, potem pliki na karcie.
+Dźwięk 48 kHz z zewnętrznym wzmacniaczem, łagodny ogranicznik korektora.
+Budzik przywraca muzykę; bateria na wygaszaczu; przesunięcie czasu.
+Portal WWW: zapisane stacje, ulubione i usuwanie.
+
 1.1.1
 Home Assistant: polecenia są wykonywane, lista urządzeń jest czytana przy każdej wielkości domu, "wszystko naraz" dopiero po potwierdzeniu.
 Słowo aktywujące: próg jest znów łagodniejszy, urządzenie pewniej reaguje na głos.

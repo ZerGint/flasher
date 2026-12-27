@@ -65,7 +65,7 @@
     <ul>
       <li>AnimeFace: аниме-персонаж из видеороликов с карты памяти.</li>
       <li>AnimeFace5: аниме-персонаж, которого плата сама собирает из набора на карте памяти. В редакторе выбираются девушка или парень, причёска (24), одежда (22), аксессуар (21), фон (21) и цвета. 27 эмоций, под музыку персонаж танцует. Нужен файл <code>animeface5/animeface5.af5s</code> из <a href="#sd-card">архива для SD-карты</a>.</li>
-      <li>PixelStyle: пиксельный персонаж с редактором.</li>
+      <li>Avatar2: рисованный персонаж, два женских и два мужских на выбор. 27 эмоций, рот двигается по голосу ассистента, под музыку персонаж покачивается и подпевает. Нужна папка <code>avatar2</code> из <a href="#sd-card">архива для SD-карты</a>.</li>
       <li>Неоновые глаза.</li>
       <li>Светодиод ИИ (если установлен адресный светодиод) показывает состояние ассистента: слушает — синий, думает —
         янтарный, говорит — зелёный, ошибка — красный. Выкл, тускло или ярко: настройки, страница «Аватар».</li>
@@ -119,7 +119,7 @@
       <li>Четыре цветовые темы, у каждой тёмный и светлый вид и режим «Авто». Заставка с экономией энергии: часы и погода или перекидные часы.</li>
       <li id="portal">Веб-портал: страница устройства, которая открывается в браузере компьютера или телефона в той же
         сети. Вкладки: файлы на карте памяти (загрузка, скачивание, папки), плейлисты, тексты (открыть, править, создать),
-        будильники, задания, заметки, свои радиостанции, Home Assistant, настройки. Включается в настройках, вкладка
+        будильники, задания, заметки, радиостанции (свои, сохранённые и избранное), Home Assistant, настройки. Включается в настройках, вкладка
         «Сеть», кнопка «Веб-портал: файлы и радио»; адрес страницы показывается на экране. Страница закрывается сама
         через 10 минут без действий.</li>
       <li>Камера и галерея снимков, если подключён модуль камеры; поворот изображения, если камера стоит в корпусе
@@ -168,6 +168,7 @@
       <tr><th>На карте</th><th>Для чего</th></tr>
       <tr><td><code>avatar</code></td><td>Ролики аватара AnimeFace.</td></tr>
       <tr><td><code>animeface5</code></td><td>Набор аватара AnimeFace5, файл <code>animeface5.af5s</code>.</td></tr>
+      <tr><td><code>avatar2</code></td><td>Персонажи аватара Avatar2, по одному файлу на персонажа.</td></tr>
       <tr><td><code>emulator</code></td><td>Приложения Game OS и папки для ваших игр: <code>emulator/roms/&lt;система&gt;</code>.</td></tr>
       <tr><td><code>c6/network_adapter.bin</code></td><td>Прошивка сопроцессора Wi-Fi, устанавливается в <a href="#service">служебном меню</a>.</td></tr>
       <tr><td><code>music</code></td><td>Ваша музыка, можно во вложенных папках. Плейлисты лежат в <code>music/playlists</code>.</td></tr>
@@ -247,6 +248,7 @@
       <tr><th>Пункт</th><th>Что делает</th></tr>
       <tr><td>Предел громкости</td><td>От 50 до 100 %: какой настоящей громкости соответствуют «100» в системе.</td></tr>
       <tr><td>Внешний усилитель</td><td>Выключен, моно или стерео: переключает звук на MAX98357A; при включении показывает памятку по подключению.</td></tr>
+      <tr><td>Смещение времени</td><td>От −10 до +10 часов: сдвигает часы, будильники и задания, если сервер сообщает время другого часового пояса.</td></tr>
       <tr><td>Обновить прошивку C6 (SD)</td><td>Прошивает сопроцессор Wi-Fi из файла <code>c6/network_adapter.bin</code> на карте памяти, после подтверждения. Не отключайте питание во время обновления.</td></tr>
       <tr><td>Светодиоды: нет, 1, 2 или 4</td><td>Сколько адресных светодиодов установлено. Пока стоит «нет», лампа камеры,
         светомузыка и светодиод ИИ выключены, их кнопки скрыты.</td></tr>
@@ -286,7 +288,7 @@
     <ul>
       <li>AnimeFace: an anime character from video clips on the SD card.</li>
       <li>AnimeFace5: an anime character the board builds itself from a set on the memory card. The editor offers a girl or a boy, a hairstyle (24), an outfit (22), an accessory (21), a background (21) and colours. 27 emotions, and the character dances to music. It needs the file <code>animeface5/animeface5.af5s</code> of the <a href="#sd-card-en">SD card archive</a>.</li>
-      <li>PixelStyle: a pixel character with an editor.</li>
+      <li>Avatar2: a drawn character, two female and two male ones to choose from. 27 emotions, the mouth follows the assistant's voice, with music the character sways and sings along. Needs the <code>avatar2</code> folder of the <a href="#sd-card-en">SD card archive</a>.</li>
       <li>Neon eyes.</li>
       <li>AI LED (with an addressable LED fitted) shows the assistant's state: listening blue, thinking amber, speaking
         green, error red. Off, dim or bright: settings, the "Avatar" page.</li>
@@ -340,7 +342,7 @@
       <li>Four colour themes, each with a dark and a light version and an Auto mode. A power-saving screensaver: clock and weather, or a flip clock.</li>
       <li id="portal-en">Web portal: a page of the device that opens in the browser of a computer or phone in the same
         network. Tabs: the files on the memory card (upload, download, folders), playlists, texts (open, edit, create),
-        alarms, tasks, notes, your own radio stations, Home Assistant, settings. Switch it on in Settings, the Network
+        alarms, tasks, notes, radio stations (your own, saved and favorites), Home Assistant, settings. Switch it on in Settings, the Network
         tab, the "Web portal: files and radio" button; the address of the page is shown on the screen. The page closes
         itself after 10 minutes without activity.</li>
       <li>Camera and photo gallery when a camera module is attached; image rotation for a camera mounted turned in the
@@ -389,6 +391,7 @@
       <tr><th>On the card</th><th>What for</th></tr>
       <tr><td><code>avatar</code></td><td>Clips of the AnimeFace avatar.</td></tr>
       <tr><td><code>animeface5</code></td><td>The set of the AnimeFace5 avatar, the file <code>animeface5.af5s</code>.</td></tr>
+      <tr><td><code>avatar2</code></td><td>The characters of the Avatar2 avatar, one file per character.</td></tr>
       <tr><td><code>emulator</code></td><td>Game OS apps and the folders for your games: <code>emulator/roms/&lt;system&gt;</code>.</td></tr>
       <tr><td><code>c6/network_adapter.bin</code></td><td>Firmware of the Wi-Fi coprocessor, installed from the <a href="#service-en">service menu</a>.</td></tr>
       <tr><td><code>music</code></td><td>Your music, nested folders are fine. Playlists live in <code>music/playlists</code>.</td></tr>
@@ -468,6 +471,7 @@
       <tr><th>Item</th><th>What it does</th></tr>
       <tr><td>Volume limit</td><td>50 to 100 %: the real volume that the system "100" stands for.</td></tr>
       <tr><td>External amplifier</td><td>Off, mono or stereo: moves the sound to a MAX98357A; turning it on shows a wiring note.</td></tr>
+      <tr><td>Time offset</td><td>From −10 to +10 hours: shifts the clock, alarms and tasks when the server reports the time of another time zone.</td></tr>
       <tr><td>Update C6 firmware (SD)</td><td>Flashes the Wi-Fi coprocessor from <code>c6/network_adapter.bin</code> on the memory card after a confirmation. Keep the power on during the update.</td></tr>
       <tr><td>LEDs: none, 1, 2 or 4</td><td>How many addressable LEDs are fitted. While it says "none", the camera lamp, the
         light show and the AI LED are off and their buttons are hidden.</td></tr>
@@ -507,7 +511,7 @@
     <ul>
       <li>AnimeFace: postać anime z klipów wideo na karcie pamięci.</li>
       <li>AnimeFace5: postać anime, którą płytka sama składa z zestawu na karcie pamięci. W edytorze wybiera się dziewczynę lub chłopaka, fryzurę (24), strój (22), dodatek (21), tło (21) i kolory. 27 emocji, a przy muzyce postać tańczy. Potrzebny jest plik <code>animeface5/animeface5.af5s</code> z <a href="#sd-card-pl">archiwum na kartę SD</a>.</li>
-      <li>PixelStyle: postać pikselowa z edytorem.</li>
+      <li>Avatar2: rysowana postać, do wyboru dwie kobiece i dwie męskie. 27 emocji, usta poruszają się w rytm głosu asystenta, przy muzyce postać kołysze się i podśpiewuje. Potrzebny jest folder <code>avatar2</code> z <a href="#sd-card-pl">archiwum na kartę SD</a>.</li>
       <li>Neonowe oczy.</li>
       <li>Dioda AI (gdy zamontowano diodę adresowalną) pokazuje stan asystenta: słucha — niebieski, myśli — bursztynowy,
         mówi — zielony, błąd — czerwony. Wyłączona, przyciemniona lub jasna: ustawienia, strona „Awatar”.</li>
@@ -561,7 +565,7 @@
       <li>Cztery motywy kolorów, każdy w wersji ciemnej i jasnej oraz tryb automatyczny. Energooszczędny wygaszacz ekranu: zegar i pogoda albo zegar klapkowy.</li>
       <li id="portal-pl">Portal WWW: strona urządzenia otwierana w przeglądarce komputera lub telefonu w tej samej
         sieci. Zakładki: pliki na karcie pamięci (wysyłanie, pobieranie, foldery), playlisty, teksty (otwieranie,
-        edycja, tworzenie), budziki, zadania, notatki, własne stacje radiowe, Home Assistant, ustawienia. Włącza się go
+        edycja, tworzenie), budziki, zadania, notatki, stacje radiowe (własne, zapisane i ulubione), Home Assistant, ustawienia. Włącza się go
         w ustawieniach, zakładka „Sieć”, przycisk „Portal WWW: pliki i radio”; adres strony jest pokazany na ekranie.
         Strona zamyka się sama po 10 minutach bez aktywności.</li>
       <li>Kamera i galeria zdjęć, gdy podłączono moduł kamery; obrót obrazu dla kamery zamontowanej w obudowie
@@ -610,6 +614,7 @@
       <tr><th>Na karcie</th><th>Do czego</th></tr>
       <tr><td><code>avatar</code></td><td>Klipy awatara AnimeFace.</td></tr>
       <tr><td><code>animeface5</code></td><td>Zestaw awatara AnimeFace5, plik <code>animeface5.af5s</code>.</td></tr>
+      <tr><td><code>avatar2</code></td><td>Postacie awatara Avatar2, po jednym pliku na postać.</td></tr>
       <tr><td><code>emulator</code></td><td>Aplikacje Game OS i foldery na Twoje gry: <code>emulator/roms/&lt;system&gt;</code>.</td></tr>
       <tr><td><code>c6/network_adapter.bin</code></td><td>Firmware koprocesora Wi-Fi, instalowany z <a href="#service-pl">menu serwisowego</a>.</td></tr>
       <tr><td><code>music</code></td><td>Twoja muzyka, mogą być zagnieżdżone foldery. Playlisty są w <code>music/playlists</code>.</td></tr>
@@ -689,6 +694,7 @@
       <tr><th>Pozycja</th><th>Co robi</th></tr>
       <tr><td>Limit głośności</td><td>Od 50 do 100 %: rzeczywista głośność, której odpowiada systemowe „100”.</td></tr>
       <tr><td>Wzmacniacz zewnętrzny</td><td>Wyłączony, mono lub stereo: przenosi dźwięk na MAX98357A; przy włączaniu pokazuje notkę o podłączeniu.</td></tr>
+      <tr><td>Przesunięcie czasu</td><td>Od −10 do +10 godzin: przesuwa zegar, budziki i zadania, gdy serwer podaje czas innej strefy czasowej.</td></tr>
       <tr><td>Aktualizacja firmware C6 (SD)</td><td>Wgrywa koprocesor Wi-Fi z pliku <code>c6/network_adapter.bin</code> na karcie pamięci, po potwierdzeniu. Nie wyłączaj zasilania podczas aktualizacji.</td></tr>
       <tr><td>Diody: brak, 1, 2 lub 4</td><td>Ile diod adresowalnych zamontowano. Dopóki jest „brak”, lampa kamery,
         pokaz świetlny i dioda AI są wyłączone, a ich przyciski ukryte.</td></tr>
@@ -729,7 +735,7 @@
     <ul>
       <li>AnimeFace: eine Anime-Figur aus Videoclips auf der Speicherkarte.</li>
       <li>AnimeFace5: eine Anime-Figur, die das Board selbst aus einem Satz auf der Speicherkarte zusammensetzt. Im Editor wählt man Mädchen oder Junge, Frisur (24), Kleidung (22), Accessoire (21), Hintergrund (21) und Farben. 27 Emotionen, zur Musik tanzt die Figur. Nötig ist die Datei <code>animeface5/animeface5.af5s</code> aus dem <a href="#sd-card-de">Archiv für die SD-Karte</a>.</li>
-      <li>PixelStyle: eine Pixel-Figur mit Editor.</li>
+      <li>Avatar2: eine gezeichnete Figur, zur Auswahl zwei weibliche und zwei männliche. 27 Emotionen, der Mund bewegt sich zur Stimme des Assistenten, zur Musik wiegt sich die Figur und singt mit. Nötig ist der Ordner <code>avatar2</code> aus dem <a href="#sd-card-de">Archiv für die SD-Karte</a>.</li>
       <li>Neon-Augen.</li>
       <li>Die KI-LED (wenn eine adressierbare LED eingebaut ist) zeigt den Zustand des Assistenten: hört zu — blau, denkt — bernsteinfarben,
         spricht — grün, Fehler — rot. Aus, gedimmt oder hell: Einstellungen, Seite „Avatar“.</li>
@@ -783,7 +789,7 @@
       <li>Vier Farbthemen, jedes in dunkler und heller Fassung, dazu ein Auto-Modus. Ein stromsparender Bildschirmschoner: Uhr und Wetter oder eine Klappuhr.</li>
       <li id="portal-de">Webportal: eine Seite des Geräts, die im Browser eines Computers oder Telefons im selben
         Netzwerk geöffnet wird. Reiter: die Dateien auf der Speicherkarte (Hochladen, Herunterladen, Ordner), Playlists,
-        Texte (öffnen, bearbeiten, anlegen), Wecker, Aufgaben, Notizen, eigene Radiosender, Home Assistant, Einstellungen.
+        Texte (öffnen, bearbeiten, anlegen), Wecker, Aufgaben, Notizen, Radiosender (eigene, gespeicherte und Favoriten), Home Assistant, Einstellungen.
         Eingeschaltet wird es in den Einstellungen, Reiter „Netzwerk“, Taste „Webportal: Dateien und Radio“; die Adresse
         der Seite steht auf dem Bildschirm. Nach 10 Minuten ohne Aktivität schließt sich die Seite von selbst.</li>
       <li>Kamera und Fotogalerie, wenn ein Kameramodul angeschlossen ist; Bilddrehung für eine Kamera, die gedreht im
@@ -832,6 +838,7 @@
       <tr><th>Auf der Karte</th><th>Wofür</th></tr>
       <tr><td><code>avatar</code></td><td>Clips des Avatars AnimeFace.</td></tr>
       <tr><td><code>animeface5</code></td><td>Der Satz des Avatars AnimeFace5, die Datei <code>animeface5.af5s</code>.</td></tr>
+      <tr><td><code>avatar2</code></td><td>Die Figuren des Avatars Avatar2, eine Datei pro Figur.</td></tr>
       <tr><td><code>emulator</code></td><td>Apps von Game OS und die Ordner für Ihre Spiele: <code>emulator/roms/&lt;system&gt;</code>.</td></tr>
       <tr><td><code>c6/network_adapter.bin</code></td><td>Firmware des Wi-Fi-Koprozessors, installiert aus dem <a href="#service-de">Servicemenü</a>.</td></tr>
       <tr><td><code>music</code></td><td>Ihre Musik, Unterordner sind möglich. Playlists liegen in <code>music/playlists</code>.</td></tr>
@@ -911,6 +918,7 @@
       <tr><th>Punkt</th><th>Was er tut</th></tr>
       <tr><td>Lautstärkelimit</td><td>50 bis 100 %: die tatsächliche Lautstärke, für die die „100“ des Systems steht.</td></tr>
       <tr><td>Externer Verstärker</td><td>Aus, Mono oder Stereo: legt den Ton auf einen MAX98357A; beim Einschalten erscheint ein Hinweis zum Anschluss.</td></tr>
+      <tr><td>Zeitverschiebung</td><td>Von −10 bis +10 Stunden: verschiebt Uhr, Wecker und Aufgaben, wenn der Server die Zeit einer anderen Zeitzone meldet.</td></tr>
       <tr><td>C6-Firmware-Update (SD)</td><td>Flasht den Wi-Fi-Koprozessor aus <code>c6/network_adapter.bin</code> auf der Speicherkarte, nach einer Bestätigung. Während des Updates die Stromversorgung nicht trennen.</td></tr>
       <tr><td>LEDs: keine, 1, 2 oder 4</td><td>Wie viele adressierbare LEDs eingebaut sind. Solange „keine“ gewählt ist, sind die Kameralampe,
         die Lichtorgel und die KI-LED aus und ihre Tasten ausgeblendet.</td></tr>
@@ -950,7 +958,7 @@
     <ul>
       <li>AnimeFace: аніме-персонаж із відеороликів на карті пам'яті.</li>
       <li>AnimeFace5: аніме-персонаж, якого плата сама складає з набору на карті пам'яті. У редакторі обираються дівчина або хлопець, зачіска (24), одяг (22), аксесуар (21), тло (21) і кольори. 27 емоцій, під музику персонаж танцює. Потрібен файл <code>animeface5/animeface5.af5s</code> з <a href="#sd-card-uk">архіву для SD-карти</a>.</li>
-      <li>PixelStyle: піксельний персонаж із редактором.</li>
+      <li>Avatar2: мальований персонаж, два жіночі та два чоловічі на вибір. 27 емоцій, рот рухається за голосом асистента, під музику персонаж погойдується й підспівує. Потрібна папка <code>avatar2</code> з <a href="#sd-card-uk">архіву для SD-карти</a>.</li>
       <li>Неонові очі.</li>
       <li>Світлодіод ШІ (якщо встановлено адресний світлодіод) показує стан асистента: слухає — синій, думає —
         бурштиновий, говорить — зелений, помилка — червоний. Вимкнено, тьмяно або яскраво: налаштування, сторінка «Аватар».</li>
@@ -1004,7 +1012,7 @@
       <li>Чотири кольорові теми, кожна в темному і світлому варіанті, та режим «Авто». Енергоощадна заставка: годинник і погода або перекидний годинник.</li>
       <li id="portal-uk">Вебпортал: сторінка пристрою, що відкривається в браузері комп'ютера або телефона в тій самій
         мережі. Вкладки: файли на карті пам'яті (завантаження, скачування, папки), плейлисти, тексти (відкрити,
-        змінити, створити), будильники, завдання, нотатки, власні радіостанції, Home Assistant, налаштування.
+        змінити, створити), будильники, завдання, нотатки, радіостанції (власні, збережені та обране), Home Assistant, налаштування.
         Вмикається в налаштуваннях, вкладка «Мережа», кнопка «Вебпортал: файли та радіо»; адресу сторінки показано
         на екрані. Сторінка закривається сама після 10 хвилин без активності.</li>
       <li>Камера і галерея фотографій, якщо підключено модуль камери; поворот зображення для камери, встановленої в
@@ -1053,6 +1061,7 @@
       <tr><th>На карті</th><th>Для чого</th></tr>
       <tr><td><code>avatar</code></td><td>Ролики аватара AnimeFace.</td></tr>
       <tr><td><code>animeface5</code></td><td>Набір аватара AnimeFace5, файл <code>animeface5.af5s</code>.</td></tr>
+      <tr><td><code>avatar2</code></td><td>Персонажі аватара Avatar2, по одному файлу на персонажа.</td></tr>
       <tr><td><code>emulator</code></td><td>Застосунки Game OS і папки для ваших ігор: <code>emulator/roms/&lt;система&gt;</code>.</td></tr>
       <tr><td><code>c6/network_adapter.bin</code></td><td>Прошивка співпроцесора Wi-Fi, встановлюється зі <a href="#service-uk">службового меню</a>.</td></tr>
       <tr><td><code>music</code></td><td>Ваша музика, можна з вкладеними папками. Плейлисти лежать у <code>music/playlists</code>.</td></tr>
@@ -1132,6 +1141,7 @@
       <tr><th>Пункт</th><th>Що робить</th></tr>
       <tr><td>Межа гучності</td><td>Від 50 до 100 %: справжня гучність, якій відповідає системна «100».</td></tr>
       <tr><td>Зовнішній підсилювач</td><td>Вимкнено, моно або стерео: переводить звук на MAX98357A; під час увімкнення показує підказку про підключення.</td></tr>
+      <tr><td>Зсув часу</td><td>Від −10 до +10 годин: зсуває годинник, будильники та завдання, якщо сервер повідомляє час іншого часового поясу.</td></tr>
       <tr><td>Оновити прошивку C6 (SD)</td><td>Прошиває співпроцесор Wi-Fi з файлу <code>c6/network_adapter.bin</code> на карті пам'яті після підтвердження. Не вимикайте живлення під час оновлення.</td></tr>
       <tr><td>Світлодіоди: немає, 1, 2 або 4</td><td>Скільки адресних світлодіодів встановлено. Поки вказано «немає», лампа камери,
         світломузика і світлодіод ШІ вимкнені, а їхні кнопки приховано.</td></tr>

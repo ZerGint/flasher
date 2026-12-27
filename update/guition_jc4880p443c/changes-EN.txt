@@ -1,3 +1,10 @@
+1.1.2
+New avatar Avatar2: a drawn character; its files are in the SD card archive on the site.
+Update the firmware first, then the files on the card.
+48 kHz sound with an external amplifier, a smooth equalizer limiter.
+The alarm brings the music back; battery on the screensaver; time offset.
+Web portal: saved stations, favorites and delete.
+
 1.1.1
 Home Assistant: commands are carried out, the device list is read at any size of the house, "everything at once" only after a confirmation.
 Wake word: the threshold is softer again, the device answers a voice more reliably.

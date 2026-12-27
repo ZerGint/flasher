@@ -7,54 +7,54 @@
     "RU": {
       "language": "RU",
       "name": "Русский",
-      "release_id": "1.1.1-RU-1c442f54",
-      "version": "1.1.1",
-      "build": "bcc55cffc7d83a58fbba6ce5726fb20652dd3eae-RU",
+      "release_id": "1.1.2-RU-ff9b9638",
+      "version": "1.1.2",
+      "build": "26362303942534c0fab9e5e4efcebeb05d195e83-RU",
       "board": "guition-jc4880p443c",
       "chip": "esp32p4",
-      "size": 6839472,
-      "sha256": "1c442f54fcc646e54b44c0e8896623ac849fe56293d7b74265e8dab6a6842346",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.1.1/RU/firmware.bin",
-      "notes": "Home Assistant: команды выполняются, список устройств читается при любом размере дома, «всё сразу» только после подтверждения.\nСлово активации: порог снова мягче, на голос отзывается увереннее.\nНовое слово активации Sophia: появится после прошивки с сайта по USB (обновление из настроек его не добавляет).\nВеб-портал устройства на пяти языках."
+      "size": 6801136,
+      "sha256": "ff9b9638f46fccfc66152575fb37bd286925709b92166247f025b73ec001ab1a",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.1.2/RU/firmware.bin",
+      "notes": "Новый аватар Avatar2: рисованный персонаж, файлы в архиве для SD-карты на сайте.\nСначала обновите прошивку, потом файлы на карте.\nЗвук 48 кГц с внешним усилителем, плавный ограничитель эквалайзера.\nБудильник возвращает музыку; батарея на заставке; смещение времени.\nВеб-портал: сохранённые станции, избранное и удаление."
     },
     "EN": {
       "language": "EN",
       "name": "English",
-      "release_id": "1.1.1-EN-2050c2ec",
-      "version": "1.1.1",
-      "build": "bcc55cffc7d83a58fbba6ce5726fb20652dd3eae-EN",
+      "release_id": "1.1.2-EN-082ee677",
+      "version": "1.1.2",
+      "build": "26362303942534c0fab9e5e4efcebeb05d195e83-EN",
       "board": "guition-jc4880p443c",
       "chip": "esp32p4",
-      "size": 6818576,
-      "sha256": "2050c2ec2c744ba9b16e375d35adda85a403ad0770dfdabd6448c19730526d92",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.1.1/EN/firmware.bin",
-      "notes": "Home Assistant: commands are carried out, the device list is read at any size of the house, \"everything at once\" only after a confirmation.\nWake word: the threshold is softer again, the device answers a voice more reliably.\nNew wake word Sophia: it appears after flashing from the site over USB (an update from the settings does not add it).\nWeb portal of the device in five languages."
+      "size": 6780640,
+      "sha256": "082ee677db914604d6b4ed4fa9cfc2ee2e7c4a38d30b51c960c636207bf6abb5",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.1.2/EN/firmware.bin",
+      "notes": "New avatar Avatar2: a drawn character; its files are in the SD card archive on the site.\nUpdate the firmware first, then the files on the card.\n48 kHz sound with an external amplifier, a smooth equalizer limiter.\nThe alarm brings the music back; battery on the screensaver; time offset.\nWeb portal: saved stations, favorites and delete."
     },
     "PL": {
       "language": "PL",
       "name": "Polski",
-      "release_id": "1.1.1-PL-b4d3cfc5",
-      "version": "1.1.1",
-      "build": "bcc55cffc7d83a58fbba6ce5726fb20652dd3eae-PL",
+      "release_id": "1.1.2-PL-47f4c5c6",
+      "version": "1.1.2",
+      "build": "26362303942534c0fab9e5e4efcebeb05d195e83-PL",
       "board": "guition-jc4880p443c",
       "chip": "esp32p4",
-      "size": 6827648,
-      "sha256": "b4d3cfc5bf7f935d424282d819caf4a9b957e7da8922e20f6557b4b1a4607091",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.1.1/PL/firmware.bin",
-      "notes": "Home Assistant: polecenia są wykonywane, lista urządzeń jest czytana przy każdej wielkości domu, \"wszystko naraz\" dopiero po potwierdzeniu.\nSłowo aktywujące: próg jest znów łagodniejszy, urządzenie pewniej reaguje na głos.\nNowe słowo aktywujące Sophia: pojawi się po wgraniu oprogramowania ze strony przez USB (aktualizacja z ustawień go nie dodaje).\nPortal WWW urządzenia w pięciu językach."
+      "size": 6789712,
+      "sha256": "47f4c5c6180b2d18f648efe62a176523a0f4c0445557d3ee7ef374045db0bfeb",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.1.2/PL/firmware.bin",
+      "notes": "Nowy awatar Avatar2: rysowana postać; pliki są w archiwum na kartę SD na stronie.\nNajpierw zaktualizuj oprogramowanie, potem pliki na karcie.\nDźwięk 48 kHz z zewnętrznym wzmacniaczem, łagodny ogranicznik korektora.\nBudzik przywraca muzykę; bateria na wygaszaczu; przesunięcie czasu.\nPortal WWW: zapisane stacje, ulubione i usuwanie."
     },
     "UK": {
       "language": "UK",
       "name": "Українська",
-      "release_id": "1.1.1-UK-d58f1911",
-      "version": "1.1.1",
-      "build": "bcc55cffc7d83a58fbba6ce5726fb20652dd3eae-UK",
+      "release_id": "1.1.2-UK-e971b614",
+      "version": "1.1.2",
+      "build": "26362303942534c0fab9e5e4efcebeb05d195e83-UK",
       "board": "guition-jc4880p443c",
       "chip": "esp32p4",
-      "size": 6843040,
-      "sha256": "d58f19110d54834a32042fe80a3f4456a5e08c154d20063d72062d05fd6ae2be",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.1.1/UK/firmware.bin",
-      "notes": "Home Assistant: команди виконуються, список пристроїв читається за будь-якого розміру дому, «все одразу» лише після підтвердження.\nСлово активації: поріг знову м'якший, на голос відгукується впевненіше.\nНове слово активації Sophia: з'явиться після прошивки з сайту через USB (оновлення з налаштувань його не додає).\nВеб-портал пристрою п'ятьма мовами."
+      "size": 6804672,
+      "sha256": "e971b614e8140af9ce8cdac4f6fa114142b685817848b036e2c1df87519b5b0a",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/guition_jc4880p443c/1.1.2/UK/firmware.bin",
+      "notes": "Новий аватар Avatar2: мальований персонаж; файли в архіві для SD-карти на сайті.\nСпочатку оновіть прошивку, потім файли на карті.\nЗвук 48 кГц із зовнішнім підсилювачем, плавний обмежувач еквалайзера.\nБудильник повертає музику; батарея на заставці; зсув часу.\nВеб-портал: збережені станції, обране та видалення."
     }
   }
 }

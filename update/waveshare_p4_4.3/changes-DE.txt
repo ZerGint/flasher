@@ -1,3 +1,10 @@
+1.1.2
+Neuer Avatar Avatar2: eine gezeichnete Figur; die Dateien liegen im SD-Karten-Archiv auf der Website.
+Erst die Firmware aktualisieren, dann die Dateien auf der Karte.
+48 kHz Ton mit externem Verstärker und Bluetooth-Kopfhörern, weicher Equalizer-Begrenzer.
+Der Wecker bringt die Musik zurück; Akku auf dem Bildschirmschoner; Zeitverschiebung.
+Webportal: gespeicherte Sender, Favoriten und Löschen.
+
 1.1.1
 Home Assistant: Befehle werden ausgeführt, die Geräteliste wird bei jeder Größe des Hauses gelesen, "alles auf einmal" erst nach Bestätigung.
 Aktivierungswort: Die Schwelle ist wieder weicher, das Gerät reagiert sicherer auf die Stimme.

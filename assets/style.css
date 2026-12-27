@@ -13,6 +13,18 @@ body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.5 s
 header, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-top: 1.5rem; }
 h1 { font-size: 1.6rem; margin: 0; }
+.social { display: inline-flex; align-items: center; gap: .75rem; }
+.social a { display: inline-flex; border-radius: 6px; }
+.social a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.social svg { display: block; }
+@media (min-width: 46rem) { /* in the middle of the page, whatever the widths of the title and the languages */
+  header { position: relative; }
+  .social { position: absolute; left: 50%; bottom: .3rem; transform: translateX(-50%); }
+}
+@media (max-width: 27rem) { /* a phone: on the row of the languages, at its right end */
+  .social { order: 1; margin-left: auto; gap: .5rem; }
+  .social svg { height: 22px; width: auto; }
+}
 nav.pages { display: flex; flex-wrap: wrap; gap: 1.25rem; max-width: 46rem; margin: .75rem auto 0; padding: 0 16px .5rem;
   border-bottom: 1px solid var(--line); }
 nav.pages a { text-decoration: none; }

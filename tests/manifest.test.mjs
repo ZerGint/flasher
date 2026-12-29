@@ -47,3 +47,12 @@ for (const [folder, expected] of Object.entries(boards)) {
     }
   });
 }
+
+test('the page offers every firmware language a release is published in, and no other', async () => {
+  const catalog = JSON.parse(await readFile(new URL('catalog.json', root), 'utf8'));
+  for (const board of catalog.boards) {
+    if (!board.release) continue;
+    const published = board.release.variants.map((variant) => variant.language);
+    assert.deepEqual([...board.languages].sort(), [...published].sort(), `${board.id}: the languages of the card and of the release`);
+  }
+});

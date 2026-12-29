@@ -17,7 +17,8 @@
         "RU",
         "EN",
         "PL",
-        "UK"
+        "UK",
+"DE"
       ],
       "release": {
         "version": "1.1.2",

@@ -1,3 +1,8 @@
+1.3.18
+- The screen starts with the board's factory settings: no dashes on the screensaver, a weaker ghost image.
+- "Screen off" now switches off the panel itself, not only the backlight.
+- A new "Apps" button in the second menu. The game "Note Flight": a tap tosses the note up, the music plays on.
+
 1.3.17
 - Live avatars: She, He, She 2, He 2. They need files on the memory card: the archive is on the flasher page.
 - Alarms, up to 10: a signal, music from the card, a playlist or radio; "+10 min" and "Stop" buttons.

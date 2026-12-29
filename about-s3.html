@@ -41,7 +41,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="Плата 2.8 дюйма">
     </div>
     <p>Голосовой ИИ-помощник XiaoZhi с аниме-аватаром, интернет-радио, плеер музыки с карты памяти и погода.
-      Описание версии 1.3.17.</p>
+      Описание версии 1.3.18.</p>
 
     <h2>ИИ-помощник</h2>
     <ul>
@@ -81,7 +81,8 @@
       <li>Заметки и файлы папки <code>texts</code> можно добавлять, править и удалять и на веб-портале платы,
         вкладки «Заметки» и «Тексты».</li>
       <li>ИИ записывает и под диктовку: «Запиши в файл покупки: молоко и хлеб». Он создаёт файл в папке <code>texts</code> или дописывает в существующий.</li>
-      <li>Кнопка «⋯» в меню открывает список заметок, список текстовых файлов и страницу «Будильники и задания», стрелка возвращает обратно.</li>
+      <li>Кнопка «⋯» в меню открывает список заметок, список текстовых файлов, страницу «Будильники и задания» и страницу «Приложения», стрелка возвращает обратно.</li>
+      <li>На странице «Приложения» игра «Полёт ноты»: нота падает, касание подбрасывает её, нужно пролетать между столбиками эквалайзера. Музыка при этом продолжает играть, рекорд сохраняется.</li>
     </ul>
 
     <h2 id="alarms">Будильники и задания</h2>
@@ -135,7 +136,7 @@
         перезагрузки.</li>
       <li>Частота экрана в настройках экрана: выберите меньшую, если на экране мелькают чужие полоски.</li>
       <li>Яркость; две заставки на выбор, с часами, датой, погодой и значком играющего радио или музыки: крупные
-        часы или перекидные с секундами; отключение экрана через заданное время.</li>
+        часы или перекидные с секундами; отключение экрана через заданное время: гаснет подсветка и выключается сама матрица.</li>
       <li>На заставке также индикатор батареи с процентами и название того, что играет.</li>
       <li id="temperature">Температура в комнате: датчик DS18B20 вместо внешнего микрофона. VDD к 3,3 В, GND к GND, DQ к GPIO3 (IO3) и резистор 4,7 кОм между DQ и 3,3 В; на линии один датчик. Включается в настройках звука, строка «Датчик t° (IO3)», после перезагрузки; «Дома 22,5°» появляется на карточке погоды и на заставке.</li>
       <li>Часы в верхней строке; поправка часов в настройках системы от −10 до +10 часов.</li>
@@ -286,7 +287,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="The 2.8 inch board">
     </div>
     <p>The XiaoZhi voice AI assistant with an anime avatar, internet radio, a music player for the memory card and the
-      weather. This describes version 1.3.17.</p>
+      weather. This describes version 1.3.18.</p>
 
     <h2>AI assistant</h2>
     <ul>
@@ -326,7 +327,8 @@
       <li>Notes and the files of the <code>texts</code> folder can also be added, edited and deleted on the web portal
         of the board, Notes and Texts tabs.</li>
       <li>The AI also writes from dictation: "Write to the file shopping: milk and bread". It creates a file in the <code>texts</code> folder or adds to an existing one.</li>
-      <li>The "⋯" button of the menu opens the list of notes, the list of text files and the "Alarms and tasks" page; the arrow goes back.</li>
+      <li>The "⋯" button of the menu opens the list of notes, the list of text files, the "Alarms and tasks" page and the "Apps" page; the arrow goes back.</li>
+      <li>The "Apps" page holds the game "Note Flight": the note falls, a tap tosses it up, and you fly it through the gaps between equalizer bars. Music keeps playing, the best score is saved.</li>
     </ul>
 
     <h2 id="alarms-en">Alarms and tasks</h2>
@@ -379,7 +381,7 @@
       <li>Landscape or portrait: Orientation in the screen settings, applied after a restart.</li>
       <li>Screen frequency in the screen settings: choose the lower one if stray lines flash on the screen.</li>
       <li>Brightness; two screensavers to choose from, with the time, the date, the weather and a sign of the
-        playing radio or music: a large clock or a flip clock with seconds; screen off after a set time.</li>
+        playing radio or music: a large clock or a flip clock with seconds; screen off after a set time: the backlight goes out and the panel itself is switched off.</li>
       <li>The screensaver also shows a battery indicator with percent and the name of what is playing.</li>
       <li id="temperature-en">Room temperature: a DS18B20 sensor in place of the external microphone. VDD to 3.3 V, GND to GND, DQ to GPIO3 (IO3) and a 4.7 kΩ resistor between DQ and 3.3 V; one sensor on the line. Switch it on in the sound settings, the "Temp sensor (IO3)" row, a restart follows; "Home 22.5°" appears on the weather card and on the screensaver.</li>
       <li>A clock in the top bar; clock correction in the system settings from −10 to +10 hours.</li>
@@ -530,7 +532,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="Płytka 2.8 cala">
     </div>
     <p>Asystent głosowy AI XiaoZhi z awatarem anime, radio internetowe, odtwarzacz muzyki z karty pamięci
-      i pogoda. Opis dotyczy wersji 1.3.17.</p>
+      i pogoda. Opis dotyczy wersji 1.3.18.</p>
 
     <h2>Asystent AI</h2>
     <ul>
@@ -570,7 +572,8 @@
       <li>Notatki i pliki z folderu <code>texts</code> można też dodawać, edytować i usuwać w portalu WWW
         płytki, zakładki „Notes” i „Texts”.</li>
       <li>AI zapisuje też pod dyktando: „Zapisz do pliku zakupy: mleko i chleb”. Tworzy plik w folderze <code>texts</code> albo dopisuje do istniejącego.</li>
-      <li>Przycisk „⋯” w menu otwiera listę notatek, listę plików tekstowych i stronę „Alarms and tasks”; strzałka cofa.</li>
+      <li>Przycisk „⋯” w menu otwiera listę notatek, listę plików tekstowych, stronę „Alarms and tasks” i stronę „Apps”; strzałka cofa.</li>
+      <li>Na stronie „Apps” jest gra „Note Flight”: nuta spada, dotknięcie ją podbija, trzeba przelatywać przez przerwy między słupkami korektora. Muzyka gra dalej, rekord jest zapisywany.</li>
     </ul>
 
     <h2 id="alarms-pl">Budziki i zadania</h2>
@@ -623,7 +626,7 @@
       <li>Poziomo lub pionowo: „Orientation” w ustawieniach ekranu, zmiana działa po ponownym uruchomieniu.</li>
       <li>Częstotliwość ekranu w ustawieniach ekranu: wybierz niższą, jeśli na ekranie migają przypadkowe linie.</li>
       <li>Jasność; dwa wygaszacze ekranu do wyboru, z godziną, datą, pogodą i oznaczeniem grającego
-        radia lub muzyki: duży zegar albo zegar klapkowy z sekundami; wyłączanie ekranu po ustawionym czasie.</li>
+        radia lub muzyki: duży zegar albo zegar klapkowy z sekundami; wyłączanie ekranu po ustawionym czasie: gaśnie podświetlenie i wyłącza się sama matryca.</li>
       <li>Wygaszacz pokazuje też wskaźnik baterii z procentami i nazwę tego, co gra.</li>
       <li id="temperature-pl">Temperatura w pokoju: czujnik DS18B20 zamiast zewnętrznego mikrofonu. VDD do 3,3 V, GND do GND, DQ do GPIO3 (IO3) i rezystor 4,7 kΩ między DQ a 3,3 V; jeden czujnik na linii. Włącza się go w ustawieniach dźwięku, wiersz „Temp sensor (IO3)”, potem płytka uruchamia się ponownie; „Home 22.5°” pojawia się na karcie pogody i na wygaszaczu.</li>
       <li>Zegar na górnym pasku; korekta zegara w ustawieniach systemu od −10 do +10 godzin.</li>
@@ -774,7 +777,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="Das 2,8-Zoll-Board">
     </div>
     <p>Der KI-Sprachassistent XiaoZhi mit einem Anime-Avatar, Internetradio, ein Musikplayer für die Speicherkarte und das
-      Wetter. Beschrieben ist die Version 1.3.17.</p>
+      Wetter. Beschrieben ist die Version 1.3.18.</p>
 
     <h2>KI-Assistent</h2>
     <ul>
@@ -814,7 +817,8 @@
       <li>Notizen und die Dateien des Ordners <code>texts</code> lassen sich auch im Webportal des Boards hinzufügen, bearbeiten
         und löschen, Reiter „Notes“ und „Texts“.</li>
       <li>Die KI schreibt auch nach Diktat: „Schreib in die Datei Einkauf: Milch und Brot“. Sie legt eine Datei im Ordner <code>texts</code> an oder ergänzt eine vorhandene.</li>
-      <li>Die Taste „⋯“ des Menüs öffnet die Liste der Notizen, die Liste der Textdateien und die Seite „Alarms and tasks“; der Pfeil führt zurück.</li>
+      <li>Die Taste „⋯“ des Menüs öffnet die Liste der Notizen, die Liste der Textdateien, die Seite „Alarms and tasks“ und die Seite „Apps“; der Pfeil führt zurück.</li>
+      <li>Auf der Seite „Apps“ gibt es das Spiel „Note Flight“: Die Note fällt, ein Tipp wirft sie hoch, und sie muss durch die Lücken zwischen Equalizer-Balken fliegen. Musik läuft weiter, der Rekord wird gespeichert.</li>
     </ul>
 
     <h2 id="alarms-de">Wecker und Aufgaben</h2>
@@ -867,7 +871,7 @@
       <li>Quer- oder Hochformat: „Orientation“ in den Bildschirmeinstellungen, wirksam nach einem Neustart.</li>
       <li>Bildschirmfrequenz in den Bildschirmeinstellungen: Wählen Sie die niedrigere, wenn auf dem Bildschirm Störlinien aufblitzen.</li>
       <li>Helligkeit; zwei Bildschirmschoner zur Auswahl, mit Uhrzeit, Datum, Wetter und einem Zeichen für laufendes
-        Radio oder laufende Musik: eine große Uhr oder eine Klappuhr mit Sekunden; Bildschirm aus nach einer eingestellten Zeit.</li>
+        Radio oder laufende Musik: eine große Uhr oder eine Klappuhr mit Sekunden; Bildschirm aus nach einer eingestellten Zeit: Die Hintergrundbeleuchtung erlischt und das Panel selbst wird ausgeschaltet.</li>
       <li>Der Bildschirmschoner zeigt außerdem eine Akkuanzeige mit Prozent und den Namen dessen, was gerade läuft.</li>
       <li id="temperature-de">Raumtemperatur: ein Sensor DS18B20 anstelle des externen Mikrofons. VDD an 3,3 V, GND an GND, DQ an GPIO3 (IO3) und ein Widerstand von 4,7 kΩ zwischen DQ und 3,3 V; ein Sensor an der Leitung. Eingeschaltet wird er in den Toneinstellungen, Zeile „Temp sensor (IO3)“, danach startet das Board neu; „Home 22.5°“ erscheint auf der Wetterkarte und auf dem Bildschirmschoner.</li>
       <li>Eine Uhr in der oberen Leiste; Korrektur der Uhrzeit in den Systemeinstellungen von −10 bis +10 Stunden.</li>
@@ -1018,7 +1022,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="Плата з екраном 2.8 дюйма">
     </div>
     <p>Голосовий ШІ-помічник XiaoZhi з аніме-аватаром, інтернет-радіо, музичний плеєр для карти пам'яті та
-      погода. Тут описано версію 1.3.17.</p>
+      погода. Тут описано версію 1.3.18.</p>
 
     <h2>ШІ-помічник</h2>
     <ul>
@@ -1058,7 +1062,8 @@
       <li>Нотатки і файли з папки <code>texts</code> можна також додавати, змінювати й видаляти на вебпорталі
         плати, вкладки «Нотатки» і «Тексти».</li>
       <li>ШІ записує і під диктовку: «Запиши у файл покупки: молоко і хліб». Він створює файл у папці <code>texts</code> або дописує в наявний.</li>
-      <li>Кнопка «⋯» у меню відкриває список нотаток, список текстових файлів і сторінку «Будильники і завдання»; стрілка повертає назад.</li>
+      <li>Кнопка «⋯» у меню відкриває список нотаток, список текстових файлів, сторінку «Будильники і завдання» і сторінку «Застосунки»; стрілка повертає назад.</li>
+      <li>На сторінці «Застосунки» гра «Політ ноти»: нота падає, дотик підкидає її, треба пролітати між стовпчиками еквалайзера. Музика при цьому грає далі, рекорд зберігається.</li>
     </ul>
 
     <h2 id="alarms-uk">Будильники і завдання</h2>
@@ -1111,7 +1116,7 @@
       <li>Горизонтальна або вертикальна орієнтація: пункт «Орієнтація» в налаштуваннях екрана, застосовується після перезавантаження.</li>
       <li>Частота екрана в налаштуваннях екрана: оберіть нижчу, якщо на екрані миготять сторонні лінії.</li>
       <li>Яскравість; дві заставки на вибір, із часом, датою, погодою і позначкою радіо чи музики,
-        що грає: великий годинник або перекидний годинник із секундами; вимкнення екрана через заданий час.</li>
+        що грає: великий годинник або перекидний годинник із секундами; вимкнення екрана через заданий час: гасне підсвітка і вимикається сама матриця.</li>
       <li>На заставці також індикатор батареї з відсотками і назва того, що грає.</li>
       <li id="temperature-uk">Температура в кімнаті: датчик DS18B20 замість зовнішнього мікрофона. VDD до 3,3 В, GND до GND, DQ до GPIO3 (IO3) і резистор 4,7 кОм між DQ і 3,3 В; на лінії один датчик. Вмикається в налаштуваннях звуку, рядок «Датчик t° (IO3)», після перезавантаження; «Вдома 22,5°» з'являється на картці погоди і на заставці.</li>
       <li>Годинник у верхньому рядку; поправка годинника в системних налаштуваннях від −10 до +10 годин.</li>

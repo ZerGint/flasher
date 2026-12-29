@@ -13,6 +13,9 @@ https://zergint.github.io/flasher/
 - `factory/` holds the full flash image of each board (and the files for its SD card); the page writes it region by region.
 - `update/` holds the over-the-air updates the devices download (see `update/README.md`).
 - `licenses/` lists what the firmware is made of.
+- `builds.html` shows finished devices, one section per build; their files (enclosure models, board files, drawings)
+  live in `hardware/<board>/`, apart from `factory/`, so a firmware release does not replace them. They are licensed
+  CC BY-NC 4.0; each archive carries its own notice.
 - `support.html` links to Boosty and lists the supporters: add one `<li>` per nickname in `ul.supporters`.
 - `about-<family>.html` describes the firmware, `changes-<family>.html` collects the changes of every version (a new one
   goes on top). The P4 board has its own pair (`p4`), the two S3 boards share one (`s3`); a board names it in `pages`.

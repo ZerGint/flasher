@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://zergint.goatcounter.com">
+  <title>Проекты</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <h1><span data-in="ru">Проекты</span><span data-in="en" hidden>Projects</span><span data-in="pl" hidden>Projekty</span><span data-in="de" hidden>Projekte</span><span data-in="uk" hidden>Проєкти</span></h1>
+    <div class="social"><a href="https://www.youtube.com/@ZergintWorkshop" title="YouTube: Zergint Workshop" aria-label="YouTube: Zergint Workshop"><svg viewBox="0 0 28 20" width="36" height="26" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#f00"/><path fill="#fff" d="M11 5.5v9l8-4.5z"/></svg></a><a href="https://t.me/ZerGintWorkshop" title="Telegram: ZerGint Workshop" aria-label="Telegram: ZerGint Workshop"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path fill="#fff" d="M5.4 11.9l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.7-.5.8-1.1.5l-3-2.2-1.5 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.3-.4-.1l-6.9 4.4-3-.9c-.6-.2-.7-.6.3-.9z"/></svg></a></div>
+    <nav aria-label="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="pl">PL</button>
+      <button type="button" data-lang="de">DE</button>
+      <button type="button" data-lang="uk">UA</button>
+    </nav>
+  </header>
+  <nav class="pages" aria-label="Pages">
+    <a href="./"><span data-in="ru">Прошивка</span><span data-in="en" hidden>Flasher</span><span data-in="pl" hidden>Flasher</span><span data-in="de" hidden>Flasher</span><span data-in="uk" hidden>Прошивка</span></a>
+    <a href="about-p4.html"><span data-in="ru">Возможности</span><span data-in="en" hidden>Features</span><span data-in="pl" hidden>Możliwości</span><span data-in="de" hidden>Funktionen</span><span data-in="uk" hidden>Можливості</span></a>
+    <a href="changes-p4.html"><span data-in="ru">Что нового</span><span data-in="en" hidden>What's new</span><span data-in="pl" hidden>Co nowego</span><span data-in="de" hidden>Neuigkeiten</span><span data-in="uk" hidden>Що нового</span></a>
+    <a href="builds.html" aria-current="page"><span data-in="ru">Проекты</span><span data-in="en" hidden>Projects</span><span data-in="pl" hidden>Projekty</span><span data-in="de" hidden>Projekte</span><span data-in="uk" hidden>Проєкти</span></a>
+    <a href="bridge.html"><span data-in="ru">Программа для ПК</span><span data-in="en" hidden>PC program</span><span data-in="pl" hidden>Program na PC</span><span data-in="de" hidden>PC-Programm</span><span data-in="uk" hidden>Програма для ПК</span></a>
+    <a href="support.html"><span data-in="ru">Поддержать</span><span data-in="en" hidden>Support</span><span data-in="pl" hidden>Wesprzyj</span><span data-in="de" hidden>Unterstützen</span><span data-in="uk" hidden>Підтримати</span></a>
+  </nav>
+
+  <main data-in="ru">
+    <p>Устройства, которые я собрал на этих прошивках. К каждому приложены файлы, по которым его можно повторить: корпус для 3D-печати, плата, схема соединений.</p>
+
+    <h2 id="p4-1speaker">Waveshare ESP32-P4 4.3": корпус с одним динамиком и плата-шилд</h2>
+    <a href="assets/boards/p4-case-1speaker-v23.png"><img class="wiring" src="assets/boards/p4-case-1speaker-v23.png" loading="lazy" alt="Корпус в сборе: вид спереди с экраном и решёткой динамика и вид сзади с крышкой и ножками"></a>
+    <p>Так собрано устройство из <a href="https://www.youtube.com/watch?v=kjh2p55aYqo">видео на YouTube</a>: один динамик (моно), два светодиода, часы и Bluetooth-модуль стоят на одной плате-шилде, которая надевается на гребёнку. Контакты те же, что в <a href="about-p4.html#modules">таблицах распиновки</a>, но провода к гребёнке паять не нужно. Прошивка обычная, со страницы <a href="./">прошивки</a>.</p>
+    <div class="download">
+      <span><strong>Корпус v23, 3,3 МБ</strong><small>Модели для 3D-печати (STL), общая сборка 3MF, описание.</small></span>
+      <a class="button" href="hardware/waveshare_p4_4.3/waveshare_p4_4.3_case_1speaker_v23.zip" download>Скачать</a>
+    </div>
+    <div class="download">
+      <span><strong>Плата-шилд v19, 0,8 МБ</strong><small>Gerber для заказа платы, схема, список деталей.</small></span>
+      <a class="button" href="hardware/waveshare_p4_4.3/waveshare_p4_4.3_shield_1speaker_v19.zip" download>Скачать</a>
+    </div>
+    <div class="download">
+      <span><strong>Схема соединений, PDF</strong><small>Шилд и подключение аккумулятора с модулем зарядки.</small></span>
+      <a class="button" href="hardware/waveshare_p4_4.3/waveshare_p4_4.3_shield_1speaker_schematic_ru.pdf">Открыть</a>
+    </div>
+    <h3>Схема соединений</h3>
+    <a href="assets/boards/p4-shield-1speaker-schematic-ru.png"><img class="wiring" src="assets/boards/p4-shield-1speaker-schematic-ru.png" loading="lazy" alt="Схема шилда: усилитель MAX98357A, ESP32 DevKit, часы ZS-042 и два светодиода, соединённые с контактами гребёнки платы"></a>
+    <details>
+      <summary>Как выглядит плата, подключение аккумулятора</summary>
+      <a href="assets/boards/p4-shield-1speaker-v19.png"><img class="wiring" src="assets/boards/p4-shield-1speaker-v19.png" loading="lazy" alt="Плата-шилд со стороны деталей: места усилителя, часов, DevKit, клеммника динамика и разъёмов светодиодов"></a>
+      <a href="assets/boards/p4-battery-charger-ru.png"><img class="wiring" src="assets/boards/p4-battery-charger-ru.png" loading="lazy" alt="Аккумулятор, модуль зарядки IP2312 и разъём BAT платы: плюсы соединены вместе, минусы вместе"></a>
+    </details>
+    <h3>Детали</h3>
+    <ul>
+      <li>Плата-шилд по файлам из архива: двухслойная, около 64 × 58 мм.</li>
+      <li>Модуль усилителя MAX98357A и динамик 2 дюйма (50 мм), 4 или 8 Ом: Visaton FRS 5 X или обычный квадратный на 3 Вт. Крепление в корпусе подходит обоим.</li>
+      <li>ESP32 DevKit на 30 выводов для Bluetooth, модуль часов ZS-042 (DS3231), два адресных светодиода WS2812B или SK6812.</li>
+      <li>Аккумулятор Li-Po 1S 3,7 В, 5000 мА·ч, формат 955465 (около 9,5 × 54 × 65 мм) и модуль зарядки IP2312 с USB-C. Они соединяются проводами с разъёмом BAT платы, отдельно от шилда.</li>
+      <li>Резистор, конденсаторы, клеммник и гнёзда перечислены в описании внутри архива платы. Крепёж: винты M2,5; длину подбирайте по месту. Например, шилд стянут с платой через бобышку винтами длиной 8 мм.</li>
+    </ul>
+    <h3>Сборка и настройка</h3>
+    <ul>
+      <li>Корпус печатается из PETG, самая длинная деталь 186 мм. Что и как печатать и как вынуть встроенную поддержку, описано в архиве корпуса.</li>
+      <li>DevKit прошейте до установки на плату: раздел «Bluetooth-модуль для P4» на странице <a href="./#bluetooth-module">прошивки</a>.</li>
+      <li>В <a href="about-p4.html#service">служебном меню</a> выберите «Внешний усилитель»: моно и «Светодиоды»: 2.</li>
+      <li>Аккумулятор: его «+», B+ модуля зарядки и «+» разъёма BAT соединяются вместе, так же все минусы. Полярность разъёма BAT проверьте по надписям на плате до подключения. Модуль зарядки должен быть настроен на 4,2 В. В устройстве из видео он заряжает током 2,1 А: для этого с модуля снят резистор, задающий ток. Не подключайте одновременно USB модуля зарядки и USB платы.</li>
+    </ul>
+    <p>Файлы корпуса и платы распространяются по лицензии CC BY-NC 4.0: для себя можно печатать, заказывать и менять. Делиться ими, в том числе переделанными, можно только некоммерчески, с указанием автора и ссылкой на эту страницу. Продавать нельзя. Поставляются как есть, без гарантий.</p>
+  </main>
+
+  <main data-in="en" hidden>
+    <p>Devices I have built on this firmware. Each comes with the files to build it again: an enclosure for 3D printing, a board, a connection drawing.</p>
+
+    <h2 id="p4-1speaker-en">Waveshare ESP32-P4 4.3": one-speaker enclosure and shield board</h2>
+    <a href="assets/boards/p4-case-1speaker-v23.png"><img class="wiring" src="assets/boards/p4-case-1speaker-v23.png" loading="lazy" alt="The assembled enclosure: the front with the screen and the speaker grille, and the back with the cover and the legs"></a>
+    <p>This is how the device in the <a href="https://www.youtube.com/watch?v=kjh2p55aYqo">YouTube video</a> is built: one speaker (mono), two LEDs, the clock and the Bluetooth module sit on one shield board that plugs onto the header. The pins are the same as in the <a href="about-p4.html#modules-en">pinout tables</a>, but no wires are soldered to the header. It runs the regular firmware from the <a href="./">flasher</a> page.</p>
+    <div class="download">
+      <span><strong>Enclosure v23, 3.3 MB</strong><small>Models for 3D printing (STL), the whole assembly as 3MF, notes.</small></span>
+      <a class="button" href="hardware/waveshare_p4_4.3/waveshare_p4_4.3_case_1speaker_v23.zip" download>Download</a>
+    </div>
+    <div class="download">
+      <span><strong>Shield board v19, 0.8 MB</strong><small>Gerber files to order the board, the schematic, the parts list.</small></span>
+      <a class="button" href="hardware/waveshare_p4_4.3/waveshare_p4_4.3_shield_1speaker_v19.zip" download>Download</a>
+    </div>
+    <div class="download">
+      <span><strong>Connections, PDF</strong><small>The shield, and the battery with its charger module.</small></span>
+      <a class="button" href="hardware/waveshare_p4_4.3/waveshare_p4_4.3_shield_1speaker_schematic_en.pdf">Open</a>
+    </div>
+    <h3>Connections</h3>
+    <a href="assets/boards/p4-shield-1speaker-schematic-en.png"><img class="wiring" src="assets/boards/p4-shield-1speaker-schematic-en.png" loading="lazy" alt="Schematic of the shield: the MAX98357A amplifier, the ESP32 DevKit, the ZS-042 clock and two LEDs wired to the header pins of the board"></a>
+    <details>
+      <summary>What the board looks like, the battery wiring</summary>
+      <a href="assets/boards/p4-shield-1speaker-v19.png"><img class="wiring" src="assets/boards/p4-shield-1speaker-v19.png" loading="lazy" alt="The shield board from the component side: the places of the amplifier, the clock, the DevKit, the speaker terminal and the LED connectors"></a>
+      <a href="assets/boards/p4-battery-charger-en.png"><img class="wiring" src="assets/boards/p4-battery-charger-en.png" loading="lazy" alt="The battery, the IP2312 charger module and the BAT connector of the board: the plus wires joined together, the minus wires together"></a>
+    </details>
+    <h3>Parts</h3>
+    <ul>
+      <li>The shield board made from the files in the archive: two layers, about 64 × 58 mm.</li>
+      <li>A MAX98357A amplifier module and a 2 inch (50 mm) speaker, 4 or 8 Ohm: a Visaton FRS 5 X or a common square 3 W one. The mount in the enclosure takes both.</li>
+      <li>A 30-pin ESP32 DevKit for Bluetooth, a ZS-042 clock module (DS3231), two addressable LEDs, WS2812B or SK6812.</li>
+      <li>A 1S Li-Po battery, 3.7 V, 5000 mAh, size 955465 (about 9.5 × 54 × 65 mm), and an IP2312 charger module with USB-C. They are wired to the BAT connector of the board, apart from the shield.</li>
+      <li>The resistor, the capacitors, the terminal and the sockets are listed in the notes inside the board archive. Screws: M2.5; choose the lengths in place. For example, the shield is pulled to the board through a boss with 8 mm screws.</li>
+    </ul>
+    <h3>Assembly and settings</h3>
+    <ul>
+      <li>The enclosure is printed in PETG; the longest part is 186 mm. What to print, how, and how to take out the built-in support is described in the enclosure archive.</li>
+      <li>Flash the DevKit before it goes on the board: the "Bluetooth module for the P4" section of the <a href="./#bluetooth-module">flasher</a> page.</li>
+      <li>In the <a href="about-p4.html#service-en">service menu</a> set "External amplifier" to mono and "LEDs" to 2.</li>
+      <li>Battery: its "+", B+ of the charger module and "+" of the BAT connector are joined, and so are all the minus wires. Check the polarity of the BAT connector against the marks on the board before plugging in. The charger module must be set to 4.2 V. In the device from the video it charges at 2.1 A: for that the current-setting resistor is removed from the module. Do not plug in the USB of the charger module and the USB of the board at the same time.</li>
+    </ul>
+    <p>The enclosure and board files are licensed under CC BY-NC 4.0: print, order and modify them for yourself. Sharing them, modified or not, is allowed only non-commercially, with credit to the author and a link to this page. Selling is not allowed. Provided as is, without warranty.</p>
+  </main>
+
+  <main data-in="pl" hidden>
+    <p>Urządzenia, które zbudowałem na tym firmware. Do każdego są pliki, z których można je powtórzyć: obudowa do druku 3D, płytka, schemat połączeń.</p>
+
+    <h2 id="p4-1speaker-pl">Waveshare ESP32-P4 4.3": obudowa z jednym głośnikiem i płytka-nakładka</h2>
+    <a href="assets/boards/p4-case-1speaker-v23.png"><img class="wiring" src="assets/boards/p4-case-1speaker-v23.png" loading="lazy" alt="Złożona obudowa: przód z ekranem i kratką głośnika oraz tył z pokrywą i nóżkami"></a>
+    <p>Tak zbudowane jest urządzenie z <a href="https://www.youtube.com/watch?v=kjh2p55aYqo">filmu na YouTube</a>: jeden głośnik (mono), dwie diody, zegar i moduł Bluetooth siedzą na jednej płytce-nakładce, którą wpina się w złącze. Piny są te same co w <a href="about-p4.html#modules-pl">tabelach wyprowadzeń</a>, ale do złącza nie trzeba lutować przewodów. Firmware jest zwykły, ze strony <a href="./">flashera</a>.</p>
+    <div class="download">
+      <span><strong>Obudowa v23, 3,3 MB</strong><small>Modele do druku 3D (STL), cały zestaw jako 3MF, opis.</small></span>
+      <a class="button" href="hardware/waveshare_p4_4.3/waveshare_p4_4.3_case_1speaker_v23.zip" download>Pobierz</a>
+    </div>
+    <div class="download">
+      <span><strong>Płytka-nakładka v19, 0,8 MB</strong><small>Pliki Gerber do zamówienia płytki, schemat, lista części.</small></span>
+      <a class="button" href="hardware/waveshare_p4_4.3/waveshare_p4_4.3_shield_1speaker_v19.zip" download>Pobierz</a>
+    </div>
+    <div class="download">
+      <span><strong>Schemat połączeń, PDF</strong><small>Nakładka oraz akumulator z modułem ładowania.</small></span>
+      <a class="button" href="hardware/waveshare_p4_4.3/waveshare_p4_4.3_shield_1speaker_schematic_en.pdf">Otwórz</a>
+    </div>
+    <h3>Schemat połączeń</h3>
+    <a href="assets/boards/p4-shield-1speaker-schematic-en.png"><img class="wiring" src="assets/boards/p4-shield-1speaker-schematic-en.png" loading="lazy" alt="Schemat nakładki: wzmacniacz MAX98357A, ESP32 DevKit, zegar ZS-042 i dwie diody połączone z pinami złącza płytki"></a>
+    <details>
+      <summary>Jak wygląda płytka, podłączenie akumulatora</summary>
+      <a href="assets/boards/p4-shield-1speaker-v19.png"><img class="wiring" src="assets/boards/p4-shield-1speaker-v19.png" loading="lazy" alt="Płytka-nakładka od strony elementów: miejsca wzmacniacza, zegara, DevKit, zacisku głośnika i złączy diod"></a>
+      <a href="assets/boards/p4-battery-charger-en.png"><img class="wiring" src="assets/boards/p4-battery-charger-en.png" loading="lazy" alt="Akumulator, moduł ładowania IP2312 i złącze BAT płytki: plusy połączone razem, minusy razem"></a>
+    </details>
+    <h3>Części</h3>
+    <ul>
+      <li>Płytka-nakładka wykonana z plików z archiwum: dwie warstwy, około 64 × 58 mm.</li>
+      <li>Moduł wzmacniacza MAX98357A i głośnik 2 cale (50 mm), 4 lub 8 omów: Visaton FRS 5 X albo zwykły kwadratowy 3 W. Mocowanie w obudowie pasuje do obu.</li>
+      <li>ESP32 DevKit z 30 pinami do Bluetooth, moduł zegara ZS-042 (DS3231), dwie diody adresowalne WS2812B lub SK6812.</li>
+      <li>Akumulator Li-Po 1S 3,7 V, 5000 mAh, format 955465 (około 9,5 × 54 × 65 mm) i moduł ładowania IP2312 z USB-C. Łączy się je przewodami ze złączem BAT płytki, osobno od nakładki.</li>
+      <li>Rezystor, kondensatory, zacisk i gniazda są wymienione w opisie w archiwum płytki. Śruby: M2,5; długość dobierz na miejscu. Na przykład nakładka jest ściągnięta z płytką przez tulejkę śrubami 8 mm.</li>
+    </ul>
+    <h3>Montaż i ustawienia</h3>
+    <ul>
+      <li>Obudowę drukuje się z PETG; najdłuższa część ma 186 mm. Co i jak drukować oraz jak wyjąć wbudowaną podporę, opisano w archiwum obudowy.</li>
+      <li>DevKit wgraj przed włożeniem na płytkę: sekcja „Moduł Bluetooth dla P4” na stronie <a href="./#bluetooth-module">flashera</a>.</li>
+      <li>W <a href="about-p4.html#service-pl">menu serwisowym</a> ustaw „Wzmacniacz zewnętrzny”: mono i „Diody”: 2.</li>
+      <li>Akumulator: jego „+”, B+ modułu ładowania i „+” złącza BAT łączy się razem, tak samo wszystkie minusy. Biegunowość złącza BAT sprawdź według oznaczeń na płytce przed podłączeniem. Moduł ładowania musi być ustawiony na 4,2 V. W urządzeniu z filmu ładuje prądem 2,1 A: w tym celu z modułu usunięto rezystor ustawiający prąd. Nie podłączaj jednocześnie USB modułu ładowania i USB płytki.</li>
+    </ul>
+    <p>Pliki obudowy i płytki są udostępnione na licencji CC BY-NC 4.0: dla siebie można je drukować, zamawiać i zmieniać. Udostępniać je, także zmienione, wolno tylko niekomercyjnie, z podaniem autora i linkiem do tej strony. Sprzedawać nie wolno. Dostarczane takie, jakie są, bez gwarancji.</p>
+  </main>
+
+  <main data-in="de" hidden>
+    <p>Geräte, die ich mit dieser Firmware gebaut habe. Zu jedem gibt es die Dateien zum Nachbauen: ein Gehäuse für den 3D-Druck, eine Platine, einen Verbindungsplan.</p>
+
+    <h2 id="p4-1speaker-de">Waveshare ESP32-P4 4.3": Gehäuse mit einem Lautsprecher und Aufsteckplatine</h2>
+    <a href="assets/boards/p4-case-1speaker-v23.png"><img class="wiring" src="assets/boards/p4-case-1speaker-v23.png" loading="lazy" alt="Das montierte Gehäuse: Vorderseite mit Bildschirm und Lautsprechergitter, Rückseite mit Deckel und Füßen"></a>
+    <p>So ist das Gerät aus dem <a href="https://www.youtube.com/watch?v=kjh2p55aYqo">YouTube-Video</a> aufgebaut: ein Lautsprecher (Mono), zwei LEDs, die Uhr und das Bluetooth-Modul sitzen auf einer Aufsteckplatine, die auf die Stiftleiste gesteckt wird. Die Pins sind dieselben wie in den <a href="about-p4.html#modules-de">Tabellen der Anschlussbelegung</a>, aber an die Leiste müssen keine Drähte gelötet werden. Es läuft die normale Firmware von der <a href="./">Flasher</a>-Seite.</p>
+    <div class="download">
+      <span><strong>Gehäuse v23, 3,3 MB</strong><small>Modelle für den 3D-Druck (STL), der ganze Aufbau als 3MF, Beschreibung.</small></span>
+      <a class="button" href="hardware/waveshare_p4_4.3/waveshare_p4_4.3_case_1speaker_v23.zip" download>Herunterladen</a>
+    </div>
+    <div class="download">
+      <span><strong>Aufsteckplatine v19, 0,8 MB</strong><small>Gerber-Dateien zum Bestellen der Platine, Schaltplan, Teileliste.</small></span>
+      <a class="button" href="hardware/waveshare_p4_4.3/waveshare_p4_4.3_shield_1speaker_v19.zip" download>Herunterladen</a>
+    </div>
+    <div class="download">
+      <span><strong>Verbindungsplan, PDF</strong><small>Die Aufsteckplatine und der Akku mit dem Lademodul.</small></span>
+      <a class="button" href="hardware/waveshare_p4_4.3/waveshare_p4_4.3_shield_1speaker_schematic_en.pdf">Öffnen</a>
+    </div>
+    <h3>Verbindungsplan</h3>
+    <a href="assets/boards/p4-shield-1speaker-schematic-en.png"><img class="wiring" src="assets/boards/p4-shield-1speaker-schematic-en.png" loading="lazy" alt="Schaltplan der Aufsteckplatine: Verstärker MAX98357A, ESP32 DevKit, Uhr ZS-042 und zwei LEDs, verbunden mit den Pins der Leiste des Boards"></a>
+    <details>
+      <summary>Wie die Platine aussieht, Anschluss des Akkus</summary>
+      <a href="assets/boards/p4-shield-1speaker-v19.png"><img class="wiring" src="assets/boards/p4-shield-1speaker-v19.png" loading="lazy" alt="Die Aufsteckplatine von der Bauteilseite: Plätze für Verstärker, Uhr, DevKit, Lautsprecherklemme und LED-Anschlüsse"></a>
+      <a href="assets/boards/p4-battery-charger-en.png"><img class="wiring" src="assets/boards/p4-battery-charger-en.png" loading="lazy" alt="Akku, Lademodul IP2312 und BAT-Anschluss des Boards: die Plusleitungen miteinander verbunden, die Minusleitungen miteinander"></a>
+    </details>
+    <h3>Teile</h3>
+    <ul>
+      <li>Die Aufsteckplatine nach den Dateien im Archiv: zwei Lagen, etwa 64 × 58 mm.</li>
+      <li>Ein Verstärkermodul MAX98357A und ein Lautsprecher mit 2 Zoll (50 mm), 4 oder 8 Ohm: ein Visaton FRS 5 X oder ein üblicher quadratischer mit 3 W. Die Halterung im Gehäuse passt für beide.</li>
+      <li>Ein ESP32 DevKit mit 30 Pins für Bluetooth, ein Uhrenmodul ZS-042 (DS3231), zwei adressierbare LEDs WS2812B oder SK6812.</li>
+      <li>Ein Li-Po-Akku 1S mit 3,7 V und 5000 mAh, Format 955465 (etwa 9,5 × 54 × 65 mm), und ein Lademodul IP2312 mit USB-C. Sie werden mit Drähten an den BAT-Anschluss des Boards angeschlossen, getrennt von der Aufsteckplatine.</li>
+      <li>Widerstand, Kondensatoren, Klemme und Buchsenleisten stehen in der Beschreibung im Archiv der Platine. Schrauben: M2,5; die Längen vor Ort wählen. Die Aufsteckplatine ist zum Beispiel mit 8-mm-Schrauben über einen Abstandsdom mit dem Board verschraubt.</li>
+    </ul>
+    <h3>Montage und Einstellungen</h3>
+    <ul>
+      <li>Das Gehäuse wird aus PETG gedruckt; das längste Teil misst 186 mm. Was und wie gedruckt wird und wie man die eingebaute Stütze herausnimmt, steht im Archiv des Gehäuses.</li>
+      <li>Das DevKit vor dem Aufstecken flashen: Abschnitt „Bluetooth-Modul für das P4-Board“ auf der <a href="./#bluetooth-module">Flasher</a>-Seite.</li>
+      <li>Im <a href="about-p4.html#service-de">Servicemenü</a> „Externer Verstärker“ auf Mono und „LEDs“ auf 2 stellen.</li>
+      <li>Akku: sein „+“, B+ des Lademoduls und „+“ des BAT-Anschlusses werden miteinander verbunden, ebenso alle Minusleitungen. Die Polung des BAT-Anschlusses vor dem Anschließen anhand der Beschriftung auf dem Board prüfen. Das Lademodul muss auf 4,2 V eingestellt sein. Im Gerät aus dem Video lädt es mit 2,1 A: dafür ist der Widerstand für den Ladestrom vom Modul entfernt. USB des Lademoduls und USB des Boards nicht gleichzeitig anschließen.</li>
+    </ul>
+    <p>Die Dateien von Gehäuse und Platine stehen unter der Lizenz CC BY-NC 4.0: für sich selbst drucken, bestellen und ändern ist erlaubt. Weitergeben, auch in geänderter Form, nur nicht kommerziell, mit Nennung des Autors und einem Link auf diese Seite. Verkaufen ist nicht erlaubt. Bereitgestellt wie besehen, ohne Gewähr.</p>
+  </main>
+
+  <main data-in="uk" hidden>
+    <p>Пристрої, які я зібрав на цих прошивках. До кожного додано файли, за якими його можна повторити: корпус для 3D-друку, плата, схема з'єднань.</p>
+
+    <h2 id="p4-1speaker-uk">Waveshare ESP32-P4 4.3": корпус з одним динаміком і плата-шилд</h2>
+    <a href="assets/boards/p4-case-1speaker-v23.png"><img class="wiring" src="assets/boards/p4-case-1speaker-v23.png" loading="lazy" alt="Корпус у зборі: вигляд спереду з екраном і решіткою динаміка та вигляд ззаду з кришкою і ніжками"></a>
+    <p>Так зібрано пристрій із <a href="https://www.youtube.com/watch?v=kjh2p55aYqo">відео на YouTube</a>: один динамік (моно), два світлодіоди, годинник і модуль Bluetooth стоять на одній платі-шилді, яка надівається на гребінку. Контакти ті самі, що в <a href="about-p4.html#modules-uk">таблицях розпіновки</a>, але паяти дроти до гребінки не потрібно. Прошивка звичайна, зі сторінки <a href="./">прошивки</a>.</p>
+    <div class="download">
+      <span><strong>Корпус v23, 3,3 МБ</strong><small>Моделі для 3D-друку (STL), загальна збірка 3MF, опис.</small></span>
+      <a class="button" href="hardware/waveshare_p4_4.3/waveshare_p4_4.3_case_1speaker_v23.zip" download>Завантажити</a>
+    </div>
+    <div class="download">
+      <span><strong>Плата-шилд v19, 0,8 МБ</strong><small>Gerber для замовлення плати, схема, перелік деталей.</small></span>
+      <a class="button" href="hardware/waveshare_p4_4.3/waveshare_p4_4.3_shield_1speaker_v19.zip" download>Завантажити</a>
+    </div>
+    <div class="download">
+      <span><strong>Схема з'єднань, PDF</strong><small>Шилд і підключення акумулятора з модулем заряджання.</small></span>
+      <a class="button" href="hardware/waveshare_p4_4.3/waveshare_p4_4.3_shield_1speaker_schematic_en.pdf">Відкрити</a>
+    </div>
+    <h3>Схема з'єднань</h3>
+    <a href="assets/boards/p4-shield-1speaker-schematic-en.png"><img class="wiring" src="assets/boards/p4-shield-1speaker-schematic-en.png" loading="lazy" alt="Схема шилда: підсилювач MAX98357A, ESP32 DevKit, годинник ZS-042 і два світлодіоди, з'єднані з контактами гребінки плати"></a>
+    <details>
+      <summary>Як виглядає плата, підключення акумулятора</summary>
+      <a href="assets/boards/p4-shield-1speaker-v19.png"><img class="wiring" src="assets/boards/p4-shield-1speaker-v19.png" loading="lazy" alt="Плата-шилд з боку деталей: місця підсилювача, годинника, DevKit, клемника динаміка та роз'ємів світлодіодів"></a>
+      <a href="assets/boards/p4-battery-charger-en.png"><img class="wiring" src="assets/boards/p4-battery-charger-en.png" loading="lazy" alt="Акумулятор, модуль заряджання IP2312 і роз'єм BAT плати: плюси з'єднані разом, мінуси разом"></a>
+    </details>
+    <h3>Деталі</h3>
+    <ul>
+      <li>Плата-шилд за файлами з архіву: двошарова, приблизно 64 × 58 мм.</li>
+      <li>Модуль підсилювача MAX98357A і динамік 2 дюйми (50 мм), 4 або 8 Ом: Visaton FRS 5 X або звичайний квадратний на 3 Вт. Кріплення в корпусі підходить обом.</li>
+      <li>ESP32 DevKit на 30 контактів для Bluetooth, модуль годинника ZS-042 (DS3231), два адресні світлодіоди WS2812B або SK6812.</li>
+      <li>Акумулятор Li-Po 1S 3,7 В, 5000 мА·год, формат 955465 (приблизно 9,5 × 54 × 65 мм) і модуль заряджання IP2312 з USB-C. Вони з'єднуються дротами з роз'ємом BAT плати, окремо від шилда.</li>
+      <li>Резистор, конденсатори, клемник і гнізда перелічені в описі всередині архіву плати. Кріплення: гвинти M2,5; довжину добирайте на місці. Наприклад, шилд стягнуто з платою через бобишку гвинтами завдовжки 8 мм.</li>
+    </ul>
+    <h3>Збирання і налаштування</h3>
+    <ul>
+      <li>Корпус друкується з PETG, найдовша деталь 186 мм. Що і як друкувати та як вийняти вбудовану підтримку, описано в архіві корпусу.</li>
+      <li>DevKit прошийте до встановлення на плату: розділ «Модуль Bluetooth для P4» на сторінці <a href="./#bluetooth-module">прошивальника</a>.</li>
+      <li>У <a href="about-p4.html#service-uk">службовому меню</a> виберіть «Зовнішній підсилювач»: моно і «Світлодіоди»: 2.</li>
+      <li>Акумулятор: його «+», B+ модуля заряджання і «+» роз'єму BAT з'єднуються разом, так само всі мінуси. Полярність роз'єму BAT перевірте за написами на платі до підключення. Модуль заряджання має бути налаштований на 4,2 В. У пристрої з відео він заряджає струмом 2,1 А: для цього з модуля знято резистор, що задає струм. Не підключайте одночасно USB модуля заряджання і USB плати.</li>
+    </ul>
+    <p>Файли корпусу і плати поширюються за ліцензією CC BY-NC 4.0: для себе можна друкувати, замовляти й змінювати. Ділитися ними, зокрема зміненими, можна лише некомерційно, із зазначенням автора й посиланням на цю сторінку. Продавати не можна. Постачаються як є, без гарантій.</p>
+  </main>
+
+  <footer>
+    <span data-in="ru">Проект не связан с Waveshare, Freenove, Nintendo и Sega. <a href="licenses/">Лицензии компонентов</a>.</span>
+    <span data-in="en" hidden>Not affiliated with Waveshare, Freenove, Nintendo or Sega. <a href="licenses/">Component licences</a>.</span>
+    <span data-in="pl" hidden>Projekt nie jest powiązany z Waveshare, Freenove, Nintendo ani Sega. <a href="licenses/">Licencje komponentów</a>.</span>
+    <span data-in="de" hidden>Das Projekt steht in keiner Verbindung zu Waveshare, Freenove, Nintendo oder Sega. <a href="licenses/">Lizenzen der Komponenten</a>.</span>
+    <span data-in="uk" hidden>Проєкт не пов'язаний із Waveshare, Freenove, Nintendo та Sega. <a href="licenses/">Ліцензії компонентів</a>.</span>
+  </footer>
+  <script type="module" src="assets/pages.js"></script>
+</body>
+</html>

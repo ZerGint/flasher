@@ -6,39 +6,39 @@
   "variants": {
     "RU": {
       "language": "RU",
-      "release_id": "1.3.18-RU-04bf731d",
-      "version": "1.3.18",
-      "build": "04c609d7336ef738fa0e6669ec1d35e894da3a3c-RU",
+      "release_id": "1.3.19-RU-90ba260b",
+      "version": "1.3.19",
+      "build": "9a68b22f520bea273ad8bfc344217bae566e89a0-RU",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 5027008,
-      "sha256": "04bf731d9ceed634a156028c0ce42a5b20642ba9d8a29c0d2a82e6e2b49b1708",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.18/RU/firmware.bin",
-      "notes": "Версия 1.3.18:\n- Экран запускается с настройками производителя платы: против остаточного изображения.\n- \"Гасить экран\" выключает и саму матрицу.\n- Страница \"Приложения\" и игра \"Полёт ноты\".\nИз 1.3.17:\n- Живые аватары, 4 персонажа: файлы для карты памяти на странице прошивки.\n- Будильники и задания: голосом, на экране и на веб-портале.\n- Ассистент включает плейлисты и записывает под диктовку.\n- Датчик температуры DS18B20 (IO3).\n- Home Assistant: исправления.\n- Заставка: батарея и название трека."
+      "size": 5028448,
+      "sha256": "90ba260bf0a11f19e6117cf9a93ccbf73deb60fc2ebe06294c792a887bf2a688",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.19/RU/firmware.bin",
+      "notes": "Версия 1.3.19:\n- Экран по умолчанию запускается как до 1.3.18.\n- Настройки экрана: \"Таблица экрана\", \"Стандартная\" или \"Заводская\" (как в 1.3.18).\nИз 1.3.18:\n- \"Гасить экран\" выключает и саму матрицу.\n- Страница \"Приложения\" и игра \"Полёт ноты\".\nИз 1.3.17:\n- Живые аватары, 4 персонажа: файлы для карты памяти на странице прошивки.\n- Будильники и задания: голосом, на экране и на веб-портале.\n- Ассистент включает плейлисты и записывает под диктовку.\n- Датчик температуры DS18B20 (IO3).\n- Home Assistant: исправления."
     },
     "EN": {
       "language": "EN",
-      "release_id": "1.3.18-EN-def5d21a",
-      "version": "1.3.18",
-      "build": "04c609d7336ef738fa0e6669ec1d35e894da3a3c-EN",
+      "release_id": "1.3.19-EN-b6993a12",
+      "version": "1.3.19",
+      "build": "9a68b22f520bea273ad8bfc344217bae566e89a0-EN",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 5011808,
-      "sha256": "def5d21a58f4b3f80f3d48ae237f398ee6609be97fa2a5c754b4ddf619ec5bea",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.18/EN/firmware.bin",
-      "notes": "Version 1.3.18:\n- The screen starts with the board maker's settings: against the ghost image.\n- \"Screen off\" switches off the panel itself as well.\n- The \"Apps\" page and the game \"Note Flight\".\nFrom 1.3.17:\n- Live avatars, 4 characters: the files for the memory card are on the flasher page.\n- Alarms and tasks: by voice, on the screen and on the web portal.\n- The assistant plays playlists and writes from dictation.\n- A DS18B20 temperature sensor (IO3).\n- Home Assistant: fixes.\n- Screensaver: the battery and the track name."
+      "size": 5013136,
+      "sha256": "b6993a12ff293f0665843ef5ea7e106618ea67aed8c723921c2629357c000e95",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.19/EN/firmware.bin",
+      "notes": "Version 1.3.19:\n- By default the screen starts as before 1.3.18.\n- Screen settings: \"Screen table\", \"Standard\" or \"Factory\" (as in 1.3.18).\nFrom 1.3.18:\n- \"Screen off\" switches off the panel itself as well.\n- The \"Apps\" page and the game \"Note Flight\".\nFrom 1.3.17:\n- Live avatars, 4 characters: the files for the memory card are on the flasher page.\n- Alarms and tasks: by voice, on the screen and on the web portal.\n- The assistant plays playlists and writes from dictation.\n- A DS18B20 temperature sensor (IO3).\n- Home Assistant: fixes."
     },
     "UK": {
       "language": "UK",
-      "release_id": "1.3.18-UK-082bcc89",
-      "version": "1.3.18",
-      "build": "04c609d7336ef738fa0e6669ec1d35e894da3a3c-UK",
+      "release_id": "1.3.19-UK-3caa2f17",
+      "version": "1.3.19",
+      "build": "9a68b22f520bea273ad8bfc344217bae566e89a0-UK",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 5030432,
-      "sha256": "082bcc891ef0ee18ab1632d1c47e96b2e384775c626af7b65a9ac337cb1326a1",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.18/UK/firmware.bin",
-      "notes": "Версія 1.3.18:\n- Екран запускається з налаштуваннями виробника плати: проти залишкового зображення.\n- \"Гасити екран\" вимикає і саму матрицю.\n- Сторінка \"Застосунки\" і гра \"Політ ноти\".\nЗ 1.3.17:\n- Живі аватари, 4 персонажі: файли для карти пам'яті на сторінці прошивання.\n- Будильники і завдання: голосом, на екрані та на веб-порталі.\n- Асистент вмикає плейлисти і записує під диктовку.\n- Датчик температури DS18B20 (IO3).\n- Home Assistant: виправлення.\n- Заставка: батарея і назва треку."
+      "size": 5031888,
+      "sha256": "3caa2f17620f94949c78e90088b6a0402e58d475cb88bb6133415ce249624792",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.19/UK/firmware.bin",
+      "notes": "Версія 1.3.19:\n- Екран типово запускається як до 1.3.18.\n- Налаштування екрана: \"Таблиця екрана\", \"Стандартна\" або \"Заводська\" (як у 1.3.18).\nЗ 1.3.18:\n- \"Гасити екран\" вимикає і саму матрицю.\n- Сторінка \"Застосунки\" і гра \"Політ ноти\".\nЗ 1.3.17:\n- Живі аватари, 4 персонажі: файли для карти пам'яті на сторінці прошивання.\n- Будильники і завдання: голосом, на екрані та на веб-порталі.\n- Асистент вмикає плейлисти і записує під диктовку.\n- Датчик температури DS18B20 (IO3).\n- Home Assistant: виправлення."
     }
   }
 }

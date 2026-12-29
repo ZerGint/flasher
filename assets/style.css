@@ -134,3 +134,4 @@ dialog.viewer .bar small { display: inline; margin-left: .4rem; }
 details.crypto { margin-top: 1rem; }
 details.crypto > summary { padding: .75rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; font-weight: 600; }
 details.crypto[open] > summary { margin-bottom: 0; }
+.download .buttons { flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: .5rem; }

@@ -6,39 +6,39 @@
   "variants": {
     "RU": {
       "language": "RU",
-      "release_id": "1.3.19-RU-90ba260b",
-      "version": "1.3.19",
-      "build": "9a68b22f520bea273ad8bfc344217bae566e89a0-RU",
+      "release_id": "1.3.20-RU-6f29a28f",
+      "version": "1.3.20",
+      "build": "361adac186663d1cf459d415469920275afaaa98-RU",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 5028448,
-      "sha256": "90ba260bf0a11f19e6117cf9a93ccbf73deb60fc2ebe06294c792a887bf2a688",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.19/RU/firmware.bin",
-      "notes": "Версия 1.3.19:\n- Экран по умолчанию запускается как до 1.3.18.\n- Настройки экрана: \"Таблица экрана\", \"Стандартная\" или \"Заводская\" (как в 1.3.18).\nИз 1.3.18:\n- \"Гасить экран\" выключает и саму матрицу.\n- Страница \"Приложения\" и игра \"Полёт ноты\".\nИз 1.3.17:\n- Живые аватары, 4 персонажа: файлы для карты памяти на странице прошивки.\n- Будильники и задания: голосом, на экране и на веб-портале.\n- Ассистент включает плейлисты и записывает под диктовку.\n- Датчик температуры DS18B20 (IO3).\n- Home Assistant: исправления."
+      "size": 5097200,
+      "sha256": "6f29a28f74a5ad360b8f2a453bd11257747144498abede93d412d390e1a67b7c",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.20/RU/firmware.bin",
+      "notes": "Версия 1.3.20:\n- Подкасты: каналы на веб-портале, вкладка POD в плеере, запуск голосом.\n- Веб-портал: вкладки \"Wi-Fi\" и \"Настройки\" (Audius, Bandcamp, подкасты, генерация музыки).\n- \"Ночное время\": отдельная яркость дня и ночи.\n- \"Громкость ИИ\" отдельно от системы.\n- \"Порог слова\" активации.\n- \"Размер чата\": строка, 50% или 100%.\nИз 1.3.19:\n- \"Таблица экрана\": \"Стандартная\" или \"Заводская\".\nИз 1.3.18:\n- Страница \"Приложения\" и игра \"Полёт ноты\".\nИз 1.3.17:\n- Живые аватары, будильники и задания."
     },
     "EN": {
       "language": "EN",
-      "release_id": "1.3.19-EN-b6993a12",
-      "version": "1.3.19",
-      "build": "9a68b22f520bea273ad8bfc344217bae566e89a0-EN",
+      "release_id": "1.3.20-EN-08e17695",
+      "version": "1.3.20",
+      "build": "361adac186663d1cf459d415469920275afaaa98-EN",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 5013136,
-      "sha256": "b6993a12ff293f0665843ef5ea7e106618ea67aed8c723921c2629357c000e95",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.19/EN/firmware.bin",
-      "notes": "Version 1.3.19:\n- By default the screen starts as before 1.3.18.\n- Screen settings: \"Screen table\", \"Standard\" or \"Factory\" (as in 1.3.18).\nFrom 1.3.18:\n- \"Screen off\" switches off the panel itself as well.\n- The \"Apps\" page and the game \"Note Flight\".\nFrom 1.3.17:\n- Live avatars, 4 characters: the files for the memory card are on the flasher page.\n- Alarms and tasks: by voice, on the screen and on the web portal.\n- The assistant plays playlists and writes from dictation.\n- A DS18B20 temperature sensor (IO3).\n- Home Assistant: fixes."
+      "size": 5081888,
+      "sha256": "08e1769553a076834965f340b5401597205cefa5d59c6733844b58af71dd89f3",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.20/EN/firmware.bin",
+      "notes": "Version 1.3.20:\n- Podcasts: channels on the web portal, the POD tab in the player, start by voice.\n- Web portal: the tabs \"Wi-Fi\" and \"Settings\" (Audius, Bandcamp, podcasts, music generation).\n- \"Night time\": separate day and night brightness.\n- \"AI volume\" apart from the system volume.\n- \"Word threshold\" of the wake word.\n- \"Chat size\": line, 50% or 100%.\nFrom 1.3.19:\n- \"Screen table\": \"Standard\" or \"Factory\".\nFrom 1.3.18:\n- The \"Apps\" page and the game \"Note Flight\".\nFrom 1.3.17:\n- Live avatars, alarms and tasks."
     },
     "UK": {
       "language": "UK",
-      "release_id": "1.3.19-UK-3caa2f17",
-      "version": "1.3.19",
-      "build": "9a68b22f520bea273ad8bfc344217bae566e89a0-UK",
+      "release_id": "1.3.20-UK-046860ec",
+      "version": "1.3.20",
+      "build": "361adac186663d1cf459d415469920275afaaa98-UK",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 5031888,
-      "sha256": "3caa2f17620f94949c78e90088b6a0402e58d475cb88bb6133415ce249624792",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.19/UK/firmware.bin",
-      "notes": "Версія 1.3.19:\n- Екран типово запускається як до 1.3.18.\n- Налаштування екрана: \"Таблиця екрана\", \"Стандартна\" або \"Заводська\" (як у 1.3.18).\nЗ 1.3.18:\n- \"Гасити екран\" вимикає і саму матрицю.\n- Сторінка \"Застосунки\" і гра \"Політ ноти\".\nЗ 1.3.17:\n- Живі аватари, 4 персонажі: файли для карти пам'яті на сторінці прошивання.\n- Будильники і завдання: голосом, на екрані та на веб-порталі.\n- Асистент вмикає плейлисти і записує під диктовку.\n- Датчик температури DS18B20 (IO3).\n- Home Assistant: виправлення."
+      "size": 5100576,
+      "sha256": "046860ecc2e3917865245404df0e7987a5000ebbe05eaa89d2ca9836d804d17f",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.20/UK/firmware.bin",
+      "notes": "Версія 1.3.20:\n- Подкасти: канали на веб-порталі, вкладка POD у плеєрі, запуск голосом.\n- Веб-портал: вкладки \"Wi-Fi\" і \"Налаштування\" (Audius, Bandcamp, подкасти, генерація музики).\n- \"Нічний час\": окрема яскравість дня та ночі.\n- \"Гучність ШІ\" окремо від системи.\n- \"Поріг слова\" активації.\n- \"Розмір чату\": рядок, 50% або 100%.\nЗ 1.3.19:\n- \"Таблиця екрана\": \"Стандартна\" або \"Заводська\".\nЗ 1.3.18:\n- Сторінка \"Застосунки\" і гра \"Політ ноти\".\nЗ 1.3.17:\n- Живі аватари, будильники і завдання."
     }
   }
 }

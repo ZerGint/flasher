@@ -1,3 +1,12 @@
+1.3.20
+- Podcasts: add channels on the web portal by the feed address (RSS), listen in the POD tab or by voice.
+- Web portal, "Wi-Fi" tab: saved networks, add and delete.
+- Web portal, "Settings" tab: Audius, Bandcamp, podcasts, music generation. They left the menu of the board.
+- Screen settings: "Night time" and separate day and night brightness. The "Auto" theme follows this time.
+- Screen settings: "Chat size": line, 50% or 100%.
+- Sound settings: a separate "AI volume".
+- Sound settings: "Word threshold". Lower - the wake word is heard easier, but with more false starts.
+
 1.3.19
 - By default the screen starts as before 1.3.18 again: on some boards 1.3.18 brought a ghost image.
 - Screen settings, at the bottom: "Screen table", "Standard" or "Factory". "Factory" is what 1.3.18 used.

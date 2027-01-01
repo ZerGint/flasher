@@ -6,39 +6,39 @@
   "variants": {
     "RU": {
       "language": "RU",
-      "release_id": "1.3.20-RU-6f29a28f",
-      "version": "1.3.20",
-      "build": "361adac186663d1cf459d415469920275afaaa98-RU",
+      "release_id": "1.3.21-RU-3aa8fbf3",
+      "version": "1.3.21",
+      "build": "0aca952efc55f53a521996284d75eab8198c43eb-RU",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 5097200,
-      "sha256": "6f29a28f74a5ad360b8f2a453bd11257747144498abede93d412d390e1a67b7c",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.20/RU/firmware.bin",
-      "notes": "Версия 1.3.20:\n- Подкасты: каналы на веб-портале, вкладка POD в плеере, запуск голосом.\n- Веб-портал: вкладки \"Wi-Fi\" и \"Настройки\" (Audius, Bandcamp, подкасты, генерация музыки).\n- \"Ночное время\": отдельная яркость дня и ночи.\n- \"Громкость ИИ\" отдельно от системы.\n- \"Порог слова\" активации.\n- \"Размер чата\": строка, 50% или 100%.\nИз 1.3.19:\n- \"Таблица экрана\": \"Стандартная\" или \"Заводская\".\nИз 1.3.18:\n- Страница \"Приложения\" и игра \"Полёт ноты\".\nИз 1.3.17:\n- Живые аватары, будильники и задания."
+      "size": 5182448,
+      "sha256": "3aa8fbf36c0c220e97ccb44109a49546c5fe6d91a6105554100cf3e85d1379e5",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.21/RU/firmware.bin",
+      "notes": "Версия 1.3.21:\n- Новости голосом: ленты на веб-портале.\n- Поиск подкастов по названию, на портале и голосом.\n- Поиск в интернете через Tavily (свой ключ, затем перезагрузка).\n- Светомузыка: удержание на обложке в плеере.\n- Веб-портал: новый вид и украинский язык.\n- Созданная музыка: плейлист во вкладке SD.\nИз 1.3.20:\n- Подкасты, вкладка POD.\n- \"Ночное время\", \"Громкость ИИ\", \"Порог слова\", \"Размер чата\".\nИз 1.3.19:\n- \"Таблица экрана\".\nИз 1.3.17:\n- Живые аватары, будильники и задания."
     },
     "EN": {
       "language": "EN",
-      "release_id": "1.3.20-EN-08e17695",
-      "version": "1.3.20",
-      "build": "361adac186663d1cf459d415469920275afaaa98-EN",
+      "release_id": "1.3.21-EN-9908ac92",
+      "version": "1.3.21",
+      "build": "0aca952efc55f53a521996284d75eab8198c43eb-EN",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 5081888,
-      "sha256": "08e1769553a076834965f340b5401597205cefa5d59c6733844b58af71dd89f3",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.20/EN/firmware.bin",
-      "notes": "Version 1.3.20:\n- Podcasts: channels on the web portal, the POD tab in the player, start by voice.\n- Web portal: the tabs \"Wi-Fi\" and \"Settings\" (Audius, Bandcamp, podcasts, music generation).\n- \"Night time\": separate day and night brightness.\n- \"AI volume\" apart from the system volume.\n- \"Word threshold\" of the wake word.\n- \"Chat size\": line, 50% or 100%.\nFrom 1.3.19:\n- \"Screen table\": \"Standard\" or \"Factory\".\nFrom 1.3.18:\n- The \"Apps\" page and the game \"Note Flight\".\nFrom 1.3.17:\n- Live avatars, alarms and tasks."
+      "size": 5166912,
+      "sha256": "9908ac927b2a1eb606125fe8a33791fc57e03dd970076d067cf9b220ac8e8087",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.21/EN/firmware.bin",
+      "notes": "Version 1.3.21:\n- News by voice: feeds on the web portal.\n- Podcast search by name, on the portal and by voice.\n- Internet search through Tavily (your own key, then a restart).\n- Music light: hold the cover in the player.\n- Web portal: a new look and Ukrainian.\n- Generated music: a playlist in the SD tab.\nFrom 1.3.20:\n- Podcasts, the POD tab.\n- \"Night time\", \"AI volume\", \"Word threshold\", \"Chat size\".\nFrom 1.3.19:\n- \"Screen table\".\nFrom 1.3.17:\n- Live avatars, alarms and tasks."
     },
     "UK": {
       "language": "UK",
-      "release_id": "1.3.20-UK-046860ec",
-      "version": "1.3.20",
-      "build": "361adac186663d1cf459d415469920275afaaa98-UK",
+      "release_id": "1.3.21-UK-b587de39",
+      "version": "1.3.21",
+      "build": "0aca952efc55f53a521996284d75eab8198c43eb-UK",
       "board": "es3c28p",
       "chip": "esp32s3",
-      "size": 5100576,
-      "sha256": "046860ecc2e3917865245404df0e7987a5000ebbe05eaa89d2ca9836d804d17f",
-      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.20/UK/firmware.bin",
-      "notes": "Версія 1.3.20:\n- Подкасти: канали на веб-порталі, вкладка POD у плеєрі, запуск голосом.\n- Веб-портал: вкладки \"Wi-Fi\" і \"Налаштування\" (Audius, Bandcamp, подкасти, генерація музики).\n- \"Нічний час\": окрема яскравість дня та ночі.\n- \"Гучність ШІ\" окремо від системи.\n- \"Поріг слова\" активації.\n- \"Розмір чату\": рядок, 50% або 100%.\nЗ 1.3.19:\n- \"Таблиця екрана\": \"Стандартна\" або \"Заводська\".\nЗ 1.3.18:\n- Сторінка \"Застосунки\" і гра \"Політ ноти\".\nЗ 1.3.17:\n- Живі аватари, будильники і завдання."
+      "size": 5185856,
+      "sha256": "b587de39a18e44bb0fd1c4beebca0902be6ab1746c57ed7ed56bebe47359e8ef",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.21/UK/firmware.bin",
+      "notes": "Версія 1.3.21:\n- Новини голосом: стрічки на веб-порталі.\n- Пошук подкастів за назвою, на порталі та голосом.\n- Пошук в інтернеті через Tavily (свій ключ, потім перезавантаження).\n- Світломузика: утримання на обкладинці в плеєрі.\n- Веб-портал: новий вигляд і українська мова.\n- Створена музика: плейлист у вкладці SD.\nЗ 1.3.20:\n- Подкасти, вкладка POD.\n- \"Нічний час\", \"Гучність ШІ\", \"Поріг слова\", \"Розмір чату\".\nЗ 1.3.19:\n- \"Таблиця екрана\".\nЗ 1.3.17:\n- Живі аватари, будильники і завдання."
     }
   }
 }

@@ -41,7 +41,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="Плата 2.8 дюйма">
     </div>
     <p>Голосовой ИИ-помощник XiaoZhi с аниме-аватаром, интернет-радио, плеер музыки с карты памяти и погода.
-      Описание версии 1.3.20.</p>
+      Описание версии 1.3.21.</p>
 
     <h2>ИИ-помощник</h2>
     <ul>
@@ -63,6 +63,9 @@
       <li>На веб-портале, вкладка «Настройки»: включить или выключить Audius, Bandcamp, подкасты и генерацию музыки. После смены генерации музыки плата перезагружается.</li>
       <li>«Порог слова» в настройках звука: чем меньше, тем легче плата слышит слово активации, но тем чаще ложные срабатывания.</li>
       <li>«Громкость ИИ» в настройках звука: речь ассистента регулируется отдельно от музыки, радио и сигналов.</li>
+      <li>Новости: ленты (RSS или Atom) добавляются на веб-портале, вкладка «Новости», до десяти. Ассистент читает заголовки и рассказывает подробнее про выбранную новость.</li>
+      <li>Поиск в интернете через <a href="https://tavily.com">Tavily</a>: нужен свой бесплатный ключ, он вводится на веб-портале, вкладка «Настройки»; после этого перезагрузите плату. Один поиск расходует один кредит, запросы уходят на серверы Tavily.</li>
+      <li>Веб-портал на русском, украинском и английском, со светлой и тёмной темами.</li>
     </ul>
 
     <h2 id="notes">Заметки, таймер и чтение вслух</h2>
@@ -117,13 +120,15 @@
       <li>Если в Audius нет песни, которую попросили голосом, она ищется на <a href="https://bandcamp.com/">Bandcamp</a>:
         песни исполнителя появляются во вкладке BC, там же подборка по настроению и жанру. Audius и Bandcamp
         выключаются на веб-портале платы, вкладка «Настройки».</li>
-      <li>Подкасты: каналы добавляются на веб-портале, вкладка «Подкасты», по адресу ленты (RSS), до десяти. В плеере вкладка POD: последние десять выпусков канала, пауза, перемотка по полосе и кнопками −15 и +30 секунд. Ассистент включает выпуск по просьбе. Играют выпуски в MP3; место в выпуске после перезагрузки не запоминается.</li>
+      <li>Подкасты: каналы добавляются на веб-портале, вкладка «Подкасты», по названию или адресу ленты (RSS), до десяти. Новый канал можно найти и голосом. В плеере вкладка POD: последние десять выпусков канала, пауза, перемотка по полосе и кнопками −15 и +30 секунд. Ассистент включает выпуск по просьбе. Играют выпуски в MP3; место в выпуске после перезагрузки не запоминается.</li>
+      <li>Светомузыка: светодиод платы вспыхивает в такт музыке и радио. Включается удержанием на обложке или эквалайзере в плеере либо в настройках звука.</li>
       <li>Плеер MP3, WAV и FLAC с карты microSD: песни из папки <code>music</code> и её подпапок, обложки из
         файлов. Плейлисты создаются на веб-портале (вкладка «Плейлисты») и переключаются стрелками над списком
         SD.</li>
       <li>Анализатор спектра рядом с названием трека; касание переключает на обложку.</li>
       <li>Короткий сигнал, если станция недоступна.</li>
       <li>Музыка с компьютера и созданные ИИ треки — через программу <a href="bridge.html">FNK Music Bridge</a>.</li>
+      <li>Созданные ИИ треки лежат на карте памяти и играют во вкладке SD, плейлист «Созданная музыка».</li>
     </ul>
 
     <h2>Погода и экран</h2>
@@ -295,7 +300,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="The 2.8 inch board">
     </div>
     <p>The XiaoZhi voice AI assistant with an anime avatar, internet radio, a music player for the memory card and the
-      weather. This describes version 1.3.20.</p>
+      weather. This describes version 1.3.21.</p>
 
     <h2>AI assistant</h2>
     <ul>
@@ -317,6 +322,9 @@
       <li>On the web portal, the "Settings" tab: switch Audius, Bandcamp, podcasts and music generation on or off. The board restarts after music generation is changed.</li>
       <li>"Word threshold" in the sound settings: the lower it is, the easier the board hears the wake word, but the more false starts there are.</li>
       <li>"AI volume" in the sound settings: the speech of the assistant is set apart from music, radio and signals.</li>
+      <li>News: add feeds (RSS or Atom) on the web portal, the "News" tab, up to ten. The assistant reads the headlines and tells more about the one you choose.</li>
+      <li>Internet search through <a href="https://tavily.com">Tavily</a>: it needs your own free key, entered on the web portal, the "Settings" tab; restart the board after that. One search uses one credit, and the queries go to the Tavily servers.</li>
+      <li>The web portal is in English, Russian and Ukrainian, with light and dark themes.</li>
     </ul>
 
     <h2 id="notes-en">Notes, timer and reading aloud</h2>
@@ -371,13 +379,15 @@
       <li>When Audius has no song you asked for by voice, it is looked for on <a href="https://bandcamp.com/">Bandcamp</a>:
         the songs of the artist appear in the BC tab, which also has picks by mood and genre. Audius and Bandcamp are
         switched off on the web portal of the board, the "Settings" tab.</li>
-      <li>Podcasts: add channels on the web portal, the "Podcasts" tab, by the address of the feed (RSS), up to ten. The POD tab of the player has the last ten episodes of a channel, pause, seeking on the bar and with the −15 and +30 seconds buttons. The assistant plays an episode when asked. Episodes in MP3 play; the place in an episode is not remembered after a restart.</li>
+      <li>Podcasts: add channels on the web portal, the "Podcasts" tab, by name or by the address of the feed (RSS), up to ten. A new channel can be found by voice too. The POD tab of the player has the last ten episodes of a channel, pause, seeking on the bar and with the −15 and +30 seconds buttons. The assistant plays an episode when asked. Episodes in MP3 play; the place in an episode is not remembered after a restart.</li>
+      <li>Music light: the LED of the board flashes to music and radio. Hold the cover or the equalizer in the player to switch it, or use the sound settings.</li>
       <li>MP3, WAV and FLAC player for the microSD card: songs from the <code>music</code> folder and its subfolders,
         covers from the files. Playlists are made on the web portal (Playlists tab) and switched with the arrows above
         the SD list.</li>
       <li>Spectrum analyser next to the track title; a tap switches to the cover.</li>
       <li>A short chime when a station cannot be reached.</li>
       <li>Music from your computer and AI-generated tracks through <a href="bridge.html">FNK Music Bridge</a>.</li>
+      <li>AI-generated tracks are kept on the memory card and play in the SD tab, the playlist "Generated music".</li>
     </ul>
 
     <h2>Weather and screen</h2>
@@ -548,7 +558,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="Płytka 2.8 cala">
     </div>
     <p>Asystent głosowy AI XiaoZhi z awatarem anime, radio internetowe, odtwarzacz muzyki z karty pamięci
-      i pogoda. Opis dotyczy wersji 1.3.20.</p>
+      i pogoda. Opis dotyczy wersji 1.3.21.</p>
 
     <h2>Asystent AI</h2>
     <ul>
@@ -570,6 +580,9 @@
       <li>Na portalu WWW, zakładka „Settings”: włączanie i wyłączanie Audius, Bandcamp, podcastów i generowania muzyki. Po zmianie generowania muzyki płytka uruchamia się ponownie.</li>
       <li>„Word threshold” w ustawieniach dźwięku: im niższy próg, tym łatwiej płytka słyszy słowo aktywacji, ale tym częstsze są fałszywe reakcje.</li>
       <li>„AI volume” w ustawieniach dźwięku: mowę asystenta ustawia się osobno od muzyki, radia i sygnałów.</li>
+      <li>Wiadomości: kanały (RSS lub Atom) dodaje się na portalu WWW, zakładka „News”, do dziesięciu. Asystent czyta nagłówki i opowiada więcej o wybranej wiadomości.</li>
+      <li>Wyszukiwanie w internecie przez <a href="https://tavily.com">Tavily</a>: potrzebny jest własny bezpłatny klucz, wpisywany na portalu WWW, zakładka „Settings”; potem uruchom płytkę ponownie. Jedno wyszukiwanie zużywa jeden kredyt, a zapytania trafiają na serwery Tavily.</li>
+      <li>Portal WWW działa po angielsku, rosyjsku i ukraińsku, z jasnym i ciemnym motywem.</li>
     </ul>
 
     <h2 id="notes-pl">Notatki, minutnik i czytanie na głos</h2>
@@ -624,13 +637,15 @@
       <li>Gdy Audius nie ma utworu, o który poprosisz głosem, jest on wyszukiwany w <a href="https://bandcamp.com/">Bandcamp</a>:
         utwory wykonawcy pojawiają się na zakładce BC, na której jest też wybór według nastroju i gatunku. Audius i Bandcamp
         wyłącza się na portalu WWW płytki, zakładka „Settings”.</li>
-      <li>Podcasty: kanały dodaje się na portalu WWW, zakładka „Podcasts”, podając adres kanału RSS, do dziesięciu. W odtwarzaczu zakładka POD: dziesięć ostatnich odcinków kanału, pauza, przewijanie na pasku i przyciskami −15 i +30 sekund. Asystent włącza odcinek na prośbę. Odtwarzane są odcinki w MP3; miejsce w odcinku nie jest pamiętane po ponownym uruchomieniu.</li>
+      <li>Podcasty: kanały dodaje się na portalu WWW, zakładka „Podcasts”, po nazwie lub adresie kanału RSS, do dziesięciu. Nowy kanał można też znaleźć głosem. W odtwarzaczu zakładka POD: dziesięć ostatnich odcinków kanału, pauza, przewijanie na pasku i przyciskami −15 i +30 sekund. Asystent włącza odcinek na prośbę. Odtwarzane są odcinki w MP3; miejsce w odcinku nie jest pamiętane po ponownym uruchomieniu.</li>
+      <li>Światło w rytm muzyki: dioda LED na płytce błyska w takt muzyki i radia. Włącza się przytrzymaniem okładki lub korektora w odtwarzaczu albo w ustawieniach dźwięku („Music light”).</li>
       <li>Odtwarzacz MP3, WAV i FLAC z karty microSD: utwory z folderu <code>music</code> i jego podfolderów,
         okładki z plików. Playlisty tworzy się w portalu WWW (zakładka „Playlists”) i przełącza strzałkami nad
         listą SD.</li>
       <li>Analizator widma obok tytułu utworu; dotknięcie przełącza na okładkę.</li>
       <li>Krótki sygnał, gdy nie można połączyć się ze stacją.</li>
       <li>Muzyka z komputera i utwory generowane przez AI przez <a href="bridge.html">FNK Music Bridge</a>.</li>
+      <li>Utwory wygenerowane przez AI są zapisane na karcie pamięci i grają w zakładce SD, playlista „Generated music”.</li>
     </ul>
 
     <h2>Pogoda i ekran</h2>
@@ -801,7 +816,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="Das 2,8-Zoll-Board">
     </div>
     <p>Der KI-Sprachassistent XiaoZhi mit einem Anime-Avatar, Internetradio, ein Musikplayer für die Speicherkarte und das
-      Wetter. Beschrieben ist die Version 1.3.20.</p>
+      Wetter. Beschrieben ist die Version 1.3.21.</p>
 
     <h2>KI-Assistent</h2>
     <ul>
@@ -823,6 +838,9 @@
       <li>Im Webportal, Reiter „Settings“: Audius, Bandcamp, Podcasts und Musikerzeugung ein- oder ausschalten. Nach einer Änderung der Musikerzeugung startet das Board neu.</li>
       <li>„Word threshold“ in den Toneinstellungen: Je niedriger, desto leichter hört das Board das Aktivierungswort, desto häufiger sind aber Fehlauslösungen.</li>
       <li>„AI volume“ in den Toneinstellungen: Die Sprache des Assistenten wird getrennt von Musik, Radio und Signalen eingestellt.</li>
+      <li>Nachrichten: Feeds (RSS oder Atom) fügen Sie im Webportal hinzu, Reiter „News“, bis zu zehn. Der Assistent liest die Schlagzeilen vor und erzählt mehr über die gewählte Nachricht.</li>
+      <li>Internetsuche über <a href="https://tavily.com">Tavily</a>: Dafür brauchen Sie einen eigenen kostenlosen Schlüssel, den Sie im Webportal eintragen, Reiter „Settings“; starten Sie das Board danach neu. Eine Suche verbraucht einen Credit, die Anfragen gehen an die Server von Tavily.</li>
+      <li>Das Webportal gibt es auf Englisch, Russisch und Ukrainisch, mit hellem und dunklem Design.</li>
     </ul>
 
     <h2 id="notes-de">Notizen, Timer und Vorlesen</h2>
@@ -877,13 +895,15 @@
       <li>Hat Audius einen per Stimme gewünschten Titel nicht, wird er bei <a href="https://bandcamp.com/">Bandcamp</a> gesucht:
         Die Titel des Künstlers erscheinen im Reiter BC, der auch eine Auswahl nach Stimmung und Genre bietet. Audius und Bandcamp
         lassen sich im Webportal des Boards abschalten, Reiter „Settings“.</li>
-      <li>Podcasts: Kanäle fügen Sie im Webportal hinzu, Reiter „Podcasts“, mit der Adresse des Feeds (RSS), bis zu zehn. Im Player der Reiter POD: die letzten zehn Folgen eines Kanals, Pause, Spulen auf dem Balken und mit den Tasten −15 und +30 Sekunden. Der Assistent startet eine Folge auf Wunsch. Abgespielt werden Folgen in MP3; die Stelle in einer Folge wird nach einem Neustart nicht gemerkt.</li>
+      <li>Podcasts: Kanäle fügen Sie im Webportal hinzu, Reiter „Podcasts“, mit dem Namen oder der Adresse des Feeds (RSS), bis zu zehn. Einen neuen Kanal finden Sie auch per Stimme. Im Player der Reiter POD: die letzten zehn Folgen eines Kanals, Pause, Spulen auf dem Balken und mit den Tasten −15 und +30 Sekunden. Der Assistent startet eine Folge auf Wunsch. Abgespielt werden Folgen in MP3; die Stelle in einer Folge wird nach einem Neustart nicht gemerkt.</li>
+      <li>Lichtorgel: Die LED des Boards blitzt im Takt von Musik und Radio. Geschaltet wird sie durch langes Drücken auf das Cover oder den Equalizer im Player oder in den Toneinstellungen („Music light“).</li>
       <li>Player für MP3, WAV und FLAC von der microSD-Karte: Titel aus dem Ordner <code>music</code> und seinen Unterordnern,
         Cover aus den Dateien. Playlists werden im Webportal angelegt (Reiter „Playlists“) und mit den Pfeilen über
         der SD-Liste gewechselt.</li>
       <li>Spektrumanalysator neben dem Titel des Stücks; ein Tipp wechselt zum Cover.</li>
       <li>Ein kurzer Signalton, wenn ein Sender nicht erreichbar ist.</li>
       <li>Musik vom Computer und KI-generierte Titel mit <a href="bridge.html">FNK Music Bridge</a>.</li>
+      <li>KI-generierte Titel liegen auf der Speicherkarte und spielen im Reiter SD, Playlist „Generated music“.</li>
     </ul>
 
     <h2>Wetter und Bildschirm</h2>
@@ -1054,7 +1074,7 @@
       <img src="assets/boards/es3c28p-front.jpg" alt="Плата з екраном 2.8 дюйма">
     </div>
     <p>Голосовий ШІ-помічник XiaoZhi з аніме-аватаром, інтернет-радіо, музичний плеєр для карти пам'яті та
-      погода. Тут описано версію 1.3.20.</p>
+      погода. Тут описано версію 1.3.21.</p>
 
     <h2>ШІ-помічник</h2>
     <ul>
@@ -1076,6 +1096,9 @@
       <li>На вебпорталі, вкладка «Налаштування»: увімкнути або вимкнути Audius, Bandcamp, подкасти і генерацію музики. Після зміни генерації музики плата перезавантажується.</li>
       <li>«Поріг слова» в налаштуваннях звуку: що він менший, то легше плата чує слово активації, але то частіші хибні спрацювання.</li>
       <li>«Гучність ШІ» в налаштуваннях звуку: мовлення асистента регулюється окремо від музики, радіо і сигналів.</li>
+      <li>Новини: стрічки (RSS або Atom) додаються на вебпорталі, вкладка «Новини», до десяти. Асистент читає заголовки і розповідає докладніше про вибрану новину.</li>
+      <li>Пошук в інтернеті через <a href="https://tavily.com">Tavily</a>: потрібен свій безкоштовний ключ, він вводиться на вебпорталі, вкладка «Налаштування»; після цього перезавантажте плату. Один пошук витрачає один кредит, запити надсилаються на сервери Tavily.</li>
+      <li>Вебпортал українською, російською та англійською, зі світлою і темною темами.</li>
     </ul>
 
     <h2 id="notes-uk">Нотатки, таймер і читання вголос</h2>
@@ -1130,13 +1153,15 @@
       <li>Якщо в Audius немає пісні, яку ви попросили голосом, її шукають на <a href="https://bandcamp.com/">Bandcamp</a>:
         пісні виконавця з'являються на вкладці BC, де є також добірки за настроєм і жанром. Audius і Bandcamp
         вимикаються на вебпорталі плати, вкладка «Налаштування».</li>
-      <li>Подкасти: канали додаються на вебпорталі, вкладка «Подкасти», за адресою стрічки (RSS), до десяти. У плеєрі вкладка POD: останні десять випусків каналу, пауза, перемотування на смузі та кнопками −15 і +30 секунд. Асистент вмикає випуск на прохання. Грають випуски в MP3; місце у випуску після перезавантаження не запам'ятовується.</li>
+      <li>Подкасти: канали додаються на вебпорталі, вкладка «Подкасти», за назвою або адресою стрічки (RSS), до десяти. Новий канал можна знайти і голосом. У плеєрі вкладка POD: останні десять випусків каналу, пауза, перемотування на смузі та кнопками −15 і +30 секунд. Асистент вмикає випуск на прохання. Грають випуски в MP3; місце у випуску після перезавантаження не запам'ятовується.</li>
+      <li>Світломузика: світлодіод плати спалахує в такт музиці та радіо. Вмикається утриманням на обкладинці або еквалайзері в плеєрі чи в налаштуваннях звуку.</li>
       <li>Плеєр MP3, WAV і FLAC з карти microSD: пісні з папки <code>music</code> та її вкладених папок,
         обкладинки з файлів. Плейлисти складаються на вебпорталі (вкладка «Плейлисти») і перемикаються стрілками над
         списком SD.</li>
       <li>Аналізатор спектра поруч із назвою треку; дотик перемикає на обкладинку.</li>
       <li>Короткий сигнал, якщо станція недоступна.</li>
       <li>Музика з комп'ютера і створені ШІ треки — через програму <a href="bridge.html">FNK Music Bridge</a>.</li>
+      <li>Створені ШІ треки лежать на карті пам'яті і грають у вкладці SD, плейлист «Створена музика».</li>
     </ul>
 
     <h2>Погода та екран</h2>

@@ -931,7 +931,7 @@
         "UK"
       ],
       "release": {
-        "version": "1.3.20",
+        "version": "1.3.21",
         "flashSize": "16MB",
         "variants": [
           {
@@ -940,17 +940,17 @@
               {
                 "name": "bootloader",
                 "address": 0,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_RU_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_RU_full_0x0.bin",
                 "offset": 0,
                 "size": 16560,
-                "sha256": "5bea163bed10d96d6ec442f6f81323846cc0da34d5c758602edc414c94cb3338",
-                "md5": "877a5021560d0ce837d19f9feed4e423",
+                "sha256": "31d2d4084ebe512be56aeea20db2643a448571d3312e7d5b332f281fe454a6c2",
+                "md5": "db2a008d590175a409ab727295abb11b",
                 "fullOnly": true
               },
               {
                 "name": "partition-table",
                 "address": 32768,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_RU_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_RU_full_0x0.bin",
                 "offset": 32768,
                 "size": 3072,
                 "sha256": "8bead540dc7cad467ec351cec3abfefd7859155f730c28711dd103f09cda6c65",
@@ -959,7 +959,7 @@
               {
                 "name": "otadata",
                 "address": 118784,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_RU_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_RU_full_0x0.bin",
                 "offset": 118784,
                 "size": 8192,
                 "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
@@ -969,25 +969,25 @@
               {
                 "name": "xiaozhi-a",
                 "address": 131072,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_RU_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_RU_full_0x0.bin",
                 "offset": 131072,
-                "size": 5394496,
-                "sha256": "6fc530544cfadea2a48dec6da96ebfaffe0965712d23c81b140588fb2a86dc6f",
-                "md5": "97bed323a17c824469ae99d1542bdf82"
+                "size": 5479328,
+                "sha256": "38086c89922fc4d01ae3b291a83dba1622f5338a7e547818490520653292db6c",
+                "md5": "3318328b97629a3efc3ae88d41525f0d"
               },
               {
                 "name": "xiaozhi-b",
                 "address": 6356992,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_RU_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_RU_full_0x0.bin",
                 "offset": 6356992,
-                "size": 5394496,
-                "sha256": "6fc530544cfadea2a48dec6da96ebfaffe0965712d23c81b140588fb2a86dc6f",
-                "md5": "97bed323a17c824469ae99d1542bdf82"
+                "size": 5479328,
+                "sha256": "38086c89922fc4d01ae3b291a83dba1622f5338a7e547818490520653292db6c",
+                "md5": "3318328b97629a3efc3ae88d41525f0d"
               },
               {
                 "name": "assets",
                 "address": 12582912,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_RU_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_RU_full_0x0.bin",
                 "offset": 12582912,
                 "size": 4166221,
                 "sha256": "f10a84aa0f9fd1418f3b743f851a2b3dec1a2b3809a599f44dce594b4705b942",
@@ -1001,17 +1001,17 @@
               {
                 "name": "bootloader",
                 "address": 0,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_EN_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_EN_full_0x0.bin",
                 "offset": 0,
                 "size": 16560,
-                "sha256": "ea152a7bd3c07534315b4aded6e377afd97ed834a1be95abe31549dece59d08d",
-                "md5": "e6d6191db6fe59b93d3b0c212696a412",
+                "sha256": "447f6a87eace49a1ac741da68d1eb07f01cedfca35e804a3ca9e220148b75e85",
+                "md5": "c643a8fc12a0b3dbc7f565a4ebf3c805",
                 "fullOnly": true
               },
               {
                 "name": "partition-table",
                 "address": 32768,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_EN_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_EN_full_0x0.bin",
                 "offset": 32768,
                 "size": 3072,
                 "sha256": "8bead540dc7cad467ec351cec3abfefd7859155f730c28711dd103f09cda6c65",
@@ -1020,7 +1020,7 @@
               {
                 "name": "otadata",
                 "address": 118784,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_EN_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_EN_full_0x0.bin",
                 "offset": 118784,
                 "size": 8192,
                 "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
@@ -1030,25 +1030,25 @@
               {
                 "name": "xiaozhi-a",
                 "address": 131072,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_EN_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_EN_full_0x0.bin",
                 "offset": 131072,
-                "size": 5379184,
-                "sha256": "ac7f0ea523499f108900931f7a8177206ac0dc2ed2425d4ead41b7d72d476f04",
-                "md5": "519f7f81f281c1f89bd0795f6131aa82"
+                "size": 5463792,
+                "sha256": "89776b52a7aadb032f0ae44437850ea879f02ba8a4ca1e1f32f5926c29cddf73",
+                "md5": "094df7efa1c1010f476c152fc02369af"
               },
               {
                 "name": "xiaozhi-b",
                 "address": 6356992,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_EN_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_EN_full_0x0.bin",
                 "offset": 6356992,
-                "size": 5379184,
-                "sha256": "ac7f0ea523499f108900931f7a8177206ac0dc2ed2425d4ead41b7d72d476f04",
-                "md5": "519f7f81f281c1f89bd0795f6131aa82"
+                "size": 5463792,
+                "sha256": "89776b52a7aadb032f0ae44437850ea879f02ba8a4ca1e1f32f5926c29cddf73",
+                "md5": "094df7efa1c1010f476c152fc02369af"
               },
               {
                 "name": "assets",
                 "address": 12582912,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_EN_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_EN_full_0x0.bin",
                 "offset": 12582912,
                 "size": 4166221,
                 "sha256": "f10a84aa0f9fd1418f3b743f851a2b3dec1a2b3809a599f44dce594b4705b942",
@@ -1062,17 +1062,17 @@
               {
                 "name": "bootloader",
                 "address": 0,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_UK_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_UK_full_0x0.bin",
                 "offset": 0,
                 "size": 16560,
-                "sha256": "92187fa170daa214ffb23864e6ecb2b6ef81f81dbcc1616a8ca838735ca61ed2",
-                "md5": "c9c94da46fde2c4bba5d3f41596298bb",
+                "sha256": "93ba5dfc765ae8e6ea82506edf72226c6722b5985bd01586ca3f4c1b12996b33",
+                "md5": "2412e5917c9ee598776e4580d4d15967",
                 "fullOnly": true
               },
               {
                 "name": "partition-table",
                 "address": 32768,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_UK_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_UK_full_0x0.bin",
                 "offset": 32768,
                 "size": 3072,
                 "sha256": "8bead540dc7cad467ec351cec3abfefd7859155f730c28711dd103f09cda6c65",
@@ -1081,7 +1081,7 @@
               {
                 "name": "otadata",
                 "address": 118784,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_UK_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_UK_full_0x0.bin",
                 "offset": 118784,
                 "size": 8192,
                 "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
@@ -1091,25 +1091,25 @@
               {
                 "name": "xiaozhi-a",
                 "address": 131072,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_UK_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_UK_full_0x0.bin",
                 "offset": 131072,
-                "size": 5397888,
-                "sha256": "18033859388d4f33b6b170c9aa06c79dc3a5448789476fb515d933219a5170c7",
-                "md5": "ee15154c903eece0df83c891b45f41b8"
+                "size": 5482752,
+                "sha256": "74b73128a2bec31900a7f8b3765ec3376e45bbc95b0155cb256c7214da3fbc34",
+                "md5": "3dd860279de096718d59e1ad435839a5"
               },
               {
                 "name": "xiaozhi-b",
                 "address": 6356992,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_UK_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_UK_full_0x0.bin",
                 "offset": 6356992,
-                "size": 5397888,
-                "sha256": "18033859388d4f33b6b170c9aa06c79dc3a5448789476fb515d933219a5170c7",
-                "md5": "ee15154c903eece0df83c891b45f41b8"
+                "size": 5482752,
+                "sha256": "74b73128a2bec31900a7f8b3765ec3376e45bbc95b0155cb256c7214da3fbc34",
+                "md5": "3dd860279de096718d59e1ad435839a5"
               },
               {
                 "name": "assets",
                 "address": 12582912,
-                "url": "factory/ES3C40P/ES3C40P_1.3.20_UK_full_0x0.bin",
+                "url": "factory/ES3C40P/ES3C40P_1.3.21_UK_full_0x0.bin",
                 "offset": 12582912,
                 "size": 4166221,
                 "sha256": "f10a84aa0f9fd1418f3b743f851a2b3dec1a2b3809a599f44dce594b4705b942",
@@ -1118,8 +1118,8 @@
             ]
           }
         ],
-        "date": "2026-12-30",
-        "licenses": "licenses/es3c40p/1.3.20.txt",
+        "date": "2027-01-01",
+        "licenses": "licenses/es3c40p/1.3.21.txt",
         "sdArchive": "factory/ES3C40P/ES3C40P_1.3.17_sd.zip",
         "sdSize": 10684338
       }
@@ -1141,7 +1141,7 @@
         "UK"
       ],
       "release": {
-        "version": "1.3.20",
+        "version": "1.3.21",
         "flashSize": "16MB",
         "variants": [
           {
@@ -1150,17 +1150,17 @@
               {
                 "name": "bootloader",
                 "address": 0,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_RU_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_RU_full_0x0.bin",
                 "offset": 0,
                 "size": 16560,
-                "sha256": "d6f0d82141d4657d1d65697f3216dc3cf072c930f8af22a3961a0bed0ad68cb6",
-                "md5": "14e294f23664473a2ac38f6e3cbb895a",
+                "sha256": "c0c03e31783fe1c3319e839674065126ef838bbc950e931589681711bef71b00",
+                "md5": "b09f7750f539885067a103702f169c80",
                 "fullOnly": true
               },
               {
                 "name": "partition-table",
                 "address": 32768,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_RU_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_RU_full_0x0.bin",
                 "offset": 32768,
                 "size": 3072,
                 "sha256": "8bead540dc7cad467ec351cec3abfefd7859155f730c28711dd103f09cda6c65",
@@ -1169,7 +1169,7 @@
               {
                 "name": "otadata",
                 "address": 118784,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_RU_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_RU_full_0x0.bin",
                 "offset": 118784,
                 "size": 8192,
                 "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
@@ -1179,25 +1179,25 @@
               {
                 "name": "xiaozhi-a",
                 "address": 131072,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_RU_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_RU_full_0x0.bin",
                 "offset": 131072,
-                "size": 5097200,
-                "sha256": "6f29a28f74a5ad360b8f2a453bd11257747144498abede93d412d390e1a67b7c",
-                "md5": "79ec76550f6c1b605882c1817ecf6ee1"
+                "size": 5182448,
+                "sha256": "3aa8fbf36c0c220e97ccb44109a49546c5fe6d91a6105554100cf3e85d1379e5",
+                "md5": "669f7b4620a452602ccc5d136e0cdf54"
               },
               {
                 "name": "xiaozhi-b",
                 "address": 6356992,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_RU_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_RU_full_0x0.bin",
                 "offset": 6356992,
-                "size": 5097200,
-                "sha256": "6f29a28f74a5ad360b8f2a453bd11257747144498abede93d412d390e1a67b7c",
-                "md5": "79ec76550f6c1b605882c1817ecf6ee1"
+                "size": 5182448,
+                "sha256": "3aa8fbf36c0c220e97ccb44109a49546c5fe6d91a6105554100cf3e85d1379e5",
+                "md5": "669f7b4620a452602ccc5d136e0cdf54"
               },
               {
                 "name": "assets",
                 "address": 12582912,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_RU_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_RU_full_0x0.bin",
                 "offset": 12582912,
                 "size": 4166221,
                 "sha256": "f10a84aa0f9fd1418f3b743f851a2b3dec1a2b3809a599f44dce594b4705b942",
@@ -1211,17 +1211,17 @@
               {
                 "name": "bootloader",
                 "address": 0,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_EN_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_EN_full_0x0.bin",
                 "offset": 0,
                 "size": 16560,
-                "sha256": "d03469937839c6c771fc348b069cff55c1844a2c419a72fe461ebb173f4f01f9",
-                "md5": "1a93a4ae06027e4ec0a421ce9e4ec484",
+                "sha256": "6faf3e5446d570d5ac58495b970d7423d29650340bc76212dbc234d42fdc1d40",
+                "md5": "b0b249819ff81748157f086e3c583780",
                 "fullOnly": true
               },
               {
                 "name": "partition-table",
                 "address": 32768,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_EN_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_EN_full_0x0.bin",
                 "offset": 32768,
                 "size": 3072,
                 "sha256": "8bead540dc7cad467ec351cec3abfefd7859155f730c28711dd103f09cda6c65",
@@ -1230,7 +1230,7 @@
               {
                 "name": "otadata",
                 "address": 118784,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_EN_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_EN_full_0x0.bin",
                 "offset": 118784,
                 "size": 8192,
                 "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
@@ -1240,25 +1240,25 @@
               {
                 "name": "xiaozhi-a",
                 "address": 131072,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_EN_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_EN_full_0x0.bin",
                 "offset": 131072,
-                "size": 5081888,
-                "sha256": "08e1769553a076834965f340b5401597205cefa5d59c6733844b58af71dd89f3",
-                "md5": "4280f07cbdc1010de0a2291d1f1944c9"
+                "size": 5166912,
+                "sha256": "9908ac927b2a1eb606125fe8a33791fc57e03dd970076d067cf9b220ac8e8087",
+                "md5": "bd52d991ac5b22ca1d8618798c25b113"
               },
               {
                 "name": "xiaozhi-b",
                 "address": 6356992,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_EN_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_EN_full_0x0.bin",
                 "offset": 6356992,
-                "size": 5081888,
-                "sha256": "08e1769553a076834965f340b5401597205cefa5d59c6733844b58af71dd89f3",
-                "md5": "4280f07cbdc1010de0a2291d1f1944c9"
+                "size": 5166912,
+                "sha256": "9908ac927b2a1eb606125fe8a33791fc57e03dd970076d067cf9b220ac8e8087",
+                "md5": "bd52d991ac5b22ca1d8618798c25b113"
               },
               {
                 "name": "assets",
                 "address": 12582912,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_EN_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_EN_full_0x0.bin",
                 "offset": 12582912,
                 "size": 4166221,
                 "sha256": "f10a84aa0f9fd1418f3b743f851a2b3dec1a2b3809a599f44dce594b4705b942",
@@ -1272,17 +1272,17 @@
               {
                 "name": "bootloader",
                 "address": 0,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_UK_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_UK_full_0x0.bin",
                 "offset": 0,
                 "size": 16560,
-                "sha256": "023644bfa2777d67586c37fac1a8fef278fc435f5a7c02815175e85c3ef13612",
-                "md5": "c7fb0f6f4cf84bb6cce6278b7bd5c4a3",
+                "sha256": "1999feddbc8e1568d4db94d79d063e3d5f686bfcefdd7c02deb37c6021f725d5",
+                "md5": "ca292c44cfef8fd878ec1e54f2b60bf7",
                 "fullOnly": true
               },
               {
                 "name": "partition-table",
                 "address": 32768,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_UK_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_UK_full_0x0.bin",
                 "offset": 32768,
                 "size": 3072,
                 "sha256": "8bead540dc7cad467ec351cec3abfefd7859155f730c28711dd103f09cda6c65",
@@ -1291,7 +1291,7 @@
               {
                 "name": "otadata",
                 "address": 118784,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_UK_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_UK_full_0x0.bin",
                 "offset": 118784,
                 "size": 8192,
                 "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
@@ -1301,25 +1301,25 @@
               {
                 "name": "xiaozhi-a",
                 "address": 131072,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_UK_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_UK_full_0x0.bin",
                 "offset": 131072,
-                "size": 5100576,
-                "sha256": "046860ecc2e3917865245404df0e7987a5000ebbe05eaa89d2ca9836d804d17f",
-                "md5": "15de397b26985805be1eb539bcc7624d"
+                "size": 5185856,
+                "sha256": "b587de39a18e44bb0fd1c4beebca0902be6ab1746c57ed7ed56bebe47359e8ef",
+                "md5": "cdee3145da8910a6021a76834d8d3f3e"
               },
               {
                 "name": "xiaozhi-b",
                 "address": 6356992,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_UK_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_UK_full_0x0.bin",
                 "offset": 6356992,
-                "size": 5100576,
-                "sha256": "046860ecc2e3917865245404df0e7987a5000ebbe05eaa89d2ca9836d804d17f",
-                "md5": "15de397b26985805be1eb539bcc7624d"
+                "size": 5185856,
+                "sha256": "b587de39a18e44bb0fd1c4beebca0902be6ab1746c57ed7ed56bebe47359e8ef",
+                "md5": "cdee3145da8910a6021a76834d8d3f3e"
               },
               {
                 "name": "assets",
                 "address": 12582912,
-                "url": "factory/ES3C28P/ES3C28P_1.3.20_UK_full_0x0.bin",
+                "url": "factory/ES3C28P/ES3C28P_1.3.21_UK_full_0x0.bin",
                 "offset": 12582912,
                 "size": 4166221,
                 "sha256": "f10a84aa0f9fd1418f3b743f851a2b3dec1a2b3809a599f44dce594b4705b942",
@@ -1328,8 +1328,8 @@
             ]
           }
         ],
-        "date": "2026-12-30",
-        "licenses": "licenses/es3c28p/1.3.20.txt",
+        "date": "2027-01-01",
+        "licenses": "licenses/es3c28p/1.3.21.txt",
         "sdArchive": "factory/ES3C28P/ES3C28P_1.3.17_sd.zip",
         "sdSize": 10684338
       }

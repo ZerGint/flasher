@@ -1,3 +1,13 @@
+1.3.21
+- News by voice: add feeds (RSS) on the web portal, the "News" tab.
+- Podcasts: find a channel by its name on the web portal and by voice.
+- Internet search by voice through Tavily. Needs your own key: web portal, "Settings", then restart the board.
+- Music light: the LED of the board flashes to the music. Hold the cover in the player, or sound settings.
+- Web portal: a new look, light and dark themes, Ukrainian.
+- Generated music: a playlist in the SD tab. The GEN tab is gone, the files stay where they were.
+- Weather: the "Yandex" button is shown only when its key is saved.
+- Local server: in development.
+
 1.3.20
 - Podcasts: add channels on the web portal by the feed address (RSS), listen in the POD tab or by voice.
 - Web portal, "Wi-Fi" tab: saved networks, add and delete.

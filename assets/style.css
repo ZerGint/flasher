@@ -68,10 +68,21 @@ header nav { grid-area: 1 / 1 / 2 / 4; justify-self: end; }
 @keyframes screens { 0% { opacity: 0; } 3%, 25% { opacity: 1; } 28%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pulse, .device img + img { animation: none; } .pulse { display: none; } }
 
-nav.pages { display: flex; flex-wrap: wrap; gap: 1.25rem; max-width: 46rem; margin: .75rem auto 0; padding: 0 16px .5rem;
-  border-bottom: 1px solid var(--line); }
-nav.pages a { text-decoration: none; }
-nav.pages a[aria-current] { color: var(--ink); font-weight: 600; }
+/* The pages as the tabs of a folder: the open one has no line below and runs into the page. */
+nav.pages { display: flex; gap: .25rem; max-width: 46rem; margin: 1.25rem auto 0; padding: 0 16px; border-bottom: 1px solid var(--line); }
+nav.pages a { flex: 1 1 auto; margin-bottom: -1px; padding: .45rem .5rem; text-align: center; white-space: nowrap; font-size: .95rem;
+  text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px 8px 0 0; }
+nav.pages a:hover { border-top-color: var(--accent); }
+nav.pages a[aria-current] { margin-top: -6px; padding-top: calc(.45rem + 3px); color: var(--ink); font-weight: 700;
+  background: linear-gradient(#d6a24a47, #d6a24a00) var(--ground); border-color: #d6a24a; border-top-width: 4px; border-bottom-color: var(--ground); }
+nav.pages a:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+@media (max-width: 45.99rem) { /* two rows of three */
+  nav.pages { display: grid; grid-template-columns: repeat(3, auto); }
+  nav.pages a { padding: .4rem .3rem; font-size: .9rem; }
+  nav.pages a[aria-current] { margin-top: 0; padding-top: calc(.4rem - 3px); }
+  nav.pages a:nth-child(-n+3)[aria-current] { border-bottom-color: #d6a24a; } /* the upper row does not touch the page */
+}
+@media (max-width: 22rem) { nav.pages { padding: 0 10px; } nav.pages a { padding: .4rem .1rem; font-size: .8rem; } }
 nav.family { display: flex; flex-wrap: wrap; gap: .5rem; max-width: 46rem; margin: .75rem auto 0; padding: 0 16px; }
 nav.family a { text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: .2rem .7rem; background: var(--panel); }
 nav.family a[aria-current] { border-color: var(--accent); color: var(--ink); font-weight: 600; }

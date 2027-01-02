@@ -7,7 +7,7 @@
   <title>Возможности прошивки</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="assets/lang.js?v=aa7e318f"></script>
-  <link rel="stylesheet" href="assets/style.css?v=d42e1922">
+  <link rel="stylesheet" href="assets/style.css?v=5b7f4cbe">
 </head>
 <body>
   <header><div class="in">
@@ -186,7 +186,8 @@
       <li>По желанию: камера, часы DS3231 (температура в комнате), адресные светодиоды (светомузыка), внешний усилитель, плата ESP32 DevKit для Bluetooth.</li>
     </ul>
 
-    <h2 id="sd-card">Карта памяти</h2>
+    <details class="more" id="sd-card">
+      <summary><h2>Карта памяти</h2></summary>
     <p>Архив с <a href="./">файлами для SD-карты</a> скачивается на странице прошивки. Распакуйте его на компьютере в
       корень карты microSD (FAT32) и вставьте карту в плату.</p>
     <div class="scroll"><table>
@@ -200,12 +201,14 @@
       <tr><td><code>video</code></td><td>Ваши ролики, смотрите <a href="#video-format">формат видео</a>.</td></tr>
       <tr><td><code>texts</code></td><td>Текстовые файлы для ассистента: .txt, .md, .csv, .json, .log.</td></tr>
     </table></div>
+    </details>
 
     <h2 id="modules">Дополнительные модули: распиновка</h2>
     <p>Все модули необязательны и подключаются к 40-контактной гребёнке платы. Номера ниже — это номера контактов гребёнки; где находится контакт 1, смотрите в <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3">документации Waveshare</a>. Подключайте только при отключённом питании.</p>
     <p>Готовая плата-шилд, на которой эти модули уже разведены, и корпус к ней: страница <a href="builds.html#p4-1speaker">«Проекты»</a>.</p>
 
-    <h3>Адресные светодиоды (SK6812 или WS2812B)</h3>
+    <details class="more">
+      <summary><h3>Адресные светодиоды (SK6812 или WS2812B)</h3></summary>
     <div class="scroll"><table>
       <tr><th>Вывод модуля</th><th>Контакт гребёнки</th><th>Сигнал платы</th></tr>
       <tr><td>VCC (5V)</td><td>3</td><td>5V</td></tr>
@@ -220,8 +223,10 @@
       <li>После подключения укажите число светодиодов в <a href="#service">служебном меню</a>: сами светодиоды о
         себе не сообщают, и без этого лампа, светомузыка и светодиод ИИ не работают, а их кнопки скрыты.</li>
     </ul>
+    </details>
 
-    <h3>Модуль часов DS3231</h3>
+    <details class="more">
+      <summary><h3>Модуль часов DS3231</h3></summary>
     <div class="scroll"><table>
       <tr><th>Вывод модуля</th><th>Контакт гребёнки</th><th>Сигнал платы</th></tr>
       <tr><td>VCC</td><td>2 или 18</td><td>3V3</td></tr>
@@ -233,8 +238,10 @@
       <li><strong>Питание только 3,3 В.</strong> Линии SDA и SCL общие с сенсорным экраном и звуком, 5 В на них может повредить плату.</li>
       <li>Модуль определяется сам при запуске: часы верны ещё до подключения Wi-Fi, на главном экране появляется температура в комнате.</li>
     </ul>
+    </details>
 
-    <h3>Внешний усилитель MAX98357A</h3>
+    <details class="more">
+      <summary><h3>Внешний усилитель MAX98357A</h3></summary>
     <div class="scroll"><table>
       <tr><th>Вывод модуля</th><th>Контакт гребёнки</th><th>Сигнал платы</th></tr>
       <tr><td>VIN (5V)</td><td>1 или 3</td><td>5V</td></tr>
@@ -251,8 +258,10 @@
       <li>Если при питании от 5 В в динамике слышен фон, запитайте усилитель от 3V3 (контакт 2 или 18).</li>
       <li>Усилитель работает и в Game OS, и в эмуляторах.</li>
     </ul>
+    </details>
 
-    <h3 id="bluetooth">Bluetooth-модуль (ESP32 DevKit)</h3>
+    <details class="more" id="bluetooth">
+      <summary><h3>Bluetooth-модуль (ESP32 DevKit)</h3></summary>
     <p>Необязательная плата: у ESP32-P4 нет Bluetooth Classic, поэтому звуком по Bluetooth занимается отдельный обычный ESP32 DevKit
     (30 выводов, WROOM-32) рядом с платой. Без него всё работает как раньше, пункт Bluetooth не появляется. Кнопка Bluetooth
     находится в настройках сети под IP-адресом.</p>
@@ -267,8 +276,10 @@
       <li><strong>Как гарнитура не работает:</strong> разговаривать с ассистентом через микрофон Bluetooth-наушников нельзя, микрофон наушников выключен. Ассистент слышит встроенный микрофон устройства.</li>
       <li>Питание DevKit берётся с 3V3 гребёнки; пока оно соединено, USB в DevKit не втыкать. Подключайте только при отключённом питании.</li>
     </ul>
+    </details>
 
-    <h2 id="service">Служебное меню</h2>
+    <details class="more" id="service">
+      <summary><h2>Служебное меню</h2></summary>
     <p>Скрытое меню с редкими настройками. Открывается так: настройки, вкладка «Система», три быстрых нажатия по номеру версии.</p>
     <div class="scroll"><table>
       <tr><th>Пункт</th><th>Что делает</th></tr>
@@ -280,6 +291,7 @@
         светомузыка и светодиод ИИ выключены, их кнопки скрыты.</td></tr>
       <tr><td>Микрофон</td><td>Анализатор: уровень на входе, звук динамика и то, что остаётся после подавления эха.</td></tr>
     </table></div>
+    </details>
   </main>
 
   <main data-in="en" hidden>
@@ -429,7 +441,8 @@
       <li>Optional: a camera, a DS3231 clock (room temperature), addressable LEDs (light show), an external amplifier, an ESP32 DevKit board for Bluetooth.</li>
     </ul>
 
-    <h2 id="sd-card-en">Memory card</h2>
+    <details class="more" id="sd-card-en">
+      <summary><h2>Memory card</h2></summary>
     <p>The archive with the <a href="./">SD card files</a> is downloaded on the flasher page. Unpack it on a computer to the
       root of a microSD card (FAT32) and put the card into the board.</p>
     <div class="scroll"><table>
@@ -443,12 +456,14 @@
       <tr><td><code>video</code></td><td>Your clips, see the <a href="#video-format-en">video format</a>.</td></tr>
       <tr><td><code>texts</code></td><td>Text files for the assistant: .txt, .md, .csv, .json, .log.</td></tr>
     </table></div>
+    </details>
 
     <h2 id="modules-en">Optional modules: pinout</h2>
     <p>All modules are optional and connect to the 40-pin header of the board. The numbers below are header pin numbers; see the <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3">Waveshare documentation</a> for the position of pin 1. Wire them with the power off.</p>
     <p>A ready-made shield board with these modules already routed, and an enclosure for it, are on the <a href="builds.html#p4-1speaker-en">Projects</a> page.</p>
 
-    <h3>Addressable LEDs (SK6812 or WS2812B)</h3>
+    <details class="more">
+      <summary><h3>Addressable LEDs (SK6812 or WS2812B)</h3></summary>
     <div class="scroll"><table>
       <tr><th>Module pin</th><th>Header pin</th><th>Board signal</th></tr>
       <tr><td>VCC (5V)</td><td>3</td><td>5V</td></tr>
@@ -463,8 +478,10 @@
       <li>Once they are connected, set the number of LEDs in the <a href="#service-en">service menu</a>: the LEDs cannot
         report themselves, and without it the lamp, the light show and the AI LED do nothing and their buttons are hidden.</li>
     </ul>
+    </details>
 
-    <h3>DS3231 clock module</h3>
+    <details class="more">
+      <summary><h3>DS3231 clock module</h3></summary>
     <div class="scroll"><table>
       <tr><th>Module pin</th><th>Header pin</th><th>Board signal</th></tr>
       <tr><td>VCC</td><td>2 or 18</td><td>3V3</td></tr>
@@ -476,8 +493,10 @@
       <li><strong>3.3 V power only.</strong> SDA and SCL are shared with the touch screen and the audio chips; 5 V on them can damage the board.</li>
       <li>The module is found at start-up: the clock is right before Wi-Fi connects, and the room temperature appears on the home screen.</li>
     </ul>
+    </details>
 
-    <h3>MAX98357A external amplifier</h3>
+    <details class="more">
+      <summary><h3>MAX98357A external amplifier</h3></summary>
     <div class="scroll"><table>
       <tr><th>Module pin</th><th>Header pin</th><th>Board signal</th></tr>
       <tr><td>VIN (5V)</td><td>1 or 3</td><td>5V</td></tr>
@@ -494,8 +513,10 @@
       <li>If the speaker hums with 5 V power, feed the amplifier from 3V3 (pin 2 or 18).</li>
       <li>The amplifier works in Game OS and in the emulators too.</li>
     </ul>
+    </details>
 
-    <h3 id="bluetooth-en">Bluetooth module (ESP32 DevKit)</h3>
+    <details class="more" id="bluetooth-en">
+      <summary><h3>Bluetooth module (ESP32 DevKit)</h3></summary>
     <p>An optional board: the ESP32-P4 has no Classic Bluetooth, so a separate ordinary ESP32 DevKit (30 pins, WROOM-32) next to the
     board handles Bluetooth audio. Without it everything works as before and the Bluetooth item does not appear. The Bluetooth
     button is on the network settings page, under the IP address.</p>
@@ -510,8 +531,10 @@
       <li><strong>It does not work as a headset:</strong> you cannot talk to the assistant through the microphone of Bluetooth headphones; the headphones microphone is off. The assistant hears the built-in microphone of the device.</li>
       <li>The DevKit is powered from the 3V3 of the header; while it is connected, do not plug USB into the DevKit. Connect only with the power off.</li>
     </ul>
+    </details>
 
-    <h2 id="service-en">Service menu</h2>
+    <details class="more" id="service-en">
+      <summary><h2>Service menu</h2></summary>
     <p>A hidden menu with rarely needed settings. To open it: settings, the System tab, three quick taps on the version number.</p>
     <div class="scroll"><table>
       <tr><th>Item</th><th>What it does</th></tr>
@@ -523,6 +546,7 @@
         light show and the AI LED are off and their buttons are hidden.</td></tr>
       <tr><td>Microphone</td><td>Analyser: the input level, the speaker sound and what is left after echo cancelling.</td></tr>
     </table></div>
+    </details>
   </main>
 
   <main data-in="pl" hidden>
@@ -672,7 +696,8 @@
       <li>Opcjonalnie: kamera, zegar DS3231 (temperatura w pokoju), diody adresowalne (pokaz świetlny), zewnętrzny wzmacniacz, płytka ESP32 DevKit do Bluetooth.</li>
     </ul>
 
-    <h2 id="sd-card-pl">Karta pamięci</h2>
+    <details class="more" id="sd-card-pl">
+      <summary><h2>Karta pamięci</h2></summary>
     <p>Archiwum z <a href="./">plikami na kartę SD</a> pobiera się na stronie flashera. Rozpakuj je na komputerze do
       katalogu głównego karty microSD (FAT32) i włóż kartę do płytki.</p>
     <div class="scroll"><table>
@@ -686,12 +711,14 @@
       <tr><td><code>video</code></td><td>Twoje klipy, zobacz <a href="#video-format-pl">format wideo</a>.</td></tr>
       <tr><td><code>texts</code></td><td>Pliki tekstowe dla asystenta: .txt, .md, .csv, .json, .log.</td></tr>
     </table></div>
+    </details>
 
     <h2 id="modules-pl">Moduły opcjonalne: wyprowadzenia</h2>
     <p>Wszystkie moduły są opcjonalne i podłącza się je do 40-pinowego złącza płytki. Liczby poniżej to numery pinów złącza; położenie pinu 1 pokazuje <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3">dokumentacja Waveshare</a>. Podłączaj przy wyłączonym zasilaniu.</p>
     <p>Gotowa płytka-nakładka, na której te moduły są już poprowadzone, oraz obudowa do niej są na stronie <a href="builds.html#p4-1speaker-pl">Projekty</a>.</p>
 
-    <h3>Diody adresowalne (SK6812 lub WS2812B)</h3>
+    <details class="more">
+      <summary><h3>Diody adresowalne (SK6812 lub WS2812B)</h3></summary>
     <div class="scroll"><table>
       <tr><th>Pin modułu</th><th>Pin złącza</th><th>Sygnał płytki</th></tr>
       <tr><td>VCC (5V)</td><td>3</td><td>5V</td></tr>
@@ -706,8 +733,10 @@
       <li>Po podłączeniu ustaw liczbę diod w <a href="#service-pl">menu serwisowym</a>: diody nie potrafią zgłosić się
         same, a bez tego lampa, pokaz świetlny i dioda AI nie działają, a ich przyciski są ukryte.</li>
     </ul>
+    </details>
 
-    <h3>Moduł zegara DS3231</h3>
+    <details class="more">
+      <summary><h3>Moduł zegara DS3231</h3></summary>
     <div class="scroll"><table>
       <tr><th>Pin modułu</th><th>Pin złącza</th><th>Sygnał płytki</th></tr>
       <tr><td>VCC</td><td>2 lub 18</td><td>3V3</td></tr>
@@ -719,8 +748,10 @@
       <li><strong>Zasilanie tylko 3,3 V.</strong> SDA i SCL są wspólne z ekranem dotykowym i układami audio; 5 V na nich może uszkodzić płytkę.</li>
       <li>Moduł jest wykrywany przy starcie: zegar jest dobry, zanim połączy się Wi-Fi, a na ekranie głównym pojawia się temperatura w pokoju.</li>
     </ul>
+    </details>
 
-    <h3>Zewnętrzny wzmacniacz MAX98357A</h3>
+    <details class="more">
+      <summary><h3>Zewnętrzny wzmacniacz MAX98357A</h3></summary>
     <div class="scroll"><table>
       <tr><th>Pin modułu</th><th>Pin złącza</th><th>Sygnał płytki</th></tr>
       <tr><td>VIN (5V)</td><td>1 lub 3</td><td>5V</td></tr>
@@ -737,8 +768,10 @@
       <li>Jeśli przy zasilaniu 5 V głośnik buczy, zasil wzmacniacz z 3V3 (pin 2 lub 18).</li>
       <li>Wzmacniacz działa także w Game OS i w emulatorach.</li>
     </ul>
+    </details>
 
-    <h3 id="bluetooth-pl">Moduł Bluetooth (ESP32 DevKit)</h3>
+    <details class="more" id="bluetooth-pl">
+      <summary><h3>Moduł Bluetooth (ESP32 DevKit)</h3></summary>
     <p>Płytka opcjonalna: ESP32-P4 nie ma klasycznego Bluetooth, więc dźwiękiem Bluetooth zajmuje się osobna, zwykła płytka ESP32 DevKit
     (30 pinów, WROOM-32) obok płytki głównej. Bez niej wszystko działa jak dotąd, a pozycja Bluetooth się nie pojawia. Przycisk
     Bluetooth jest na stronie ustawień sieci, pod adresem IP.</p>
@@ -753,8 +786,10 @@
       <li><strong>Nie działa jako zestaw słuchawkowy:</strong> z asystentem nie można rozmawiać przez mikrofon słuchawek Bluetooth; mikrofon słuchawek jest wyłączony. Asystent słyszy wbudowany mikrofon urządzenia.</li>
       <li>DevKit jest zasilany z 3V3 złącza; gdy jest podłączony, nie wkładaj USB do DevKit. Podłączaj tylko przy wyłączonym zasilaniu.</li>
     </ul>
+    </details>
 
-    <h2 id="service-pl">Menu serwisowe</h2>
+    <details class="more" id="service-pl">
+      <summary><h2>Menu serwisowe</h2></summary>
     <p>Ukryte menu z rzadko potrzebnymi ustawieniami. Otwieranie: ustawienia, zakładka „System”, trzy szybkie dotknięcia numeru wersji.</p>
     <div class="scroll"><table>
       <tr><th>Pozycja</th><th>Co robi</th></tr>
@@ -766,6 +801,7 @@
         pokaz świetlny i dioda AI są wyłączone, a ich przyciski ukryte.</td></tr>
       <tr><td>Mikrofon</td><td>Analizator: poziom wejścia, dźwięk głośnika i to, co zostaje po usunięciu echa.</td></tr>
     </table></div>
+    </details>
   </main>
 
   <main data-in="de" hidden>
@@ -916,7 +952,8 @@
       <li>Optional: eine Kamera, eine DS3231-Uhr (Raumtemperatur), adressierbare LEDs (Lichtorgel), ein externer Verstärker, ein ESP32-DevKit-Board für Bluetooth.</li>
     </ul>
 
-    <h2 id="sd-card-de">Speicherkarte</h2>
+    <details class="more" id="sd-card-de">
+      <summary><h2>Speicherkarte</h2></summary>
     <p>Das Archiv mit den <a href="./">Dateien für die SD-Karte</a> wird auf der Flasher-Seite heruntergeladen. Entpacken Sie es am Computer in das
       Stammverzeichnis einer microSD-Karte (FAT32) und stecken Sie die Karte in das Board.</p>
     <div class="scroll"><table>
@@ -930,12 +967,14 @@
       <tr><td><code>video</code></td><td>Ihre Clips, siehe <a href="#video-format-de">Videoformat</a>.</td></tr>
       <tr><td><code>texts</code></td><td>Textdateien für den Assistenten: .txt, .md, .csv, .json, .log.</td></tr>
     </table></div>
+    </details>
 
     <h2 id="modules-de">Optionale Module: Anschlussbelegung</h2>
     <p>Alle Module sind optional und werden an die 40-polige Stiftleiste des Boards angeschlossen. Die Zahlen unten sind die Pin-Nummern der Leiste; wo Pin 1 liegt, zeigt die <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3">Waveshare-Dokumentation</a>. Nur bei ausgeschalteter Stromversorgung verdrahten.</p>
     <p>Eine fertige Aufsteckplatine, auf der diese Module schon verdrahtet sind, und ein Gehäuse dazu stehen auf der Seite <a href="builds.html#p4-1speaker-de">Projekte</a>.</p>
 
-    <h3>Adressierbare LEDs (SK6812 oder WS2812B)</h3>
+    <details class="more">
+      <summary><h3>Adressierbare LEDs (SK6812 oder WS2812B)</h3></summary>
     <div class="scroll"><table>
       <tr><th>Pin des Moduls</th><th>Pin der Leiste</th><th>Signal des Boards</th></tr>
       <tr><td>VCC (5V)</td><td>3</td><td>5V</td></tr>
@@ -950,8 +989,10 @@
       <li>Nach dem Anschließen die Zahl der LEDs im <a href="#service-de">Servicemenü</a> einstellen: Die LEDs können sich nicht
         selbst melden, und ohne diese Angabe tun Lampe, Lichtorgel und KI-LED nichts und ihre Tasten sind ausgeblendet.</li>
     </ul>
+    </details>
 
-    <h3>Uhrenmodul DS3231</h3>
+    <details class="more">
+      <summary><h3>Uhrenmodul DS3231</h3></summary>
     <div class="scroll"><table>
       <tr><th>Pin des Moduls</th><th>Pin der Leiste</th><th>Signal des Boards</th></tr>
       <tr><td>VCC</td><td>2 oder 18</td><td>3V3</td></tr>
@@ -963,8 +1004,10 @@
       <li><strong>Nur 3,3 V Versorgung.</strong> SDA und SCL werden mit dem Touchscreen und den Audio-Chips geteilt; 5 V daran können das Board beschädigen.</li>
       <li>Das Modul wird beim Start erkannt: Die Uhr stimmt, bevor Wi-Fi verbunden ist, und auf dem Startbildschirm erscheint die Raumtemperatur.</li>
     </ul>
+    </details>
 
-    <h3>Externer Verstärker MAX98357A</h3>
+    <details class="more">
+      <summary><h3>Externer Verstärker MAX98357A</h3></summary>
     <div class="scroll"><table>
       <tr><th>Pin des Moduls</th><th>Pin der Leiste</th><th>Signal des Boards</th></tr>
       <tr><td>VIN (5V)</td><td>1 oder 3</td><td>5V</td></tr>
@@ -981,8 +1024,10 @@
       <li>Brummt der Lautsprecher bei 5-V-Versorgung, den Verstärker aus 3V3 speisen (Pin 2 oder 18).</li>
       <li>Der Verstärker arbeitet auch in Game OS und in den Emulatoren.</li>
     </ul>
+    </details>
 
-    <h3 id="bluetooth-de">Bluetooth-Modul (ESP32 DevKit)</h3>
+    <details class="more" id="bluetooth-de">
+      <summary><h3>Bluetooth-Modul (ESP32 DevKit)</h3></summary>
     <p>Ein optionales Board: Der ESP32-P4 hat kein klassisches Bluetooth, deshalb übernimmt ein eigenes, gewöhnliches ESP32 DevKit (30 Pins, WROOM-32) neben dem
     Board den Bluetooth-Ton. Ohne es funktioniert alles wie zuvor und der Punkt Bluetooth erscheint nicht. Die Bluetooth-Taste
     liegt auf der Seite der Netzwerkeinstellungen, unter der IP-Adresse.</p>
@@ -997,8 +1042,10 @@
       <li><strong>Es arbeitet nicht als Headset:</strong> Über das Mikrofon von Bluetooth-Kopfhörern kann man nicht mit dem Assistenten sprechen; das Mikrofon der Kopfhörer ist aus. Der Assistent hört das eingebaute Mikrofon des Geräts.</li>
       <li>Das DevKit wird aus den 3V3 der Leiste versorgt; solange es angeschlossen ist, kein USB an das DevKit stecken. Nur bei ausgeschalteter Stromversorgung anschließen.</li>
     </ul>
+    </details>
 
-    <h2 id="service-de">Servicemenü</h2>
+    <details class="more" id="service-de">
+      <summary><h2>Servicemenü</h2></summary>
     <p>Ein verstecktes Menü mit selten gebrauchten Einstellungen. Öffnen: Einstellungen, Reiter „System“, dreimal schnell auf die Versionsnummer tippen.</p>
     <div class="scroll"><table>
       <tr><th>Punkt</th><th>Was er tut</th></tr>
@@ -1010,6 +1057,7 @@
         die Lichtorgel und die KI-LED aus und ihre Tasten ausgeblendet.</td></tr>
       <tr><td>Mikrofon</td><td>Analysator: der Eingangspegel, der Ton des Lautsprechers und was nach der Echounterdrückung übrig bleibt.</td></tr>
     </table></div>
+    </details>
   </main>
 
   <main data-in="uk" hidden>
@@ -1159,7 +1207,8 @@
       <li>За бажанням: камера, годинник DS3231 (температура в кімнаті), адресні світлодіоди (світломузика), зовнішній підсилювач, плата ESP32 DevKit для Bluetooth.</li>
     </ul>
 
-    <h2 id="sd-card-uk">Карта пам'яті</h2>
+    <details class="more" id="sd-card-uk">
+      <summary><h2>Карта пам'яті</h2></summary>
     <p>Архів із <a href="./">файлами для SD-карти</a> завантажується на сторінці прошивальника. Розпакуйте його на комп'ютері в корінь
       карти microSD (FAT32) і вставте карту в плату.</p>
     <div class="scroll"><table>
@@ -1173,12 +1222,14 @@
       <tr><td><code>video</code></td><td>Ваші ролики, див. <a href="#video-format-uk">формат відео</a>.</td></tr>
       <tr><td><code>texts</code></td><td>Текстові файли для асистента: .txt, .md, .csv, .json, .log.</td></tr>
     </table></div>
+    </details>
 
     <h2 id="modules-uk">Додаткові модулі: розпіновка</h2>
     <p>Усі модулі необов'язкові й підключаються до 40-контактної гребінки плати. Числа нижче — номери контактів гребінки; де розташований контакт 1, показано в <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3">документації Waveshare</a>. Підключайте з вимкненим живленням.</p>
     <p>Готова плата-шилд, на якій ці модулі вже розведені, і корпус до неї: сторінка <a href="builds.html#p4-1speaker-uk">«Проєкти»</a>.</p>
 
-    <h3>Адресні світлодіоди (SK6812 або WS2812B)</h3>
+    <details class="more">
+      <summary><h3>Адресні світлодіоди (SK6812 або WS2812B)</h3></summary>
     <div class="scroll"><table>
       <tr><th>Контакт модуля</th><th>Контакт гребінки</th><th>Сигнал плати</th></tr>
       <tr><td>VCC (5V)</td><td>3</td><td>5V</td></tr>
@@ -1193,8 +1244,10 @@
       <li>Після підключення вкажіть кількість світлодіодів у <a href="#service-uk">службовому меню</a>: світлодіоди не можуть
         повідомити про себе самі, і без цього лампа, світломузика та світлодіод ШІ не працюють, а їхні кнопки приховано.</li>
     </ul>
+    </details>
 
-    <h3>Модуль годинника DS3231</h3>
+    <details class="more">
+      <summary><h3>Модуль годинника DS3231</h3></summary>
     <div class="scroll"><table>
       <tr><th>Контакт модуля</th><th>Контакт гребінки</th><th>Сигнал плати</th></tr>
       <tr><td>VCC</td><td>2 або 18</td><td>3V3</td></tr>
@@ -1206,8 +1259,10 @@
       <li><strong>Живлення лише 3,3 В.</strong> SDA і SCL спільні із сенсорним екраном та аудіочипами; 5 В на них може пошкодити плату.</li>
       <li>Модуль знаходиться під час запуску: годинник правильний ще до підключення Wi-Fi, а на головному екрані з'являється температура в кімнаті.</li>
     </ul>
+    </details>
 
-    <h3>Зовнішній підсилювач MAX98357A</h3>
+    <details class="more">
+      <summary><h3>Зовнішній підсилювач MAX98357A</h3></summary>
     <div class="scroll"><table>
       <tr><th>Контакт модуля</th><th>Контакт гребінки</th><th>Сигнал плати</th></tr>
       <tr><td>VIN (5V)</td><td>1 або 3</td><td>5V</td></tr>
@@ -1224,8 +1279,10 @@
       <li>Якщо з живленням 5 В динамік гуде, живіть підсилювач від 3V3 (контакт 2 або 18).</li>
       <li>Підсилювач працює також у Game OS і в емуляторах.</li>
     </ul>
+    </details>
 
-    <h3 id="bluetooth-uk">Модуль Bluetooth (ESP32 DevKit)</h3>
+    <details class="more" id="bluetooth-uk">
+      <summary><h3>Модуль Bluetooth (ESP32 DevKit)</h3></summary>
     <p>Необов'язкова плата: в ESP32-P4 немає класичного Bluetooth, тому звуком Bluetooth займається окрема звичайна ESP32 DevKit (30 контактів, WROOM-32) поруч
     із платою. Без неї все працює як раніше, а пункт Bluetooth не з'являється. Кнопка Bluetooth розташована на сторінці налаштувань
     мережі, під IP-адресою.</p>
@@ -1240,8 +1297,10 @@
       <li><strong>Не працює як гарнітура:</strong> розмовляти з асистентом через мікрофон Bluetooth-навушників не можна; мікрофон навушників вимкнено. Асистент чує вбудований мікрофон пристрою.</li>
       <li>DevKit живиться від 3V3 гребінки; поки він підключений, не вставляйте USB у DevKit. Підключайте лише з вимкненим живленням.</li>
     </ul>
+    </details>
 
-    <h2 id="service-uk">Службове меню</h2>
+    <details class="more" id="service-uk">
+      <summary><h2>Службове меню</h2></summary>
     <p>Приховане меню з налаштуваннями, які потрібні рідко. Щоб відкрити: налаштування, вкладка «Система», три швидкі дотики до номера версії.</p>
     <div class="scroll"><table>
       <tr><th>Пункт</th><th>Що робить</th></tr>
@@ -1253,6 +1312,7 @@
         світломузика і світлодіод ШІ вимкнені, а їхні кнопки приховано.</td></tr>
       <tr><td>Мікрофон</td><td>Аналізатор: рівень входу, звук динаміка і те, що залишається після придушення відлуння.</td></tr>
     </table></div>
+    </details>
   </main>
 
   <footer>

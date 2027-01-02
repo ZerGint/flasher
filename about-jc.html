@@ -7,7 +7,7 @@
   <title>Возможности прошивки Guition JC4880P443C</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="assets/lang.js?v=aa7e318f"></script>
-  <link rel="stylesheet" href="assets/style.css?v=d42e1922">
+  <link rel="stylesheet" href="assets/style.css?v=5b7f4cbe">
 </head>
 <body>
   <header><div class="in">
@@ -186,7 +186,8 @@
       <li>В режиме проверки платы можно записать отдельные части: загрузчик, мини-ОС, xiaozhi, модели и ресурсы.</li>
     </ul>
 
-    <h2 id="sd-card">Карта памяти</h2>
+    <details class="more" id="sd-card">
+      <summary><h2>Карта памяти</h2></summary>
     <p>Архив с <a href="./">файлами для SD-карты</a> скачивается на странице прошивки. Распакуйте его на компьютере в
       корень карты microSD (FAT32) и вставьте карту в плату.</p>
     <div class="scroll"><table>
@@ -204,6 +205,7 @@
       <li>Сопроцессор Wi-Fi обновляется из файла <code>c6/network_adapter.bin</code> в
         <a href="#service">служебном меню</a>.</li>
     </ul>
+    </details>
 
     <h2>Что понадобится</h2>
     <ul>
@@ -214,7 +216,8 @@
       <li>По желанию: аккумулятор, <a href="#amp">внешний усилитель MAX98357A</a>.</li>
     </ul>
 
-    <h2 id="amp">Внешний усилитель MAX98357A</h2>
+    <details class="more" id="amp">
+      <summary><h2>Внешний усилитель MAX98357A</h2></summary>
     <p><strong>На плате пока не проверено.</strong> Номера ниже — это номера выводов гребёнки платы. Подключайте только при отключённом питании.</p>
     <div class="scroll"><table>
       <tr><th>Вывод модуля</th><th>Вывод гребёнки</th><th>Сигнал платы</th></tr>
@@ -231,8 +234,10 @@
       <li>Включается пунктом «Внешний усилитель» в <a href="#service">служебном меню</a>: выключен, моно или стерео. При включении встроенный усилитель платы замолкает.</li>
       <li>Моно: один модуль MAX98357A. Стерео: стереомодуль MAX98357A (две микросхемы на одной плате) на тех же линиях.</li>
     </ul>
+    </details>
 
-    <h2 id="service">Служебное меню</h2>
+    <details class="more" id="service">
+      <summary><h2>Служебное меню</h2></summary>
     <p>Скрытое меню с редкими настройками. Открывается так: настройки, вкладка «Система», три быстрых нажатия по номеру версии.</p>
     <div class="scroll"><table>
       <tr><th>Пункт</th><th>Что делает</th></tr>
@@ -243,6 +248,7 @@
       <tr><td>Обновить прошивку C6 (SD)</td><td>Прошивает сопроцессор Wi-Fi из файла <code>c6/network_adapter.bin</code> на карте памяти, после подтверждения. Не отключайте питание во время обновления.</td></tr>
       <tr><td>Микрофон</td><td>Анализатор: уровень звука на входе микрофона.</td></tr>
     </table></div>
+    </details>
   </main>
 
   <main data-in="en" hidden>
@@ -394,7 +400,8 @@
         models and assets.</li>
     </ul>
 
-    <h2 id="sd-card-en">Memory card</h2>
+    <details class="more" id="sd-card-en">
+      <summary><h2>Memory card</h2></summary>
     <p>The archive with the <a href="./">SD card files</a> is downloaded on the flasher page. Unpack it on a computer
       into the root of a microSD card (FAT32) and put the card into the board.</p>
     <div class="scroll"><table>
@@ -412,6 +419,7 @@
       <li>The Wi-Fi coprocessor is updated from <code>c6/network_adapter.bin</code> in the
         <a href="#service-en">service menu</a>.</li>
     </ul>
+    </details>
 
     <h2>What you need</h2>
     <ul>
@@ -422,7 +430,8 @@
       <li>Optional: a battery, an <a href="#amp-en">external MAX98357A amplifier</a>.</li>
     </ul>
 
-    <h2 id="amp-en">MAX98357A external amplifier</h2>
+    <details class="more" id="amp-en">
+      <summary><h2>MAX98357A external amplifier</h2></summary>
     <p><strong>Not yet tried on a board.</strong> The numbers below are pin numbers of the board header. Wire it with the power off.</p>
     <div class="scroll"><table>
       <tr><th>Module pin</th><th>Header pin</th><th>Board signal</th></tr>
@@ -439,8 +448,10 @@
       <li>Turn it on with External amplifier in the <a href="#service-en">service menu</a>: off, mono or stereo. While it is on, the amplifier of the board is silent.</li>
       <li>Mono: one MAX98357A module. Stereo: a stereo MAX98357A module (two chips on one board) on the same lines.</li>
     </ul>
+    </details>
 
-    <h2 id="service-en">Service menu</h2>
+    <details class="more" id="service-en">
+      <summary><h2>Service menu</h2></summary>
     <p>A hidden menu with rarely needed settings. To open it: settings, the System tab, three quick taps on the version number.</p>
     <div class="scroll"><table>
       <tr><th>Item</th><th>What it does</th></tr>
@@ -451,6 +462,7 @@
       <tr><td>Update C6 firmware (SD)</td><td>Flashes the Wi-Fi coprocessor from <code>c6/network_adapter.bin</code> on the memory card after a confirmation. Keep the power on during the update.</td></tr>
       <tr><td>Microphone</td><td>Analyser: the sound level at the microphone input.</td></tr>
     </table></div>
+    </details>
   </main>
 
   <main data-in="pl" hidden>
@@ -602,7 +614,8 @@
         modele i zasoby.</li>
     </ul>
 
-    <h2 id="sd-card-pl">Karta pamięci</h2>
+    <details class="more" id="sd-card-pl">
+      <summary><h2>Karta pamięci</h2></summary>
     <p>Archiwum z <a href="./">plikami na kartę SD</a> pobiera się na stronie flashera. Rozpakuj je na komputerze do
       katalogu głównego karty microSD (FAT32) i włóż kartę do płytki.</p>
     <div class="scroll"><table>
@@ -620,6 +633,7 @@
       <li>Koprocesor Wi-Fi aktualizuje się z pliku <code>c6/network_adapter.bin</code> w
         <a href="#service-pl">menu serwisowym</a>.</li>
     </ul>
+    </details>
 
     <h2>Co będzie potrzebne</h2>
     <ul>
@@ -630,7 +644,8 @@
       <li>Opcjonalnie: bateria, <a href="#amp-pl">zewnętrzny wzmacniacz MAX98357A</a>.</li>
     </ul>
 
-    <h2 id="amp-pl">Zewnętrzny wzmacniacz MAX98357A</h2>
+    <details class="more" id="amp-pl">
+      <summary><h2>Zewnętrzny wzmacniacz MAX98357A</h2></summary>
     <p><strong>Jeszcze nie sprawdzono na płytce.</strong> Liczby poniżej to numery pinów złącza płytki. Podłączaj przy wyłączonym zasilaniu.</p>
     <div class="scroll"><table>
       <tr><th>Pin modułu</th><th>Pin złącza</th><th>Sygnał płytki</th></tr>
@@ -647,8 +662,10 @@
       <li>Włącza się go pozycją „Wzmacniacz zewnętrzny” w <a href="#service-pl">menu serwisowym</a>: wyłączony, mono lub stereo. Gdy jest włączony, wzmacniacz na płytce milczy.</li>
       <li>Mono: jeden moduł MAX98357A. Stereo: moduł stereo MAX98357A (dwa układy na jednej płytce) na tych samych liniach.</li>
     </ul>
+    </details>
 
-    <h2 id="service-pl">Menu serwisowe</h2>
+    <details class="more" id="service-pl">
+      <summary><h2>Menu serwisowe</h2></summary>
     <p>Ukryte menu z rzadko potrzebnymi ustawieniami. Otwieranie: ustawienia, zakładka „System”, trzy szybkie dotknięcia numeru wersji.</p>
     <div class="scroll"><table>
       <tr><th>Pozycja</th><th>Co robi</th></tr>
@@ -659,6 +676,7 @@
       <tr><td>Aktualizacja firmware C6 (SD)</td><td>Wgrywa koprocesor Wi-Fi z pliku <code>c6/network_adapter.bin</code> na karcie pamięci, po potwierdzeniu. Nie wyłączaj zasilania podczas aktualizacji.</td></tr>
       <tr><td>Mikrofon</td><td>Analizator: poziom dźwięku na wejściu mikrofonu.</td></tr>
     </table></div>
+    </details>
   </main>
 
   <main data-in="de" hidden>
@@ -810,7 +828,8 @@
         Modelle und Assets.</li>
     </ul>
 
-    <h2 id="sd-card-de">Speicherkarte</h2>
+    <details class="more" id="sd-card-de">
+      <summary><h2>Speicherkarte</h2></summary>
     <p>Das Archiv mit den <a href="./">Dateien für die SD-Karte</a> wird auf der Flasher-Seite heruntergeladen. Entpacken Sie es am Computer in das
       Stammverzeichnis einer microSD-Karte (FAT32) und stecken Sie die Karte in das Board.</p>
     <div class="scroll"><table>
@@ -828,6 +847,7 @@
       <li>Der Wi-Fi-Koprozessor wird aus <code>c6/network_adapter.bin</code> im
         <a href="#service-de">Servicemenü</a> aktualisiert.</li>
     </ul>
+    </details>
 
     <h2>Was Sie brauchen</h2>
     <ul>
@@ -838,7 +858,8 @@
       <li>Optional: ein Akku, ein <a href="#amp-de">externer Verstärker MAX98357A</a>.</li>
     </ul>
 
-    <h2 id="amp-de">Externer Verstärker MAX98357A</h2>
+    <details class="more" id="amp-de">
+      <summary><h2>Externer Verstärker MAX98357A</h2></summary>
     <p><strong>Noch nicht an einem Board erprobt.</strong> Die Zahlen unten sind die Pin-Nummern der Stiftleiste des Boards. Nur bei ausgeschalteter Stromversorgung verdrahten.</p>
     <div class="scroll"><table>
       <tr><th>Pin des Moduls</th><th>Pin der Leiste</th><th>Signal des Boards</th></tr>
@@ -855,8 +876,10 @@
       <li>Eingeschaltet wird er mit „External amplifier“ im <a href="#service-de">Servicemenü</a>: aus, Mono oder Stereo. Solange er eingeschaltet ist, bleibt der Verstärker des Boards stumm.</li>
       <li>Mono: ein MAX98357A-Modul. Stereo: ein Stereo-Modul MAX98357A (zwei Chips auf einer Platine) an denselben Leitungen.</li>
     </ul>
+    </details>
 
-    <h2 id="service-de">Servicemenü</h2>
+    <details class="more" id="service-de">
+      <summary><h2>Servicemenü</h2></summary>
     <p>Ein verstecktes Menü mit selten gebrauchten Einstellungen. Öffnen: Einstellungen, Reiter „System“, dreimal schnell auf die Versionsnummer tippen.</p>
     <div class="scroll"><table>
       <tr><th>Punkt</th><th>Was er tut</th></tr>
@@ -867,6 +890,7 @@
       <tr><td>Update C6 firmware (SD)</td><td>Flasht den Wi-Fi-Koprozessor aus <code>c6/network_adapter.bin</code> auf der Speicherkarte, nach einer Bestätigung. Während des Updates die Stromversorgung nicht trennen.</td></tr>
       <tr><td>Microphone</td><td>Analysator: der Tonpegel am Mikrofoneingang.</td></tr>
     </table></div>
+    </details>
   </main>
 
   <main data-in="uk" hidden>
@@ -1018,7 +1042,8 @@
         моделі та ресурси.</li>
     </ul>
 
-    <h2 id="sd-card-uk">Карта пам'яті</h2>
+    <details class="more" id="sd-card-uk">
+      <summary><h2>Карта пам'яті</h2></summary>
     <p>Архів із <a href="./">файлами для SD-карти</a> завантажується на сторінці прошивальника. Розпакуйте його на комп'ютері
       в корінь карти microSD (FAT32) і вставте карту в плату.</p>
     <div class="scroll"><table>
@@ -1036,6 +1061,7 @@
       <li>Співпроцесор Wi-Fi оновлюється з файлу <code>c6/network_adapter.bin</code> у
         <a href="#service-uk">службовому меню</a>.</li>
     </ul>
+    </details>
 
     <h2>Що знадобиться</h2>
     <ul>
@@ -1046,7 +1072,8 @@
       <li>За бажанням: батарея, <a href="#amp-uk">зовнішній підсилювач MAX98357A</a>.</li>
     </ul>
 
-    <h2 id="amp-uk">Зовнішній підсилювач MAX98357A</h2>
+    <details class="more" id="amp-uk">
+      <summary><h2>Зовнішній підсилювач MAX98357A</h2></summary>
     <p><strong>На платі ще не перевірено.</strong> Числа нижче — номери контактів гребінки плати. Підключайте з вимкненим живленням.</p>
     <div class="scroll"><table>
       <tr><th>Контакт модуля</th><th>Контакт гребінки</th><th>Сигнал плати</th></tr>
@@ -1063,8 +1090,10 @@
       <li>Вмикається пунктом «Зовнішній підсилювач» у <a href="#service-uk">службовому меню</a>: вимкнено, моно або стерео. Поки він увімкнений, підсилювач плати мовчить.</li>
       <li>Моно: один модуль MAX98357A. Стерео: стереомодуль MAX98357A (два чипи на одній платі) на тих самих лініях.</li>
     </ul>
+    </details>
 
-    <h2 id="service-uk">Службове меню</h2>
+    <details class="more" id="service-uk">
+      <summary><h2>Службове меню</h2></summary>
     <p>Приховане меню з налаштуваннями, які потрібні рідко. Щоб відкрити: налаштування, вкладка «Система», три швидкі дотики до номера версії.</p>
     <div class="scroll"><table>
       <tr><th>Пункт</th><th>Що робить</th></tr>
@@ -1075,6 +1104,7 @@
       <tr><td>Оновити прошивку C6 (SD)</td><td>Прошиває співпроцесор Wi-Fi з файлу <code>c6/network_adapter.bin</code> на карті пам'яті після підтвердження. Не вимикайте живлення під час оновлення.</td></tr>
       <tr><td>Мікрофон</td><td>Аналізатор: рівень звуку на вході мікрофона.</td></tr>
     </table></div>
+    </details>
   </main>
 
   <footer>

@@ -202,5 +202,7 @@ details.crypto { margin-top: 1rem; }
 details.crypto > summary { padding: .75rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; font-weight: 600; }
 details.crypto[open] > summary { margin-bottom: 0; }
 .download .buttons { flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: .5rem; }
-details.more { margin: 1rem 0; }
+details.more { margin: .6rem 0; }
+details.more[open] { margin-bottom: 1.5rem; }
+details.more > summary :is(h2, h3) { display: inline; margin: 0; font-size: 1rem; font-weight: 600; }
 details.more > summary { padding: .6rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; font-weight: 600; cursor: pointer; }

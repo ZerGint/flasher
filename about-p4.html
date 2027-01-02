@@ -141,10 +141,27 @@
     <h2>Game OS</h2>
     <ul>
       <li>NES, SNES, Mega Drive, Game Boy Advance, Game Boy и Game Boy Color; раздел приложений.</li>
-      <li>Обложки игр, сохранение и загрузка состояния, сенсорное управление.</li>
+      <li><a href="#game-covers">Обложки игр</a>, сохранение и загрузка состояния, сенсорное управление.</li>
       <li>Беспроводные геймпады Xbox по Bluetooth.</li>
       <li>Звук игр идёт на встроенный динамик, на внешний усилитель (моно или стерео) или в Bluetooth-наушники, если они были подключены в ассистенте.</li>
       <li>Игры и BIOS приставок не прилагаются: используйте только то, на что у вас есть право.</li>
+    </ul>
+
+    <h3 id="game-covers">Обложки игр</h3>
+    <p>Обложки в комплект не входят, их добавляют на карту памяти сами. Картинка лежит в папке <code>image</code> внутри папки с играми этой приставки. Если папки <code>image</code> нет, создайте её.</p>
+    <div class="scroll"><table>
+      <tr><th>Приставка</th><th>Размер, точек</th><th>Папка с обложками</th></tr>
+      <tr><td>NES</td><td>128 × 176</td><td><code>emulator/roms/nes/image</code></td></tr>
+      <tr><td>SNES</td><td>192 × 144</td><td><code>emulator/roms/snes/image</code></td></tr>
+      <tr><td>Mega Drive</td><td>128 × 176</td><td><code>emulator/roms/megadrive/image</code></td></tr>
+      <tr><td>Game Boy Advance</td><td>152 × 152</td><td><code>emulator/roms/gba/image</code></td></tr>
+      <tr><td>Game Boy, Game Boy Color</td><td>152 × 152</td><td><code>emulator/roms/gbc/image</code></td></tr>
+    </table></div>
+    <ul>
+      <li>Имя картинки должно совпадать с именем файла игры, отличается только расширение. Для игры <code>emulator/roms/snes/My Game.sfc</code> обложка называется <code>emulator/roms/snes/image/My Game.jpg</code>.</li>
+      <li>Формат: цветной JPEG, <code>.jpg</code> или <code>.jpeg</code>, обычный, не прогрессивный. PNG не подходит.</li>
+      <li>Другой размер тоже можно: картинка масштабируется с сохранением пропорций, но чётче всего выглядит размер из таблицы. Предел — 512 × 512 точек и 1 МБ; ширина и высота должны делиться на 8.</li>
+      <li>Если обложки нет или она не подходит, игра всё равно есть в списке и запускается.</li>
     </ul>
 
     <h2>Обновления и языки</h2>
@@ -365,10 +382,27 @@
     <h2>Game OS</h2>
     <ul>
       <li>NES, SNES, Mega Drive, Game Boy Advance, Game Boy and Game Boy Color; an apps section.</li>
-      <li>Game covers, save and load state, touch controls.</li>
+      <li><a href="#game-covers-en">Game covers</a>, save and load state, touch controls.</li>
       <li>Wireless Xbox gamepads over Bluetooth.</li>
       <li>The game sound goes to the built-in speaker, to the external amplifier (mono or stereo) or to Bluetooth headphones if they were connected in the assistant.</li>
       <li>No games or console BIOS are included: use only what you are entitled to use.</li>
+    </ul>
+
+    <h3 id="game-covers-en">Game covers</h3>
+    <p>Covers are not included; you add them to the memory card yourself. A picture goes into the folder <code>image</code> inside the games folder of its console. If there is no <code>image</code> folder, create it.</p>
+    <div class="scroll"><table>
+      <tr><th>Console</th><th>Size, pixels</th><th>Folder of the covers</th></tr>
+      <tr><td>NES</td><td>128 × 176</td><td><code>emulator/roms/nes/image</code></td></tr>
+      <tr><td>SNES</td><td>192 × 144</td><td><code>emulator/roms/snes/image</code></td></tr>
+      <tr><td>Mega Drive</td><td>128 × 176</td><td><code>emulator/roms/megadrive/image</code></td></tr>
+      <tr><td>Game Boy Advance</td><td>152 × 152</td><td><code>emulator/roms/gba/image</code></td></tr>
+      <tr><td>Game Boy, Game Boy Color</td><td>152 × 152</td><td><code>emulator/roms/gbc/image</code></td></tr>
+    </table></div>
+    <ul>
+      <li>The name of the picture must match the name of the game file; only the extension differs. For the game <code>emulator/roms/snes/My Game.sfc</code> the cover is <code>emulator/roms/snes/image/My Game.jpg</code>.</li>
+      <li>Format: colour JPEG, <code>.jpg</code> or <code>.jpeg</code>, baseline, not progressive. PNG does not work.</li>
+      <li>Another size works too: the picture is scaled with its proportions kept, but the size from the table looks sharpest. The limit is 512 × 512 pixels and 1 MB; the width and the height must be divisible by 8.</li>
+      <li>Without a cover, or with one that does not fit, the game is still in the list and starts.</li>
     </ul>
 
     <h2>Updates and languages</h2>
@@ -589,10 +623,27 @@
     <h2>Game OS</h2>
     <ul>
       <li>NES, SNES, Mega Drive, Game Boy Advance, Game Boy i Game Boy Color; sekcja aplikacji.</li>
-      <li>Okładki gier, zapis i odczyt stanu, sterowanie dotykiem.</li>
+      <li><a href="#game-covers-pl">Okładki gier</a>, zapis i odczyt stanu, sterowanie dotykiem.</li>
       <li>Bezprzewodowe gamepady Xbox przez Bluetooth.</li>
       <li>Dźwięk gry trafia do wbudowanego głośnika, do zewnętrznego wzmacniacza (mono lub stereo) albo do słuchawek Bluetooth, jeśli połączono je w asystencie.</li>
       <li>Gier ani BIOS-ów konsol nie ma w zestawie: używaj tylko tego, do czego masz prawo.</li>
+    </ul>
+
+    <h3 id="game-covers-pl">Okładki gier</h3>
+    <p>Okładek nie ma w zestawie, dodaje się je na kartę pamięci samodzielnie. Obrazek leży w folderze <code>image</code> wewnątrz folderu z grami danej konsoli. Jeśli folderu <code>image</code> nie ma, utwórz go.</p>
+    <div class="scroll"><table>
+      <tr><th>Konsola</th><th>Rozmiar, piksele</th><th>Folder z okładkami</th></tr>
+      <tr><td>NES</td><td>128 × 176</td><td><code>emulator/roms/nes/image</code></td></tr>
+      <tr><td>SNES</td><td>192 × 144</td><td><code>emulator/roms/snes/image</code></td></tr>
+      <tr><td>Mega Drive</td><td>128 × 176</td><td><code>emulator/roms/megadrive/image</code></td></tr>
+      <tr><td>Game Boy Advance</td><td>152 × 152</td><td><code>emulator/roms/gba/image</code></td></tr>
+      <tr><td>Game Boy, Game Boy Color</td><td>152 × 152</td><td><code>emulator/roms/gbc/image</code></td></tr>
+    </table></div>
+    <ul>
+      <li>Nazwa obrazka musi być taka sama jak nazwa pliku gry, różni się tylko rozszerzenie. Dla gry <code>emulator/roms/snes/My Game.sfc</code> okładka to <code>emulator/roms/snes/image/My Game.jpg</code>.</li>
+      <li>Format: kolorowy JPEG, <code>.jpg</code> lub <code>.jpeg</code>, zwykły (baseline), nie progresywny. PNG nie działa.</li>
+      <li>Inny rozmiar też zadziała: obrazek zostanie przeskalowany z zachowaniem proporcji, ale najostrzej wygląda rozmiar z tabeli. Limit to 512 × 512 pikseli i 1 MB; szerokość i wysokość muszą być podzielne przez 8.</li>
+      <li>Gdy okładki brak albo nie pasuje, gra i tak jest na liście i się uruchamia.</li>
     </ul>
 
     <h2>Aktualizacje i języki</h2>
@@ -814,10 +865,27 @@
     <h2>Game OS</h2>
     <ul>
       <li>NES, SNES, Mega Drive, Game Boy Advance, Game Boy und Game Boy Color; ein Bereich für Apps.</li>
-      <li>Spielecover, Spielstand speichern und laden, Touch-Steuerung.</li>
+      <li><a href="#game-covers-de">Spielecover</a>, Spielstand speichern und laden, Touch-Steuerung.</li>
       <li>Kabellose Xbox-Gamepads über Bluetooth.</li>
       <li>Der Spielton geht auf den eingebauten Lautsprecher, auf den externen Verstärker (Mono oder Stereo) oder auf Bluetooth-Kopfhörer, wenn sie im Assistenten verbunden wurden.</li>
       <li>Spiele und Konsolen-BIOS sind nicht enthalten: Verwenden Sie nur, wozu Sie berechtigt sind.</li>
+    </ul>
+
+    <h3 id="game-covers-de">Spielecover</h3>
+    <p>Cover sind nicht enthalten, Sie legen sie selbst auf die Speicherkarte. Das Bild kommt in den Ordner <code>image</code> im Spieleordner der jeweiligen Konsole. Fehlt der Ordner <code>image</code>, legen Sie ihn an.</p>
+    <div class="scroll"><table>
+      <tr><th>Konsole</th><th>Größe, Pixel</th><th>Ordner der Cover</th></tr>
+      <tr><td>NES</td><td>128 × 176</td><td><code>emulator/roms/nes/image</code></td></tr>
+      <tr><td>SNES</td><td>192 × 144</td><td><code>emulator/roms/snes/image</code></td></tr>
+      <tr><td>Mega Drive</td><td>128 × 176</td><td><code>emulator/roms/megadrive/image</code></td></tr>
+      <tr><td>Game Boy Advance</td><td>152 × 152</td><td><code>emulator/roms/gba/image</code></td></tr>
+      <tr><td>Game Boy, Game Boy Color</td><td>152 × 152</td><td><code>emulator/roms/gbc/image</code></td></tr>
+    </table></div>
+    <ul>
+      <li>Der Name des Bildes muss dem Namen der Spieldatei entsprechen, nur die Endung ist anders. Zum Spiel <code>emulator/roms/snes/My Game.sfc</code> gehört das Cover <code>emulator/roms/snes/image/My Game.jpg</code>.</li>
+      <li>Format: farbiges JPEG, <code>.jpg</code> oder <code>.jpeg</code>, Baseline, nicht progressiv. PNG funktioniert nicht.</li>
+      <li>Eine andere Größe geht auch: Das Bild wird mit gleichen Proportionen skaliert, am schärfsten ist die Größe aus der Tabelle. Die Grenze liegt bei 512 × 512 Pixeln und 1 MB; Breite und Höhe müssen durch 8 teilbar sein.</li>
+      <li>Ohne Cover oder mit einem unpassenden steht das Spiel trotzdem in der Liste und startet.</li>
     </ul>
 
     <h2>Updates und Sprachen</h2>
@@ -1038,10 +1106,27 @@
     <h2>Game OS</h2>
     <ul>
       <li>NES, SNES, Mega Drive, Game Boy Advance, Game Boy і Game Boy Color; розділ застосунків.</li>
-      <li>Обкладинки ігор, збереження і завантаження стану, сенсорне керування.</li>
+      <li><a href="#game-covers-uk">Обкладинки ігор</a>, збереження і завантаження стану, сенсорне керування.</li>
       <li>Бездротові геймпади Xbox через Bluetooth.</li>
       <li>Звук ігор іде на вбудований динамік, на зовнішній підсилювач (моно або стерео) чи на Bluetooth-навушники, якщо їх підключено в асистенті.</li>
       <li>Ігор і BIOS приставок у комплекті немає: використовуйте лише те, на що маєте право.</li>
+    </ul>
+
+    <h3 id="game-covers-uk">Обкладинки ігор</h3>
+    <p>Обкладинок у комплекті немає, їх додають на карту пам'яті самостійно. Картинка лежить у папці <code>image</code> всередині папки з іграми цієї приставки. Якщо папки <code>image</code> немає, створіть її.</p>
+    <div class="scroll"><table>
+      <tr><th>Приставка</th><th>Розмір, точок</th><th>Папка з обкладинками</th></tr>
+      <tr><td>NES</td><td>128 × 176</td><td><code>emulator/roms/nes/image</code></td></tr>
+      <tr><td>SNES</td><td>192 × 144</td><td><code>emulator/roms/snes/image</code></td></tr>
+      <tr><td>Mega Drive</td><td>128 × 176</td><td><code>emulator/roms/megadrive/image</code></td></tr>
+      <tr><td>Game Boy Advance</td><td>152 × 152</td><td><code>emulator/roms/gba/image</code></td></tr>
+      <tr><td>Game Boy, Game Boy Color</td><td>152 × 152</td><td><code>emulator/roms/gbc/image</code></td></tr>
+    </table></div>
+    <ul>
+      <li>Ім'я картинки має збігатися з ім'ям файлу гри, відрізняється лише розширення. Для гри <code>emulator/roms/snes/My Game.sfc</code> обкладинка називається <code>emulator/roms/snes/image/My Game.jpg</code>.</li>
+      <li>Формат: кольоровий JPEG, <code>.jpg</code> або <code>.jpeg</code>, звичайний, не прогресивний. PNG не підходить.</li>
+      <li>Інший розмір теж можна: картинка масштабується зі збереженням пропорцій, але найчіткіше виглядає розмір із таблиці. Межа — 512 × 512 точок і 1 МБ; ширина і висота мають ділитися на 8.</li>
+      <li>Якщо обкладинки немає або вона не підходить, гра все одно є у списку і запускається.</li>
     </ul>
 
     <h2>Оновлення і мови</h2>

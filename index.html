@@ -22,8 +22,10 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <header>
+  <header class="full"><div class="in">
+    <img class="logo" src="assets/header/logo.webp" width="360" height="360" alt="Zergint Workshop">
     <h1 data-t="title">Прошивка плат</h1>
+    <p data-t="headerLead"></p>
     <div class="social"><a href="https://www.youtube.com/@ZergintWorkshop" title="YouTube: Zergint Workshop" aria-label="YouTube: Zergint Workshop"><svg viewBox="0 0 28 20" width="36" height="26" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#f00"/><path fill="#fff" d="M11 5.5v9l8-4.5z"/></svg></a><a href="https://t.me/ZerGintWorkshop" title="Telegram: ZerGint Workshop" aria-label="Telegram: ZerGint Workshop"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path fill="#fff" d="M5.4 11.9l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.7-.5.8-1.1.5l-3-2.2-1.5 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.3-.4-.1l-6.9 4.4-3-.9c-.6-.2-.7-.6.3-.9z"/></svg></a><a href="https://www.facebook.com/groups/1914963689514806" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path fill="#fff" d="M13.4 20v-7h2.4l.4-2.8h-2.8V8.5c0-.8.3-1.4 1.5-1.4h1.4V4.6c-.3 0-1.1-.1-2-.1-2.2 0-3.6 1.3-3.6 3.7v2H8.2V13h2.5v7z"/></svg></a></div>
     <nav aria-label="Language">
       <button type="button" data-lang="ru">RU</button>
@@ -32,7 +34,9 @@
       <button type="button" data-lang="de">DE</button>
       <button type="button" data-lang="uk">UA</button>
     </nav>
-  </header>
+    <svg class="traces" viewBox="0 0 704 250" aria-hidden="true"><path class="trace" d="M140 158 H226 L244 176 H408 L426 158 H480"/><path class="trace gold" d="M140 174 H216 L234 192 H418 L436 174 H480"/><path class="trace" d="M140 190 H206 L224 208 H428 L446 190 H480"/><path class="trace" d="M280 176 V222 L294 236 H334"/><circle class="trace" cx="339" cy="236" r="5"/><path class="trace gold" d="M312 192 V212 L320 220 H390"/><circle class="trace gold" cx="395" cy="220" r="5"/><path class="pulse" d="M140 158 H226 L244 176 H408 L426 158 H480"/><path class="pulse" d="M140 174 H216 L234 192 H418 L436 174 H480"/><path class="pulse" d="M140 190 H206 L224 208 H428 L446 190 H480"/></svg>
+    <div class="device" aria-hidden="true"><img src="assets/screens/p4/home-thumb.webp" width="400" height="240" alt=""><img src="assets/screens/p4/player-thumb.webp" width="400" height="240" alt=""><img src="assets/screens/p4/weather-thumb.webp" width="400" height="240" alt=""><img src="assets/screens/p4/radio-thumb.webp" width="400" height="240" alt=""></div>
+  </div></header>
   <nav class="pages" aria-label="Pages">
     <a href="./" aria-current="page" data-t="navFlash">Прошивка</a>
     <a id="about" href="about-p4.html" data-t="navAbout">Возможности</a>

@@ -100,11 +100,11 @@
     <div class="scroll"><table>
       <tr><td>Файл</td><td><code>.avi</code> в папке <code>video</code> на карте памяти, не больше 200 файлов</td></tr>
       <tr><td>Видео</td><td>MJPEG; ширина и высота кратны 16; до 800 × 448; до 30 кадров/с (обычно 25)</td></tr>
-      <tr><td>Звук</td><td>PCM 16 бит, моно или стерео; лучше всего моно 24 кГц</td></tr>
+      <tr><td>Звук</td><td>PCM 16 бит, моно или стерео; лучше всего 48 кГц стерео</td></tr>
     </table></div>
     <p>MP4, MKV и другие форматы плеер не читает, их нужно преобразовать. Со звуком не в PCM ролик идёт без звука. Преобразовать проще всего программой <a href="bridge.html">FNK Music Bridge</a>.</p>
     <p>Пример преобразования программой <a href="https://ffmpeg.org/">ffmpeg</a>:</p>
-    <pre class="command">ffmpeg -i input.mp4 -vf "fps=25,scale=w=800:h=448:force_original_aspect_ratio=decrease:force_divisible_by=16,setsar=1,format=yuvj420p" -c:v mjpeg -q:v 8 -c:a pcm_s16le -ar 24000 -ac 1 output.avi</pre>
+    <pre class="command">ffmpeg -i input.mp4 -vf "fps=25,scale=w=800:h=448:force_original_aspect_ratio=decrease:force_divisible_by=16,setsar=1,format=yuvj420p" -c:v mjpeg -q:v 8 -c:a pcm_s16le -ar 48000 -ac 2 output.avi</pre>
     <ul>
       <li>Час видео 800 × 448 занимает около 1,2 ГБ. Меньше число после <code>-q:v</code> — лучше картинка и больше файл.</li>
       <li>В файлах больше 1 ГБ перемотка может не работать: длинные фильмы делите на части.</li>
@@ -324,11 +324,11 @@
     <div class="scroll"><table>
       <tr><td>File</td><td><code>.avi</code> in the <code>video</code> folder of the memory card, up to 200 files</td></tr>
       <tr><td>Picture</td><td>MJPEG; width and height divisible by 16; up to 800 × 448; up to 30 frames/s (25 is usual)</td></tr>
-      <tr><td>Sound</td><td>16-bit PCM, mono or stereo; mono 24 kHz is best</td></tr>
+      <tr><td>Sound</td><td>16-bit PCM, mono or stereo; 48 kHz stereo is best</td></tr>
     </table></div>
     <p>The player does not read MP4, MKV and other formats: convert them. With sound other than PCM the clip plays silently. The easiest way to convert is <a href="bridge.html">FNK Music Bridge</a>.</p>
     <p>To convert with <a href="https://ffmpeg.org/">ffmpeg</a>:</p>
-    <pre class="command">ffmpeg -i input.mp4 -vf "fps=25,scale=w=800:h=448:force_original_aspect_ratio=decrease:force_divisible_by=16,setsar=1,format=yuvj420p" -c:v mjpeg -q:v 8 -c:a pcm_s16le -ar 24000 -ac 1 output.avi</pre>
+    <pre class="command">ffmpeg -i input.mp4 -vf "fps=25,scale=w=800:h=448:force_original_aspect_ratio=decrease:force_divisible_by=16,setsar=1,format=yuvj420p" -c:v mjpeg -q:v 8 -c:a pcm_s16le -ar 48000 -ac 2 output.avi</pre>
     <ul>
       <li>An hour of 800 × 448 video takes about 1.2 GB. A smaller number after <code>-q:v</code> means a better picture and a larger file.</li>
       <li>Seeking may not work in files over 1 GB: split long films into parts.</li>
@@ -548,11 +548,11 @@
     <div class="scroll"><table>
       <tr><td>Plik</td><td><code>.avi</code> w folderze <code>video</code> na karcie pamięci, do 200 plików</td></tr>
       <tr><td>Obraz</td><td>MJPEG; szerokość i wysokość podzielne przez 16; do 800 × 448; do 30 klatek/s (zwykle 25)</td></tr>
-      <tr><td>Dźwięk</td><td>PCM 16 bitów, mono lub stereo; najlepiej mono 24 kHz</td></tr>
+      <tr><td>Dźwięk</td><td>PCM 16 bitów, mono lub stereo; najlepiej 48 kHz stereo</td></tr>
     </table></div>
     <p>Odtwarzacz nie czyta MP4, MKV ani innych formatów: trzeba je przekonwertować. Z dźwiękiem innym niż PCM klip gra bez dźwięku. Najłatwiej konwertować programem <a href="bridge.html">FNK Music Bridge</a>.</p>
     <p>Konwersja programem <a href="https://ffmpeg.org/">ffmpeg</a>:</p>
-    <pre class="command">ffmpeg -i input.mp4 -vf "fps=25,scale=w=800:h=448:force_original_aspect_ratio=decrease:force_divisible_by=16,setsar=1,format=yuvj420p" -c:v mjpeg -q:v 8 -c:a pcm_s16le -ar 24000 -ac 1 output.avi</pre>
+    <pre class="command">ffmpeg -i input.mp4 -vf "fps=25,scale=w=800:h=448:force_original_aspect_ratio=decrease:force_divisible_by=16,setsar=1,format=yuvj420p" -c:v mjpeg -q:v 8 -c:a pcm_s16le -ar 48000 -ac 2 output.avi</pre>
     <ul>
       <li>Godzina wideo 800 × 448 zajmuje około 1,2 GB. Mniejsza liczba po <code>-q:v</code> to lepszy obraz i większy plik.</li>
       <li>Przewijanie może nie działać w plikach powyżej 1 GB: długie filmy dziel na części.</li>
@@ -773,11 +773,11 @@
     <div class="scroll"><table>
       <tr><td>Datei</td><td><code>.avi</code> im Ordner <code>video</code> der Speicherkarte, höchstens 200 Dateien</td></tr>
       <tr><td>Bild</td><td>MJPEG; Breite und Höhe durch 16 teilbar; bis 800 × 448; bis 30 Bilder/s (üblich sind 25)</td></tr>
-      <tr><td>Ton</td><td>PCM 16 Bit, Mono oder Stereo; am besten Mono 24 kHz</td></tr>
+      <tr><td>Ton</td><td>PCM 16 Bit, Mono oder Stereo; am besten 48 kHz Stereo</td></tr>
     </table></div>
     <p>MP4, MKV und andere Formate liest der Player nicht: Sie müssen konvertiert werden. Mit anderem Ton als PCM läuft der Clip stumm. Am einfachsten konvertiert man mit <a href="bridge.html">FNK Music Bridge</a>.</p>
     <p>Konvertierung mit <a href="https://ffmpeg.org/">ffmpeg</a>:</p>
-    <pre class="command">ffmpeg -i input.mp4 -vf "fps=25,scale=w=800:h=448:force_original_aspect_ratio=decrease:force_divisible_by=16,setsar=1,format=yuvj420p" -c:v mjpeg -q:v 8 -c:a pcm_s16le -ar 24000 -ac 1 output.avi</pre>
+    <pre class="command">ffmpeg -i input.mp4 -vf "fps=25,scale=w=800:h=448:force_original_aspect_ratio=decrease:force_divisible_by=16,setsar=1,format=yuvj420p" -c:v mjpeg -q:v 8 -c:a pcm_s16le -ar 48000 -ac 2 output.avi</pre>
     <ul>
       <li>Eine Stunde Video in 800 × 448 belegt etwa 1,2 GB. Eine kleinere Zahl hinter <code>-q:v</code> bedeutet ein besseres Bild und eine größere Datei.</li>
       <li>In Dateien über 1 GB funktioniert das Spulen möglicherweise nicht: Lange Filme in Teile schneiden.</li>
@@ -997,11 +997,11 @@
     <div class="scroll"><table>
       <tr><td>Файл</td><td><code>.avi</code> у папці <code>video</code> на карті пам'яті, не більше 200 файлів</td></tr>
       <tr><td>Відео</td><td>MJPEG; ширина й висота кратні 16; до 800 × 448; до 30 кадрів/с (зазвичай 25)</td></tr>
-      <tr><td>Звук</td><td>PCM 16 біт, моно або стерео; найкраще моно 24 кГц</td></tr>
+      <tr><td>Звук</td><td>PCM 16 біт, моно або стерео; найкраще 48 кГц стерео</td></tr>
     </table></div>
     <p>MP4, MKV та інші формати плеєр не читає, їх потрібно перетворити. Зі звуком не в PCM ролик іде без звуку. Перетворити найпростіше програмою <a href="bridge.html">FNK Music Bridge</a>.</p>
     <p>Приклад перетворення програмою <a href="https://ffmpeg.org/">ffmpeg</a>:</p>
-    <pre class="command">ffmpeg -i input.mp4 -vf "fps=25,scale=w=800:h=448:force_original_aspect_ratio=decrease:force_divisible_by=16,setsar=1,format=yuvj420p" -c:v mjpeg -q:v 8 -c:a pcm_s16le -ar 24000 -ac 1 output.avi</pre>
+    <pre class="command">ffmpeg -i input.mp4 -vf "fps=25,scale=w=800:h=448:force_original_aspect_ratio=decrease:force_divisible_by=16,setsar=1,format=yuvj420p" -c:v mjpeg -q:v 8 -c:a pcm_s16le -ar 48000 -ac 2 output.avi</pre>
     <ul>
       <li>Година відео 800 × 448 займає близько 1,2 ГБ. Менше число після <code>-q:v</code> означає кращу картинку і більший файл.</li>
       <li>У файлах понад 1 ГБ перемотування може не працювати: довгі фільми діліть на частини.</li>

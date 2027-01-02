@@ -7,7 +7,7 @@
   <title>Возможности прошивки Guition JC4880P443C</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="assets/lang.js?v=aa7e318f"></script>
-  <link rel="stylesheet" href="assets/style.css?v=5b7f4cbe">
+  <link rel="stylesheet" href="assets/style.css?v=4cb628b6">
 </head>
 <body>
   <header><div class="in">
@@ -47,6 +47,16 @@
       <img src="assets/boards/guition-jc4880p443c-front.jpg" alt="Плата спереди">
       <img src="assets/boards/guition-jc4880p443c-back.jpg" alt="Плата сзади">
     </div>
+    <div class="tiles">
+      <a href="#assistant"><svg aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><strong>ИИ-помощник</strong><span>8 слов активации, заметки, чтение файлов, Home Assistant</span></a>
+      <a href="#avatars"><svg aria-hidden="true"><use href="assets/icons.svg#face"/></svg><strong>Аватары</strong><span>AnimeFace, AnimeFace5 с редактором, Avatar2, неоновые глаза</span></a>
+      <a href="#music"><svg aria-hidden="true"><use href="assets/icons.svg#note8"/></svg><strong>Музыка и радио</strong><span>MP3, WAV, FLAC, Audius, Bandcamp, эквалайзер, спектр</span></a>
+      <a href="#video-format"><svg aria-hidden="true"><use href="assets/icons.svg#film"/></svg><strong>Видео</strong><span>AVI с карты памяти, до 800 × 448</span></a>
+      <a href="#weather"><svg aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><strong>Время, погода и дом</strong><span>Будильники, задания, прогноз на 7 дней, заставки</span></a>
+      <a href="#portal"><svg aria-hidden="true"><use href="assets/icons.svg#globe"/></svg><strong>Веб-портал</strong><span>Файлы, плейлисты и настройки из браузера</span></a>
+      <a href="#mini-os"><svg aria-hidden="true"><use href="assets/icons.svg#chip"/></svg><strong>Мини-ОС</strong><span>Ставит обновления и восстанавливает плату</span></a>
+      <a href="#sd-card"><svg aria-hidden="true"><use href="assets/icons.svg#card"/></svg><strong>Карта памяти</strong><span>Аватары, ваша музыка, видео и файлы обновлений</span></a>
+    </div>
 
     <h2 id="board">Плата Guition JC4880P443C</h2>
     <div class="scroll"><table>
@@ -59,46 +69,52 @@
     </table></div>
     <p><strong>Нужен чип ревизии 3.x.</strong> На платах с чипом старых ревизий 1.x прошивка не запускается.</p>
 
-    <h2>Чем отличается от прошивки Waveshare P4</h2>
+    <h2 id="need">Что понадобится</h2>
     <ul>
-      <li>Нет Game OS, эмуляторов и геймпадов.</li>
-      <li>Камера платы пока не поддерживается.</li>
-      <li>Нет Bluetooth-модуля, адресных светодиодов и светомузыки.</li>
-      <li>Один раздел прошивки и мини-ОС вместо двух разделов A/B. Обновление скачивает и записывает мини-ОС, для
-        него нужна карта памяти: <a href="#update">как проходит обновление</a>.</li>
+      <li>Плата Guition JC4880P443C с чипом ESP32-P4 ревизии 3.x.</li>
+      <li><strong>Карта microSD (FAT32) с <a href="#sd-card">файлами для SD-карты</a>:</strong> для аватаров, вашей музыки и
+        обновлений.</li>
+      <li><strong>Динамик:</strong> подключается к разъёму динамика на плате.</li>
+      <li><strong>По желанию:</strong> аккумулятор, <a href="#amp">внешний усилитель MAX98357A</a>.</li>
     </ul>
 
-    <h2>ИИ-помощник</h2>
+    <h2>Подробнее</h2>
+    <details class="more" id="assistant">
+      <summary><h2>ИИ-помощник</h2></summary>
     <ul>
-      <li>Разговор голосом: сервер XiaoZhi в облаке или локальный сервер в вашей сети (выбирается в настройках). Локальный сервер — собственная реализация, пока в разработке.</li>
-      <li>Восемь слов активации на выбор: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. Слова английские: произносите их по-английски.</li>
-      <li>Включено эхоподавление: звук динамика вычитается из сигнала микрофона.</li>
+      <li><strong>Сервер.</strong> Разговор голосом: сервер XiaoZhi в облаке или локальный сервер в вашей сети (выбирается в настройках). Локальный сервер — собственная реализация, пока в разработке.</li>
+      <li><strong>Восемь слов активации на выбор:</strong> Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. Слова английские: произносите их по-английски.</li>
+      <li><strong>Включено эхоподавление:</strong> звук динамика вычитается из сигнала микрофона.</li>
       <li>Команды голосом: музыка, плейлисты, радио, видео, погода, громкость, яркость, будильники, задания, таймер.</li>
-      <li>Заметки и напоминания голосом, например: «Сделай заметку: в 15:40 покормить кота». В назначенное время устройство показывает напоминание и подаёт сигнал.</li>
-      <li>Текстовые файлы: ассистент находит и читает вслух файлы из папки <code>texts</code> на карте памяти и записывает в них под диктовку. Текст уходит на сервер ассистента: кладите туда только то, чем можно поделиться.</li>
+      <li><strong>Заметки и напоминания голосом, например:</strong> «Сделай заметку: в 15:40 покормить кота». В назначенное время устройство показывает напоминание и подаёт сигнал.</li>
+      <li><strong>Текстовые файлы:</strong> ассистент находит и читает вслух файлы из папки <code>texts</code> на карте памяти и записывает в них под диктовку. Текст уходит на сервер ассистента: кладите туда только то, чем можно поделиться.</li>
       <li>Управление Home Assistant.</li>
       <li>Остановить ответ ИИ: коснитесь экрана.</li>
-      <li>При первом запуске мастер спрашивает слово активации и внешний вид помощника.</li>
+      <li><strong>Первый запуск.</strong> При первом запуске мастер спрашивает слово активации и внешний вид помощника.</li>
     </ul>
+    </details>
 
-    <h2>Аватары</h2>
+    <details class="more" id="avatars">
+      <summary><h2>Аватары</h2></summary>
     <ul>
-      <li>AnimeFace: аниме-персонаж из видеороликов с карты памяти.</li>
-      <li>AnimeFace5: аниме-персонаж, которого плата сама собирает из набора на карте памяти. В редакторе выбираются девушка или парень, причёска (24), одежда (22), аксессуар (21), фон (21) и цвета. 27 эмоций, под музыку персонаж танцует. Нужен файл <code>animeface5/animeface5.af5s</code> из <a href="#sd-card">архива для SD-карты</a>.</li>
-      <li>Avatar2: рисованный персонаж, два женских и два мужских на выбор. 27 эмоций, рот двигается по голосу ассистента, под музыку персонаж покачивается и подпевает. Нужна папка <code>avatar2</code> из <a href="#sd-card">архива для SD-карты</a>.</li>
+      <li><strong>AnimeFace:</strong> аниме-персонаж из видеороликов с карты памяти.</li>
+      <li><strong>AnimeFace5:</strong> аниме-персонаж, которого плата сама собирает из набора на карте памяти. В редакторе выбираются девушка или парень, причёска (24), одежда (22), аксессуар (21), фон (21) и цвета. 27 эмоций, под музыку персонаж танцует. Нужен файл <code>animeface5/animeface5.af5s</code> из <a href="#sd-card">архива для SD-карты</a>.</li>
+      <li><strong>Avatar2:</strong> рисованный персонаж, два женских и два мужских на выбор. 27 эмоций, рот двигается по голосу ассистента, под музыку персонаж покачивается и подпевает. Нужна папка <code>avatar2</code> из <a href="#sd-card">архива для SD-карты</a>.</li>
       <li>Неоновые глаза.</li>
     </ul>
+    </details>
 
-    <h2>Музыка, радио и видео</h2>
+    <details class="more" id="music">
+      <summary><h2>Музыка, радио и видео</h2></summary>
     <ul>
-      <li>Плеер MP3, WAV и FLAC с карты памяти: обложки, песни из вложенных папок, избранное и плейлисты .m3u, перемешивание и повтор. Плейлисты составляются на <a href="#portal">веб-портале</a>; ассистент включает их по просьбе.</li>
-      <li>Эквалайзер: кнопка EQ в плеере, шесть полос, готовые настройки (рок, поп, джаз, классика, бас, вокал) и свои.</li>
-      <li>Интернет-радио: поиск станций, избранное, значки станций, свои станции (имя и адрес потока) через веб-портал, потоки HLS, название песни, которое сообщает станция.</li>
-      <li>Музыка из <a href="https://audius.co/">Audius</a>: бесплатные треки независимых исполнителей по настроению и жанру, очередь с перемешиванием и повтором, запуск голосом. Играет только из интернета, на карту ничего не сохраняется. Условия сервиса: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">конфиденциальность</a>.</li>
-      <li>Музыка с <a href="https://bandcamp.com/">Bandcamp</a>, вкладка BC: подборка по настроению и жанру, песни исполнителя, которого вы назвали ассистенту. Если в Audius песни нет, голосовой поиск продолжается в Bandcamp.</li>
-      <li>Анализатор спектра и волна звука в нескольких стилях; двойное нажатие открывает визуализатор на весь экран.</li>
-      <li>Видео AVI с карты памяти, на весь экран и в окне.</li>
-      <li>Музыка с компьютера, созданные ИИ треки и преобразование видео — через программу
+      <li><strong>Плеер MP3, WAV и FLAC с карты памяти:</strong> обложки, песни из вложенных папок, избранное и плейлисты .m3u, перемешивание и повтор. Плейлисты составляются на <a href="#portal">веб-портале</a>; ассистент включает их по просьбе.</li>
+      <li><strong>Эквалайзер:</strong> кнопка EQ в плеере, шесть полос, готовые настройки (рок, поп, джаз, классика, бас, вокал) и свои.</li>
+      <li><strong>Интернет-радио:</strong> поиск станций, избранное, значки станций, свои станции (имя и адрес потока) через веб-портал, потоки HLS, название песни, которое сообщает станция.</li>
+      <li><strong>Музыка из <a href="https://audius.co/">Audius</a>:</strong> бесплатные треки независимых исполнителей по настроению и жанру, очередь с перемешиванием и повтором, запуск голосом. Играет только из интернета, на карту ничего не сохраняется. Условия сервиса: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">конфиденциальность</a>.</li>
+      <li><strong>Bandcamp.</strong> Музыка с <a href="https://bandcamp.com/">Bandcamp</a>, вкладка BC: подборка по настроению и жанру, песни исполнителя, которого вы назвали ассистенту. Если в Audius песни нет, голосовой поиск продолжается в Bandcamp.</li>
+      <li><strong>Спектр.</strong> Анализатор спектра и волна звука в нескольких стилях; двойное нажатие открывает визуализатор на весь экран.</li>
+      <li><strong>Видео.</strong> Видео AVI с карты памяти, на весь экран и в окне.</li>
+      <li><strong>С компьютера.</strong> Музыка с компьютера, созданные ИИ треки и преобразование видео — через программу
         <a href="bridge.html">FNK Music Bridge</a>.</li>
     </ul>
 
@@ -115,53 +131,73 @@
       <li>Час видео 800 × 448 занимает около 1,2 ГБ. Меньше число после <code>-q:v</code> — лучше картинка и больше файл.</li>
       <li>В файлах больше 1 ГБ перемотка может не работать: длинные фильмы делите на части.</li>
     </ul>
+    </details>
 
-    <h2>Время, погода и дом</h2>
+    <details class="more" id="weather">
+      <summary><h2>Время, погода и дом</h2></summary>
     <ul>
-      <li>Будильники: один раз, каждый день, по будням, по выходным или по выбранным дням недели. Будит сигнал, радиостанция, песня или плейлист; громкость нарастает; кнопка «Ещё 10 минут». Нажатие на время на главном экране открывает список, долгое нажатие в плеере ставит на будильник то, что играет.</li>
-      <li>Задания: в заданное время включают радиостанцию, плейлист или трек (можно вперемешку и с повтором) либо выключают музыку. Задание на включение пропускается, если что-то уже играет; на выключение — если ничего не играет.</li>
-      <li>Таймер голосом, обратный отсчёт виден на экране.</li>
-      <li>Погода на главном экране и отдельная страница: давление, УФ-индекс, восход и закат, облачность, порывы ветра, прогноз на 7 дней. Источник на выбор: Open-Meteo или MET Norway.</li>
-      <li>Четыре цветовые темы, у каждой тёмный и светлый вид и режим «Авто». Заставка с экономией энергии: часы и погода или перекидные часы.</li>
-      <li id="portal">Веб-портал: страница устройства, которая открывается в браузере компьютера или телефона в той же
+      <li><strong>Будильники:</strong> один раз, каждый день, по будням, по выходным или по выбранным дням недели. Будит сигнал, радиостанция, песня или плейлист; громкость нарастает; кнопка «Ещё 10 минут». Нажатие на время на главном экране открывает список, долгое нажатие в плеере ставит на будильник то, что играет.</li>
+      <li><strong>Задания:</strong> в заданное время включают радиостанцию, плейлист или трек (можно вперемешку и с повтором) либо выключают музыку. Задание на включение пропускается, если что-то уже играет; на выключение — если ничего не играет.</li>
+      <li><strong>Таймер.</strong> Таймер голосом, обратный отсчёт виден на экране.</li>
+      <li><strong>Погода на главном экране и отдельная страница:</strong> давление, УФ-индекс, восход и закат, облачность, порывы ветра, прогноз на 7 дней. Источник на выбор: Open-Meteo или MET Norway.</li>
+      <li><strong>Темы и заставка.</strong> Четыре цветовые темы, у каждой тёмный и светлый вид и режим «Авто». Заставка с экономией энергии: часы и погода или перекидные часы.</li>
+      <li id="portal"><strong>Веб-портал:</strong> страница устройства, которая открывается в браузере компьютера или телефона в той же
         сети. Вкладки: файлы на карте памяти (загрузка, скачивание, папки), плейлисты, тексты (открыть, править, создать),
         будильники, задания, заметки, радиостанции (свои, сохранённые и избранное), Home Assistant, настройки. Включается в настройках, вкладка
         «Сеть», кнопка «Веб-портал: файлы и радио»; адрес страницы показывается на экране. Страница закрывается сама
         через 10 минут без действий.</li>
     </ul>
+    </details>
 
-    <h2>Обновления и языки</h2>
+    <h2>Плата, подключение и обновления</h2>
+    <details class="more" id="differences">
+      <summary><h2>Чем отличается от прошивки Waveshare P4</h2></summary>
     <ul>
-      <li>Русский, английский, польский и украинский язык интерфейса. При смене языка в настройках плата ставит сборку на этом
+      <li>Нет Game OS, эмуляторов и геймпадов.</li>
+      <li>Камера платы пока не поддерживается.</li>
+      <li>Нет Bluetooth-модуля, адресных светодиодов и светомузыки.</li>
+      <li><strong>Мини-ОС.</strong> Один раздел прошивки и мини-ОС вместо двух разделов A/B. Обновление скачивает и записывает мини-ОС, для
+        него нужна карта памяти: <a href="#update">как проходит обновление</a>.</li>
+    </ul>
+    </details>
+
+    <details class="more" id="updates">
+      <summary><h2>Обновления и языки</h2></summary>
+    <ul>
+      <li><strong>Языки.</strong> Русский, английский, польский и украинский язык интерфейса. При смене языка в настройках плата ставит сборку на этом
         языке так же, как обновление.</li>
       <li>Обновление по Wi-Fi через мини-ОС. <strong>Для обновления нужна карта памяти.</strong></li>
-      <li>Номер версии общий с платой Waveshare ESP32-P4 4.3": одинаковый номер значит одинаковый набор функций.</li>
+      <li><strong>Номер версии.</strong> Номер версии общий с платой Waveshare ESP32-P4 4.3": одинаковый номер значит одинаковый набор функций.</li>
       <li>Установка и восстановление по USB на странице <a href="./">прошивки</a>.</li>
     </ul>
+    </details>
 
-    <h2 id="update">Как проходит обновление</h2>
+    <details class="more" id="update">
+      <summary><h2>Как проходит обновление</h2></summary>
     <p>На плате один раздел прошивки и мини-ОС: маленькая система восстановления, как recovery у телефона. Новую версию
       скачивает и записывает мини-ОС.</p>
     <ol>
-      <li>Настройки, вкладка «Система»: прошивка проверяет, есть ли новая версия. Нажмите «Обновить»: плата
+      <li><strong>Настройки, вкладка «Система»:</strong> прошивка проверяет, есть ли новая версия. Нажмите «Обновить»: плата
         перезапустится в мини-ОС, экран на это время погаснет.</li>
-      <li>Мини-ОС показывает окно: установленная и новая версия, размер, что нового, кнопки «Обновить» и «Отмена».
+      <li><strong>Мини-ОС показывает окно:</strong> установленная и новая версия, размер, что нового, кнопки «Обновить» и «Отмена».
         «Отмена» просто закрывает окно, остаётся <a href="#mini-os">меню мини-ОС</a>.</li>
-      <li>«Обновить»: мини-ОС подключается к той же сети Wi-Fi и скачивает прошивку, ход загрузки виден на экране.
+      <li><strong>«Обновить»:</strong> мини-ОС подключается к той же сети Wi-Fi и скачивает прошивку, ход загрузки виден на экране.
         Файл сохраняется на карту памяти как <code>update/xiaozhi_&lt;версия&gt;.bin</code>.</li>
       <li>Мини-ОС проверяет контрольную сумму файла (SHA-256) и записывает прошивку, ход записи тоже виден. Не
         выключайте питание.</li>
       <li>В конце мини-ОС показывает результат и кнопку «Перезагрузить».</li>
     </ol>
     <ul>
-      <li>При ошибке (нет карты памяти, нет Wi-Fi, загрузка прервалась, контрольная сумма не совпала) мини-ОС пишет
+      <li><strong>При ошибке.</strong> При ошибке (нет карты памяти, нет Wi-Fi, загрузка прервалась, контрольная сумма не совпала) мини-ОС пишет
         причину и предлагает «Повторить» или «В меню».</li>
-      <li>Файл обновления остаётся на карте памяти: в мини-ОС, пункт «Обновить с SD», его можно установить заново
+      <li><strong>Файл обновления остаётся на карте памяти:</strong> в мини-ОС, пункт «Обновить с SD», его можно установить заново
         или удалить.</li>
       <li>Если новая прошивка не запустилась, плата сама возвращается в мини-ОС.</li>
     </ul>
+    </details>
 
-    <h2 id="mini-os">Мини-ОС</h2>
+    <details class="more" id="mini-os">
+      <summary><h2>Мини-ОС</h2></summary>
     <div class="scroll"><table>
       <tr><th>Пункт меню</th><th>Что делает</th></tr>
       <tr><td>Запустить xiaozhi</td><td>Запускает прошивку ассистента.</td></tr>
@@ -170,21 +206,24 @@
     </table></div>
     <ul>
       <li>Если не касаться экрана, через 4 секунды мини-ОС сама запускает xiaozhi.</li>
-      <li>Войти в мини-ОС вручную: настройки, вкладка «Система», кнопка «Мини-ОС (ручное обновление)». Мини-ОС запустится один раз,
+      <li><strong>Войти в мини-ОС вручную:</strong> настройки, вкладка «Система», кнопка «Мини-ОС (ручное обновление)». Мини-ОС запустится один раз,
         следующая загрузка снова будет обычной.</li>
-      <li>Мини-ОС говорит на языке прошивки: русском, английском, польском или украинском. До первого запуска
+      <li><strong>Мини-ОС говорит на языке прошивки:</strong> русском, английском, польском или украинском. До первого запуска
         xiaozhi после чистой установки она на английском.</li>
-      <li>Саму мини-ОС обновление по Wi-Fi не меняет: она обновляется только по USB на странице
+      <li><strong>Саму мини-ОС обновление по Wi-Fi не меняет:</strong> она обновляется только по USB на странице
         <a href="./">прошивки</a>.</li>
     </ul>
+    </details>
 
-    <h2 id="install">Установка по USB</h2>
+    <details class="more" id="install">
+      <summary><h2>Установка по USB</h2></summary>
     <ul>
       <li>Прошивка ставится из браузера на странице <a href="./">прошивки</a>.</li>
-      <li>Чистая установка записывает всё. После неё первый запуск идёт через мини-ОС: 4 секунды отсчёта, затем
+      <li><strong>Чистая установка.</strong> Чистая установка записывает всё. После неё первый запуск идёт через мини-ОС: 4 секунды отсчёта, затем
         запускается xiaozhi.</li>
-      <li>В режиме проверки платы можно записать отдельные части: загрузчик, мини-ОС, xiaozhi, модели и ресурсы.</li>
+      <li><strong>Отдельные части.</strong> В режиме проверки платы можно записать отдельные части: загрузчик, мини-ОС, xiaozhi, модели и ресурсы.</li>
     </ul>
+    </details>
 
     <details class="more" id="sd-card">
       <summary><h2>Карта памяти</h2></summary>
@@ -207,15 +246,6 @@
     </ul>
     </details>
 
-    <h2>Что понадобится</h2>
-    <ul>
-      <li>Плата Guition JC4880P443C с чипом ESP32-P4 ревизии 3.x.</li>
-      <li>Карта microSD (FAT32) с <a href="#sd-card">файлами для SD-карты</a>: для аватаров, вашей музыки и
-        обновлений.</li>
-      <li>Динамик: подключается к разъёму динамика на плате.</li>
-      <li>По желанию: аккумулятор, <a href="#amp">внешний усилитель MAX98357A</a>.</li>
-    </ul>
-
     <details class="more" id="amp">
       <summary><h2>Внешний усилитель MAX98357A</h2></summary>
     <p><strong>На плате пока не проверено.</strong> Номера ниже — это номера выводов гребёнки платы. Подключайте только при отключённом питании.</p>
@@ -232,7 +262,7 @@
       <li><strong>В версии 1.1.0 подключение изменилось:</strong> вывод SD усилителя идёт на 3,3 В. Раньше он шёл на вывод 7 гребёнки.</li>
       <li>Динамик подключается только к выходам + и − усилителя, не соединяйте их с GND.</li>
       <li>Включается пунктом «Внешний усилитель» в <a href="#service">служебном меню</a>: выключен, моно или стерео. При включении встроенный усилитель платы замолкает.</li>
-      <li>Моно: один модуль MAX98357A. Стерео: стереомодуль MAX98357A (две микросхемы на одной плате) на тех же линиях.</li>
+      <li><strong>Моно:</strong> один модуль MAX98357A. Стерео: стереомодуль MAX98357A (две микросхемы на одной плате) на тех же линиях.</li>
     </ul>
     </details>
 
@@ -259,6 +289,16 @@
       <img src="assets/boards/guition-jc4880p443c-front.jpg" alt="Front of the board">
       <img src="assets/boards/guition-jc4880p443c-back.jpg" alt="Back of the board">
     </div>
+    <div class="tiles">
+      <a href="#assistant-en"><svg aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><strong>AI assistant</strong><span>8 wake words, notes, reading files, Home Assistant</span></a>
+      <a href="#avatars-en"><svg aria-hidden="true"><use href="assets/icons.svg#face"/></svg><strong>Avatars</strong><span>AnimeFace, AnimeFace5 with an editor, Avatar2, neon eyes</span></a>
+      <a href="#music-en"><svg aria-hidden="true"><use href="assets/icons.svg#note8"/></svg><strong>Music and radio</strong><span>MP3, WAV, FLAC, Audius, Bandcamp, equalizer, spectrum</span></a>
+      <a href="#video-format-en"><svg aria-hidden="true"><use href="assets/icons.svg#film"/></svg><strong>Video</strong><span>AVI from the memory card, up to 800 × 448</span></a>
+      <a href="#weather-en"><svg aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><strong>Time, weather and home</strong><span>Alarms, tasks, a 7-day forecast, screensavers</span></a>
+      <a href="#portal-en"><svg aria-hidden="true"><use href="assets/icons.svg#globe"/></svg><strong>Web portal</strong><span>Files, playlists and settings in the browser</span></a>
+      <a href="#mini-os-en"><svg aria-hidden="true"><use href="assets/icons.svg#chip"/></svg><strong>Mini OS</strong><span>Installs updates and recovers the board</span></a>
+      <a href="#sd-card-en"><svg aria-hidden="true"><use href="assets/icons.svg#card"/></svg><strong>Memory card</strong><span>Avatars, your music, videos and update files</span></a>
+    </div>
 
     <h2 id="board-en">The Guition JC4880P443C board</h2>
     <div class="scroll"><table>
@@ -272,46 +312,52 @@
     <p><strong>A chip of revision 3.x is needed.</strong> On boards with a chip of the older revisions 1.x the firmware
       does not start.</p>
 
-    <h2>How it differs from the Waveshare P4 firmware</h2>
+    <h2 id="need-en">What you need</h2>
     <ul>
-      <li>No Game OS, emulators or gamepads.</li>
-      <li>The camera of the board is not supported yet.</li>
-      <li>No Bluetooth module, no addressable LEDs and no light show.</li>
-      <li>One firmware slot and a mini OS instead of two A/B slots. The mini OS downloads and writes an update, and
-        it needs a memory card: <a href="#update-en">how an update goes</a>.</li>
+      <li>A Guition JC4880P443C board with an ESP32-P4 chip of revision 3.x.</li>
+      <li><strong>A microSD card (FAT32) with the <a href="#sd-card-en">SD card files</a>:</strong> for avatars, your music and
+        updates.</li>
+      <li><strong>A speaker:</strong> it goes to the speaker connector of the board.</li>
+      <li><strong>Optional:</strong> a battery, an <a href="#amp-en">external MAX98357A amplifier</a>.</li>
     </ul>
 
-    <h2>AI assistant</h2>
+    <h2>Details</h2>
+    <details class="more" id="assistant-en">
+      <summary><h2>AI assistant</h2></summary>
     <ul>
-      <li>Voice conversation through the XiaoZhi cloud or a local server in your network (chosen in Settings). The local server is the author's own implementation, still in development.</li>
-      <li>Eight wake words to choose from: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. The words are English: say them the English way.</li>
-      <li>Echo cancellation is on: the sound of the speaker is subtracted from the microphone signal.</li>
+      <li><strong>Server.</strong> Voice conversation through the XiaoZhi cloud or a local server in your network (chosen in Settings). The local server is the author's own implementation, still in development.</li>
+      <li><strong>Eight wake words to choose from:</strong> Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. The words are English: say them the English way.</li>
+      <li><strong>Echo cancellation is on:</strong> the sound of the speaker is subtracted from the microphone signal.</li>
       <li>Voice commands for music, playlists, radio, video, weather, volume, brightness, alarms, tasks and a timer.</li>
-      <li>Notes and reminders by voice, for example: "Make a note: feed the cat at 15:40". At the set time the device shows the reminder and plays a sound.</li>
-      <li>Text files: the assistant finds the files of the <code>texts</code> folder on the memory card, reads them aloud and writes to them from dictation. The text goes to the assistant's server: put there only what may be shared.</li>
+      <li><strong>Notes and reminders by voice, for example:</strong> "Make a note: feed the cat at 15:40". At the set time the device shows the reminder and plays a sound.</li>
+      <li><strong>Text files:</strong> the assistant finds the files of the <code>texts</code> folder on the memory card, reads them aloud and writes to them from dictation. The text goes to the assistant's server: put there only what may be shared.</li>
       <li>Home Assistant control.</li>
       <li>To stop the AI's answer, touch the screen.</li>
-      <li>At the first start a wizard asks for the wake word and the look of the assistant.</li>
+      <li><strong>First start.</strong> At the first start a wizard asks for the wake word and the look of the assistant.</li>
     </ul>
+    </details>
 
-    <h2>Avatars</h2>
+    <details class="more" id="avatars-en">
+      <summary><h2>Avatars</h2></summary>
     <ul>
-      <li>AnimeFace: an anime character from video clips on the SD card.</li>
-      <li>AnimeFace5: an anime character the board builds itself from a set on the memory card. The editor offers a girl or a boy, a hairstyle (24), an outfit (22), an accessory (21), a background (21) and colours. 27 emotions, and the character dances to music. It needs the file <code>animeface5/animeface5.af5s</code> of the <a href="#sd-card-en">SD card archive</a>.</li>
-      <li>Avatar2: a drawn character, two female and two male ones to choose from. 27 emotions, the mouth follows the assistant's voice, with music the character sways and sings along. Needs the <code>avatar2</code> folder of the <a href="#sd-card-en">SD card archive</a>.</li>
+      <li><strong>AnimeFace:</strong> an anime character from video clips on the SD card.</li>
+      <li><strong>AnimeFace5:</strong> an anime character the board builds itself from a set on the memory card. The editor offers a girl or a boy, a hairstyle (24), an outfit (22), an accessory (21), a background (21) and colours. 27 emotions, and the character dances to music. It needs the file <code>animeface5/animeface5.af5s</code> of the <a href="#sd-card-en">SD card archive</a>.</li>
+      <li><strong>Avatar2:</strong> a drawn character, two female and two male ones to choose from. 27 emotions, the mouth follows the assistant's voice, with music the character sways and sings along. Needs the <code>avatar2</code> folder of the <a href="#sd-card-en">SD card archive</a>.</li>
       <li>Neon eyes.</li>
     </ul>
+    </details>
 
-    <h2>Music, radio and video</h2>
+    <details class="more" id="music-en">
+      <summary><h2>Music, radio and video</h2></summary>
     <ul>
-      <li>MP3, WAV and FLAC player for the SD card: covers, songs of nested folders, favourites and .m3u playlists, shuffle and repeat. Playlists are put together on the <a href="#portal-en">web portal</a>; the assistant starts them on request.</li>
-      <li>Equalizer: the EQ button in the player, six bands, ready settings (rock, pop, jazz, classical, bass, vocal) and your own.</li>
-      <li>Internet radio: station search, favourites, station pictures, your own stations (name and stream address) from the web portal, HLS streams, the song title the station reports.</li>
-      <li>Music from <a href="https://audius.co/">Audius</a>: free tracks of independent artists by mood and genre, a queue with shuffle and repeat, voice start. It plays from the internet only; nothing is saved on the card. Service terms: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">privacy</a>.</li>
-      <li>Music from <a href="https://bandcamp.com/">Bandcamp</a>, the BC tab: picks by mood and genre, and the songs of an artist you name to the assistant. When Audius has no such song, the voice search goes on to Bandcamp.</li>
-      <li>Spectrum analyser and sound wave in several styles; a double tap opens the visualizer over the whole screen.</li>
-      <li>AVI video from the SD card, full screen or in a window.</li>
-      <li>Music from your computer, AI-generated tracks and video conversion through
+      <li><strong>MP3, WAV and FLAC player for the SD card:</strong> covers, songs of nested folders, favourites and .m3u playlists, shuffle and repeat. Playlists are put together on the <a href="#portal-en">web portal</a>; the assistant starts them on request.</li>
+      <li><strong>Equalizer:</strong> the EQ button in the player, six bands, ready settings (rock, pop, jazz, classical, bass, vocal) and your own.</li>
+      <li><strong>Internet radio:</strong> station search, favourites, station pictures, your own stations (name and stream address) from the web portal, HLS streams, the song title the station reports.</li>
+      <li><strong>Music from <a href="https://audius.co/">Audius</a>:</strong> free tracks of independent artists by mood and genre, a queue with shuffle and repeat, voice start. It plays from the internet only; nothing is saved on the card. Service terms: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">privacy</a>.</li>
+      <li><strong>Bandcamp.</strong> Music from <a href="https://bandcamp.com/">Bandcamp</a>, the BC tab: picks by mood and genre, and the songs of an artist you name to the assistant. When Audius has no such song, the voice search goes on to Bandcamp.</li>
+      <li><strong>Spectrum.</strong> Spectrum analyser and sound wave in several styles; a double tap opens the visualizer over the whole screen.</li>
+      <li><strong>Video.</strong> AVI video from the SD card, full screen or in a window.</li>
+      <li><strong>From a computer.</strong> Music from your computer, AI-generated tracks and video conversion through
         <a href="bridge.html">FNK Music Bridge</a>.</li>
     </ul>
 
@@ -328,53 +374,73 @@
       <li>An hour of 800 × 448 video takes about 1.2 GB. A smaller number after <code>-q:v</code> means a better picture and a larger file.</li>
       <li>Seeking may not work in files over 1 GB: split long films into parts.</li>
     </ul>
+    </details>
 
-    <h2>Time, weather and home</h2>
+    <details class="more" id="weather-en">
+      <summary><h2>Time, weather and home</h2></summary>
     <ul>
-      <li>Alarms: once, every day, on weekdays, at the weekend or on chosen days of the week. A signal, a radio station, a song or a playlist wakes you; the volume rises; a "10 more minutes" button. A tap on the time on the home screen opens the list, a long press in the player sets what is playing as the alarm.</li>
-      <li>Tasks: at a set time they start a radio station, a playlist or a track (shuffle and repeat if you like) or stop the music. A task that starts music is skipped when something is already playing; one that stops it, when nothing is playing.</li>
-      <li>A timer by voice, the countdown shows on the screen.</li>
-      <li>Weather on the home screen and a page of its own: pressure, UV index, sunrise and sunset, cloud cover, wind gusts, a 7-day forecast. The source is your choice: Open-Meteo or MET Norway.</li>
-      <li>Four colour themes, each with a dark and a light version and an Auto mode. A power-saving screensaver: clock and weather, or a flip clock.</li>
-      <li id="portal-en">Web portal: a page of the device that opens in the browser of a computer or phone in the same
+      <li><strong>Alarms:</strong> once, every day, on weekdays, at the weekend or on chosen days of the week. A signal, a radio station, a song or a playlist wakes you; the volume rises; a "10 more minutes" button. A tap on the time on the home screen opens the list, a long press in the player sets what is playing as the alarm.</li>
+      <li><strong>Tasks:</strong> at a set time they start a radio station, a playlist or a track (shuffle and repeat if you like) or stop the music. A task that starts music is skipped when something is already playing; one that stops it, when nothing is playing.</li>
+      <li><strong>Timer.</strong> A timer by voice, the countdown shows on the screen.</li>
+      <li><strong>Weather on the home screen and a page of its own:</strong> pressure, UV index, sunrise and sunset, cloud cover, wind gusts, a 7-day forecast. The source is your choice: Open-Meteo or MET Norway.</li>
+      <li><strong>Themes and screensaver.</strong> Four colour themes, each with a dark and a light version and an Auto mode. A power-saving screensaver: clock and weather, or a flip clock.</li>
+      <li id="portal-en"><strong>Web portal:</strong> a page of the device that opens in the browser of a computer or phone in the same
         network. Tabs: the files on the memory card (upload, download, folders), playlists, texts (open, edit, create),
         alarms, tasks, notes, radio stations (your own, saved and favorites), Home Assistant, settings. Turn it on in the settings: the Network
         tab, the "Web portal: files and radio" button; the address of the page is shown on the screen. The page closes
         itself after 10 minutes without activity.</li>
     </ul>
+    </details>
 
-    <h2>Updates and languages</h2>
+    <h2>Board, wiring and updates</h2>
+    <details class="more" id="differences-en">
+      <summary><h2>How it differs from the Waveshare P4 firmware</h2></summary>
     <ul>
-      <li>Russian, English, Polish and Ukrainian interface. When you change the language in the settings, the board installs the
+      <li>No Game OS, emulators or gamepads.</li>
+      <li>The camera of the board is not supported yet.</li>
+      <li>No Bluetooth module, no addressable LEDs and no light show.</li>
+      <li><strong>Mini OS.</strong> One firmware slot and a mini OS instead of two A/B slots. The mini OS downloads and writes an update, and
+        it needs a memory card: <a href="#update-en">how an update goes</a>.</li>
+    </ul>
+    </details>
+
+    <details class="more" id="updates-en">
+      <summary><h2>Updates and languages</h2></summary>
+    <ul>
+      <li><strong>Languages.</strong> Russian, English, Polish and Ukrainian interface. When you change the language in the settings, the board installs the
         build in that language the same way as an update.</li>
       <li>Updates over Wi-Fi through the mini OS. <strong>An update needs a memory card.</strong></li>
-      <li>The version number is shared with the Waveshare ESP32-P4 4.3" board: the same number means the same set of functions.</li>
+      <li><strong>Version number.</strong> The version number is shared with the Waveshare ESP32-P4 4.3" board: the same number means the same set of functions.</li>
       <li>Installation and recovery over USB on the <a href="./">flasher page</a>.</li>
     </ul>
+    </details>
 
-    <h2 id="update-en">How an update goes</h2>
+    <details class="more" id="update-en">
+      <summary><h2>How an update goes</h2></summary>
     <p>The board has one firmware slot and a mini OS: a small recovery system, like the recovery of a phone. The mini OS
       downloads and writes a new version.</p>
     <ol>
-      <li>Settings, the System tab: the firmware checks for a new version. Press "Update": the board restarts into the
+      <li><strong>Settings, the System tab:</strong> the firmware checks for a new version. Press "Update": the board restarts into the
         mini OS, and the screen goes dark in between.</li>
-      <li>The mini OS shows a window: the installed and the new version, the size, what is new, and the buttons
+      <li><strong>The mini OS shows a window:</strong> the installed and the new version, the size, what is new, and the buttons
         "Update" and "Cancel". "Cancel" just closes the window; the <a href="#mini-os-en">mini OS menu</a> stays.</li>
-      <li>"Update": the mini OS connects to the same Wi-Fi and downloads the firmware; the screen shows the progress.
+      <li><strong>"Update":</strong> the mini OS connects to the same Wi-Fi and downloads the firmware; the screen shows the progress.
         The file is saved to the memory card as <code>update/xiaozhi_&lt;version&gt;.bin</code>.</li>
       <li>The mini OS checks the checksum of the file (SHA-256) and writes the firmware, again with the progress on
         the screen. Keep the power on.</li>
       <li>At the end the mini OS shows the result and a "Restart" button.</li>
     </ol>
     <ul>
-      <li>On an error (no memory card, no Wi-Fi, the download broke off, the checksum does not match) the mini OS
+      <li><strong>On an error.</strong> On an error (no memory card, no Wi-Fi, the download broke off, the checksum does not match) the mini OS
         shows the reason and offers "Retry" or "Menu".</li>
-      <li>The update file stays on the memory card: "Update from SD" in the mini OS can install it again or delete
+      <li><strong>The update file stays on the memory card:</strong> "Update from SD" in the mini OS can install it again or delete
         it.</li>
       <li>If the new firmware fails to start, the board comes back to the mini OS by itself.</li>
     </ul>
+    </details>
 
-    <h2 id="mini-os-en">Mini OS</h2>
+    <details class="more" id="mini-os-en">
+      <summary><h2>Mini OS</h2></summary>
     <div class="scroll"><table>
       <tr><th>Menu item</th><th>What it does</th></tr>
       <tr><td>Start xiaozhi</td><td>Starts the assistant firmware.</td></tr>
@@ -383,22 +449,25 @@
     </table></div>
     <ul>
       <li>If you do not touch the screen, the mini OS starts xiaozhi by itself after 4 seconds.</li>
-      <li>To enter the mini OS by hand: settings, the System tab, the "Mini OS (manual update)" button. The mini OS
+      <li><strong>To enter the mini OS by hand:</strong> settings, the System tab, the "Mini OS (manual update)" button. The mini OS
         starts once; the next start is a normal one again.</li>
-      <li>The mini OS speaks the language of the firmware: Russian, English, Polish or Ukrainian. Until xiaozhi has
+      <li><strong>The mini OS speaks the language of the firmware:</strong> Russian, English, Polish or Ukrainian. Until xiaozhi has
         run once after a clean install it is in English.</li>
-      <li>An update over Wi-Fi does not change the mini OS itself: it is updated only over USB on the
+      <li><strong>An update over Wi-Fi does not change the mini OS itself:</strong> it is updated only over USB on the
         <a href="./">flasher page</a>.</li>
     </ul>
+    </details>
 
-    <h2 id="install-en">Installing over USB</h2>
+    <details class="more" id="install-en">
+      <summary><h2>Installing over USB</h2></summary>
     <ul>
       <li>The firmware is installed from the browser on the <a href="./">flasher page</a>.</li>
-      <li>A clean install writes everything. After it the first start goes through the mini OS: a 4 second countdown,
+      <li><strong>Clean install.</strong> A clean install writes everything. After it the first start goes through the mini OS: a 4 second countdown,
         then xiaozhi starts.</li>
-      <li>In the mode that checks the board you can write separate parts: the bootloader, the mini OS, xiaozhi, the
+      <li><strong>Separate parts.</strong> In the mode that checks the board you can write separate parts: the bootloader, the mini OS, xiaozhi, the
         models and assets.</li>
     </ul>
+    </details>
 
     <details class="more" id="sd-card-en">
       <summary><h2>Memory card</h2></summary>
@@ -421,15 +490,6 @@
     </ul>
     </details>
 
-    <h2>What you need</h2>
-    <ul>
-      <li>A Guition JC4880P443C board with an ESP32-P4 chip of revision 3.x.</li>
-      <li>A microSD card (FAT32) with the <a href="#sd-card-en">SD card files</a>: for avatars, your music and
-        updates.</li>
-      <li>A speaker: it goes to the speaker connector of the board.</li>
-      <li>Optional: a battery, an <a href="#amp-en">external MAX98357A amplifier</a>.</li>
-    </ul>
-
     <details class="more" id="amp-en">
       <summary><h2>MAX98357A external amplifier</h2></summary>
     <p><strong>Not yet tried on a board.</strong> The numbers below are pin numbers of the board header. Wire it with the power off.</p>
@@ -446,7 +506,7 @@
       <li><strong>The wiring changed in version 1.1.0:</strong> the SD pin of the amplifier goes to 3.3 V. It used to go to header pin 7.</li>
       <li>The speaker goes to the + and − outputs of the amplifier only; do not connect them to GND.</li>
       <li>Turn it on with External amplifier in the <a href="#service-en">service menu</a>: off, mono or stereo. While it is on, the amplifier of the board is silent.</li>
-      <li>Mono: one MAX98357A module. Stereo: a stereo MAX98357A module (two chips on one board) on the same lines.</li>
+      <li><strong>Mono:</strong> one MAX98357A module. Stereo: a stereo MAX98357A module (two chips on one board) on the same lines.</li>
     </ul>
     </details>
 
@@ -473,6 +533,16 @@
       <img src="assets/boards/guition-jc4880p443c-front.jpg" alt="Płytka z przodu">
       <img src="assets/boards/guition-jc4880p443c-back.jpg" alt="Płytka z tyłu">
     </div>
+    <div class="tiles">
+      <a href="#assistant-pl"><svg aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><strong>Asystent AI</strong><span>8 słów aktywujących, notatki, czytanie plików, Home Assistant</span></a>
+      <a href="#avatars-pl"><svg aria-hidden="true"><use href="assets/icons.svg#face"/></svg><strong>Awatary</strong><span>AnimeFace, AnimeFace5 z edytorem, Avatar2, neonowe oczy</span></a>
+      <a href="#music-pl"><svg aria-hidden="true"><use href="assets/icons.svg#note8"/></svg><strong>Muzyka i radio</strong><span>MP3, WAV, FLAC, Audius, Bandcamp, korektor, widmo</span></a>
+      <a href="#video-format-pl"><svg aria-hidden="true"><use href="assets/icons.svg#film"/></svg><strong>Wideo</strong><span>AVI z karty pamięci, do 800 × 448</span></a>
+      <a href="#weather-pl"><svg aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><strong>Czas, pogoda i dom</strong><span>Budziki, zadania, prognoza na 7 dni, wygaszacze</span></a>
+      <a href="#portal-pl"><svg aria-hidden="true"><use href="assets/icons.svg#globe"/></svg><strong>Portal WWW</strong><span>Pliki, playlisty i ustawienia w przeglądarce</span></a>
+      <a href="#mini-os-pl"><svg aria-hidden="true"><use href="assets/icons.svg#chip"/></svg><strong>Mini OS</strong><span>Instaluje aktualizacje i przywraca płytkę</span></a>
+      <a href="#sd-card-pl"><svg aria-hidden="true"><use href="assets/icons.svg#card"/></svg><strong>Karta pamięci</strong><span>Awatary, Twoja muzyka, wideo i pliki aktualizacji</span></a>
+    </div>
 
     <h2 id="board-pl">Płytka Guition JC4880P443C</h2>
     <div class="scroll"><table>
@@ -486,46 +556,52 @@
     <p><strong>Potrzebny jest układ w rewizji 3.x.</strong> Na płytkach z układem w starszych rewizjach 1.x firmware
       się nie uruchamia.</p>
 
-    <h2>Czym różni się od firmware dla Waveshare P4</h2>
+    <h2 id="need-pl">Co będzie potrzebne</h2>
     <ul>
-      <li>Nie ma Game OS, emulatorów ani gamepadów.</li>
-      <li>Kamera płytki nie jest jeszcze obsługiwana.</li>
-      <li>Nie ma modułu Bluetooth, diod adresowalnych ani pokazu świetlnego.</li>
-      <li>Jedna partycja firmware i mini OS zamiast dwóch partycji A/B. Aktualizację pobiera i zapisuje
-        mini OS, który potrzebuje do tego karty pamięci: <a href="#update-pl">jak przebiega aktualizacja</a>.</li>
+      <li>Płytka Guition JC4880P443C z układem ESP32-P4 w rewizji 3.x.</li>
+      <li><strong>Karta microSD (FAT32) z <a href="#sd-card-pl">plikami na kartę SD</a>:</strong> na awatary, Twoją muzykę
+        i aktualizacje.</li>
+      <li><strong>Głośnik:</strong> podłącza się go do złącza głośnika na płytce.</li>
+      <li><strong>Opcjonalnie:</strong> bateria, <a href="#amp-pl">zewnętrzny wzmacniacz MAX98357A</a>.</li>
     </ul>
 
-    <h2>Asystent AI</h2>
+    <h2>Szczegóły</h2>
+    <details class="more" id="assistant-pl">
+      <summary><h2>Asystent AI</h2></summary>
     <ul>
-      <li>Rozmowa głosem przez chmurę XiaoZhi albo lokalny serwer w Twojej sieci (do wyboru w ustawieniach). Serwer lokalny to własna implementacja autora, nadal w rozwoju.</li>
-      <li>Osiem słów aktywujących do wyboru: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. Słowa są angielskie: wymawiaj je po angielsku.</li>
-      <li>Usuwanie echa jest włączone: dźwięk głośnika jest odejmowany od sygnału mikrofonu.</li>
+      <li><strong>Serwer.</strong> Rozmowa głosem przez chmurę XiaoZhi albo lokalny serwer w Twojej sieci (do wyboru w ustawieniach). Serwer lokalny to własna implementacja autora, nadal w rozwoju.</li>
+      <li><strong>Osiem słów aktywujących do wyboru:</strong> Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. Słowa są angielskie: wymawiaj je po angielsku.</li>
+      <li><strong>Usuwanie echa jest włączone:</strong> dźwięk głośnika jest odejmowany od sygnału mikrofonu.</li>
       <li>Polecenia głosowe: muzyka, playlisty, radio, wideo, pogoda, głośność, jasność, budziki, zadania i minutnik.</li>
-      <li>Notatki i przypomnienia głosem, na przykład: „Zrób notatkę: o 15:40 nakarmić kota”. O ustawionej porze urządzenie pokazuje przypomnienie i odtwarza sygnał.</li>
-      <li>Pliki tekstowe: asystent znajduje pliki z folderu <code>texts</code> na karcie pamięci, czyta je na głos i zapisuje w nich tekst pod dyktando. Tekst trafia na serwer asystenta: trzymaj tam tylko to, czym można się podzielić.</li>
+      <li><strong>Notatki i przypomnienia głosem, na przykład:</strong> „Zrób notatkę: o 15:40 nakarmić kota”. O ustawionej porze urządzenie pokazuje przypomnienie i odtwarza sygnał.</li>
+      <li><strong>Pliki tekstowe:</strong> asystent znajduje pliki z folderu <code>texts</code> na karcie pamięci, czyta je na głos i zapisuje w nich tekst pod dyktando. Tekst trafia na serwer asystenta: trzymaj tam tylko to, czym można się podzielić.</li>
       <li>Sterowanie Home Assistant.</li>
       <li>Aby przerwać odpowiedź AI, dotknij ekranu.</li>
-      <li>Przy pierwszym uruchomieniu kreator pyta o słowo aktywujące i wygląd asystenta.</li>
+      <li><strong>Pierwsze uruchomienie.</strong> Przy pierwszym uruchomieniu kreator pyta o słowo aktywujące i wygląd asystenta.</li>
     </ul>
+    </details>
 
-    <h2>Awatary</h2>
+    <details class="more" id="avatars-pl">
+      <summary><h2>Awatary</h2></summary>
     <ul>
-      <li>AnimeFace: postać anime z klipów wideo na karcie pamięci.</li>
-      <li>AnimeFace5: postać anime, którą płytka sama składa z zestawu na karcie pamięci. W edytorze wybiera się dziewczynę lub chłopaka, fryzurę (24), strój (22), dodatek (21), tło (21) i kolory. 27 emocji, a przy muzyce postać tańczy. Potrzebny jest plik <code>animeface5/animeface5.af5s</code> z <a href="#sd-card-pl">archiwum na kartę SD</a>.</li>
-      <li>Avatar2: rysowana postać, do wyboru dwie kobiece i dwie męskie. 27 emocji, usta poruszają się w rytm głosu asystenta, przy muzyce postać kołysze się i podśpiewuje. Potrzebny jest folder <code>avatar2</code> z <a href="#sd-card-pl">archiwum na kartę SD</a>.</li>
+      <li><strong>AnimeFace:</strong> postać anime z klipów wideo na karcie pamięci.</li>
+      <li><strong>AnimeFace5:</strong> postać anime, którą płytka sama składa z zestawu na karcie pamięci. W edytorze wybiera się dziewczynę lub chłopaka, fryzurę (24), strój (22), dodatek (21), tło (21) i kolory. 27 emocji, a przy muzyce postać tańczy. Potrzebny jest plik <code>animeface5/animeface5.af5s</code> z <a href="#sd-card-pl">archiwum na kartę SD</a>.</li>
+      <li><strong>Avatar2:</strong> rysowana postać, do wyboru dwie kobiece i dwie męskie. 27 emocji, usta poruszają się w rytm głosu asystenta, przy muzyce postać kołysze się i podśpiewuje. Potrzebny jest folder <code>avatar2</code> z <a href="#sd-card-pl">archiwum na kartę SD</a>.</li>
       <li>Neonowe oczy.</li>
     </ul>
+    </details>
 
-    <h2>Muzyka, radio i wideo</h2>
+    <details class="more" id="music-pl">
+      <summary><h2>Muzyka, radio i wideo</h2></summary>
     <ul>
-      <li>Odtwarzacz MP3, WAV i FLAC z karty pamięci: okładki, utwory z zagnieżdżonych folderów, ulubione i playlisty .m3u, losowo i w pętli. Playlisty układa się w <a href="#portal-pl">portalu WWW</a>; asystent włącza je na prośbę.</li>
-      <li>Korektor: przycisk EQ w odtwarzaczu, sześć pasm, gotowe ustawienia (rock, pop, jazz, klasyka, bas, wokal) i własne.</li>
-      <li>Radio internetowe: wyszukiwanie stacji, ulubione, obrazki stacji, własne stacje (nazwa i adres strumienia) dodawane w portalu WWW, strumienie HLS, tytuł utworu podawany przez stację.</li>
-      <li>Muzyka z <a href="https://audius.co/">Audius</a>: darmowe utwory niezależnych wykonawców według nastroju i gatunku, kolejka z losowaniem i pętlą, uruchamianie głosem. Gra tylko z internetu; na karcie nic się nie zapisuje. Warunki serwisu: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">prywatność</a>.</li>
-      <li>Muzyka z <a href="https://bandcamp.com/">Bandcamp</a>, zakładka BC: wybór według nastroju i gatunku, utwory wykonawcy, którego podasz asystentowi. Gdy Audius nie ma takiego utworu, wyszukiwanie głosowe przechodzi do Bandcamp.</li>
-      <li>Analizator widma i fala dźwięku w kilku stylach; podwójne dotknięcie otwiera wizualizator na cały ekran.</li>
-      <li>Wideo AVI z karty pamięci, na cały ekran lub w oknie.</li>
-      <li>Muzyka z komputera, utwory generowane przez AI i konwersja wideo przez
+      <li><strong>Odtwarzacz MP3, WAV i FLAC z karty pamięci:</strong> okładki, utwory z zagnieżdżonych folderów, ulubione i playlisty .m3u, losowo i w pętli. Playlisty układa się w <a href="#portal-pl">portalu WWW</a>; asystent włącza je na prośbę.</li>
+      <li><strong>Korektor:</strong> przycisk EQ w odtwarzaczu, sześć pasm, gotowe ustawienia (rock, pop, jazz, klasyka, bas, wokal) i własne.</li>
+      <li><strong>Radio internetowe:</strong> wyszukiwanie stacji, ulubione, obrazki stacji, własne stacje (nazwa i adres strumienia) dodawane w portalu WWW, strumienie HLS, tytuł utworu podawany przez stację.</li>
+      <li><strong>Muzyka z <a href="https://audius.co/">Audius</a>:</strong> darmowe utwory niezależnych wykonawców według nastroju i gatunku, kolejka z losowaniem i pętlą, uruchamianie głosem. Gra tylko z internetu; na karcie nic się nie zapisuje. Warunki serwisu: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">prywatność</a>.</li>
+      <li><strong>Bandcamp.</strong> Muzyka z <a href="https://bandcamp.com/">Bandcamp</a>, zakładka BC: wybór według nastroju i gatunku, utwory wykonawcy, którego podasz asystentowi. Gdy Audius nie ma takiego utworu, wyszukiwanie głosowe przechodzi do Bandcamp.</li>
+      <li><strong>Widmo.</strong> Analizator widma i fala dźwięku w kilku stylach; podwójne dotknięcie otwiera wizualizator na cały ekran.</li>
+      <li><strong>Wideo.</strong> Wideo AVI z karty pamięci, na cały ekran lub w oknie.</li>
+      <li><strong>Z komputera.</strong> Muzyka z komputera, utwory generowane przez AI i konwersja wideo przez
         <a href="bridge.html">FNK Music Bridge</a>.</li>
     </ul>
 
@@ -542,53 +618,73 @@
       <li>Godzina wideo 800 × 448 zajmuje około 1,2 GB. Mniejsza liczba po <code>-q:v</code> to lepszy obraz i większy plik.</li>
       <li>Przewijanie może nie działać w plikach powyżej 1 GB: długie filmy dziel na części.</li>
     </ul>
+    </details>
 
-    <h2>Czas, pogoda i dom</h2>
+    <details class="more" id="weather-pl">
+      <summary><h2>Czas, pogoda i dom</h2></summary>
     <ul>
-      <li>Budziki: jednorazowo, codziennie, w dni robocze, w weekendy albo w wybrane dni tygodnia. Budzi sygnał, stacja radiowa, utwór lub playlista; głośność narasta; przycisk „Jeszcze 10 minut”. Dotknięcie godziny na ekranie głównym otwiera listę, a długie naciśnięcie w odtwarzaczu ustawia grany utwór jako budzik.</li>
-      <li>Zadania: o ustawionej porze włączają stację radiową, playlistę lub utwór (jeśli chcesz, losowo i w pętli) albo wyłączają muzykę. Zadanie, które włącza muzykę, jest pomijane, gdy coś już gra; to, które ją wyłącza — gdy nic nie gra.</li>
-      <li>Minutnik ustawiany głosem, odliczanie widać na ekranie.</li>
-      <li>Pogoda na ekranie głównym i na osobnej stronie: ciśnienie, indeks UV, wschód i zachód słońca, zachmurzenie, porywy wiatru, prognoza na 7 dni. Źródło do wyboru: Open-Meteo albo MET Norway.</li>
-      <li>Cztery motywy kolorów, każdy w wersji ciemnej i jasnej oraz tryb automatyczny. Energooszczędny wygaszacz ekranu: zegar i pogoda albo zegar klapkowy.</li>
-      <li id="portal-pl">Portal WWW: strona urządzenia otwierana w przeglądarce komputera lub telefonu w tej samej
+      <li><strong>Budziki:</strong> jednorazowo, codziennie, w dni robocze, w weekendy albo w wybrane dni tygodnia. Budzi sygnał, stacja radiowa, utwór lub playlista; głośność narasta; przycisk „Jeszcze 10 minut”. Dotknięcie godziny na ekranie głównym otwiera listę, a długie naciśnięcie w odtwarzaczu ustawia grany utwór jako budzik.</li>
+      <li><strong>Zadania:</strong> o ustawionej porze włączają stację radiową, playlistę lub utwór (jeśli chcesz, losowo i w pętli) albo wyłączają muzykę. Zadanie, które włącza muzykę, jest pomijane, gdy coś już gra; to, które ją wyłącza — gdy nic nie gra.</li>
+      <li><strong>Minutnik.</strong> Minutnik ustawiany głosem, odliczanie widać na ekranie.</li>
+      <li><strong>Pogoda na ekranie głównym i na osobnej stronie:</strong> ciśnienie, indeks UV, wschód i zachód słońca, zachmurzenie, porywy wiatru, prognoza na 7 dni. Źródło do wyboru: Open-Meteo albo MET Norway.</li>
+      <li><strong>Motywy i wygaszacz.</strong> Cztery motywy kolorów, każdy w wersji ciemnej i jasnej oraz tryb automatyczny. Energooszczędny wygaszacz ekranu: zegar i pogoda albo zegar klapkowy.</li>
+      <li id="portal-pl"><strong>Portal WWW:</strong> strona urządzenia otwierana w przeglądarce komputera lub telefonu w tej samej
         sieci. Zakładki: pliki na karcie pamięci (wysyłanie, pobieranie, foldery), playlisty, teksty (otwieranie, edycja, tworzenie),
         budziki, zadania, notatki, stacje radiowe (własne, zapisane i ulubione), Home Assistant, ustawienia. Włącza się go w ustawieniach, zakładka
         „Sieć”, przycisk „Portal WWW: pliki i radio”; adres strony jest pokazany na ekranie. Strona zamyka się
         sama po 10 minutach bez aktywności.</li>
     </ul>
+    </details>
 
-    <h2>Aktualizacje i języki</h2>
+    <h2>Płytka, podłączanie i aktualizacje</h2>
+    <details class="more" id="differences-pl">
+      <summary><h2>Czym różni się od firmware dla Waveshare P4</h2></summary>
     <ul>
-      <li>Interfejs po rosyjsku, angielsku, polsku i ukraińsku. Po zmianie języka w ustawieniach płytka instaluje
+      <li>Nie ma Game OS, emulatorów ani gamepadów.</li>
+      <li>Kamera płytki nie jest jeszcze obsługiwana.</li>
+      <li>Nie ma modułu Bluetooth, diod adresowalnych ani pokazu świetlnego.</li>
+      <li><strong>Mini OS.</strong> Jedna partycja firmware i mini OS zamiast dwóch partycji A/B. Aktualizację pobiera i zapisuje
+        mini OS, który potrzebuje do tego karty pamięci: <a href="#update-pl">jak przebiega aktualizacja</a>.</li>
+    </ul>
+    </details>
+
+    <details class="more" id="updates-pl">
+      <summary><h2>Aktualizacje i języki</h2></summary>
+    <ul>
+      <li><strong>Języki.</strong> Interfejs po rosyjsku, angielsku, polsku i ukraińsku. Po zmianie języka w ustawieniach płytka instaluje
         wersję w tym języku w taki sam sposób jak aktualizację.</li>
       <li>Aktualizacje przez Wi-Fi za pośrednictwem mini OS. <strong>Do aktualizacji potrzebna jest karta pamięci.</strong></li>
-      <li>Numer wersji jest wspólny z płytką Waveshare ESP32-P4 4.3": ten sam numer oznacza ten sam zestaw funkcji.</li>
+      <li><strong>Numer wersji.</strong> Numer wersji jest wspólny z płytką Waveshare ESP32-P4 4.3": ten sam numer oznacza ten sam zestaw funkcji.</li>
       <li>Instalacja i odzyskiwanie przez USB na <a href="./">stronie flashera</a>.</li>
     </ul>
+    </details>
 
-    <h2 id="update-pl">Jak przebiega aktualizacja</h2>
+    <details class="more" id="update-pl">
+      <summary><h2>Jak przebiega aktualizacja</h2></summary>
     <p>Płytka ma jedną partycję firmware i mini OS: mały system odzyskiwania, podobny do trybu recovery w telefonie. Mini OS
       pobiera i zapisuje nową wersję.</p>
     <ol>
-      <li>Ustawienia, zakładka „System”: firmware sprawdza, czy jest nowa wersja. Naciśnij „Aktualizuj”: płytka uruchamia się
+      <li><strong>Ustawienia, zakładka „System”:</strong> firmware sprawdza, czy jest nowa wersja. Naciśnij „Aktualizuj”: płytka uruchamia się
         ponownie w mini OS, a ekran na chwilę gaśnie.</li>
-      <li>Mini OS pokazuje okno: zainstalowaną i nową wersję, rozmiar, co nowego oraz przyciski
+      <li><strong>Mini OS pokazuje okno:</strong> zainstalowaną i nową wersję, rozmiar, co nowego oraz przyciski
         „Aktualizuj” i „Anuluj”. „Anuluj” tylko zamyka okno; <a href="#mini-os-pl">menu mini OS</a> zostaje.</li>
-      <li>„Aktualizuj”: mini OS łączy się z tą samą siecią Wi-Fi i pobiera firmware; ekran pokazuje postęp.
+      <li><strong>„Aktualizuj”:</strong> mini OS łączy się z tą samą siecią Wi-Fi i pobiera firmware; ekran pokazuje postęp.
         Plik jest zapisywany na karcie pamięci jako <code>update/xiaozhi_&lt;wersja&gt;.bin</code>.</li>
       <li>Mini OS sprawdza sumę kontrolną pliku (SHA-256) i zapisuje firmware, znów pokazując postęp na
         ekranie. Nie wyłączaj zasilania.</li>
       <li>Na koniec mini OS pokazuje wynik i przycisk „Uruchom ponownie”.</li>
     </ol>
     <ul>
-      <li>W razie błędu (brak karty pamięci, brak Wi-Fi, przerwane pobieranie, niezgodna suma kontrolna) mini OS
+      <li><strong>Przy błędzie.</strong> W razie błędu (brak karty pamięci, brak Wi-Fi, przerwane pobieranie, niezgodna suma kontrolna) mini OS
         pokazuje przyczynę i proponuje „Ponów” albo „Menu”.</li>
-      <li>Plik aktualizacji zostaje na karcie pamięci: pozycja „Aktualizuj z SD” w mini OS pozwala zainstalować go ponownie
+      <li><strong>Plik aktualizacji zostaje na karcie pamięci:</strong> pozycja „Aktualizuj z SD” w mini OS pozwala zainstalować go ponownie
         albo usunąć.</li>
       <li>Jeśli nowy firmware się nie uruchomi, płytka sama wraca do mini OS.</li>
     </ul>
+    </details>
 
-    <h2 id="mini-os-pl">Mini OS</h2>
+    <details class="more" id="mini-os-pl">
+      <summary><h2>Mini OS</h2></summary>
     <div class="scroll"><table>
       <tr><th>Pozycja menu</th><th>Co robi</th></tr>
       <tr><td>Uruchom xiaozhi</td><td>Uruchamia firmware asystenta.</td></tr>
@@ -597,22 +693,25 @@
     </table></div>
     <ul>
       <li>Jeśli nie dotkniesz ekranu, mini OS po 4 sekundach sam uruchamia xiaozhi.</li>
-      <li>Ręczne wejście do mini OS: ustawienia, zakładka „System”, przycisk „Mini OS (aktualizacja ręczna)”. Mini OS
+      <li><strong>Ręczne wejście do mini OS:</strong> ustawienia, zakładka „System”, przycisk „Mini OS (aktualizacja ręczna)”. Mini OS
         uruchamia się raz; następny start jest znów zwykły.</li>
-      <li>Mini OS używa języka firmware: rosyjskiego, angielskiego, polskiego lub ukraińskiego. Dopóki xiaozhi nie
+      <li><strong>Mini OS używa języka firmware:</strong> rosyjskiego, angielskiego, polskiego lub ukraińskiego. Dopóki xiaozhi nie
         uruchomi się choć raz po czystej instalacji, mini OS jest po angielsku.</li>
-      <li>Aktualizacja przez Wi-Fi nie zmienia samego mini OS: aktualizuje się go tylko przez USB na
+      <li><strong>Aktualizacja przez Wi-Fi nie zmienia samego mini OS:</strong> aktualizuje się go tylko przez USB na
         <a href="./">stronie flashera</a>.</li>
     </ul>
+    </details>
 
-    <h2 id="install-pl">Instalacja przez USB</h2>
+    <details class="more" id="install-pl">
+      <summary><h2>Instalacja przez USB</h2></summary>
     <ul>
       <li>Firmware instaluje się z przeglądarki na <a href="./">stronie flashera</a>.</li>
-      <li>Czysta instalacja zapisuje wszystko. Po niej pierwsze uruchomienie przechodzi przez mini OS: odliczanie 4 sekund,
+      <li><strong>Czysta instalacja.</strong> Czysta instalacja zapisuje wszystko. Po niej pierwsze uruchomienie przechodzi przez mini OS: odliczanie 4 sekund,
         potem startuje xiaozhi.</li>
-      <li>W trybie ze sprawdzaniem płytki można wgrać poszczególne części osobno: bootloader, mini OS, xiaozhi oraz
+      <li><strong>Oddzielne części.</strong> W trybie ze sprawdzaniem płytki można wgrać poszczególne części osobno: bootloader, mini OS, xiaozhi oraz
         modele i zasoby.</li>
     </ul>
+    </details>
 
     <details class="more" id="sd-card-pl">
       <summary><h2>Karta pamięci</h2></summary>
@@ -635,15 +734,6 @@
     </ul>
     </details>
 
-    <h2>Co będzie potrzebne</h2>
-    <ul>
-      <li>Płytka Guition JC4880P443C z układem ESP32-P4 w rewizji 3.x.</li>
-      <li>Karta microSD (FAT32) z <a href="#sd-card-pl">plikami na kartę SD</a>: na awatary, Twoją muzykę
-        i aktualizacje.</li>
-      <li>Głośnik: podłącza się go do złącza głośnika na płytce.</li>
-      <li>Opcjonalnie: bateria, <a href="#amp-pl">zewnętrzny wzmacniacz MAX98357A</a>.</li>
-    </ul>
-
     <details class="more" id="amp-pl">
       <summary><h2>Zewnętrzny wzmacniacz MAX98357A</h2></summary>
     <p><strong>Jeszcze nie sprawdzono na płytce.</strong> Liczby poniżej to numery pinów złącza płytki. Podłączaj przy wyłączonym zasilaniu.</p>
@@ -660,7 +750,7 @@
       <li><strong>W wersji 1.1.0 zmieniło się podłączenie:</strong> pin SD wzmacniacza podłącza się do 3,3 V. Wcześniej był podłączony do pinu 7 złącza.</li>
       <li>Głośnik podłącza się tylko do wyjść + i − wzmacniacza; nie łącz ich z GND.</li>
       <li>Włącza się go pozycją „Wzmacniacz zewnętrzny” w <a href="#service-pl">menu serwisowym</a>: wyłączony, mono lub stereo. Gdy jest włączony, wzmacniacz na płytce milczy.</li>
-      <li>Mono: jeden moduł MAX98357A. Stereo: moduł stereo MAX98357A (dwa układy na jednej płytce) na tych samych liniach.</li>
+      <li><strong>Mono:</strong> jeden moduł MAX98357A. Stereo: moduł stereo MAX98357A (dwa układy na jednej płytce) na tych samych liniach.</li>
     </ul>
     </details>
 
@@ -687,6 +777,16 @@
       <img src="assets/boards/guition-jc4880p443c-front.jpg" alt="Vorderseite des Boards">
       <img src="assets/boards/guition-jc4880p443c-back.jpg" alt="Rückseite des Boards">
     </div>
+    <div class="tiles">
+      <a href="#assistant-de"><svg aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><strong>KI-Assistent</strong><span>8 Aktivierungswörter, Notizen, Dateien vorlesen, Home Assistant</span></a>
+      <a href="#avatars-de"><svg aria-hidden="true"><use href="assets/icons.svg#face"/></svg><strong>Avatare</strong><span>AnimeFace, AnimeFace5 mit Editor, Avatar2, Neonaugen</span></a>
+      <a href="#music-de"><svg aria-hidden="true"><use href="assets/icons.svg#note8"/></svg><strong>Musik und Radio</strong><span>MP3, WAV, FLAC, Audius, Bandcamp, Equalizer, Spektrum</span></a>
+      <a href="#video-format-de"><svg aria-hidden="true"><use href="assets/icons.svg#film"/></svg><strong>Video</strong><span>AVI von der Speicherkarte, bis 800 × 448</span></a>
+      <a href="#weather-de"><svg aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><strong>Zeit, Wetter und Zuhause</strong><span>Wecker, Aufgaben, 7-Tage-Vorhersage, Bildschirmschoner</span></a>
+      <a href="#portal-de"><svg aria-hidden="true"><use href="assets/icons.svg#globe"/></svg><strong>Webportal</strong><span>Dateien, Playlists und Einstellungen im Browser</span></a>
+      <a href="#mini-os-de"><svg aria-hidden="true"><use href="assets/icons.svg#chip"/></svg><strong>Mini-OS</strong><span>Installiert Updates und stellt das Board wieder her</span></a>
+      <a href="#sd-card-de"><svg aria-hidden="true"><use href="assets/icons.svg#card"/></svg><strong>Speicherkarte</strong><span>Avatare, Ihre Musik, Videos und Update-Dateien</span></a>
+    </div>
 
     <h2 id="board-de">Das Board Guition JC4880P443C</h2>
     <div class="scroll"><table>
@@ -700,46 +800,52 @@
     <p><strong>Nötig ist ein Chip der Revision 3.x.</strong> Auf Boards mit einem Chip der älteren Revisionen 1.x startet
       die Firmware nicht.</p>
 
-    <h2>Unterschiede zur Firmware für das Waveshare P4</h2>
+    <h2 id="need-de">Was Sie brauchen</h2>
     <ul>
-      <li>Kein Game OS, keine Emulatoren und keine Gamepads.</li>
-      <li>Die Kamera des Boards wird noch nicht unterstützt.</li>
-      <li>Kein Bluetooth-Modul, keine adressierbaren LEDs und keine Lichtorgel.</li>
-      <li>Ein Firmware-Slot und ein Mini-OS statt zweier A/B-Slots. Das Mini-OS lädt ein Update herunter und schreibt es,
-        und es braucht eine Speicherkarte: <a href="#update-de">so läuft ein Update ab</a>.</li>
+      <li>Ein Board Guition JC4880P443C mit einem ESP32-P4-Chip der Revision 3.x.</li>
+      <li><strong>Eine microSD-Karte (FAT32) mit den <a href="#sd-card-de">Dateien für die SD-Karte</a>:</strong> für Avatare, Ihre Musik und
+        Updates.</li>
+      <li><strong>Ein Lautsprecher:</strong> Er kommt an den Lautsprecheranschluss des Boards.</li>
+      <li><strong>Optional:</strong> ein Akku, ein <a href="#amp-de">externer Verstärker MAX98357A</a>.</li>
     </ul>
 
-    <h2>KI-Assistent</h2>
+    <h2>Einzelheiten</h2>
+    <details class="more" id="assistant-de">
+      <summary><h2>KI-Assistent</h2></summary>
     <ul>
-      <li>Gespräch per Stimme über die XiaoZhi-Cloud oder einen lokalen Server im eigenen Netzwerk (Auswahl in den Einstellungen). Der lokale Server ist eine eigene Implementierung des Autors und noch in Entwicklung.</li>
-      <li>Acht Aktivierungswörter zur Auswahl: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. Die Wörter sind englisch: Sprechen Sie sie englisch aus.</li>
-      <li>Die Echounterdrückung ist eingeschaltet: Der Ton des Lautsprechers wird vom Mikrofonsignal abgezogen.</li>
+      <li><strong>Server.</strong> Gespräch per Stimme über die XiaoZhi-Cloud oder einen lokalen Server im eigenen Netzwerk (Auswahl in den Einstellungen). Der lokale Server ist eine eigene Implementierung des Autors und noch in Entwicklung.</li>
+      <li><strong>Acht Aktivierungswörter zur Auswahl:</strong> Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. Die Wörter sind englisch: Sprechen Sie sie englisch aus.</li>
+      <li><strong>Die Echounterdrückung ist eingeschaltet:</strong> Der Ton des Lautsprechers wird vom Mikrofonsignal abgezogen.</li>
       <li>Sprachbefehle für Musik, Playlists, Radio, Video, Wetter, Lautstärke, Helligkeit, Wecker, Aufgaben und einen Timer.</li>
-      <li>Notizen und Erinnerungen per Stimme, zum Beispiel: „Mach eine Notiz: um 15:40 die Katze füttern“. Zur eingestellten Zeit zeigt das Gerät die Erinnerung und spielt ein Signal.</li>
-      <li>Textdateien: Der Assistent findet die Dateien im Ordner <code>texts</code> auf der Speicherkarte, liest sie vor und schreibt nach Diktat hinein. Der Text geht an den Server des Assistenten: Legen Sie dort nur ab, was geteilt werden darf.</li>
+      <li><strong>Notizen und Erinnerungen per Stimme, zum Beispiel:</strong> „Mach eine Notiz: um 15:40 die Katze füttern“. Zur eingestellten Zeit zeigt das Gerät die Erinnerung und spielt ein Signal.</li>
+      <li><strong>Textdateien:</strong> Der Assistent findet die Dateien im Ordner <code>texts</code> auf der Speicherkarte, liest sie vor und schreibt nach Diktat hinein. Der Text geht an den Server des Assistenten: Legen Sie dort nur ab, was geteilt werden darf.</li>
       <li>Steuerung von Home Assistant.</li>
       <li>Um die Antwort der KI zu stoppen, den Bildschirm berühren.</li>
-      <li>Beim ersten Start fragt die Einrichtungshilfe nach dem Aktivierungswort und dem Aussehen des Assistenten.</li>
+      <li><strong>Erster Start.</strong> Beim ersten Start fragt die Einrichtungshilfe nach dem Aktivierungswort und dem Aussehen des Assistenten.</li>
     </ul>
+    </details>
 
-    <h2>Avatare</h2>
+    <details class="more" id="avatars-de">
+      <summary><h2>Avatare</h2></summary>
     <ul>
-      <li>AnimeFace: eine Anime-Figur aus Videoclips auf der Speicherkarte.</li>
-      <li>AnimeFace5: eine Anime-Figur, die das Board selbst aus einem Satz auf der Speicherkarte zusammensetzt. Im Editor wählt man Mädchen oder Junge, Frisur (24), Kleidung (22), Accessoire (21), Hintergrund (21) und Farben. 27 Emotionen, zur Musik tanzt die Figur. Nötig ist die Datei <code>animeface5/animeface5.af5s</code> aus dem <a href="#sd-card-de">Archiv für die SD-Karte</a>.</li>
-      <li>Avatar2: eine gezeichnete Figur, zur Auswahl zwei weibliche und zwei männliche. 27 Emotionen, der Mund bewegt sich zur Stimme des Assistenten, zur Musik wiegt sich die Figur und singt mit. Nötig ist der Ordner <code>avatar2</code> aus dem <a href="#sd-card-de">Archiv für die SD-Karte</a>.</li>
+      <li><strong>AnimeFace:</strong> eine Anime-Figur aus Videoclips auf der Speicherkarte.</li>
+      <li><strong>AnimeFace5:</strong> eine Anime-Figur, die das Board selbst aus einem Satz auf der Speicherkarte zusammensetzt. Im Editor wählt man Mädchen oder Junge, Frisur (24), Kleidung (22), Accessoire (21), Hintergrund (21) und Farben. 27 Emotionen, zur Musik tanzt die Figur. Nötig ist die Datei <code>animeface5/animeface5.af5s</code> aus dem <a href="#sd-card-de">Archiv für die SD-Karte</a>.</li>
+      <li><strong>Avatar2:</strong> eine gezeichnete Figur, zur Auswahl zwei weibliche und zwei männliche. 27 Emotionen, der Mund bewegt sich zur Stimme des Assistenten, zur Musik wiegt sich die Figur und singt mit. Nötig ist der Ordner <code>avatar2</code> aus dem <a href="#sd-card-de">Archiv für die SD-Karte</a>.</li>
       <li>Neon-Augen.</li>
     </ul>
+    </details>
 
-    <h2>Musik, Radio und Video</h2>
+    <details class="more" id="music-de">
+      <summary><h2>Musik, Radio und Video</h2></summary>
     <ul>
-      <li>Player für MP3, WAV und FLAC von der Speicherkarte: Cover, Titel aus Unterordnern, Favoriten und .m3u-Playlists, Zufallswiedergabe und Wiederholung. Playlists stellt man im <a href="#portal-de">Webportal</a> zusammen; der Assistent startet sie auf Wunsch.</li>
-      <li>Equalizer: die Taste EQ im Player, sechs Bänder, fertige Einstellungen (Rock, Pop, Jazz, Klassik, Bass, Gesang) und eigene.</li>
-      <li>Internetradio: Sendersuche, Favoriten, Senderbilder, eigene Sender (Name und Stream-Adresse) über das Webportal, HLS-Streams, der Songtitel, den der Sender meldet.</li>
-      <li>Musik von <a href="https://audius.co/">Audius</a>: kostenlose Titel unabhängiger Künstler nach Stimmung und Genre, eine Warteschlange mit Zufallswiedergabe und Wiederholung, Start per Stimme. Es wird nur aus dem Internet gespielt; auf der Karte wird nichts gespeichert. Bedingungen des Dienstes: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">Datenschutz</a>.</li>
-      <li>Musik von <a href="https://bandcamp.com/">Bandcamp</a>, der Reiter BC: eine Auswahl nach Stimmung und Genre, Titel eines Künstlers, den Sie dem Assistenten nennen. Hat Audius einen Titel nicht, sucht die Sprachsuche bei Bandcamp weiter.</li>
-      <li>Spektrumanalysator und Schallwelle in mehreren Stilen; ein Doppeltipp öffnet den Visualizer im Vollbild.</li>
-      <li>AVI-Video von der Speicherkarte, im Vollbild oder im Fenster.</li>
-      <li>Musik vom Computer, KI-generierte Titel und Videokonvertierung mit
+      <li><strong>Player für MP3, WAV und FLAC von der Speicherkarte:</strong> Cover, Titel aus Unterordnern, Favoriten und .m3u-Playlists, Zufallswiedergabe und Wiederholung. Playlists stellt man im <a href="#portal-de">Webportal</a> zusammen; der Assistent startet sie auf Wunsch.</li>
+      <li><strong>Equalizer:</strong> die Taste EQ im Player, sechs Bänder, fertige Einstellungen (Rock, Pop, Jazz, Klassik, Bass, Gesang) und eigene.</li>
+      <li><strong>Internetradio:</strong> Sendersuche, Favoriten, Senderbilder, eigene Sender (Name und Stream-Adresse) über das Webportal, HLS-Streams, der Songtitel, den der Sender meldet.</li>
+      <li><strong>Musik von <a href="https://audius.co/">Audius</a>:</strong> kostenlose Titel unabhängiger Künstler nach Stimmung und Genre, eine Warteschlange mit Zufallswiedergabe und Wiederholung, Start per Stimme. Es wird nur aus dem Internet gespielt; auf der Karte wird nichts gespeichert. Bedingungen des Dienstes: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">Datenschutz</a>.</li>
+      <li><strong>Bandcamp.</strong> Musik von <a href="https://bandcamp.com/">Bandcamp</a>, der Reiter BC: eine Auswahl nach Stimmung und Genre, Titel eines Künstlers, den Sie dem Assistenten nennen. Hat Audius einen Titel nicht, sucht die Sprachsuche bei Bandcamp weiter.</li>
+      <li><strong>Spektrum.</strong> Spektrumanalysator und Schallwelle in mehreren Stilen; ein Doppeltipp öffnet den Visualizer im Vollbild.</li>
+      <li><strong>Video.</strong> AVI-Video von der Speicherkarte, im Vollbild oder im Fenster.</li>
+      <li><strong>Vom Computer.</strong> Musik vom Computer, KI-generierte Titel und Videokonvertierung mit
         <a href="bridge.html">FNK Music Bridge</a>.</li>
     </ul>
 
@@ -756,53 +862,73 @@
       <li>Eine Stunde Video in 800 × 448 belegt etwa 1,2 GB. Eine kleinere Zahl hinter <code>-q:v</code> bedeutet ein besseres Bild und eine größere Datei.</li>
       <li>In Dateien über 1 GB funktioniert das Spulen möglicherweise nicht: Lange Filme in Teile schneiden.</li>
     </ul>
+    </details>
 
-    <h2>Zeit, Wetter und Zuhause</h2>
+    <details class="more" id="weather-de">
+      <summary><h2>Zeit, Wetter und Zuhause</h2></summary>
     <ul>
-      <li>Wecker: einmalig, täglich, an Werktagen, am Wochenende oder an gewählten Wochentagen. Geweckt wird mit einem Signal, einem Radiosender, einem Titel oder einer Playlist; die Lautstärke steigt an; eine Taste „10 more minutes“. Ein Tipp auf die Uhrzeit auf dem Startbildschirm öffnet die Liste, ein langer Druck im Player macht den laufenden Titel zum Wecker.</li>
-      <li>Aufgaben: Zur eingestellten Zeit starten sie einen Radiosender, eine Playlist oder einen Titel (auf Wunsch mit Zufallswiedergabe und Wiederholung) oder stoppen die Musik. Eine Aufgabe, die Musik startet, wird übersprungen, wenn schon etwas läuft; eine, die sie stoppt, wenn nichts läuft.</li>
-      <li>Ein Timer per Stimme, der Countdown steht auf dem Bildschirm.</li>
-      <li>Wetter auf dem Startbildschirm und auf einer eigenen Seite: Luftdruck, UV-Index, Sonnenauf- und -untergang, Bewölkung, Windböen, Vorhersage für 7 Tage. Die Quelle ist wählbar: Open-Meteo oder MET Norway.</li>
-      <li>Vier Farbthemen, jedes in dunkler und heller Fassung, dazu ein Auto-Modus. Ein stromsparender Bildschirmschoner: Uhr und Wetter oder eine Klappuhr.</li>
-      <li id="portal-de">Webportal: eine Seite des Geräts, die im Browser eines Computers oder Telefons im selben
+      <li><strong>Wecker:</strong> einmalig, täglich, an Werktagen, am Wochenende oder an gewählten Wochentagen. Geweckt wird mit einem Signal, einem Radiosender, einem Titel oder einer Playlist; die Lautstärke steigt an; eine Taste „10 more minutes“. Ein Tipp auf die Uhrzeit auf dem Startbildschirm öffnet die Liste, ein langer Druck im Player macht den laufenden Titel zum Wecker.</li>
+      <li><strong>Aufgaben:</strong> Zur eingestellten Zeit starten sie einen Radiosender, eine Playlist oder einen Titel (auf Wunsch mit Zufallswiedergabe und Wiederholung) oder stoppen die Musik. Eine Aufgabe, die Musik startet, wird übersprungen, wenn schon etwas läuft; eine, die sie stoppt, wenn nichts läuft.</li>
+      <li><strong>Timer.</strong> Ein Timer per Stimme, der Countdown steht auf dem Bildschirm.</li>
+      <li><strong>Wetter auf dem Startbildschirm und auf einer eigenen Seite:</strong> Luftdruck, UV-Index, Sonnenauf- und -untergang, Bewölkung, Windböen, Vorhersage für 7 Tage. Die Quelle ist wählbar: Open-Meteo oder MET Norway.</li>
+      <li><strong>Themen und Bildschirmschoner.</strong> Vier Farbthemen, jedes in dunkler und heller Fassung, dazu ein Auto-Modus. Ein stromsparender Bildschirmschoner: Uhr und Wetter oder eine Klappuhr.</li>
+      <li id="portal-de"><strong>Webportal:</strong> eine Seite des Geräts, die im Browser eines Computers oder Telefons im selben
         Netzwerk geöffnet wird. Reiter: die Dateien auf der Speicherkarte (Hochladen, Herunterladen, Ordner), Playlists,
         Texte (öffnen, bearbeiten, anlegen), Wecker, Aufgaben, Notizen, Radiosender (eigene, gespeicherte und Favoriten), Home Assistant, Einstellungen.
         Eingeschaltet wird es in den Einstellungen, Reiter „Network“, Taste „Web portal: files and radio“; die Adresse
         der Seite steht auf dem Bildschirm. Nach 10 Minuten ohne Aktivität schließt sich die Seite von selbst.</li>
     </ul>
+    </details>
 
-    <h2>Updates und Sprachen</h2>
+    <h2>Board, Anschluss und Updates</h2>
+    <details class="more" id="differences-de">
+      <summary><h2>Unterschiede zur Firmware für das Waveshare P4</h2></summary>
     <ul>
-      <li>Oberfläche auf Russisch, Englisch, Polnisch und Ukrainisch. Wird die Sprache in den Einstellungen gewechselt, installiert das Board
+      <li>Kein Game OS, keine Emulatoren und keine Gamepads.</li>
+      <li>Die Kamera des Boards wird noch nicht unterstützt.</li>
+      <li>Kein Bluetooth-Modul, keine adressierbaren LEDs und keine Lichtorgel.</li>
+      <li><strong>Mini-OS.</strong> Ein Firmware-Slot und ein Mini-OS statt zweier A/B-Slots. Das Mini-OS lädt ein Update herunter und schreibt es,
+        und es braucht eine Speicherkarte: <a href="#update-de">so läuft ein Update ab</a>.</li>
+    </ul>
+    </details>
+
+    <details class="more" id="updates-de">
+      <summary><h2>Updates und Sprachen</h2></summary>
+    <ul>
+      <li><strong>Sprachen.</strong> Oberfläche auf Russisch, Englisch, Polnisch und Ukrainisch. Wird die Sprache in den Einstellungen gewechselt, installiert das Board
         die Fassung in dieser Sprache auf demselben Weg wie ein Update.</li>
       <li>Updates über Wi-Fi laufen über das Mini-OS. <strong>Für ein Update ist eine Speicherkarte nötig.</strong></li>
-      <li>Die Versionsnummer ist dieselbe wie beim Board Waveshare ESP32-P4 4.3": Die gleiche Nummer bedeutet den gleichen Funktionsumfang.</li>
+      <li><strong>Versionsnummer.</strong> Die Versionsnummer ist dieselbe wie beim Board Waveshare ESP32-P4 4.3": Die gleiche Nummer bedeutet den gleichen Funktionsumfang.</li>
       <li>Installation und Wiederherstellung über USB auf der <a href="./">Flasher-Seite</a>.</li>
     </ul>
+    </details>
 
-    <h2 id="update-de">So läuft ein Update ab</h2>
+    <details class="more" id="update-de">
+      <summary><h2>So läuft ein Update ab</h2></summary>
     <p>Das Board hat einen Firmware-Slot und ein Mini-OS: ein kleines Wiederherstellungssystem, wie das Recovery eines Telefons. Das Mini-OS
       lädt eine neue Version herunter und schreibt sie.</p>
     <ol>
-      <li>Einstellungen, Reiter „System“: Die Firmware prüft, ob es eine neue Version gibt. Drücken Sie „Update“: Das Board startet
+      <li><strong>Einstellungen, Reiter „System“:</strong> Die Firmware prüft, ob es eine neue Version gibt. Drücken Sie „Update“: Das Board startet
         neu und geht ins Mini-OS, dazwischen wird der Bildschirm dunkel.</li>
-      <li>Das Mini-OS zeigt ein Fenster: die installierte und die neue Version, die Größe, die Neuerungen und die Tasten
+      <li><strong>Das Mini-OS zeigt ein Fenster:</strong> die installierte und die neue Version, die Größe, die Neuerungen und die Tasten
         „Update“ und „Cancel“. „Cancel“ schließt nur das Fenster; das <a href="#mini-os-de">Menü des Mini-OS</a> bleibt.</li>
-      <li>„Update“: Das Mini-OS verbindet sich mit demselben Wi-Fi und lädt die Firmware herunter; der Bildschirm zeigt den Fortschritt.
+      <li><strong>„Update“:</strong> Das Mini-OS verbindet sich mit demselben Wi-Fi und lädt die Firmware herunter; der Bildschirm zeigt den Fortschritt.
         Die Datei wird als <code>update/xiaozhi_&lt;version&gt;.bin</code> auf der Speicherkarte gespeichert.</li>
       <li>Das Mini-OS kontrolliert die Prüfsumme der Datei (SHA-256) und schreibt die Firmware, wieder mit dem Fortschritt auf
         dem Bildschirm. Die Stromversorgung nicht trennen.</li>
       <li>Am Ende zeigt das Mini-OS das Ergebnis und eine Taste „Restart“.</li>
     </ol>
     <ul>
-      <li>Bei einem Fehler (keine Speicherkarte, kein Wi-Fi, der Download ist abgebrochen, die Prüfsumme stimmt nicht) zeigt
+      <li><strong>Bei einem Fehler.</strong> Bei einem Fehler (keine Speicherkarte, kein Wi-Fi, der Download ist abgebrochen, die Prüfsumme stimmt nicht) zeigt
         das Mini-OS den Grund und bietet „Retry“ oder „Menu“ an.</li>
-      <li>Die Update-Datei bleibt auf der Speicherkarte: „Update from SD“ im Mini-OS kann sie erneut installieren oder
+      <li><strong>Die Update-Datei bleibt auf der Speicherkarte:</strong> „Update from SD“ im Mini-OS kann sie erneut installieren oder
         löschen.</li>
       <li>Startet die neue Firmware nicht, kehrt das Board von selbst ins Mini-OS zurück.</li>
     </ul>
+    </details>
 
-    <h2 id="mini-os-de">Mini-OS</h2>
+    <details class="more" id="mini-os-de">
+      <summary><h2>Mini-OS</h2></summary>
     <div class="scroll"><table>
       <tr><th>Menüpunkt</th><th>Was er tut</th></tr>
       <tr><td>Start xiaozhi</td><td>Startet die Firmware des Assistenten.</td></tr>
@@ -811,22 +937,25 @@
     </table></div>
     <ul>
       <li>Wird der Bildschirm nicht berührt, startet das Mini-OS xiaozhi nach 4 Sekunden von selbst.</li>
-      <li>Das Mini-OS von Hand aufrufen: Einstellungen, Reiter „System“, Taste „Mini OS (manual update)“. Das Mini-OS
+      <li><strong>Das Mini-OS von Hand aufrufen:</strong> Einstellungen, Reiter „System“, Taste „Mini OS (manual update)“. Das Mini-OS
         startet einmal; der nächste Start ist wieder ein normaler.</li>
-      <li>Das Mini-OS spricht die Sprache der Firmware: Russisch, Englisch, Polnisch oder Ukrainisch. Bis xiaozhi nach
+      <li><strong>Das Mini-OS spricht die Sprache der Firmware:</strong> Russisch, Englisch, Polnisch oder Ukrainisch. Bis xiaozhi nach
         einer Neuinstallation einmal gelaufen ist, ist es auf Englisch.</li>
-      <li>Ein Update über Wi-Fi ändert das Mini-OS selbst nicht: Es wird nur über USB auf der
+      <li><strong>Ein Update über Wi-Fi ändert das Mini-OS selbst nicht:</strong> Es wird nur über USB auf der
         <a href="./">Flasher-Seite</a> aktualisiert.</li>
     </ul>
+    </details>
 
-    <h2 id="install-de">Installation über USB</h2>
+    <details class="more" id="install-de">
+      <summary><h2>Installation über USB</h2></summary>
     <ul>
       <li>Die Firmware wird aus dem Browser auf der <a href="./">Flasher-Seite</a> installiert.</li>
-      <li>Eine Neuinstallation schreibt alles. Danach läuft der erste Start über das Mini-OS: ein Countdown von 4 Sekunden,
+      <li><strong>Saubere Installation.</strong> Eine Neuinstallation schreibt alles. Danach läuft der erste Start über das Mini-OS: ein Countdown von 4 Sekunden,
         dann startet xiaozhi.</li>
-      <li>Im Modus, der das Board prüft, lassen sich einzelne Teile schreiben: der Bootloader, das Mini-OS, xiaozhi, die
+      <li><strong>Einzelne Teile.</strong> Im Modus, der das Board prüft, lassen sich einzelne Teile schreiben: der Bootloader, das Mini-OS, xiaozhi, die
         Modelle und Assets.</li>
     </ul>
+    </details>
 
     <details class="more" id="sd-card-de">
       <summary><h2>Speicherkarte</h2></summary>
@@ -849,15 +978,6 @@
     </ul>
     </details>
 
-    <h2>Was Sie brauchen</h2>
-    <ul>
-      <li>Ein Board Guition JC4880P443C mit einem ESP32-P4-Chip der Revision 3.x.</li>
-      <li>Eine microSD-Karte (FAT32) mit den <a href="#sd-card-de">Dateien für die SD-Karte</a>: für Avatare, Ihre Musik und
-        Updates.</li>
-      <li>Ein Lautsprecher: Er kommt an den Lautsprecheranschluss des Boards.</li>
-      <li>Optional: ein Akku, ein <a href="#amp-de">externer Verstärker MAX98357A</a>.</li>
-    </ul>
-
     <details class="more" id="amp-de">
       <summary><h2>Externer Verstärker MAX98357A</h2></summary>
     <p><strong>Noch nicht an einem Board erprobt.</strong> Die Zahlen unten sind die Pin-Nummern der Stiftleiste des Boards. Nur bei ausgeschalteter Stromversorgung verdrahten.</p>
@@ -874,7 +994,7 @@
       <li><strong>Die Verdrahtung hat sich in Version 1.1.0 geändert:</strong> Der SD-Pin des Verstärkers geht an 3,3 V. Früher ging er an Pin 7 der Leiste.</li>
       <li>Der Lautsprecher kommt nur an die Ausgänge + und − des Verstärkers; verbinden Sie sie nicht mit GND.</li>
       <li>Eingeschaltet wird er mit „External amplifier“ im <a href="#service-de">Servicemenü</a>: aus, Mono oder Stereo. Solange er eingeschaltet ist, bleibt der Verstärker des Boards stumm.</li>
-      <li>Mono: ein MAX98357A-Modul. Stereo: ein Stereo-Modul MAX98357A (zwei Chips auf einer Platine) an denselben Leitungen.</li>
+      <li><strong>Mono:</strong> ein MAX98357A-Modul. Stereo: ein Stereo-Modul MAX98357A (zwei Chips auf einer Platine) an denselben Leitungen.</li>
     </ul>
     </details>
 
@@ -901,6 +1021,16 @@
       <img src="assets/boards/guition-jc4880p443c-front.jpg" alt="Плата спереду">
       <img src="assets/boards/guition-jc4880p443c-back.jpg" alt="Плата ззаду">
     </div>
+    <div class="tiles">
+      <a href="#assistant-uk"><svg aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><strong>ШІ-помічник</strong><span>8 слів активації, нотатки, читання файлів, Home Assistant</span></a>
+      <a href="#avatars-uk"><svg aria-hidden="true"><use href="assets/icons.svg#face"/></svg><strong>Аватари</strong><span>AnimeFace, AnimeFace5 з редактором, Avatar2, неонові очі</span></a>
+      <a href="#music-uk"><svg aria-hidden="true"><use href="assets/icons.svg#note8"/></svg><strong>Музика і радіо</strong><span>MP3, WAV, FLAC, Audius, Bandcamp, еквалайзер, спектр</span></a>
+      <a href="#video-format-uk"><svg aria-hidden="true"><use href="assets/icons.svg#film"/></svg><strong>Відео</strong><span>AVI з карти пам'яті, до 800 × 448</span></a>
+      <a href="#weather-uk"><svg aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><strong>Час, погода і дім</strong><span>Будильники, завдання, прогноз на 7 днів, заставки</span></a>
+      <a href="#portal-uk"><svg aria-hidden="true"><use href="assets/icons.svg#globe"/></svg><strong>Вебпортал</strong><span>Файли, плейлисти та налаштування з браузера</span></a>
+      <a href="#mini-os-uk"><svg aria-hidden="true"><use href="assets/icons.svg#chip"/></svg><strong>Міні-ОС</strong><span>Ставить оновлення та відновлює плату</span></a>
+      <a href="#sd-card-uk"><svg aria-hidden="true"><use href="assets/icons.svg#card"/></svg><strong>Карта пам'яті</strong><span>Аватари, ваша музика, відео та файли оновлень</span></a>
+    </div>
 
     <h2 id="board-uk">Плата Guition JC4880P443C</h2>
     <div class="scroll"><table>
@@ -914,46 +1044,52 @@
     <p><strong>Потрібен чип ревізії 3.x.</strong> На платах із чипом старіших ревізій 1.x прошивка
       не запускається.</p>
 
-    <h2>Чим відрізняється від прошивки для Waveshare P4</h2>
+    <h2 id="need-uk">Що знадобиться</h2>
     <ul>
-      <li>Немає Game OS, емуляторів і геймпадів.</li>
-      <li>Камера плати поки що не підтримується.</li>
-      <li>Немає модуля Bluetooth, адресних світлодіодів і світломузики.</li>
-      <li>Один розділ прошивки й міні-ОС замість двох розділів A/B. Міні-ОС завантажує і записує оновлення,
-        і для цього їй потрібна карта пам'яті: <a href="#update-uk">як відбувається оновлення</a>.</li>
+      <li>Плата Guition JC4880P443C із чипом ESP32-P4 ревізії 3.x.</li>
+      <li><strong>Карта microSD (FAT32) з <a href="#sd-card-uk">файлами для SD-карти</a>:</strong> для аватарів, вашої музики
+        та оновлень.</li>
+      <li><strong>Динамік:</strong> підключається до роз'єму для динаміка на платі.</li>
+      <li><strong>За бажанням:</strong> батарея, <a href="#amp-uk">зовнішній підсилювач MAX98357A</a>.</li>
     </ul>
 
-    <h2>ШІ-помічник</h2>
+    <h2>Докладніше</h2>
+    <details class="more" id="assistant-uk">
+      <summary><h2>ШІ-помічник</h2></summary>
     <ul>
-      <li>Розмова голосом: сервер XiaoZhi у хмарі або локальний сервер у вашій мережі (обирається в налаштуваннях). Локальний сервер — власна реалізація автора, поки що в розробці.</li>
-      <li>Вісім слів активації на вибір: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. Слова англійські: вимовляйте їх англійською.</li>
-      <li>Увімкнено придушення відлуння: звук динаміка віднімається від сигналу мікрофона.</li>
+      <li><strong>Сервер.</strong> Розмова голосом: сервер XiaoZhi у хмарі або локальний сервер у вашій мережі (обирається в налаштуваннях). Локальний сервер — власна реалізація автора, поки що в розробці.</li>
+      <li><strong>Вісім слів активації на вибір:</strong> Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. Слова англійські: вимовляйте їх англійською.</li>
+      <li><strong>Увімкнено придушення відлуння:</strong> звук динаміка віднімається від сигналу мікрофона.</li>
       <li>Команди голосом: музика, плейлисти, радіо, відео, погода, гучність, яскравість, будильники, завдання, таймер.</li>
-      <li>Нотатки й нагадування голосом, наприклад: «Зроби нотатку: о 15:40 погодувати кота». У призначений час пристрій показує нагадування і подає сигнал.</li>
-      <li>Текстові файли: асистент знаходить файли з папки <code>texts</code> на карті пам'яті, читає їх уголос і записує в них під диктування. Текст надходить на сервер асистента: кладіть туди лише те, чим можна поділитися.</li>
+      <li><strong>Нотатки й нагадування голосом, наприклад:</strong> «Зроби нотатку: о 15:40 погодувати кота». У призначений час пристрій показує нагадування і подає сигнал.</li>
+      <li><strong>Текстові файли:</strong> асистент знаходить файли з папки <code>texts</code> на карті пам'яті, читає їх уголос і записує в них під диктування. Текст надходить на сервер асистента: кладіть туди лише те, чим можна поділитися.</li>
       <li>Керування Home Assistant.</li>
       <li>Щоб зупинити відповідь ШІ, торкніться екрана.</li>
-      <li>Під час першого запуску майстер запитує слово активації та зовнішній вигляд помічника.</li>
+      <li><strong>Перший запуск.</strong> Під час першого запуску майстер запитує слово активації та зовнішній вигляд помічника.</li>
     </ul>
+    </details>
 
-    <h2>Аватари</h2>
+    <details class="more" id="avatars-uk">
+      <summary><h2>Аватари</h2></summary>
     <ul>
-      <li>AnimeFace: аніме-персонаж із відеороликів на карті пам'яті.</li>
-      <li>AnimeFace5: аніме-персонаж, якого плата сама складає з набору на карті пам'яті. У редакторі обираються дівчина або хлопець, зачіска (24), одяг (22), аксесуар (21), тло (21) і кольори. 27 емоцій, під музику персонаж танцює. Потрібен файл <code>animeface5/animeface5.af5s</code> з <a href="#sd-card-uk">архіву для SD-карти</a>.</li>
-      <li>Avatar2: мальований персонаж, два жіночі та два чоловічі на вибір. 27 емоцій, рот рухається за голосом асистента, під музику персонаж погойдується й підспівує. Потрібна папка <code>avatar2</code> з <a href="#sd-card-uk">архіву для SD-карти</a>.</li>
+      <li><strong>AnimeFace:</strong> аніме-персонаж із відеороликів на карті пам'яті.</li>
+      <li><strong>AnimeFace5:</strong> аніме-персонаж, якого плата сама складає з набору на карті пам'яті. У редакторі обираються дівчина або хлопець, зачіска (24), одяг (22), аксесуар (21), тло (21) і кольори. 27 емоцій, під музику персонаж танцює. Потрібен файл <code>animeface5/animeface5.af5s</code> з <a href="#sd-card-uk">архіву для SD-карти</a>.</li>
+      <li><strong>Avatar2:</strong> мальований персонаж, два жіночі та два чоловічі на вибір. 27 емоцій, рот рухається за голосом асистента, під музику персонаж погойдується й підспівує. Потрібна папка <code>avatar2</code> з <a href="#sd-card-uk">архіву для SD-карти</a>.</li>
       <li>Неонові очі.</li>
     </ul>
+    </details>
 
-    <h2>Музика, радіо та відео</h2>
+    <details class="more" id="music-uk">
+      <summary><h2>Музика, радіо та відео</h2></summary>
     <ul>
-      <li>Плеєр MP3, WAV і FLAC з карти пам'яті: обкладинки, пісні з вкладених папок, обране і плейлисти .m3u, перемішування та повтор. Плейлисти складаються на <a href="#portal-uk">вебпорталі</a>; асистент вмикає їх на прохання.</li>
-      <li>Еквалайзер: кнопка EQ у плеєрі, шість смуг, готові налаштування (рок, поп, джаз, класика, бас, вокал) і власні.</li>
-      <li>Інтернет-радіо: пошук станцій, обране, значки станцій, власні станції (назва й адреса потоку) через вебпортал, потоки HLS, назва пісні, яку повідомляє станція.</li>
-      <li>Музика з <a href="https://audius.co/">Audius</a>: безкоштовні треки незалежних виконавців за настроєм і жанром, черга з перемішуванням і повтором, запуск голосом. Грає лише з інтернету, на карту нічого не зберігається. Умови сервісу: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">конфіденційність</a>.</li>
-      <li>Музика з <a href="https://bandcamp.com/">Bandcamp</a>, вкладка BC: добірка за настроєм і жанром, пісні виконавця, якого ви назвали асистенту. Якщо в Audius пісні немає, голосовий пошук продовжується в Bandcamp.</li>
-      <li>Аналізатор спектра і хвиля звуку в кількох стилях; подвійний дотик відкриває візуалізатор на весь екран.</li>
-      <li>Відео AVI з карти пам'яті, на весь екран і у вікні.</li>
-      <li>Музика з комп'ютера, створені ШІ треки та перетворення відео — через програму
+      <li><strong>Плеєр MP3, WAV і FLAC з карти пам'яті:</strong> обкладинки, пісні з вкладених папок, обране і плейлисти .m3u, перемішування та повтор. Плейлисти складаються на <a href="#portal-uk">вебпорталі</a>; асистент вмикає їх на прохання.</li>
+      <li><strong>Еквалайзер:</strong> кнопка EQ у плеєрі, шість смуг, готові налаштування (рок, поп, джаз, класика, бас, вокал) і власні.</li>
+      <li><strong>Інтернет-радіо:</strong> пошук станцій, обране, значки станцій, власні станції (назва й адреса потоку) через вебпортал, потоки HLS, назва пісні, яку повідомляє станція.</li>
+      <li><strong>Музика з <a href="https://audius.co/">Audius</a>:</strong> безкоштовні треки незалежних виконавців за настроєм і жанром, черга з перемішуванням і повтором, запуск голосом. Грає лише з інтернету, на карту нічого не зберігається. Умови сервісу: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">конфіденційність</a>.</li>
+      <li><strong>Bandcamp.</strong> Музика з <a href="https://bandcamp.com/">Bandcamp</a>, вкладка BC: добірка за настроєм і жанром, пісні виконавця, якого ви назвали асистенту. Якщо в Audius пісні немає, голосовий пошук продовжується в Bandcamp.</li>
+      <li><strong>Спектр.</strong> Аналізатор спектра і хвиля звуку в кількох стилях; подвійний дотик відкриває візуалізатор на весь екран.</li>
+      <li><strong>Відео.</strong> Відео AVI з карти пам'яті, на весь екран і у вікні.</li>
+      <li><strong>З комп'ютера.</strong> Музика з комп'ютера, створені ШІ треки та перетворення відео — через програму
         <a href="bridge.html">FNK Music Bridge</a>.</li>
     </ul>
 
@@ -970,53 +1106,73 @@
       <li>Година відео 800 × 448 займає близько 1,2 ГБ. Менше число після <code>-q:v</code> означає кращу картинку і більший файл.</li>
       <li>У файлах понад 1 ГБ перемотування може не працювати: довгі фільми діліть на частини.</li>
     </ul>
+    </details>
 
-    <h2>Час, погода і дім</h2>
+    <details class="more" id="weather-uk">
+      <summary><h2>Час, погода і дім</h2></summary>
     <ul>
-      <li>Будильники: один раз, щодня, у будні, у вихідні або в обрані дні тижня. Будить сигнал, радіостанція, пісня чи плейлист; гучність наростає; кнопка «Ще 10 хвилин». Дотик до часу на головному екрані відкриває список, довге натискання у плеєрі ставить те, що грає, на будильник.</li>
-      <li>Завдання: у призначений час вмикають радіостанцію, плейлист або трек (за бажанням із перемішуванням і повтором) чи вимикають музику. Завдання, яке вмикає музику, пропускається, якщо щось уже грає; яке вимикає — якщо нічого не грає.</li>
-      <li>Таймер голосом, відлік видно на екрані.</li>
-      <li>Погода на головному екрані й на окремій сторінці: тиск, УФ-індекс, схід і захід сонця, хмарність, пориви вітру, прогноз на 7 днів. Джерело на вибір: Open-Meteo або MET Norway.</li>
-      <li>Чотири кольорові теми, кожна в темному і світлому варіанті, та режим «Авто». Енергоощадна заставка: годинник і погода або перекидний годинник.</li>
-      <li id="portal-uk">Вебпортал: сторінка пристрою, що відкривається в браузері комп'ютера або телефона в тій самій
+      <li><strong>Будильники:</strong> один раз, щодня, у будні, у вихідні або в обрані дні тижня. Будить сигнал, радіостанція, пісня чи плейлист; гучність наростає; кнопка «Ще 10 хвилин». Дотик до часу на головному екрані відкриває список, довге натискання у плеєрі ставить те, що грає, на будильник.</li>
+      <li><strong>Завдання:</strong> у призначений час вмикають радіостанцію, плейлист або трек (за бажанням із перемішуванням і повтором) чи вимикають музику. Завдання, яке вмикає музику, пропускається, якщо щось уже грає; яке вимикає — якщо нічого не грає.</li>
+      <li><strong>Таймер.</strong> Таймер голосом, відлік видно на екрані.</li>
+      <li><strong>Погода на головному екрані й на окремій сторінці:</strong> тиск, УФ-індекс, схід і захід сонця, хмарність, пориви вітру, прогноз на 7 днів. Джерело на вибір: Open-Meteo або MET Norway.</li>
+      <li><strong>Теми і заставка.</strong> Чотири кольорові теми, кожна в темному і світлому варіанті, та режим «Авто». Енергоощадна заставка: годинник і погода або перекидний годинник.</li>
+      <li id="portal-uk"><strong>Вебпортал:</strong> сторінка пристрою, що відкривається в браузері комп'ютера або телефона в тій самій
         мережі. Вкладки: файли на карті пам'яті (завантаження, скачування, папки), плейлисти, тексти (відкрити, змінити,
         створити), будильники, завдання, нотатки, радіостанції (власні, збережені та обране), Home Assistant, налаштування. Вмикається
         в налаштуваннях, вкладка «Мережа», кнопка «Вебпортал: файли та радіо»; адресу сторінки показано на екрані.
         Сторінка закривається сама після 10 хвилин без активності.</li>
     </ul>
+    </details>
 
-    <h2>Оновлення і мови</h2>
+    <h2>Плата, підключення та оновлення</h2>
+    <details class="more" id="differences-uk">
+      <summary><h2>Чим відрізняється від прошивки для Waveshare P4</h2></summary>
     <ul>
-      <li>Інтерфейс російською, англійською, польською та українською. Після зміни мови в налаштуваннях плата встановлює
+      <li>Немає Game OS, емуляторів і геймпадів.</li>
+      <li>Камера плати поки що не підтримується.</li>
+      <li>Немає модуля Bluetooth, адресних світлодіодів і світломузики.</li>
+      <li><strong>Міні-ОС.</strong> Один розділ прошивки й міні-ОС замість двох розділів A/B. Міні-ОС завантажує і записує оновлення,
+        і для цього їй потрібна карта пам'яті: <a href="#update-uk">як відбувається оновлення</a>.</li>
+    </ul>
+    </details>
+
+    <details class="more" id="updates-uk">
+      <summary><h2>Оновлення і мови</h2></summary>
+    <ul>
+      <li><strong>Мови.</strong> Інтерфейс російською, англійською, польською та українською. Після зміни мови в налаштуваннях плата встановлює
         збірку цією мовою так само, як оновлення.</li>
       <li>Оновлення через Wi-Fi за допомогою міні-ОС. <strong>Для оновлення потрібна карта пам'яті.</strong></li>
-      <li>Номер версії спільний із платою Waveshare ESP32-P4 4.3": однаковий номер означає однаковий набір функцій.</li>
+      <li><strong>Номер версії.</strong> Номер версії спільний із платою Waveshare ESP32-P4 4.3": однаковий номер означає однаковий набір функцій.</li>
       <li>Встановлення і відновлення через USB на <a href="./">сторінці прошивальника</a>.</li>
     </ul>
+    </details>
 
-    <h2 id="update-uk">Як відбувається оновлення</h2>
+    <details class="more" id="update-uk">
+      <summary><h2>Як відбувається оновлення</h2></summary>
     <p>На платі один розділ прошивки й міні-ОС: невелика система відновлення, схожа на режим відновлення в телефоні.
       Міні-ОС завантажує і записує нову версію.</p>
     <ol>
-      <li>Налаштування, вкладка «Система»: прошивка перевіряє, чи є нова версія. Натисніть «Оновити»: плата
+      <li><strong>Налаштування, вкладка «Система»:</strong> прошивка перевіряє, чи є нова версія. Натисніть «Оновити»: плата
         перезавантажиться в міні-ОС, екран на цей час згасне.</li>
-      <li>Міні-ОС показує вікно: встановлена і нова версії, розмір, що нового, а також кнопки
+      <li><strong>Міні-ОС показує вікно:</strong> встановлена і нова версії, розмір, що нового, а також кнопки
         «Оновити» і «Скасувати». «Скасувати» лише закриває вікно; <a href="#mini-os-uk">меню міні-ОС</a> залишається.</li>
-      <li>«Оновити»: міні-ОС підключається до того самого Wi-Fi і завантажує прошивку; на екрані видно перебіг завантаження.
+      <li><strong>«Оновити»:</strong> міні-ОС підключається до того самого Wi-Fi і завантажує прошивку; на екрані видно перебіг завантаження.
         Файл зберігається на карту пам'яті як <code>update/xiaozhi_&lt;версія&gt;.bin</code>.</li>
       <li>Міні-ОС перевіряє контрольну суму файлу (SHA-256) і записує прошивку, теж показуючи перебіг
         на екрані. Не вимикайте живлення.</li>
       <li>Наприкінці міні-ОС показує результат і кнопку «Перезавантажити».</li>
     </ol>
     <ul>
-      <li>У разі помилки (немає карти пам'яті, немає Wi-Fi, завантаження перервалося, контрольна сума не збігається)
+      <li><strong>У разі помилки.</strong> У разі помилки (немає карти пам'яті, немає Wi-Fi, завантаження перервалося, контрольна сума не збігається)
         міні-ОС показує причину і пропонує «Повторити» або «У меню».</li>
-      <li>Файл оновлення залишається на карті пам'яті: через пункт «Оновити з SD» у міні-ОС його можна встановити ще раз
+      <li><strong>Файл оновлення залишається на карті пам'яті:</strong> через пункт «Оновити з SD» у міні-ОС його можна встановити ще раз
         або видалити.</li>
       <li>Якщо нова прошивка не запускається, плата сама повертається в міні-ОС.</li>
     </ul>
+    </details>
 
-    <h2 id="mini-os-uk">Міні-ОС</h2>
+    <details class="more" id="mini-os-uk">
+      <summary><h2>Міні-ОС</h2></summary>
     <div class="scroll"><table>
       <tr><th>Пункт меню</th><th>Що робить</th></tr>
       <tr><td>Запустити xiaozhi</td><td>Запускає прошивку асистента.</td></tr>
@@ -1025,22 +1181,25 @@
     </table></div>
     <ul>
       <li>Якщо не торкатися екрана, міні-ОС сама запускає xiaozhi через 4 секунди.</li>
-      <li>Щоб увійти в міні-ОС вручну: налаштування, вкладка «Система», кнопка «Міні-ОС (ручне оновлення)». Міні-ОС
+      <li><strong>Щоб увійти в міні-ОС вручну:</strong> налаштування, вкладка «Система», кнопка «Міні-ОС (ручне оновлення)». Міні-ОС
         запускається один раз; наступний запуск знову звичайний.</li>
-      <li>Міні-ОС працює мовою прошивки: російською, англійською, польською або українською. Після чистого встановлення
+      <li><strong>Міні-ОС працює мовою прошивки:</strong> російською, англійською, польською або українською. Після чистого встановлення
         вона англійською, доки xiaozhi не запуститься хоча б раз.</li>
-      <li>Оновлення через Wi-Fi не змінює саму міні-ОС: вона оновлюється лише через USB на
+      <li><strong>Оновлення через Wi-Fi не змінює саму міні-ОС:</strong> вона оновлюється лише через USB на
         <a href="./">сторінці прошивальника</a>.</li>
     </ul>
+    </details>
 
-    <h2 id="install-uk">Встановлення через USB</h2>
+    <details class="more" id="install-uk">
+      <summary><h2>Встановлення через USB</h2></summary>
     <ul>
       <li>Прошивка встановлюється з браузера на <a href="./">сторінці прошивальника</a>.</li>
-      <li>Чисте встановлення записує все. Після нього перший запуск іде через міні-ОС: відлік 4 секунди,
+      <li><strong>Чисте встановлення.</strong> Чисте встановлення записує все. Після нього перший запуск іде через міні-ОС: відлік 4 секунди,
         потім запускається xiaozhi.</li>
-      <li>У режимі, який перевіряє плату, можна записати окремі частини: завантажувач, міні-ОС, xiaozhi,
+      <li><strong>Окремі частини.</strong> У режимі, який перевіряє плату, можна записати окремі частини: завантажувач, міні-ОС, xiaozhi,
         моделі та ресурси.</li>
     </ul>
+    </details>
 
     <details class="more" id="sd-card-uk">
       <summary><h2>Карта пам'яті</h2></summary>
@@ -1063,15 +1222,6 @@
     </ul>
     </details>
 
-    <h2>Що знадобиться</h2>
-    <ul>
-      <li>Плата Guition JC4880P443C із чипом ESP32-P4 ревізії 3.x.</li>
-      <li>Карта microSD (FAT32) з <a href="#sd-card-uk">файлами для SD-карти</a>: для аватарів, вашої музики
-        та оновлень.</li>
-      <li>Динамік: підключається до роз'єму для динаміка на платі.</li>
-      <li>За бажанням: батарея, <a href="#amp-uk">зовнішній підсилювач MAX98357A</a>.</li>
-    </ul>
-
     <details class="more" id="amp-uk">
       <summary><h2>Зовнішній підсилювач MAX98357A</h2></summary>
     <p><strong>На платі ще не перевірено.</strong> Числа нижче — номери контактів гребінки плати. Підключайте з вимкненим живленням.</p>
@@ -1088,7 +1238,7 @@
       <li><strong>У версії 1.1.0 підключення змінилося:</strong> контакт SD підсилювача йде на 3,3 В. Раніше він ішов на контакт 7 гребінки.</li>
       <li>Динамік підключається лише до виходів + і − підсилювача; не з'єднуйте їх із GND.</li>
       <li>Вмикається пунктом «Зовнішній підсилювач» у <a href="#service-uk">службовому меню</a>: вимкнено, моно або стерео. Поки він увімкнений, підсилювач плати мовчить.</li>
-      <li>Моно: один модуль MAX98357A. Стерео: стереомодуль MAX98357A (два чипи на одній платі) на тих самих лініях.</li>
+      <li><strong>Моно:</strong> один модуль MAX98357A. Стерео: стереомодуль MAX98357A (два чипи на одній платі) на тих самих лініях.</li>
     </ul>
     </details>
 

@@ -7,7 +7,7 @@
   <title>Возможности прошивки ES3C</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="assets/lang.js?v=aa7e318f"></script>
-  <link rel="stylesheet" href="assets/style.css?v=5b7f4cbe">
+  <link rel="stylesheet" href="assets/style.css?v=4cb628b6">
 </head>
 <body>
   <header><div class="in">
@@ -47,136 +47,185 @@
     </div>
     <p>Голосовой ИИ-помощник XiaoZhi с аниме-аватаром, интернет-радио, плеер музыки с карты памяти и погода.
       Описание версии 1.3.21.</p>
+    <div class="tiles">
+      <a href="#assistant"><svg aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><strong>ИИ-помощник</strong><span>10 слов активации, новости, поиск в интернете, Home Assistant</span></a>
+      <a href="#notes"><svg aria-hidden="true"><use href="assets/icons.svg#note"/></svg><strong>Заметки и таймер</strong><span>Голосом, с напоминаниями; чтение файлов вслух</span></a>
+      <a href="#alarms"><svg aria-hidden="true"><use href="assets/icons.svg#bell"/></svg><strong>Будильники и задания</strong><span>Будят музыкой или радио, включают их по времени</span></a>
+      <a href="#avatars"><svg aria-hidden="true"><use href="assets/icons.svg#face"/></svg><strong>Аватары</strong><span>Аниме-лицо, неоновые глаза и 4 живых персонажа</span></a>
+      <a href="#music"><svg aria-hidden="true"><use href="assets/icons.svg#note8"/></svg><strong>Радио и музыка</strong><span>Радио, Audius, Bandcamp, подкасты, MP3, WAV и FLAC с карты</span></a>
+      <a href="#weather"><svg aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><strong>Погода и экран</strong><span>Прогноз до 7 дней, 4 темы, заставки с часами</span></a>
+      <a href="#sound"><svg aria-hidden="true"><use href="assets/icons.svg#sound"/></svg><strong>Звук</strong><span>Встроенный или внешний усилитель и микрофон, стерео</span></a>
+      <a href="#web-portal"><svg aria-hidden="true"><use href="assets/icons.svg#globe"/></svg><strong>Веб-портал</strong><span>Файлы, станции и настройки из браузера</span></a>
+    </div>
 
-    <h2>ИИ-помощник</h2>
+    <h2 id="boards">Чем отличаются платы</h2>
+    <div class="scroll"><table>
+      <tr><th></th><th>ES3C40P</th><th>ES3C28P</th></tr>
+      <tr><td>Экран</td><td>4.0", 480 × 320</td><td>2.8", 320 × 240</td></tr>
+      <tr><td>Интерфейс</td><td>полный размер</td><td>тот же, уменьшенный: мельче шрифты и аватар</td></tr>
+    </table></div>
+    <p>Возможности у обеих плат одинаковые, но прошивка у каждой своя: выбирайте на странице прошивки свою плату.</p>
+
+    <h2 id="need">Что понадобится</h2>
+    <ul>
+      <li>Плата ES3C40P или ES3C28P (ESP32-S3, флеш-память 16 МБ) и кабель USB.</li>
+      <li>Сеть Wi-Fi 2,4 ГГц.</li>
+      <li><strong>По желанию:</strong> карта microSD (FAT32) с <a href="#sd-card">файлами для SD-карты</a> для живых аватаров, вашей музыкой и текстовыми файлами; внешний усилитель I2S; внешний микрофон I2S (INMP441) или датчик температуры DS18B20.</li>
+    </ul>
+
+    <h2>Подробнее</h2>
+    <details class="more" id="assistant">
+      <summary><h2>ИИ-помощник</h2></summary>
     <ul>
       <li>Разговор голосом через сервер XiaoZhi.</li>
-      <li>Десять слов активации на выбор: Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy, Sophia, Hey Nova,
+      <li><strong>Десять слов активации на выбор:</strong> Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy, Sophia, Hey Nova,
         Hey Buddy, «Привет ESP».</li>
-      <li id="wake-words">Для последних четырёх слов нужно один раз вручную обновить раздел «Модели и ресурсы» через
+      <li id="wake-words"><strong>Последние четыре слова.</strong> Для последних четырёх слов нужно один раз вручную обновить раздел «Модели и ресурсы» через
         <a href="./">прошивальщик</a>: обновление по Wi-Fi его не меняет. Подключите плату по USB, выберите режим
         «Обновить», отметьте «Модели и ресурсы» и XiaoZhi и запишите. Настройки и Wi-Fi сохраняются. До этого в
         списке остаются шесть прежних слов.</li>
-      <li>Команды голосом: радио, музыка, плейлисты, погода, громкость, яркость, заметки, таймер, будильники, задания, чтение файлов и запись под диктовку.</li>
-      <li>Слово активации слышно и во время музыки и радио: плата вычитает свой звук из микрофона
+      <li><strong>Команды голосом:</strong> радио, музыка, плейлисты, погода, громкость, яркость, заметки, таймер, будильники, задания, чтение файлов и запись под диктовку.</li>
+      <li><strong>Эхоподавление.</strong> Слово активации слышно и во время музыки и радио: плата вычитает свой звук из микрофона
         (эхоподавление), со встроенным и с внешним усилителем.</li>
-      <li>Управление Home Assistant; адрес сервера задаётся на веб-портале платы: Настройки, кнопка «Веб-портал»,
+      <li><strong>Умный дом.</strong> Управление Home Assistant; адрес сервера задаётся на веб-портале платы: Настройки, кнопка «Веб-портал»,
         страница открывается на компьютере или телефоне в той же сети.</li>
-      <li id="portal">На веб-портале также: свои радиостанции, погода, музыка на карте (загрузка, скачивание,
-        удаление, папки), плейлисты, текстовые файлы (просмотр и правка в браузере), заметки, будильники и задания.</li>
-      <li>На веб-портале, вкладка «Wi-Fi»: сохранённые сети, добавление по имени и паролю, удаление; до десяти сетей. Пароли страница не показывает.</li>
-      <li>На веб-портале, вкладка «Настройки»: включить или выключить Audius, Bandcamp, подкасты и генерацию музыки. После смены генерации музыки плата перезагружается.</li>
-      <li>«Порог слова» в настройках звука: чем меньше, тем легче плата слышит слово активации, но тем чаще ложные срабатывания.</li>
-      <li>«Громкость ИИ» в настройках звука: речь ассистента регулируется отдельно от музыки, радио и сигналов.</li>
-      <li>Новости: ленты (RSS или Atom) добавляются на веб-портале, вкладка «Новости», до десяти. Ассистент читает заголовки и рассказывает подробнее про выбранную новость.</li>
-      <li>Поиск в интернете через <a href="https://tavily.com">Tavily</a>: нужен свой бесплатный ключ, он вводится на веб-портале, вкладка «Настройки»; после этого перезагрузите плату. Один поиск расходует один кредит, запросы уходят на серверы Tavily.</li>
-      <li>Веб-портал на русском, украинском и английском, в польской прошивке и на польском, со светлой и тёмной темами.</li>
+      <li><strong>«Порог слова» в настройках звука:</strong> чем меньше, тем легче плата слышит слово активации, но тем чаще ложные срабатывания.</li>
+      <li><strong>«Громкость ИИ» в настройках звука:</strong> речь ассистента регулируется отдельно от музыки, радио и сигналов.</li>
+      <li><strong>Новости:</strong> ленты (RSS или Atom) добавляются на веб-портале, вкладка «Новости», до десяти. Ассистент читает заголовки и рассказывает подробнее про выбранную новость.</li>
+      <li><strong>Поиск в интернете через <a href="https://tavily.com">Tavily</a>:</strong> нужен свой бесплатный ключ, он вводится на веб-портале, вкладка «Настройки»; после этого перезагрузите плату. Один поиск расходует один кредит, запросы уходят на серверы Tavily.</li>
     </ul>
+    </details>
 
-    <h2 id="notes">Заметки, таймер и чтение вслух</h2>
+    <details class="more" id="notes">
+      <summary><h2>Заметки, таймер и чтение вслух</h2></summary>
     <ul>
-      <li>Заметки голосом: «Сделай заметку: в 15:40 покормить кота». Если названо только время, плата напоминает
+      <li><strong>Заметки голосом:</strong> «Сделай заметку: в 15:40 покормить кота». Если названо только время, плата напоминает
         каждый день; если назван и день, один раз; без времени заметка просто хранится в списке. До 30 заметок,
         они сохраняются после перезагрузки. Повтор по выбранным дням недели пока не поддерживается.</li>
-      <li>В нужное время плата показывает окно с заметкой и подаёт сигнал. Если не нажать «ОК», сигнал повторяется
+      <li><strong>Напоминание.</strong> В нужное время плата показывает окно с заметкой и подаёт сигнал. Если не нажать «ОК», сигнал повторяется
         раз в минуту, всего пять раз, а окно остаётся. Радио и музыка на время сигнала ставятся на паузу.
         Разовое напоминание, время которого прошло, пока плата была выключена, показывается после включения с
         пометкой «пропущено».</li>
-      <li>Таймер голосом: «Поставь таймер на 10 минут», до 24 часов. Виден на главном экране и на заставке вместо погоды,
+      <li><strong>Таймер голосом:</strong> «Поставь таймер на 10 минут», до 24 часов. Виден на главном экране и на заставке вместо погоды,
         в конце звучит сигнал. Касание таймера предлагает его остановить. После перезагрузки таймер не
         восстанавливается.</li>
-      <li id="texts">Текстовые файлы с карты microSD: положите их в папку <code>texts</code> в корне карты (.txt, .md,
+      <li id="texts"><strong>Текстовые файлы с карты microSD:</strong> положите их в папку <code>texts</code> в корне карты (.txt, .md,
         .csv, .json, .log). ИИ находит в них ответ («Как почистить кофемашину?») или читает вслух («Прочитай дневник
         похода»). Плата помнит, где остановилось чтение длинного текста: скажите «читай дальше».</li>
       <li><strong>Текст файла, который ИИ ищет или читает, отправляется на сервер XiaoZhi.</strong> Не кладите в эту
         папку пароли и другие личные данные.</li>
-      <li>Заметки и файлы папки <code>texts</code> можно добавлять, править и удалять и на веб-портале платы,
+      <li><strong>С компьютера.</strong> Заметки и файлы папки <code>texts</code> можно добавлять, править и удалять и на веб-портале платы,
         вкладки «Заметки» и «Тексты».</li>
-      <li>ИИ записывает и под диктовку: «Запиши в файл покупки: молоко и хлеб». Он создаёт файл в папке <code>texts</code> или дописывает в существующий.</li>
-      <li>Кнопка «⋯» в меню открывает список заметок, список текстовых файлов, страницу «Будильники и задания» и страницу «Приложения», стрелка возвращает обратно.</li>
-      <li>На странице «Приложения» игра «Полёт ноты»: нота падает, касание подбрасывает её, нужно пролетать между столбиками эквалайзера. Музыка при этом продолжает играть, рекорд сохраняется.</li>
+      <li><strong>ИИ записывает и под диктовку:</strong> «Запиши в файл покупки: молоко и хлеб». Он создаёт файл в папке <code>texts</code> или дописывает в существующий.</li>
+      <li><strong>На экране платы.</strong> Кнопка «⋯» в меню открывает список заметок, список текстовых файлов, страницу «Будильники и задания» и страницу «Приложения», стрелка возвращает обратно.</li>
+      <li><strong>На странице «Приложения» игра «Полёт ноты»:</strong> нота падает, касание подбрасывает её, нужно пролетать между столбиками эквалайзера. Музыка при этом продолжает играть, рекорд сохраняется.</li>
     </ul>
+    </details>
 
-    <h2 id="alarms">Будильники и задания</h2>
+    <details class="more" id="alarms">
+      <summary><h2>Будильники и задания</h2></summary>
     <ul>
-      <li>Будильники, до десяти: время и дни недели (без дней будильник сработает один раз). Будит сигнал, все треки карты, плейлист, созданная музыка или избранная радиостанция; громкость нарастает до заданной. Если выбранная музыка не заиграла за 15 секунд, звучит обычный сигнал.</li>
-      <li>Когда будильник звонит, на экране кнопки «+10 мин» и «Стоп»; без ответа он замолкает через 30 минут. Музыка или радио, которые играли до будильника, после него продолжаются.</li>
-      <li>Задания, до десяти: в заданное время включают радиостанцию, плейлист или трек (можно вперемешку и с повтором) либо выключают музыку. Задание на включение пропускается, если что-то уже играет.</li>
-      <li>Ставятся голосом («Разбуди меня в 7 утра», «В 8 утра включи радио»), на экране и на веб-портале платы, вкладки «Будильники» и «Задания».</li>
-      <li>Страница «Будильники и задания» на экране: нажмите на время и дату в верхней строке или на кнопку со значком будильника в меню «⋯». Кнопка «+» добавляет, касание строки открывает редактор, переключатель включает и выключает.</li>
-      <li>Будильники и задания работают, только пока плата включена, и сохраняются после перезагрузки.</li>
+      <li><strong>Будильники, до десяти:</strong> время и дни недели (без дней будильник сработает один раз). Будит сигнал, все треки карты, плейлист, созданная музыка или избранная радиостанция; громкость нарастает до заданной. Если выбранная музыка не заиграла за 15 секунд, звучит обычный сигнал.</li>
+      <li><strong>Сигнал.</strong> Когда будильник звонит, на экране кнопки «+10 мин» и «Стоп»; без ответа он замолкает через 30 минут. Музыка или радио, которые играли до будильника, после него продолжаются.</li>
+      <li><strong>Задания, до десяти:</strong> в заданное время включают радиостанцию, плейлист или трек (можно вперемешку и с повтором) либо выключают музыку. Задание на включение пропускается, если что-то уже играет.</li>
+      <li><strong>Как поставить.</strong> Ставятся голосом («Разбуди меня в 7 утра», «В 8 утра включи радио»), на экране и на веб-портале платы, вкладки «Будильники» и «Задания».</li>
+      <li><strong>Страница «Будильники и задания» на экране:</strong> нажмите на время и дату в верхней строке или на кнопку со значком будильника в меню «⋯». Кнопка «+» добавляет, касание строки открывает редактор, переключатель включает и выключает.</li>
+      <li><strong>Важно.</strong> Будильники и задания работают, только пока плата включена, и сохраняются после перезагрузки.</li>
     </ul>
+    </details>
 
-    <h2>Аватары</h2>
+    <details class="more" id="avatars">
+      <summary><h2>Аватары</h2></summary>
     <ul>
       <li>Аниме-лицо, которое реагирует на разговор и музыку.</li>
       <li>Неоновые глаза.</li>
-      <li>Живые аватары, четыре персонажа: «Она», «Он», «Она 2», «Он 2». 27 выражений лица, моргание и взгляд, рот двигается по звуку речи ассистента; под музыку появляются ноты, без дела персонаж засыпает.</li>
-      <li>Живым аватарам нужны <a href="#sd-card">файлы на карте памяти</a>. Пока их нет, в списке аватаров остаются «Аниме» и «Неон».</li>
+      <li><strong>Живые аватары, четыре персонажа:</strong> «Она», «Он», «Она 2», «Он 2». 27 выражений лица, моргание и взгляд, рот двигается по звуку речи ассистента; под музыку появляются ноты, без дела персонаж засыпает.</li>
+      <li><strong>Нужна карта памяти.</strong> Живым аватарам нужны <a href="#sd-card">файлы на карте памяти</a>. Пока их нет, в списке аватаров остаются «Аниме» и «Неон».</li>
     </ul>
+    </details>
 
-    <h2>Радио и музыка</h2>
+    <details class="more" id="music">
+      <summary><h2>Радио и музыка</h2></summary>
     <ul>
-      <li>Интернет-радио: поиск станций, избранное; свои станции (название и адрес потока, в том числе HLS .m3u8) добавляются на веб-портале платы.</li>
-      <li>Музыка из <a href="https://audius.co/">Audius</a>: бесплатные треки независимых исполнителей по настроению и
+      <li><strong>Интернет-радио:</strong> поиск станций, избранное; свои станции (название и адрес потока, в том числе HLS .m3u8) добавляются на веб-портале платы.</li>
+      <li><strong>Музыка из <a href="https://audius.co/">Audius</a>:</strong> бесплатные треки независимых исполнителей по настроению и
         жанру, очередь с перемешиванием и повтором, запуск голосом. Играет только из интернета, на плату ничего не
         сохраняется. Условия сервиса: <a href="https://audius.co/legal/api-terms">API</a>,
         <a href="https://audius.co/legal/privacy-policy">конфиденциальность</a>.</li>
-      <li>Если в Audius нет песни, которую попросили голосом, она ищется на <a href="https://bandcamp.com/">Bandcamp</a>:
+      <li><strong>Bandcamp.</strong> Если в Audius нет песни, которую попросили голосом, она ищется на <a href="https://bandcamp.com/">Bandcamp</a>:
         песни исполнителя появляются во вкладке BC, там же подборка по настроению и жанру. Audius и Bandcamp
         выключаются на веб-портале платы, вкладка «Настройки».</li>
-      <li>Подкасты: каналы добавляются на веб-портале, вкладка «Подкасты», по названию или адресу ленты (RSS), до десяти. Новый канал можно найти и голосом. В плеере вкладка POD: последние десять выпусков канала, пауза, перемотка по полосе и кнопками −15 и +30 секунд. Ассистент включает выпуск по просьбе. Играют выпуски в MP3; место в выпуске после перезагрузки не запоминается.</li>
-      <li>Светомузыка: светодиод платы вспыхивает в такт музыке и радио. Включается удержанием на обложке или эквалайзере в плеере либо в настройках звука.</li>
-      <li>Плеер MP3, WAV и FLAC с карты microSD: песни из папки <code>music</code> и её подпапок, обложки из
+      <li><strong>Подкасты:</strong> каналы добавляются на веб-портале, вкладка «Подкасты», по названию или адресу ленты (RSS), до десяти. Новый канал можно найти и голосом. В плеере вкладка POD: последние десять выпусков канала, пауза, перемотка по полосе и кнопками −15 и +30 секунд. Ассистент включает выпуск по просьбе. Играют выпуски в MP3; место в выпуске после перезагрузки не запоминается.</li>
+      <li><strong>Светомузыка:</strong> светодиод платы вспыхивает в такт музыке и радио. Включается удержанием на обложке или эквалайзере в плеере либо в настройках звука.</li>
+      <li><strong>Плеер MP3, WAV и FLAC с карты microSD:</strong> песни из папки <code>music</code> и её подпапок, обложки из
         файлов. Плейлисты создаются на веб-портале (вкладка «Плейлисты») и переключаются стрелками над списком
         SD.</li>
-      <li>Анализатор спектра рядом с названием трека; касание переключает на обложку.</li>
+      <li><strong>Спектр.</strong> Анализатор спектра рядом с названием трека; касание переключает на обложку.</li>
       <li>Короткий сигнал, если станция недоступна.</li>
-      <li>Музыка с компьютера и созданные ИИ треки — через программу <a href="bridge.html">FNK Music Bridge</a>.</li>
-      <li>Созданные ИИ треки лежат на карте памяти и играют во вкладке SD, плейлист «Созданная музыка».</li>
+      <li><strong>С компьютера.</strong> Музыка с компьютера и созданные ИИ треки — через программу <a href="bridge.html">FNK Music Bridge</a>.</li>
+      <li><strong>Музыка от ИИ.</strong> Созданные ИИ треки лежат на карте памяти и играют во вкладке SD, плейлист «Созданная музыка».</li>
     </ul>
+    </details>
 
-    <h2>Погода и экран</h2>
+    <details class="more" id="weather">
+      <summary><h2>Погода и экран</h2></summary>
     <ul>
-      <li>Погода на главном экране: город, значок, температура и небо. Касание открывает подробную страницу:
+      <li><strong>Погода на главном экране:</strong> город, значок, температура и небо. Касание открывает подробную страницу:
         ощущается как, влажность, ветер и порывы, давление, облачность, осадки, УФ-индекс, восход и закат,
         прогноз на 7 дней. Источник на выбор: Open-Meteo, MET Norway или Яндекс Погода; его название написано
         внизу страницы. Набор данных и число дней зависят от источника.</li>
-      <li>Для Яндекс Погоды нужен свой бесплатный ключ тарифа
+      <li><strong>Яндекс Погода.</strong> Для Яндекс Погоды нужен свой бесплатный ключ тарифа
         <a href="https://yandex.ru/pogoda/b2b/smarthome">«API для Умного дома»</a>: он вводится на веб-портале
         платы, вкладка «Погода». Прогноз на 2 дня, обновление раз в час.</li>
-      <li>Мини-плеер на главном экране: что играет, источник и кнопки «назад», «пауза», «вперёд»; касание
+      <li><strong>Мини-плеер на главном экране:</strong> что играет, источник и кнопки «назад», «пауза», «вперёд»; касание
         открывает список этого источника.</li>
-      <li>Горизонтальный или вертикальный экран: «Ориентация» в настройках экрана, применяется после
+      <li><strong>Горизонтальный или вертикальный экран:</strong> «Ориентация» в настройках экрана, применяется после
         перезагрузки.</li>
-      <li>Частота экрана в настройках экрана: выберите меньшую, если на экране мелькают чужие полоски.</li>
-      <li>Таблица экрана в настройках экрана: «Стандартная» или «Заводская», применяется после перезагрузки. Панели на платах отличаются: если экран рябит или держит след прежней картинки, попробуйте другую.</li>
+      <li><strong>Частота экрана в настройках экрана:</strong> выберите меньшую, если на экране мелькают чужие полоски.</li>
+      <li><strong>Таблица экрана в настройках экрана:</strong> «Стандартная» или «Заводская», применяется после перезагрузки. Панели на платах отличаются: если экран рябит или держит след прежней картинки, попробуйте другую.</li>
       <li>«Ночное время» в настройках экрана, по умолчанию с 21:00 до 06:00: отдельная яркость для дня и ночи, тема «Авто» меняется по этому же времени.</li>
-      <li>«Размер чата» в настройках экрана: бегущая строка либо текст ответа с переносами на половину или на всю область аватара.</li>
-      <li>Яркость; две заставки на выбор, с часами, датой, погодой и значком играющего радио или музыки: крупные
+      <li><strong>«Размер чата» в настройках экрана:</strong> бегущая строка либо текст ответа с переносами на половину или на всю область аватара.</li>
+      <li><strong>Заставки.</strong> Яркость; две заставки на выбор, с часами, датой, погодой и значком играющего радио или музыки: крупные
         часы или перекидные с секундами; отключение экрана через заданное время: гаснет подсветка и выключается сама матрица.</li>
       <li>На заставке также индикатор батареи с процентами и название того, что играет.</li>
-      <li id="temperature">Температура в комнате: датчик DS18B20 вместо внешнего микрофона. VDD к 3,3 В, GND к GND, DQ к GPIO3 (IO3) и резистор 4,7 кОм между DQ и 3,3 В; на линии один датчик. Включается в настройках звука, строка «Датчик t° (IO3)», после перезагрузки; «Дома 22,5°» появляется на карточке погоды и на заставке.</li>
+      <li id="temperature"><strong>Температура в комнате:</strong> датчик DS18B20 вместо внешнего микрофона. VDD к 3,3 В, GND к GND, DQ к GPIO3 (IO3) и резистор 4,7 кОм между DQ и 3,3 В; на линии один датчик. Включается в настройках звука, строка «Датчик t° (IO3)», после перезагрузки; «Дома 22,5°» появляется на карточке погоды и на заставке.</li>
       <li>Часы в верхней строке; поправка часов в настройках системы от −10 до +10 часов.</li>
       <li>Поворот экрана на 180° в настройках экрана, сразу, без перезагрузки.</li>
-      <li>Четыре темы оформления на выбор: «Синяя ночь», «Закат», «Изумруд», «Графит», каждая в тёмном и
+      <li><strong>Четыре темы оформления на выбор:</strong> «Синяя ночь», «Закат», «Изумруд», «Графит», каждая в тёмном и
         светлом виде; «Авто» включает светлый днём и тёмный ночью. Тема, вид и аватар меняются сразу, без
         перезагрузки.</li>
     </ul>
+    </details>
 
-    <h2>Звук</h2>
+    <details class="more" id="sound">
+      <summary><h2>Звук</h2></summary>
     <ul>
       <li>Громкость, уровень микрофона, воспроизведение при запуске.</li>
-      <li>Усилитель на выбор в настройках звука: встроенный или внешний I2S (совместимый с MAX98357A) на выводах
+      <li><strong>Усилитель на выбор в настройках звука:</strong> встроенный или внешний I2S (совместимый с MAX98357A) на выводах
         BCLK GPIO2, WS GPIO21, DIN GPIO14. Смена применяется после перезагрузки.</li>
-      <li>Моно или стерео на внешнем выходе: музыка и радио на два динамика через стереомодуль MAX98357A или модуль
+      <li><strong>Моно или стерео на внешнем выходе:</strong> музыка и радио на два динамика через стереомодуль MAX98357A или модуль
         PCM5102A. <a href="#stereo">Схемы подключения</a>.</li>
-      <li>Микрофон на выбор в настройках звука: встроенный или внешний I2S (INMP441) на выводах SCK GPIO2, WS GPIO21,
+      <li><strong>Микрофон на выбор в настройках звука:</strong> встроенный или внешний I2S (INMP441) на выводах SCK GPIO2, WS GPIO21,
         SD GPIO3. Смена применяется после перезагрузки. Усиление микрофона меняется шагом 3&nbsp;дБ сразу и запоминается
         отдельно для встроенного и внешнего микрофона.</li>
     </ul>
+    </details>
 
-    <h2 id="amplifier">Подключение внешнего усилителя и микрофона</h2>
+    <details class="more" id="web-portal">
+      <summary><h2>Веб-портал</h2></summary>
+    <p>Страница самой платы: открывается в браузере компьютера или телефона в той же сети. Включается в настройках платы, кнопка «Веб-портал».</p>
+    <ul>
+      <li id="portal"><strong>Что есть на страницах:</strong> свои радиостанции, погода, музыка на карте (загрузка, скачивание,
+        удаление, папки), плейлисты, текстовые файлы (просмотр и правка в браузере), заметки, будильники и задания.</li>
+      <li><strong>Вкладка «Wi-Fi»:</strong> сохранённые сети, добавление по имени и паролю, удаление; до десяти сетей. Пароли страница не показывает.</li>
+      <li><strong>Вкладка «Настройки»:</strong> включить или выключить Audius, Bandcamp, подкасты и генерацию музыки. После смены генерации музыки плата перезагружается.</li>
+      <li><strong>Языки портала.</strong> Веб-портал на русском, украинском и английском, в польской прошивке и на польском, со светлой и тёмной темами.</li>
+    </ul>
+    </details>
+
+    <h2>Плата, подключение и обновления</h2>
+    <details class="more" id="amplifier">
+      <summary><h2>Подключение внешнего усилителя и микрофона</h2></summary>
     <p>Внешний усилитель (модуль I2S на MAX98357A и динамик 4 Ом) и внешний микрофон (модуль I2S на INMP441) можно подключить вместе или по отдельности. Показана плата 4.0", у платы 2.8" подключение такое же: тот же 4-контактный разъём. Линии BCLK (SCK) на IO2 и LRCLK (WS) на IO21 у них общие и идут параллельно; различаются только DIN усилителя (IO14) и SD микрофона (IO3). Усилитель питается от 5 В разъёма UART, микрофон только от 3,3 В разъёма I2C. Нажмите на схему, чтобы открыть её крупно.</p>
     <a href="assets/boards/es3c-audio.jpg"><img class="wiring" src="assets/boards/es3c-audio.jpg" alt="Схема: усилитель MAX98357A с динамиком и микрофон INMP441, подключённые к плате"></a>
     <h3 id="amplifier-wiring">Усилитель</h3>
@@ -223,7 +272,7 @@
     </table></div>
     <ul>
       <li>Строка «Внешний» (выход) активна, только если выбран внешний усилитель. Смена применяется после перезагрузки.</li>
-      <li>Голос помощника и системные звуки остаются моно: они одинаковы в обоих каналах.</li>
+      <li><strong>Голос помощника и системные звуки остаются моно:</strong> они одинаковы в обоих каналах.</li>
       <li>Внешний микрофон работает и вместе со стерео: он подключается так же, как на схеме выше.</li>
       <li>У плат 4.0" и 2.8" подключение одинаковое. Провода подключайте при отключённом питании.</li>
     </ul>
@@ -233,27 +282,23 @@
     <h4 id="stereo-pcm5102a">Модуль PCM5102A</h4>
     <p>У него линейный выход: нужен отдельный усилитель или активные колонки, динамик напрямую подключать нельзя. Контакт SCK соедините с GND, иначе возможны шум или тишина. FMT, FLT и DEMP соединяются с GND, XSMT с 3.3V; на многих модулях это уже сделано перемычками.</p>
     <a href="assets/boards/es3c-stereo-pcm5102a-ru.svg"><img class="wiring" src="assets/boards/es3c-stereo-pcm5102a-ru.svg" loading="lazy" alt="Схема: модуль PCM5102A, VIN к 5V, GND и SCK к GND, BCK к IO2, LCK к IO21, DIN к IO14, линейный выход к усилителю"></a>
+    </details>
 
-    <h2>Обновления и языки</h2>
+    <details class="more" id="updates">
+      <summary><h2>Обновления и языки</h2></summary>
     <ul>
-      <li>Русский, английский, украинский и польский язык интерфейса (польский пока ставится по USB). При смене языка в настройках системы плата загружает по Wi-Fi сборку
+      <li><strong>Языки.</strong> Русский, английский, украинский и польский язык интерфейса (польский пока ставится по USB). При смене языка в настройках системы плата загружает по Wi-Fi сборку
         на этом языке.</li>
-      <li>Обновление по Wi-Fi в запасной слот: прежняя версия остаётся на плате. Раздел «Модели и ресурсы» (слова
+      <li><strong>Обновление по Wi-Fi в запасной слот:</strong> прежняя версия остаётся на плате. Раздел «Модели и ресурсы» (слова
         активации, шрифты) так не обновляется, только по USB.</li>
-      <li>Если проверка нашла новую версию, плата показывает, что в ней изменилось, и спрашивает, обновляться ли.</li>
+      <li><strong>Проверка версии.</strong> Если проверка нашла новую версию, плата показывает, что в ней изменилось, и спрашивает, обновляться ли.</li>
       <li>Установка и восстановление по USB на странице <a href="./">прошивки</a>.</li>
       <li>Кнопка Reset в настройках системы перезагружает плату.</li>
     </ul>
+    </details>
 
-    <h2>Чем отличаются платы</h2>
-    <div class="scroll"><table>
-      <tr><th></th><th>ES3C40P</th><th>ES3C28P</th></tr>
-      <tr><td>Экран</td><td>4.0", 480 × 320</td><td>2.8", 320 × 240</td></tr>
-      <tr><td>Интерфейс</td><td>полный размер</td><td>тот же, уменьшенный: мельче шрифты и аватар</td></tr>
-    </table></div>
-    <p>Возможности у обеих плат одинаковые, но прошивка у каждой своя: выбирайте на странице прошивки свою плату.</p>
-
-    <h2 id="case">Корпус для платы 4.0"</h2>
+    <details class="more" id="case">
+      <summary><h2>Корпус для платы 4.0"</h2></summary>
     <div class="download">
       <span><strong>ES3C40P_case_V22.zip, 6,4 МБ</strong><small>Модели для 3D-печати: STL для печати, STEP для доработки и сборка 3MF.</small></span>
       <a class="button" href="factory/ES3C40P/ES3C40P_case_V22.zip" download>Скачать</a>
@@ -264,11 +309,11 @@
     </details>
     <p><strong>Корпус не печатался и физически не проверялся.</strong> Перед печатью сверьте размеры моделей со своими платой и динамиком.</p>
     <ul>
-      <li>Корпус: 180 × 73 × 45 мм (<code>FNK0104S_case_V22</code>).</li>
-      <li>Задняя крышка, утопленная в корпус: 174,6 × 67,6 мм (<code>FNK0104S_back_cover_V22</code>).</li>
+      <li><strong>Корпус:</strong> 180 × 73 × 45 мм (<code>FNK0104S_case_V22</code>).</li>
+      <li><strong>Задняя крышка, утопленная в корпус:</strong> 174,6 × 67,6 мм (<code>FNK0104S_back_cover_V22</code>).</li>
       <li>Прижим круглого динамика, 58 × 58 мм (<code>YD50_clamp_V22</code>).</li>
       <li>В торце намечено окно 13 × 8,6 мм под миниатюрный клавишный выключатель с рамкой 15 × 10,5 мм. Окно закрыто заглушкой на тонких перемычках: вырежьте её, если ставите выключатель.</li>
-      <li>Только для ES3C40P: плате 2.8" этот корпус не подходит.</li>
+      <li><strong>Только для ES3C40P:</strong> плате 2.8" этот корпус не подходит.</li>
     </ul>
 
     <h3>Динамики, под размеры которых рассчитан корпус</h3>
@@ -280,8 +325,10 @@
       <tr><td>Крепление</td><td>прижимом из архива на 4 винта</td><td>отверстия фланца 43 × 43 ± 2 мм (60 ± 2 мм по диагонали)</td></tr>
     </table></div>
     <p>Крепёжные отверстия под динамик в модели расположены квадратом 42,4 × 42,4 мм.</p>
+    </details>
 
-    <h2 id="sd-card">Карта памяти</h2>
+    <details class="more" id="sd-card">
+      <summary><h2>Карта памяти</h2></summary>
     <p>Карта нужна для живых аватаров, вашей музыки и текстовых файлов. Архив с <a href="./">файлами для SD-карты</a> скачивается на странице прошивки. Распакуйте его на компьютере в корень карты microSD (FAT32) и вставьте карту в плату.</p>
     <div class="scroll"><table>
       <tr><th>На карте</th><th>Для чего</th></tr>
@@ -289,13 +336,7 @@
       <tr><td><code>music</code></td><td>Ваша музыка (MP3, WAV, FLAC), можно во вложенных папках. Плейлисты лежат в <code>music/playlists</code>.</td></tr>
       <tr><td><code>texts</code></td><td>Текстовые файлы для ассистента: .txt, .md, .csv, .json, .log.</td></tr>
     </table></div>
-
-    <h2>Что понадобится</h2>
-    <ul>
-      <li>Плата ES3C40P или ES3C28P (ESP32-S3, флеш-память 16 МБ) и кабель USB.</li>
-      <li>Сеть Wi-Fi 2,4 ГГц.</li>
-      <li>По желанию: карта microSD (FAT32) с <a href="#sd-card">файлами для SD-карты</a> для живых аватаров, вашей музыкой и текстовыми файлами; внешний усилитель I2S; внешний микрофон I2S (INMP441) или датчик температуры DS18B20.</li>
-    </ul>
+    </details>
   </main>
 
   <main data-in="en" hidden>
@@ -306,135 +347,184 @@
     </div>
     <p>The XiaoZhi voice AI assistant with an anime avatar, internet radio, a music player for the memory card and the
       weather. This describes version 1.3.21.</p>
+    <div class="tiles">
+      <a href="#assistant-en"><svg aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><strong>AI assistant</strong><span>10 wake words, news, internet search, Home Assistant</span></a>
+      <a href="#notes-en"><svg aria-hidden="true"><use href="assets/icons.svg#note"/></svg><strong>Notes and timer</strong><span>By voice, with reminders; files read aloud</span></a>
+      <a href="#alarms-en"><svg aria-hidden="true"><use href="assets/icons.svg#bell"/></svg><strong>Alarms and tasks</strong><span>Wake you with music or radio, start them on time</span></a>
+      <a href="#avatars-en"><svg aria-hidden="true"><use href="assets/icons.svg#face"/></svg><strong>Avatars</strong><span>An anime face, neon eyes and 4 live characters</span></a>
+      <a href="#music-en"><svg aria-hidden="true"><use href="assets/icons.svg#note8"/></svg><strong>Radio and music</strong><span>Radio, Audius, Bandcamp, podcasts, MP3, WAV and FLAC from the card</span></a>
+      <a href="#weather-en"><svg aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><strong>Weather and screen</strong><span>Forecast up to 7 days, 4 themes, clock screensavers</span></a>
+      <a href="#sound-en"><svg aria-hidden="true"><use href="assets/icons.svg#sound"/></svg><strong>Sound</strong><span>Built-in or external amplifier and microphone, stereo</span></a>
+      <a href="#web-portal-en"><svg aria-hidden="true"><use href="assets/icons.svg#globe"/></svg><strong>Web portal</strong><span>Files, stations and settings in the browser</span></a>
+    </div>
 
-    <h2>AI assistant</h2>
+    <h2 id="boards-en">How the boards differ</h2>
+    <div class="scroll"><table>
+      <tr><th></th><th>ES3C40P</th><th>ES3C28P</th></tr>
+      <tr><td>Screen</td><td>4.0", 480 × 320</td><td>2.8", 320 × 240</td></tr>
+      <tr><td>Interface</td><td>full size</td><td>the same, scaled down: smaller fonts and avatar</td></tr>
+    </table></div>
+    <p>Both boards have the same features, but each has its own firmware: choose your board on the flasher page.</p>
+
+    <h2 id="need-en">What you need</h2>
+    <ul>
+      <li>An ES3C40P or ES3C28P board (ESP32-S3, 16 MB flash) and a USB cable.</li>
+      <li>A 2.4 GHz Wi-Fi network.</li>
+      <li><strong>Optional:</strong> a microSD card (FAT32) with the <a href="#sd-card-en">SD card files</a> for the live avatars, your music and text files; an external I2S amplifier; an external I2S microphone (INMP441) or a DS18B20 temperature sensor.</li>
+    </ul>
+
+    <h2>Details</h2>
+    <details class="more" id="assistant-en">
+      <summary><h2>AI assistant</h2></summary>
     <ul>
       <li>Voice conversation through the XiaoZhi server.</li>
-      <li>Ten wake words to choose from: Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy, Sophia, Hey Nova,
+      <li><strong>Ten wake words to choose from:</strong> Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy, Sophia, Hey Nova,
         Hey Buddy, "Привет ESP" (Privet ESP, Russian for "Hi ESP").</li>
-      <li id="wake-words-en">The last four words need one manual update of the "Models and assets" part with the
+      <li id="wake-words-en"><strong>The last four words.</strong> The last four words need one manual update of the "Models and assets" part with the
         <a href="./">flasher</a>: an update over Wi-Fi does not change it. Connect the board over USB, choose
         "Update", tick "Models and assets" and XiaoZhi, and write. Settings and Wi-Fi are kept. Until then the list
         keeps the six earlier words.</li>
-      <li>Voice commands: radio, music, playlists, weather, volume, brightness, notes, timer, alarms, tasks, reading files and writing from dictation.</li>
-      <li>The wake word is heard during music and radio too: the board subtracts its own sound from the microphone
+      <li><strong>Voice commands:</strong> radio, music, playlists, weather, volume, brightness, notes, timer, alarms, tasks, reading files and writing from dictation.</li>
+      <li><strong>Echo cancellation.</strong> The wake word is heard during music and radio too: the board subtracts its own sound from the microphone
         (echo cancellation), with the built-in and with the external amplifier.</li>
-      <li>Home Assistant control; the server address is set on the web portal of the board: Settings, the "Web portal"
+      <li><strong>Smart home.</strong> Home Assistant control; the server address is set on the web portal of the board: Settings, the "Web portal"
         button, the page opens on a computer or phone in the same network.</li>
-      <li id="portal-en">The web portal also has: your own radio stations, the weather, music on the card (upload,
-        download, delete, folders), playlists, text files (view and edit in the browser), notes, alarms and tasks.</li>
-      <li>On the web portal, the "Wi-Fi" tab: saved networks, adding by name and password, deleting; up to ten networks. The page does not show the passwords.</li>
-      <li>On the web portal, the "Settings" tab: switch Audius, Bandcamp, podcasts and music generation on or off. The board restarts after music generation is changed.</li>
-      <li>"Word threshold" in the sound settings: the lower it is, the easier the board hears the wake word, but the more false starts there are.</li>
-      <li>"AI volume" in the sound settings: the speech of the assistant is set apart from music, radio and signals.</li>
-      <li>News: add feeds (RSS or Atom) on the web portal, the "News" tab, up to ten. The assistant reads the headlines and tells more about the one you choose.</li>
-      <li>Internet search through <a href="https://tavily.com">Tavily</a>: it needs your own free key, entered on the web portal, the "Settings" tab; restart the board after that. One search uses one credit, and the queries go to the Tavily servers.</li>
-      <li>The web portal is in English, Russian and Ukrainian, in the Polish firmware also in Polish, with light and dark themes.</li>
+      <li><strong>"Word threshold" in the sound settings:</strong> the lower it is, the easier the board hears the wake word, but the more false starts there are.</li>
+      <li><strong>"AI volume" in the sound settings:</strong> the speech of the assistant is set apart from music, radio and signals.</li>
+      <li><strong>News:</strong> add feeds (RSS or Atom) on the web portal, the "News" tab, up to ten. The assistant reads the headlines and tells more about the one you choose.</li>
+      <li><strong>Internet search through <a href="https://tavily.com">Tavily</a>:</strong> it needs your own free key, entered on the web portal, the "Settings" tab; restart the board after that. One search uses one credit, and the queries go to the Tavily servers.</li>
     </ul>
+    </details>
 
-    <h2 id="notes-en">Notes, timer and reading aloud</h2>
+    <details class="more" id="notes-en">
+      <summary><h2>Notes, timer and reading aloud</h2></summary>
     <ul>
-      <li>Notes by voice: "Make a note: feed the cat at 15:40". With only a time the board reminds you every day; with a
+      <li><strong>Notes by voice:</strong> "Make a note: feed the cat at 15:40". With only a time the board reminds you every day; with a
         day as well, once; without a time the note is just kept in the list. Up to 30 notes, kept after a restart.
         Repeats on chosen weekdays are not supported yet.</li>
-      <li>At its time the board shows a window with the note and plays a sound. Until you press OK the sound repeats
+      <li><strong>Reminder.</strong> At its time the board shows a window with the note and plays a sound. Until you press OK the sound repeats
         once a minute, five times in all, and the window stays. Radio and music pause for the sound. A single
         reminder whose time passed while the board was off is shown after the start, marked "missed".</li>
-      <li>A timer by voice: "Set a timer for 10 minutes", up to 24 hours. It takes the place of the weather on the home screen and
+      <li><strong>A timer by voice:</strong> "Set a timer for 10 minutes", up to 24 hours. It takes the place of the weather on the home screen and
         the screensaver and plays a sound at the end. A tap on the timer offers to stop it. A restart clears the
         timer.</li>
-      <li id="texts-en">Text files from the microSD card: put them into the <code>texts</code> folder in the root of the
+      <li id="texts-en"><strong>Text files from the microSD card:</strong> put them into the <code>texts</code> folder in the root of the
         card (.txt, .md, .csv, .json, .log). The AI finds an answer in them ("How do I clean the coffee machine?") or
         reads them aloud ("Read the trip diary"). The board remembers where it stopped in a long text: say "go on
         reading".</li>
       <li><strong>The text of a file the AI searches or reads is sent to the XiaoZhi server.</strong> Do not put
         passwords or other private data into this folder.</li>
-      <li>Notes and the files of the <code>texts</code> folder can also be added, edited and deleted on the web portal
+      <li><strong>From a computer.</strong> Notes and the files of the <code>texts</code> folder can also be added, edited and deleted on the web portal
         of the board, Notes and Texts tabs.</li>
-      <li>The AI also writes from dictation: "Write to the file shopping: milk and bread". It creates a file in the <code>texts</code> folder or adds to an existing one.</li>
-      <li>The "⋯" button of the menu opens the list of notes, the list of text files, the "Alarms and tasks" page and the "Apps" page; the arrow goes back.</li>
-      <li>The "Apps" page holds the game "Note Flight": the note falls, a tap tosses it up, and you fly it through the gaps between equalizer bars. Music keeps playing, the best score is saved.</li>
+      <li><strong>The AI also writes from dictation:</strong> "Write to the file shopping: milk and bread". It creates a file in the <code>texts</code> folder or adds to an existing one.</li>
+      <li><strong>On the screen.</strong> The "⋯" button of the menu opens the list of notes, the list of text files, the "Alarms and tasks" page and the "Apps" page; the arrow goes back.</li>
+      <li><strong>The "Apps" page holds the game "Note Flight":</strong> the note falls, a tap tosses it up, and you fly it through the gaps between equalizer bars. Music keeps playing, the best score is saved.</li>
     </ul>
+    </details>
 
-    <h2 id="alarms-en">Alarms and tasks</h2>
+    <details class="more" id="alarms-en">
+      <summary><h2>Alarms and tasks</h2></summary>
     <ul>
-      <li>Alarms, up to ten: a time and days of the week (with no days the alarm rings once). A signal, all tracks of the card, a playlist, generated music or a favourite radio station wakes you; the volume rises up to the set one. If the chosen music is not heard within 15 seconds, the standard signal plays.</li>
-      <li>While an alarm rings, the screen shows "+10 min" and "Stop"; with no answer it goes quiet after 30 minutes. Music or radio that played before the alarm goes on afterwards.</li>
-      <li>Tasks, up to ten: at a set time they start a radio station, a playlist or a track (shuffled and on repeat if you like) or stop the music. A task that starts music is skipped when something is already playing.</li>
-      <li>Set them by voice ("Wake me up at 7 in the morning", "Turn the radio on at 8 in the morning"), on the screen and on the web portal of the board, Alarms and Tasks tabs.</li>
-      <li>The "Alarms and tasks" page on the screen: tap the time and date in the top bar or the alarm button in the "⋯" menu. The "+" button adds, a tap on a row opens the editor, the switch turns an entry on and off.</li>
-      <li>Alarms and tasks work only while the board is on; they are kept after a restart.</li>
+      <li><strong>Alarms, up to ten:</strong> a time and days of the week (with no days the alarm rings once). A signal, all tracks of the card, a playlist, generated music or a favourite radio station wakes you; the volume rises up to the set one. If the chosen music is not heard within 15 seconds, the standard signal plays.</li>
+      <li><strong>Ringing.</strong> While an alarm rings, the screen shows "+10 min" and "Stop"; with no answer it goes quiet after 30 minutes. Music or radio that played before the alarm goes on afterwards.</li>
+      <li><strong>Tasks, up to ten:</strong> at a set time they start a radio station, a playlist or a track (shuffled and on repeat if you like) or stop the music. A task that starts music is skipped when something is already playing.</li>
+      <li><strong>How to set.</strong> Set them by voice ("Wake me up at 7 in the morning", "Turn the radio on at 8 in the morning"), on the screen and on the web portal of the board, Alarms and Tasks tabs.</li>
+      <li><strong>The "Alarms and tasks" page on the screen:</strong> tap the time and date in the top bar or the alarm button in the "⋯" menu. The "+" button adds, a tap on a row opens the editor, the switch turns an entry on and off.</li>
+      <li><strong>Note.</strong> Alarms and tasks work only while the board is on; they are kept after a restart.</li>
     </ul>
+    </details>
 
-    <h2>Avatars</h2>
+    <details class="more" id="avatars-en">
+      <summary><h2>Avatars</h2></summary>
     <ul>
       <li>An anime face that reacts to the conversation and to music.</li>
       <li>Neon eyes.</li>
-      <li>Live avatars, four characters: "She", "He", "She 2", "He 2". 27 facial expressions, blinking and glances, the mouth moves with the sound of the assistant's speech; notes appear with music, and an idle character falls asleep.</li>
-      <li>The live avatars need <a href="#sd-card-en">files on the memory card</a>. Until they are there, the avatar list keeps "Anime" and "Neon".</li>
+      <li><strong>Live avatars, four characters:</strong> "She", "He", "She 2", "He 2". 27 facial expressions, blinking and glances, the mouth moves with the sound of the assistant's speech; notes appear with music, and an idle character falls asleep.</li>
+      <li><strong>A memory card is needed.</strong> The live avatars need <a href="#sd-card-en">files on the memory card</a>. Until they are there, the avatar list keeps "Anime" and "Neon".</li>
     </ul>
+    </details>
 
-    <h2>Radio and music</h2>
+    <details class="more" id="music-en">
+      <summary><h2>Radio and music</h2></summary>
     <ul>
-      <li>Internet radio: station search, favourites; your own stations (a name and the address of the stream, HLS .m3u8 included) are added on the web portal of the board.</li>
-      <li>Music from <a href="https://audius.co/">Audius</a>: free tracks of independent artists by mood and genre, a
+      <li><strong>Internet radio:</strong> station search, favourites; your own stations (a name and the address of the stream, HLS .m3u8 included) are added on the web portal of the board.</li>
+      <li><strong>Music from <a href="https://audius.co/">Audius</a>:</strong> free tracks of independent artists by mood and genre, a
         queue with shuffle and repeat, voice start. It only streams, nothing is saved on the board. The terms of the
         service: <a href="https://audius.co/legal/api-terms">API</a>,
         <a href="https://audius.co/legal/privacy-policy">privacy</a>.</li>
-      <li>When Audius has no song you asked for by voice, it is looked for on <a href="https://bandcamp.com/">Bandcamp</a>:
+      <li><strong>Bandcamp.</strong> When Audius has no song you asked for by voice, it is looked for on <a href="https://bandcamp.com/">Bandcamp</a>:
         the songs of the artist appear in the BC tab, which also has picks by mood and genre. Audius and Bandcamp are
         switched off on the web portal of the board, the "Settings" tab.</li>
-      <li>Podcasts: add channels on the web portal, the "Podcasts" tab, by name or by the address of the feed (RSS), up to ten. A new channel can be found by voice too. The POD tab of the player has the last ten episodes of a channel, pause, seeking on the bar and with the −15 and +30 seconds buttons. The assistant plays an episode when asked. Episodes in MP3 play; the place in an episode is not remembered after a restart.</li>
-      <li>Music light: the LED of the board flashes to music and radio. Hold the cover or the equalizer in the player to switch it, or use the sound settings.</li>
-      <li>MP3, WAV and FLAC player for the microSD card: songs from the <code>music</code> folder and its subfolders,
+      <li><strong>Podcasts:</strong> add channels on the web portal, the "Podcasts" tab, by name or by the address of the feed (RSS), up to ten. A new channel can be found by voice too. The POD tab of the player has the last ten episodes of a channel, pause, seeking on the bar and with the −15 and +30 seconds buttons. The assistant plays an episode when asked. Episodes in MP3 play; the place in an episode is not remembered after a restart.</li>
+      <li><strong>Music light:</strong> the LED of the board flashes to music and radio. Hold the cover or the equalizer in the player to switch it, or use the sound settings.</li>
+      <li><strong>MP3, WAV and FLAC player for the microSD card:</strong> songs from the <code>music</code> folder and its subfolders,
         covers from the files. Playlists are made on the web portal (Playlists tab) and switched with the arrows above
         the SD list.</li>
-      <li>Spectrum analyser next to the track title; a tap switches to the cover.</li>
+      <li><strong>Spectrum.</strong> Spectrum analyser next to the track title; a tap switches to the cover.</li>
       <li>A short chime when a station cannot be reached.</li>
-      <li>Music from your computer and AI-generated tracks through <a href="bridge.html">FNK Music Bridge</a>.</li>
-      <li>AI-generated tracks are kept on the memory card and play in the SD tab, the playlist "Generated music".</li>
+      <li><strong>From a computer.</strong> Music from your computer and AI-generated tracks through <a href="bridge.html">FNK Music Bridge</a>.</li>
+      <li><strong>AI music.</strong> AI-generated tracks are kept on the memory card and play in the SD tab, the playlist "Generated music".</li>
     </ul>
+    </details>
 
-    <h2>Weather and screen</h2>
+    <details class="more" id="weather-en">
+      <summary><h2>Weather and screen</h2></summary>
     <ul>
-      <li>The weather on the home screen: city, icon, temperature and sky. A tap opens a detailed page: feels
+      <li><strong>The weather on the home screen:</strong> city, icon, temperature and sky. A tap opens a detailed page: feels
         like, humidity, wind and gusts, pressure, clouds, precipitation, UV index, sunrise and sunset, a 7-day
         forecast. From Open-Meteo, MET Norway or Yandex Weather (your choice); the page names the source at the
         bottom. The values and the number of days depend on the source.</li>
-      <li>Yandex Weather needs your own free key of the
+      <li><strong>Yandex Weather.</strong> Yandex Weather needs your own free key of the
         <a href="https://yandex.ru/pogoda/b2b/smarthome">smart home API</a> tariff, entered on the web portal of
         the board, the Weather tab. A 2-day forecast, updated once an hour.</li>
-      <li>A mini player on the home screen: what is playing, the source and previous / pause / next buttons; a
+      <li><strong>A mini player on the home screen:</strong> what is playing, the source and previous / pause / next buttons; a
         tap opens the list of that source.</li>
-      <li>Landscape or portrait: Orientation in the screen settings, applied after a restart.</li>
-      <li>Screen frequency in the screen settings: choose the lower one if stray lines flash on the screen.</li>
-      <li>Screen table in the screen settings: "Standard" or "Factory", a restart applies it. Panels differ from board to board: if the screen ripples or keeps a trace of the previous picture, try the other one.</li>
+      <li><strong>Landscape or portrait:</strong> Orientation in the screen settings, applied after a restart.</li>
+      <li><strong>Screen frequency in the screen settings:</strong> choose the lower one if stray lines flash on the screen.</li>
+      <li><strong>Screen table in the screen settings:</strong> "Standard" or "Factory", a restart applies it. Panels differ from board to board: if the screen ripples or keeps a trace of the previous picture, try the other one.</li>
       <li>"Night time" in the screen settings, from 21:00 to 06:00 by default: separate brightness for day and night, and the "Auto" theme follows the same time.</li>
-      <li>"Chat size" in the screen settings: a running line, or the text of the answer wrapped over half or all of the avatar area.</li>
-      <li>Brightness; two screensavers to choose from, with the time, the date, the weather and a sign of the
+      <li><strong>"Chat size" in the screen settings:</strong> a running line, or the text of the answer wrapped over half or all of the avatar area.</li>
+      <li><strong>Screensavers.</strong> Brightness; two screensavers to choose from, with the time, the date, the weather and a sign of the
         playing radio or music: a large clock or a flip clock with seconds; screen off after a set time: the backlight goes out and the panel itself is switched off.</li>
       <li>The screensaver also shows a battery indicator with percent and the name of what is playing.</li>
-      <li id="temperature-en">Room temperature: a DS18B20 sensor in place of the external microphone. VDD to 3.3 V, GND to GND, DQ to GPIO3 (IO3) and a 4.7 kΩ resistor between DQ and 3.3 V; one sensor on the line. Switch it on in the sound settings, the "Temp sensor (IO3)" row, a restart follows; "Home 22.5°" appears on the weather card and on the screensaver.</li>
+      <li id="temperature-en"><strong>Room temperature:</strong> a DS18B20 sensor in place of the external microphone. VDD to 3.3 V, GND to GND, DQ to GPIO3 (IO3) and a 4.7 kΩ resistor between DQ and 3.3 V; one sensor on the line. Switch it on in the sound settings, the "Temp sensor (IO3)" row, a restart follows; "Home 22.5°" appears on the weather card and on the screensaver.</li>
       <li>A clock in the top bar; clock correction in the system settings from −10 to +10 hours.</li>
       <li>Screen rotation by 180° in the screen settings, at once, without a restart.</li>
-      <li>Four colour themes to choose from: Blue night, Sunset, Emerald, Graphite, each dark or light; Auto
+      <li><strong>Four colour themes to choose from:</strong> Blue night, Sunset, Emerald, Graphite, each dark or light; Auto
         uses light by day and dark at night. The theme, its look and the avatar change at once, without a
         restart.</li>
     </ul>
+    </details>
 
-    <h2>Sound</h2>
+    <details class="more" id="sound-en">
+      <summary><h2>Sound</h2></summary>
     <ul>
       <li>Volume, microphone level, play at start.</li>
-      <li>Amplifier chosen in the sound settings: built-in or an external I2S one (MAX98357A-compatible) on BCLK GPIO2,
+      <li><strong>Amplifier chosen in the sound settings:</strong> built-in or an external I2S one (MAX98357A-compatible) on BCLK GPIO2,
         WS GPIO21, DIN GPIO14. The change applies after a restart.</li>
-      <li>Mono or stereo on the external output: music and radio on two speakers through a MAX98357A stereo module or
+      <li><strong>Mono or stereo on the external output:</strong> music and radio on two speakers through a MAX98357A stereo module or
         a PCM5102A module. <a href="#stereo-en">Wiring diagrams</a>.</li>
-      <li>Microphone chosen in the sound settings: built-in or an external I2S one (INMP441) on SCK GPIO2, WS GPIO21,
+      <li><strong>Microphone chosen in the sound settings:</strong> built-in or an external I2S one (INMP441) on SCK GPIO2, WS GPIO21,
         SD GPIO3. The change applies after a restart. The microphone gain changes in 3&nbsp;dB steps at once and is
         remembered separately for the built-in and the external microphone.</li>
     </ul>
+    </details>
 
-    <h2 id="amplifier-en">Connecting an external amplifier and microphone</h2>
+    <details class="more" id="web-portal-en">
+      <summary><h2>Web portal</h2></summary>
+    <p>A page of the board itself: it opens in the browser of a computer or phone in the same network. Turn it on in the settings of the board, the "Web portal" button.</p>
+    <ul>
+      <li id="portal-en"><strong>What the pages hold:</strong> your own radio stations, the weather, music on the card (upload,
+        download, delete, folders), playlists, text files (view and edit in the browser), notes, alarms and tasks.</li>
+      <li><strong>The "Wi-Fi" tab:</strong> saved networks, adding by name and password, deleting; up to ten networks. The page does not show the passwords.</li>
+      <li><strong>The "Settings" tab:</strong> switch Audius, Bandcamp, podcasts and music generation on or off. The board restarts after music generation is changed.</li>
+      <li><strong>Languages of the portal.</strong> The web portal is in English, Russian and Ukrainian, in the Polish firmware also in Polish, with light and dark themes.</li>
+    </ul>
+    </details>
+
+    <h2>Board, wiring and updates</h2>
+    <details class="more" id="amplifier-en">
+      <summary><h2>Connecting an external amplifier and microphone</h2></summary>
     <p>An external amplifier (a MAX98357A I2S module and a 4 Ω speaker) and an external microphone (an INMP441 I2S module) can be connected together or separately. The picture shows the 4.0" board; the 2.8" board is wired the same way: it has the same 4-pin connector. The BCLK (SCK) line on IO2 and the LRCLK (WS) line on IO21 are shared and run in parallel; only the amplifier's DIN (IO14) and the microphone's SD (IO3) differ. The amplifier takes 5 V from the UART connector, the microphone only 3.3 V from the I2C connector. Tap the diagram to open it full size.</p>
     <a href="assets/boards/es3c-audio.jpg"><img class="wiring" src="assets/boards/es3c-audio.jpg" alt="Wiring: a MAX98357A amplifier with a speaker and an INMP441 microphone connected to the board"></a>
     <h3 id="amplifier-wiring-en">Amplifier</h3>
@@ -481,7 +571,7 @@
     </table></div>
     <ul>
       <li>The "External" (output) row works only when the external amplifier is chosen. The change applies after a restart.</li>
-      <li>The assistant's voice and system sounds stay mono: they are the same in both channels.</li>
+      <li><strong>The assistant's voice and system sounds stay mono:</strong> they are the same in both channels.</li>
       <li>The external microphone works together with stereo and is connected as in the diagram above.</li>
       <li>The 4.0" and 2.8" boards are wired the same way. Do the wiring with the power off.</li>
     </ul>
@@ -491,27 +581,23 @@
     <h4 id="stereo-pcm5102a-en">PCM5102A module</h4>
     <p>It has a line output: it needs a separate amplifier or powered speakers, never a speaker connected straight to it. Connect SCK to GND, otherwise there may be noise or silence. FMT, FLT and DEMP go to GND and XSMT to 3.3V; on many modules solder bridges already do this.</p>
     <a href="assets/boards/es3c-stereo-pcm5102a-en.svg"><img class="wiring" src="assets/boards/es3c-stereo-pcm5102a-en.svg" loading="lazy" alt="Wiring: a PCM5102A module, VIN to 5V, GND and SCK to GND, BCK to IO2, LCK to IO21, DIN to IO14, the line output to an amplifier"></a>
+    </details>
 
-    <h2>Updates and languages</h2>
+    <details class="more" id="updates-en">
+      <summary><h2>Updates and languages</h2></summary>
     <ul>
-      <li>Russian, English, Ukrainian and Polish interface (Polish is installed over USB for now). When you change the language in the system settings, the board downloads the
+      <li><strong>Languages.</strong> Russian, English, Ukrainian and Polish interface (Polish is installed over USB for now). When you change the language in the system settings, the board downloads the
         build in that language over Wi-Fi.</li>
-      <li>Updates over Wi-Fi go to the spare slot: the previous version stays on the board. The "Models and assets"
+      <li><strong>Updates over Wi-Fi go to the spare slot:</strong> the previous version stays on the board. The "Models and assets"
         part (wake words, fonts) is not updated this way, only over USB.</li>
-      <li>When a check finds a new version, the board shows what has changed and asks whether to update.</li>
+      <li><strong>Version check.</strong> When a check finds a new version, the board shows what has changed and asks whether to update.</li>
       <li>Installation and recovery over USB on the <a href="./">flasher</a> page.</li>
       <li>The Reset button in the system settings restarts the board.</li>
     </ul>
+    </details>
 
-    <h2>How the boards differ</h2>
-    <div class="scroll"><table>
-      <tr><th></th><th>ES3C40P</th><th>ES3C28P</th></tr>
-      <tr><td>Screen</td><td>4.0", 480 × 320</td><td>2.8", 320 × 240</td></tr>
-      <tr><td>Interface</td><td>full size</td><td>the same, scaled down: smaller fonts and avatar</td></tr>
-    </table></div>
-    <p>Both boards have the same features, but each has its own firmware: choose your board on the flasher page.</p>
-
-    <h2 id="case-en">A case for the 4.0" board</h2>
+    <details class="more" id="case-en">
+      <summary><h2>A case for the 4.0" board</h2></summary>
     <div class="download">
       <span><strong>ES3C40P_case_V22.zip, 6.4 MB</strong><small>Models for 3D printing: STL to print, STEP to modify and a 3MF assembly.</small></span>
       <a class="button" href="factory/ES3C40P/ES3C40P_case_V22.zip" download>Download</a>
@@ -522,11 +608,11 @@
     </details>
     <p><strong>The case has not been printed or physically tested.</strong> Compare the models with your board and speaker before printing.</p>
     <ul>
-      <li>The case: 180 × 73 × 45 mm (<code>FNK0104S_case_V22</code>).</li>
-      <li>The back cover, set into the case: 174.6 × 67.6 mm (<code>FNK0104S_back_cover_V22</code>).</li>
+      <li><strong>The case:</strong> 180 × 73 × 45 mm (<code>FNK0104S_case_V22</code>).</li>
+      <li><strong>The back cover, set into the case:</strong> 174.6 × 67.6 mm (<code>FNK0104S_back_cover_V22</code>).</li>
       <li>A clamp for the round speaker, 58 × 58 mm (<code>YD50_clamp_V22</code>).</li>
       <li>The end wall has a marked 13 × 8.6 mm window for a miniature rocker switch with a 15 × 10.5 mm bezel. A plug on thin bridges closes it: cut it out if you fit a switch.</li>
-      <li>For the ES3C40P only: this case does not fit the 2.8" board.</li>
+      <li><strong>For the ES3C40P only:</strong> this case does not fit the 2.8" board.</li>
     </ul>
 
     <h3>Speaker sizes the case is designed for</h3>
@@ -538,8 +624,10 @@
       <tr><td>Mounting</td><td>with the clamp from the archive, 4 screws</td><td>flange holes 43 × 43 ± 2 mm (60 ± 2 mm diagonally)</td></tr>
     </table></div>
     <p>The speaker screw holes of the model form a 42.4 × 42.4 mm square.</p>
+    </details>
 
-    <h2 id="sd-card-en">Memory card</h2>
+    <details class="more" id="sd-card-en">
+      <summary><h2>Memory card</h2></summary>
     <p>The card is needed for the live avatars, your music and text files. The archive with the <a href="./">SD card files</a> is downloaded on the flasher page. Unpack it on a computer into the root of a microSD card (FAT32) and put the card into the board.</p>
     <div class="scroll"><table>
       <tr><th>On the card</th><th>What it is for</th></tr>
@@ -547,13 +635,7 @@
       <tr><td><code>music</code></td><td>Your music (MP3, WAV, FLAC), nested folders are fine. Playlists live in <code>music/playlists</code>.</td></tr>
       <tr><td><code>texts</code></td><td>Text files for the assistant: .txt, .md, .csv, .json, .log.</td></tr>
     </table></div>
-
-    <h2>What you need</h2>
-    <ul>
-      <li>An ES3C40P or ES3C28P board (ESP32-S3, 16 MB flash) and a USB cable.</li>
-      <li>A 2.4 GHz Wi-Fi network.</li>
-      <li>Optional: a microSD card (FAT32) with the <a href="#sd-card-en">SD card files</a> for the live avatars, your music and text files; an external I2S amplifier; an external I2S microphone (INMP441) or a DS18B20 temperature sensor.</li>
-    </ul>
+    </details>
   </main>
 
   <main data-in="pl" hidden>
@@ -564,135 +646,184 @@
     </div>
     <p>Asystent głosowy AI XiaoZhi z awatarem anime, radio internetowe, odtwarzacz muzyki z karty pamięci
       i pogoda. Opis dotyczy wersji 1.3.21.</p>
+    <div class="tiles">
+      <a href="#assistant-pl"><svg aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><strong>Asystent AI</strong><span>10 słów aktywujących, wiadomości, wyszukiwanie w internecie, Home Assistant</span></a>
+      <a href="#notes-pl"><svg aria-hidden="true"><use href="assets/icons.svg#note"/></svg><strong>Notatki i minutnik</strong><span>Głosem, z przypomnieniami; czytanie plików na głos</span></a>
+      <a href="#alarms-pl"><svg aria-hidden="true"><use href="assets/icons.svg#bell"/></svg><strong>Budziki i zadania</strong><span>Budzą muzyką lub radiem, włączają je o czasie</span></a>
+      <a href="#avatars-pl"><svg aria-hidden="true"><use href="assets/icons.svg#face"/></svg><strong>Awatary</strong><span>Twarz anime, neonowe oczy i 4 żywe postacie</span></a>
+      <a href="#music-pl"><svg aria-hidden="true"><use href="assets/icons.svg#note8"/></svg><strong>Radio i muzyka</strong><span>Radio, Audius, Bandcamp, podcasty, MP3, WAV i FLAC z karty</span></a>
+      <a href="#weather-pl"><svg aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><strong>Pogoda i ekran</strong><span>Prognoza do 7 dni, 4 motywy, wygaszacze z zegarem</span></a>
+      <a href="#sound-pl"><svg aria-hidden="true"><use href="assets/icons.svg#sound"/></svg><strong>Dźwięk</strong><span>Wbudowany lub zewnętrzny wzmacniacz i mikrofon, stereo</span></a>
+      <a href="#web-portal-pl"><svg aria-hidden="true"><use href="assets/icons.svg#globe"/></svg><strong>Portal WWW</strong><span>Pliki, stacje i ustawienia w przeglądarce</span></a>
+    </div>
 
-    <h2>Asystent AI</h2>
+    <h2 id="boards-pl">Czym różnią się płytki</h2>
+    <div class="scroll"><table>
+      <tr><th></th><th>ES3C40P</th><th>ES3C28P</th></tr>
+      <tr><td>Ekran</td><td>4.0", 480 × 320</td><td>2.8", 320 × 240</td></tr>
+      <tr><td>Interfejs</td><td>w pełnym rozmiarze</td><td>ten sam, pomniejszony: mniejsze czcionki i awatar</td></tr>
+    </table></div>
+    <p>Obie płytki mają te same funkcje, ale każda ma własny firmware: wybierz swoją płytkę na stronie flashera.</p>
+
+    <h2 id="need-pl">Co będzie potrzebne</h2>
+    <ul>
+      <li>Płytka ES3C40P lub ES3C28P (ESP32-S3, 16 MB flash) i kabel USB.</li>
+      <li>Sieć Wi-Fi 2,4 GHz.</li>
+      <li><strong>Opcjonalnie:</strong> karta microSD (FAT32) z <a href="#sd-card-pl">plikami na kartę SD</a> do żywych awatarów, Twoją muzyką i plikami tekstowymi; zewnętrzny wzmacniacz I2S; zewnętrzny mikrofon I2S (INMP441) albo czujnik temperatury DS18B20.</li>
+    </ul>
+
+    <h2>Szczegóły</h2>
+    <details class="more" id="assistant-pl">
+      <summary><h2>Asystent AI</h2></summary>
     <ul>
       <li>Rozmowa głosem przez serwer XiaoZhi.</li>
-      <li>Dziesięć słów aktywujących do wyboru: Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy, Sophia, Hey Nova,
+      <li><strong>Dziesięć słów aktywujących do wyboru:</strong> Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy, Sophia, Hey Nova,
         Hey Buddy, „Привет ESP” (Privet ESP, po rosyjsku „Cześć, ESP”).</li>
-      <li id="wake-words-pl">Cztery ostatnie słowa wymagają jednorazowej ręcznej aktualizacji części „Modele i zasoby” za pomocą
+      <li id="wake-words-pl"><strong>Cztery ostatnie słowa.</strong> Cztery ostatnie słowa wymagają jednorazowej ręcznej aktualizacji części „Modele i zasoby” za pomocą
         <a href="./">flashera</a>: aktualizacja przez Wi-Fi jej nie zmienia. Podłącz płytkę przez USB, wybierz
         „Aktualizacja”, zaznacz „Modele i zasoby” oraz XiaoZhi i wgraj. Ustawienia i Wi-Fi zostają. Do tego czasu na liście
         jest sześć wcześniejszych słów.</li>
-      <li>Polecenia głosowe: radio, muzyka, playlisty, pogoda, głośność, jasność, notatki, minutnik, budziki, zadania, czytanie plików i zapisywanie pod dyktando.</li>
-      <li>Słowo aktywujące jest słyszane także podczas muzyki i radia: płytka odejmuje własny dźwięk od sygnału mikrofonu
+      <li><strong>Polecenia głosowe:</strong> radio, muzyka, playlisty, pogoda, głośność, jasność, notatki, minutnik, budziki, zadania, czytanie plików i zapisywanie pod dyktando.</li>
+      <li><strong>Usuwanie echa.</strong> Słowo aktywujące jest słyszane także podczas muzyki i radia: płytka odejmuje własny dźwięk od sygnału mikrofonu
         (usuwanie echa), zarówno ze wzmacniaczem wbudowanym, jak i zewnętrznym.</li>
-      <li>Sterowanie Home Assistant; adres serwera ustawia się w portalu WWW płytki: ustawienia, przycisk „Web portal”,
+      <li><strong>Inteligentny dom.</strong> Sterowanie Home Assistant; adres serwera ustawia się w portalu WWW płytki: ustawienia, przycisk „Web portal”,
         strona otwiera się na komputerze lub telefonie w tej samej sieci.</li>
-      <li id="portal-pl">W portalu WWW są też: własne stacje radiowe, pogoda, muzyka na karcie (wysyłanie,
-        pobieranie, usuwanie, foldery), playlisty, pliki tekstowe (podgląd i edycja w przeglądarce), notatki, budziki i zadania.</li>
-      <li>Na portalu WWW, zakładka „Wi-Fi”: zapisane sieci, dodawanie po nazwie i haśle, usuwanie; do dziesięciu sieci. Strona nie pokazuje haseł.</li>
-      <li>Na portalu WWW, zakładka „Settings”: włączanie i wyłączanie Audius, Bandcamp, podcastów i generowania muzyki. Po zmianie generowania muzyki płytka uruchamia się ponownie.</li>
-      <li>„Word threshold” w ustawieniach dźwięku: im niższy próg, tym łatwiej płytka słyszy słowo aktywacji, ale tym częstsze są fałszywe reakcje.</li>
-      <li>„AI volume” w ustawieniach dźwięku: mowę asystenta ustawia się osobno od muzyki, radia i sygnałów.</li>
-      <li>Wiadomości: kanały (RSS lub Atom) dodaje się na portalu WWW, zakładka „News”, do dziesięciu. Asystent czyta nagłówki i opowiada więcej o wybranej wiadomości.</li>
-      <li>Wyszukiwanie w internecie przez <a href="https://tavily.com">Tavily</a>: potrzebny jest własny bezpłatny klucz, wpisywany na portalu WWW, zakładka „Settings”; potem uruchom płytkę ponownie. Jedno wyszukiwanie zużywa jeden kredyt, a zapytania trafiają na serwery Tavily.</li>
-      <li>Portal WWW działa po angielsku, rosyjsku i ukraińsku, w polskiej wersji także po polsku, z jasnym i ciemnym motywem.</li>
+      <li><strong>„Word threshold” w ustawieniach dźwięku:</strong> im niższy próg, tym łatwiej płytka słyszy słowo aktywacji, ale tym częstsze są fałszywe reakcje.</li>
+      <li><strong>„AI volume” w ustawieniach dźwięku:</strong> mowę asystenta ustawia się osobno od muzyki, radia i sygnałów.</li>
+      <li><strong>Wiadomości:</strong> kanały (RSS lub Atom) dodaje się na portalu WWW, zakładka „News”, do dziesięciu. Asystent czyta nagłówki i opowiada więcej o wybranej wiadomości.</li>
+      <li><strong>Wyszukiwanie w internecie przez <a href="https://tavily.com">Tavily</a>:</strong> potrzebny jest własny bezpłatny klucz, wpisywany na portalu WWW, zakładka „Settings”; potem uruchom płytkę ponownie. Jedno wyszukiwanie zużywa jeden kredyt, a zapytania trafiają na serwery Tavily.</li>
     </ul>
+    </details>
 
-    <h2 id="notes-pl">Notatki, minutnik i czytanie na głos</h2>
+    <details class="more" id="notes-pl">
+      <summary><h2>Notatki, minutnik i czytanie na głos</h2></summary>
     <ul>
-      <li>Notatki głosem: „Zrób notatkę: o 15:40 nakarmić kota”. Gdy podasz tylko godzinę, płytka przypomina codziennie; gdy podasz
+      <li><strong>Notatki głosem:</strong> „Zrób notatkę: o 15:40 nakarmić kota”. Gdy podasz tylko godzinę, płytka przypomina codziennie; gdy podasz
         też dzień — jeden raz; bez godziny notatka po prostu zostaje na liście. Do 30 notatek, zachowywanych po ponownym uruchomieniu.
         Powtarzanie w wybrane dni tygodnia nie jest jeszcze obsługiwane.</li>
-      <li>O ustawionej porze płytka pokazuje okno z notatką i odtwarza sygnał. Dopóki nie naciśniesz OK, sygnał powtarza się
+      <li><strong>Przypomnienie.</strong> O ustawionej porze płytka pokazuje okno z notatką i odtwarza sygnał. Dopóki nie naciśniesz OK, sygnał powtarza się
         raz na minutę, łącznie pięć razy, a okno zostaje. Radio i muzyka zatrzymują się na czas sygnału. Jednorazowe
         przypomnienie, którego pora minęła, gdy płytka była wyłączona, pojawia się po uruchomieniu z oznaczeniem „missed”.</li>
-      <li>Minutnik głosem: „Ustaw minutnik na 10 minut”, do 24 godzin. Zajmuje miejsce pogody na ekranie głównym i
+      <li><strong>Minutnik głosem:</strong> „Ustaw minutnik na 10 minut”, do 24 godzin. Zajmuje miejsce pogody na ekranie głównym i
         na wygaszaczu ekranu, a na koniec odtwarza sygnał. Dotknięcie minutnika pozwala go zatrzymać. Ponowne uruchomienie kasuje
         minutnik.</li>
-      <li id="texts-pl">Pliki tekstowe z karty microSD: umieść je w folderze <code>texts</code> w katalogu głównym
+      <li id="texts-pl"><strong>Pliki tekstowe z karty microSD:</strong> umieść je w folderze <code>texts</code> w katalogu głównym
         karty (.txt, .md, .csv, .json, .log). AI znajduje w nich odpowiedź („Jak wyczyścić ekspres do kawy?”) albo
         czyta je na głos („Przeczytaj dziennik podróży”). Płytka pamięta, gdzie skończyła czytać długi tekst: powiedz „czytaj
         dalej”.</li>
       <li><strong>Tekst pliku, który AI przeszukuje lub czyta, jest wysyłany na serwer XiaoZhi.</strong> Nie umieszczaj
         w tym folderze haseł ani innych prywatnych danych.</li>
-      <li>Notatki i pliki z folderu <code>texts</code> można też dodawać, edytować i usuwać w portalu WWW
+      <li><strong>Z komputera.</strong> Notatki i pliki z folderu <code>texts</code> można też dodawać, edytować i usuwać w portalu WWW
         płytki, zakładki „Notes” i „Texts”.</li>
-      <li>AI zapisuje też pod dyktando: „Zapisz do pliku zakupy: mleko i chleb”. Tworzy plik w folderze <code>texts</code> albo dopisuje do istniejącego.</li>
-      <li>Przycisk „⋯” w menu otwiera listę notatek, listę plików tekstowych, stronę „Alarms and tasks” i stronę „Apps”; strzałka cofa.</li>
-      <li>Na stronie „Apps” jest gra „Note Flight”: nuta spada, dotknięcie ją podbija, trzeba przelatywać przez przerwy między słupkami korektora. Muzyka gra dalej, rekord jest zapisywany.</li>
+      <li><strong>AI zapisuje też pod dyktando:</strong> „Zapisz do pliku zakupy: mleko i chleb”. Tworzy plik w folderze <code>texts</code> albo dopisuje do istniejącego.</li>
+      <li><strong>Na ekranie.</strong> Przycisk „⋯” w menu otwiera listę notatek, listę plików tekstowych, stronę „Alarms and tasks” i stronę „Apps”; strzałka cofa.</li>
+      <li><strong>Na stronie „Apps” jest gra „Note Flight”:</strong> nuta spada, dotknięcie ją podbija, trzeba przelatywać przez przerwy między słupkami korektora. Muzyka gra dalej, rekord jest zapisywany.</li>
     </ul>
+    </details>
 
-    <h2 id="alarms-pl">Budziki i zadania</h2>
+    <details class="more" id="alarms-pl">
+      <summary><h2>Budziki i zadania</h2></summary>
     <ul>
-      <li>Budziki, do dziesięciu: godzina i dni tygodnia (bez dni budzik zadzwoni raz). Budzi sygnał, wszystkie utwory z karty, playlista, wygenerowana muzyka albo ulubiona stacja radiowa; głośność narasta do ustawionej. Jeśli wybrana muzyka nie zagra w ciągu 15 sekund, odzywa się zwykły sygnał.</li>
-      <li>Gdy budzik dzwoni, na ekranie są przyciski „+10 min” i „Stop”; bez reakcji cichnie po 30 minutach. Muzyka lub radio, które grały przed budzikiem, potem grają dalej.</li>
-      <li>Zadania, do dziesięciu: o ustawionej godzinie włączają stację radiową, playlistę lub utwór (można losowo i z powtarzaniem) albo wyłączają muzykę. Zadanie włączające muzykę jest pomijane, gdy coś już gra.</li>
-      <li>Ustawia się je głosem („Obudź mnie o 7 rano”, „O 8 rano włącz radio”), na ekranie i w portalu WWW płytki, zakładki „Alarms” i „Tasks”.</li>
-      <li>Strona „Alarms and tasks” na ekranie: dotknij godziny i daty na górnym pasku albo przycisku z ikoną budzika w menu „⋯”. Przycisk „+” dodaje, dotknięcie wiersza otwiera edytor, przełącznik włącza i wyłącza pozycję.</li>
-      <li>Budziki i zadania działają tylko wtedy, gdy płytka jest włączona; po ponownym uruchomieniu zostają zachowane.</li>
+      <li><strong>Budziki, do dziesięciu:</strong> godzina i dni tygodnia (bez dni budzik zadzwoni raz). Budzi sygnał, wszystkie utwory z karty, playlista, wygenerowana muzyka albo ulubiona stacja radiowa; głośność narasta do ustawionej. Jeśli wybrana muzyka nie zagra w ciągu 15 sekund, odzywa się zwykły sygnał.</li>
+      <li><strong>Dzwonek.</strong> Gdy budzik dzwoni, na ekranie są przyciski „+10 min” i „Stop”; bez reakcji cichnie po 30 minutach. Muzyka lub radio, które grały przed budzikiem, potem grają dalej.</li>
+      <li><strong>Zadania, do dziesięciu:</strong> o ustawionej godzinie włączają stację radiową, playlistę lub utwór (można losowo i z powtarzaniem) albo wyłączają muzykę. Zadanie włączające muzykę jest pomijane, gdy coś już gra.</li>
+      <li><strong>Jak ustawić.</strong> Ustawia się je głosem („Obudź mnie o 7 rano”, „O 8 rano włącz radio”), na ekranie i w portalu WWW płytki, zakładki „Alarms” i „Tasks”.</li>
+      <li><strong>Strona „Alarms and tasks” na ekranie:</strong> dotknij godziny i daty na górnym pasku albo przycisku z ikoną budzika w menu „⋯”. Przycisk „+” dodaje, dotknięcie wiersza otwiera edytor, przełącznik włącza i wyłącza pozycję.</li>
+      <li><strong>Ważne.</strong> Budziki i zadania działają tylko wtedy, gdy płytka jest włączona; po ponownym uruchomieniu zostają zachowane.</li>
     </ul>
+    </details>
 
-    <h2>Awatary</h2>
+    <details class="more" id="avatars-pl">
+      <summary><h2>Awatary</h2></summary>
     <ul>
       <li>Twarz anime, która reaguje na rozmowę i na muzykę.</li>
       <li>Neonowe oczy.</li>
-      <li>Żywe awatary, cztery postacie: „She”, „He”, „She 2”, „He 2”. 27 wyrazów twarzy, mruganie i spojrzenia, usta poruszają się zgodnie z mową asystenta; przy muzyce pojawiają się nuty, a bezczynna postać zasypia.</li>
-      <li>Żywe awatary wymagają <a href="#sd-card-pl">plików na karcie pamięci</a>. Dopóki ich nie ma, na liście awatarów zostają „Anime” i „Neon”.</li>
+      <li><strong>Żywe awatary, cztery postacie:</strong> „She”, „He”, „She 2”, „He 2”. 27 wyrazów twarzy, mruganie i spojrzenia, usta poruszają się zgodnie z mową asystenta; przy muzyce pojawiają się nuty, a bezczynna postać zasypia.</li>
+      <li><strong>Potrzebna karta pamięci.</strong> Żywe awatary wymagają <a href="#sd-card-pl">plików na karcie pamięci</a>. Dopóki ich nie ma, na liście awatarów zostają „Anime” i „Neon”.</li>
     </ul>
+    </details>
 
-    <h2>Radio i muzyka</h2>
+    <details class="more" id="music-pl">
+      <summary><h2>Radio i muzyka</h2></summary>
     <ul>
-      <li>Radio internetowe: wyszukiwanie stacji, ulubione; własne stacje (nazwa i adres strumienia, także HLS .m3u8) dodaje się w portalu WWW płytki.</li>
-      <li>Muzyka z <a href="https://audius.co/">Audius</a>: darmowe utwory niezależnych wykonawców według nastroju i gatunku,
+      <li><strong>Radio internetowe:</strong> wyszukiwanie stacji, ulubione; własne stacje (nazwa i adres strumienia, także HLS .m3u8) dodaje się w portalu WWW płytki.</li>
+      <li><strong>Muzyka z <a href="https://audius.co/">Audius</a>:</strong> darmowe utwory niezależnych wykonawców według nastroju i gatunku,
         kolejka z losowaniem i pętlą, uruchamianie głosem. Gra tylko strumieniowo, na płytce nic się nie zapisuje. Warunki
         serwisu: <a href="https://audius.co/legal/api-terms">API</a>,
         <a href="https://audius.co/legal/privacy-policy">prywatność</a>.</li>
-      <li>Gdy Audius nie ma utworu, o który poprosisz głosem, jest on wyszukiwany w <a href="https://bandcamp.com/">Bandcamp</a>:
+      <li><strong>Bandcamp.</strong> Gdy Audius nie ma utworu, o który poprosisz głosem, jest on wyszukiwany w <a href="https://bandcamp.com/">Bandcamp</a>:
         utwory wykonawcy pojawiają się na zakładce BC, na której jest też wybór według nastroju i gatunku. Audius i Bandcamp
         wyłącza się na portalu WWW płytki, zakładka „Settings”.</li>
-      <li>Podcasty: kanały dodaje się na portalu WWW, zakładka „Podcasts”, po nazwie lub adresie kanału RSS, do dziesięciu. Nowy kanał można też znaleźć głosem. W odtwarzaczu zakładka POD: dziesięć ostatnich odcinków kanału, pauza, przewijanie na pasku i przyciskami −15 i +30 sekund. Asystent włącza odcinek na prośbę. Odtwarzane są odcinki w MP3; miejsce w odcinku nie jest pamiętane po ponownym uruchomieniu.</li>
-      <li>Światło w rytm muzyki: dioda LED na płytce błyska w takt muzyki i radia. Włącza się przytrzymaniem okładki lub korektora w odtwarzaczu albo w ustawieniach dźwięku („Music light”).</li>
-      <li>Odtwarzacz MP3, WAV i FLAC z karty microSD: utwory z folderu <code>music</code> i jego podfolderów,
+      <li><strong>Podcasty:</strong> kanały dodaje się na portalu WWW, zakładka „Podcasts”, po nazwie lub adresie kanału RSS, do dziesięciu. Nowy kanał można też znaleźć głosem. W odtwarzaczu zakładka POD: dziesięć ostatnich odcinków kanału, pauza, przewijanie na pasku i przyciskami −15 i +30 sekund. Asystent włącza odcinek na prośbę. Odtwarzane są odcinki w MP3; miejsce w odcinku nie jest pamiętane po ponownym uruchomieniu.</li>
+      <li><strong>Światło w rytm muzyki:</strong> dioda LED na płytce błyska w takt muzyki i radia. Włącza się przytrzymaniem okładki lub korektora w odtwarzaczu albo w ustawieniach dźwięku („Music light”).</li>
+      <li><strong>Odtwarzacz MP3, WAV i FLAC z karty microSD:</strong> utwory z folderu <code>music</code> i jego podfolderów,
         okładki z plików. Playlisty tworzy się w portalu WWW (zakładka „Playlists”) i przełącza strzałkami nad
         listą SD.</li>
-      <li>Analizator widma obok tytułu utworu; dotknięcie przełącza na okładkę.</li>
+      <li><strong>Widmo.</strong> Analizator widma obok tytułu utworu; dotknięcie przełącza na okładkę.</li>
       <li>Krótki sygnał, gdy nie można połączyć się ze stacją.</li>
-      <li>Muzyka z komputera i utwory generowane przez AI przez <a href="bridge.html">FNK Music Bridge</a>.</li>
-      <li>Utwory wygenerowane przez AI są zapisane na karcie pamięci i grają w zakładce SD, playlista „Generated music”.</li>
+      <li><strong>Z komputera.</strong> Muzyka z komputera i utwory generowane przez AI przez <a href="bridge.html">FNK Music Bridge</a>.</li>
+      <li><strong>Muzyka od AI.</strong> Utwory wygenerowane przez AI są zapisane na karcie pamięci i grają w zakładce SD, playlista „Generated music”.</li>
     </ul>
+    </details>
 
-    <h2>Pogoda i ekran</h2>
+    <details class="more" id="weather-pl">
+      <summary><h2>Pogoda i ekran</h2></summary>
     <ul>
-      <li>Pogoda na ekranie głównym: miasto, ikona, temperatura i stan nieba. Dotknięcie otwiera stronę ze szczegółami: temperatura
+      <li><strong>Pogoda na ekranie głównym:</strong> miasto, ikona, temperatura i stan nieba. Dotknięcie otwiera stronę ze szczegółami: temperatura
         odczuwalna, wilgotność, wiatr i porywy, ciśnienie, zachmurzenie, opady, indeks UV, wschód i zachód słońca, prognoza
         na 7 dni. Dane z Open-Meteo, MET Norway albo Yandex Weather (do wyboru); źródło jest podane na dole
         strony. Wartości i liczba dni zależą od źródła.</li>
-      <li>Yandex Weather wymaga własnego bezpłatnego klucza taryfy
+      <li><strong>Yandex Weather.</strong> Yandex Weather wymaga własnego bezpłatnego klucza taryfy
         <a href="https://yandex.ru/pogoda/b2b/smarthome">API dla inteligentnego domu</a>, wpisywanego w portalu WWW
         płytki, zakładka „Weather”. Prognoza na 2 dni, aktualizowana raz na godzinę.</li>
-      <li>Miniodtwarzacz na ekranie głównym: co gra, źródło oraz przyciski poprzedni / pauza / następny;
+      <li><strong>Miniodtwarzacz na ekranie głównym:</strong> co gra, źródło oraz przyciski poprzedni / pauza / następny;
         dotknięcie otwiera listę tego źródła.</li>
-      <li>Poziomo lub pionowo: „Orientation” w ustawieniach ekranu, zmiana działa po ponownym uruchomieniu.</li>
-      <li>Częstotliwość ekranu w ustawieniach ekranu: wybierz niższą, jeśli na ekranie migają przypadkowe linie.</li>
-      <li>„Screen table” w ustawieniach ekranu: „Standard” albo „Factory”, działa po ponownym uruchomieniu. Panele na płytkach różnią się: jeśli ekran faluje albo trzyma ślad poprzedniego obrazu, spróbuj drugiej opcji.</li>
+      <li><strong>Poziomo lub pionowo:</strong> „Orientation” w ustawieniach ekranu, zmiana działa po ponownym uruchomieniu.</li>
+      <li><strong>Częstotliwość ekranu w ustawieniach ekranu:</strong> wybierz niższą, jeśli na ekranie migają przypadkowe linie.</li>
+      <li><strong>„Screen table” w ustawieniach ekranu:</strong> „Standard” albo „Factory”, działa po ponownym uruchomieniu. Panele na płytkach różnią się: jeśli ekran faluje albo trzyma ślad poprzedniego obrazu, spróbuj drugiej opcji.</li>
       <li>„Night time” w ustawieniach ekranu, domyślnie od 21:00 do 06:00: osobna jasność na dzień i na noc, motyw „Auto” zmienia się według tego samego czasu.</li>
-      <li>„Chat size” w ustawieniach ekranu: przewijana linia albo zawijany tekst odpowiedzi na połowie lub na całym obszarze awatara.</li>
-      <li>Jasność; dwa wygaszacze ekranu do wyboru, z godziną, datą, pogodą i oznaczeniem grającego
+      <li><strong>„Chat size” w ustawieniach ekranu:</strong> przewijana linia albo zawijany tekst odpowiedzi na połowie lub na całym obszarze awatara.</li>
+      <li><strong>Wygaszacze.</strong> Jasność; dwa wygaszacze ekranu do wyboru, z godziną, datą, pogodą i oznaczeniem grającego
         radia lub muzyki: duży zegar albo zegar klapkowy z sekundami; wyłączanie ekranu po ustawionym czasie: gaśnie podświetlenie i wyłącza się sama matryca.</li>
       <li>Wygaszacz pokazuje też wskaźnik baterii z procentami i nazwę tego, co gra.</li>
-      <li id="temperature-pl">Temperatura w pokoju: czujnik DS18B20 zamiast zewnętrznego mikrofonu. VDD do 3,3 V, GND do GND, DQ do GPIO3 (IO3) i rezystor 4,7 kΩ między DQ a 3,3 V; jeden czujnik na linii. Włącza się go w ustawieniach dźwięku, wiersz „Temp sensor (IO3)”, potem płytka uruchamia się ponownie; „Home 22.5°” pojawia się na karcie pogody i na wygaszaczu.</li>
+      <li id="temperature-pl"><strong>Temperatura w pokoju:</strong> czujnik DS18B20 zamiast zewnętrznego mikrofonu. VDD do 3,3 V, GND do GND, DQ do GPIO3 (IO3) i rezystor 4,7 kΩ między DQ a 3,3 V; jeden czujnik na linii. Włącza się go w ustawieniach dźwięku, wiersz „Temp sensor (IO3)”, potem płytka uruchamia się ponownie; „Home 22.5°” pojawia się na karcie pogody i na wygaszaczu.</li>
       <li>Zegar na górnym pasku; korekta zegara w ustawieniach systemu od −10 do +10 godzin.</li>
       <li>Obrót ekranu o 180° w ustawieniach ekranu, od razu, bez ponownego uruchamiania.</li>
-      <li>Cztery motywy kolorów do wyboru: „Blue night”, „Sunset”, „Emerald”, „Graphite”, każdy ciemny lub jasny; „Auto”
+      <li><strong>Cztery motywy kolorów do wyboru:</strong> „Blue night”, „Sunset”, „Emerald”, „Graphite”, każdy ciemny lub jasny; „Auto”
         używa jasnego w dzień i ciemnego w nocy. Motyw, jego wygląd i awatar zmieniają się od razu, bez ponownego
         uruchamiania.</li>
     </ul>
+    </details>
 
-    <h2>Dźwięk</h2>
+    <details class="more" id="sound-pl">
+      <summary><h2>Dźwięk</h2></summary>
     <ul>
       <li>Głośność, poziom mikrofonu, odtwarzanie po uruchomieniu.</li>
-      <li>Wzmacniacz wybiera się w ustawieniach dźwięku: wbudowany albo zewnętrzny I2S (zgodny z MAX98357A) na BCLK GPIO2,
+      <li><strong>Wzmacniacz wybiera się w ustawieniach dźwięku:</strong> wbudowany albo zewnętrzny I2S (zgodny z MAX98357A) na BCLK GPIO2,
         WS GPIO21, DIN GPIO14. Zmiana działa po ponownym uruchomieniu.</li>
-      <li>Mono lub stereo na wyjściu zewnętrznym: muzyka i radio na dwóch głośnikach przez moduł stereo MAX98357A albo
+      <li><strong>Mono lub stereo na wyjściu zewnętrznym:</strong> muzyka i radio na dwóch głośnikach przez moduł stereo MAX98357A albo
         moduł PCM5102A. <a href="#stereo-pl">Schematy podłączenia</a>.</li>
-      <li>Mikrofon wybiera się w ustawieniach dźwięku: wbudowany albo zewnętrzny I2S (INMP441) na SCK GPIO2, WS GPIO21,
+      <li><strong>Mikrofon wybiera się w ustawieniach dźwięku:</strong> wbudowany albo zewnętrzny I2S (INMP441) na SCK GPIO2, WS GPIO21,
         SD GPIO3. Zmiana działa po ponownym uruchomieniu. Wzmocnienie mikrofonu zmienia się od razu, krokami po 3&nbsp;dB, i jest
         zapamiętywane osobno dla mikrofonu wbudowanego i zewnętrznego.</li>
     </ul>
+    </details>
 
-    <h2 id="amplifier-pl">Podłączenie zewnętrznego wzmacniacza i mikrofonu</h2>
+    <details class="more" id="web-portal-pl">
+      <summary><h2>Portal WWW</h2></summary>
+    <p>Strona samej płytki: otwiera się w przeglądarce komputera lub telefonu w tej samej sieci. Włącza się ją w ustawieniach płytki, przycisk „Web portal”.</p>
+    <ul>
+      <li id="portal-pl"><strong>Co jest na stronach:</strong> własne stacje radiowe, pogoda, muzyka na karcie (wysyłanie,
+        pobieranie, usuwanie, foldery), playlisty, pliki tekstowe (podgląd i edycja w przeglądarce), notatki, budziki i zadania.</li>
+      <li><strong>Zakładka „Wi-Fi”:</strong> zapisane sieci, dodawanie po nazwie i haśle, usuwanie; do dziesięciu sieci. Strona nie pokazuje haseł.</li>
+      <li><strong>Zakładka „Settings”:</strong> włączanie i wyłączanie Audius, Bandcamp, podcastów i generowania muzyki. Po zmianie generowania muzyki płytka uruchamia się ponownie.</li>
+      <li><strong>Języki portalu.</strong> Portal WWW działa po angielsku, rosyjsku i ukraińsku, w polskiej wersji także po polsku, z jasnym i ciemnym motywem.</li>
+    </ul>
+    </details>
+
+    <h2>Płytka, podłączanie i aktualizacje</h2>
+    <details class="more" id="amplifier-pl">
+      <summary><h2>Podłączenie zewnętrznego wzmacniacza i mikrofonu</h2></summary>
     <p>Zewnętrzny wzmacniacz (moduł I2S MAX98357A i głośnik 4 Ω) oraz zewnętrzny mikrofon (moduł I2S INMP441) można podłączyć razem albo osobno. Rysunek pokazuje płytkę 4.0"; płytkę 2.8" podłącza się tak samo: ma takie samo 4-pinowe złącze. Linia BCLK (SCK) na IO2 i linia LRCLK (WS) na IO21 są wspólne i biegną równolegle; różnią się tylko DIN wzmacniacza (IO14) i SD mikrofonu (IO3). Wzmacniacz bierze 5 V ze złącza UART, mikrofon tylko 3,3 V ze złącza I2C. Dotknij schematu, aby otworzyć go w pełnym rozmiarze.</p>
     <a href="assets/boards/es3c-audio.jpg"><img class="wiring" src="assets/boards/es3c-audio.jpg" alt="Podłączenie: wzmacniacz MAX98357A z głośnikiem i mikrofon INMP441 podłączone do płytki"></a>
     <h3 id="amplifier-wiring-pl">Wzmacniacz</h3>
@@ -739,7 +870,7 @@
     </table></div>
     <ul>
       <li>Wiersz „External” (wyjście) działa tylko wtedy, gdy wybrano wzmacniacz zewnętrzny. Zmiana działa po ponownym uruchomieniu.</li>
-      <li>Głos asystenta i dźwięki systemowe pozostają mono: są takie same w obu kanałach.</li>
+      <li><strong>Głos asystenta i dźwięki systemowe pozostają mono:</strong> są takie same w obu kanałach.</li>
       <li>Mikrofon zewnętrzny działa razem ze stereo i podłącza się go jak na schemacie powyżej.</li>
       <li>Płytki 4.0" i 2.8" podłącza się tak samo. Podłączaj przy wyłączonym zasilaniu.</li>
     </ul>
@@ -749,27 +880,23 @@
     <h4 id="stereo-pcm5102a-pl">Moduł PCM5102A</h4>
     <p>Ma wyjście liniowe: potrzebuje osobnego wzmacniacza albo głośników aktywnych, nigdy nie podłączaj głośnika bezpośrednio do niego. Połącz SCK z GND, inaczej może pojawić się szum albo cisza. FMT, FLT i DEMP podłącza się do GND, a XSMT do 3.3V; na wielu modułach robią to już zworki lutownicze.</p>
     <a href="assets/boards/es3c-stereo-pcm5102a-en.svg"><img class="wiring" src="assets/boards/es3c-stereo-pcm5102a-en.svg" loading="lazy" alt="Podłączenie: moduł PCM5102A, VIN do 5V, GND i SCK do GND, BCK do IO2, LCK do IO21, DIN do IO14, wyjście liniowe do wzmacniacza"></a>
+    </details>
 
-    <h2>Aktualizacje i języki</h2>
+    <details class="more" id="updates-pl">
+      <summary><h2>Aktualizacje i języki</h2></summary>
     <ul>
-      <li>Interfejs po polsku, angielsku, rosyjsku i ukraińsku (polski na razie instaluje się przez USB). Po zmianie języka w ustawieniach systemu płytka pobiera przez Wi-Fi
+      <li><strong>Języki.</strong> Interfejs po polsku, angielsku, rosyjsku i ukraińsku (polski na razie instaluje się przez USB). Po zmianie języka w ustawieniach systemu płytka pobiera przez Wi-Fi
         wersję w tym języku.</li>
-      <li>Aktualizacje przez Wi-Fi trafiają do zapasowej partycji: poprzednia wersja zostaje na płytce. Część „Modele i zasoby”
+      <li><strong>Aktualizacje przez Wi-Fi trafiają do zapasowej partycji:</strong> poprzednia wersja zostaje na płytce. Część „Modele i zasoby”
         (słowa aktywujące, czcionki) nie jest aktualizowana w ten sposób, tylko przez USB.</li>
-      <li>Gdy sprawdzenie znajdzie nową wersję, płytka pokazuje, co się zmieniło, i pyta, czy aktualizować.</li>
+      <li><strong>Sprawdzanie wersji.</strong> Gdy sprawdzenie znajdzie nową wersję, płytka pokazuje, co się zmieniło, i pyta, czy aktualizować.</li>
       <li>Instalacja i odzyskiwanie przez USB na stronie <a href="./">flashera</a>.</li>
       <li>Przycisk „Reset” w ustawieniach systemu uruchamia płytkę ponownie.</li>
     </ul>
+    </details>
 
-    <h2>Czym różnią się płytki</h2>
-    <div class="scroll"><table>
-      <tr><th></th><th>ES3C40P</th><th>ES3C28P</th></tr>
-      <tr><td>Ekran</td><td>4.0", 480 × 320</td><td>2.8", 320 × 240</td></tr>
-      <tr><td>Interfejs</td><td>w pełnym rozmiarze</td><td>ten sam, pomniejszony: mniejsze czcionki i awatar</td></tr>
-    </table></div>
-    <p>Obie płytki mają te same funkcje, ale każda ma własny firmware: wybierz swoją płytkę na stronie flashera.</p>
-
-    <h2 id="case-pl">Obudowa do płytki 4.0"</h2>
+    <details class="more" id="case-pl">
+      <summary><h2>Obudowa do płytki 4.0"</h2></summary>
     <div class="download">
       <span><strong>ES3C40P_case_V22.zip, 6,4 MB</strong><small>Modele do druku 3D: STL do druku, STEP do modyfikacji i złożenie 3MF.</small></span>
       <a class="button" href="factory/ES3C40P/ES3C40P_case_V22.zip" download>Pobierz</a>
@@ -780,11 +907,11 @@
     </details>
     <p><strong>Obudowa nie była drukowana ani fizycznie sprawdzana.</strong> Przed drukiem porównaj modele ze swoją płytką i głośnikiem.</p>
     <ul>
-      <li>Obudowa: 180 × 73 × 45 mm (<code>FNK0104S_case_V22</code>).</li>
-      <li>Tylna pokrywa, wpuszczana w obudowę: 174,6 × 67,6 mm (<code>FNK0104S_back_cover_V22</code>).</li>
+      <li><strong>Obudowa:</strong> 180 × 73 × 45 mm (<code>FNK0104S_case_V22</code>).</li>
+      <li><strong>Tylna pokrywa, wpuszczana w obudowę:</strong> 174,6 × 67,6 mm (<code>FNK0104S_back_cover_V22</code>).</li>
       <li>Docisk do okrągłego głośnika, 58 × 58 mm (<code>YD50_clamp_V22</code>).</li>
       <li>Na ściance bocznej zaznaczono okno 13 × 8,6 mm na miniaturowy przełącznik kołyskowy z ramką 15 × 10,5 mm. Zamyka je zaślepka na cienkich mostkach: wytnij ją, jeśli montujesz przełącznik.</li>
-      <li>Tylko do ES3C40P: ta obudowa nie pasuje do płytki 2.8".</li>
+      <li><strong>Tylko do ES3C40P:</strong> ta obudowa nie pasuje do płytki 2.8".</li>
     </ul>
 
     <h3>Rozmiary głośników, do których zaprojektowano obudowę</h3>
@@ -796,8 +923,10 @@
       <tr><td>Mocowanie</td><td>dociskiem z archiwum, 4 śruby</td><td>otwory kołnierza 43 × 43 ± 2 mm (60 ± 2 mm po przekątnej)</td></tr>
     </table></div>
     <p>Otwory na śruby głośnika w modelu tworzą kwadrat 42,4 × 42,4 mm.</p>
+    </details>
 
-    <h2 id="sd-card-pl">Karta pamięci</h2>
+    <details class="more" id="sd-card-pl">
+      <summary><h2>Karta pamięci</h2></summary>
     <p>Karta jest potrzebna do żywych awatarów, Twojej muzyki i plików tekstowych. Archiwum z <a href="./">plikami na kartę SD</a> pobiera się na stronie flashera. Rozpakuj je na komputerze do katalogu głównego karty microSD (FAT32) i włóż kartę do płytki.</p>
     <div class="scroll"><table>
       <tr><th>Na karcie</th><th>Do czego</th></tr>
@@ -805,13 +934,7 @@
       <tr><td><code>music</code></td><td>Twoja muzyka (MP3, WAV, FLAC), mogą być zagnieżdżone foldery. Playlisty są w <code>music/playlists</code>.</td></tr>
       <tr><td><code>texts</code></td><td>Pliki tekstowe dla asystenta: .txt, .md, .csv, .json, .log.</td></tr>
     </table></div>
-
-    <h2>Co będzie potrzebne</h2>
-    <ul>
-      <li>Płytka ES3C40P lub ES3C28P (ESP32-S3, 16 MB flash) i kabel USB.</li>
-      <li>Sieć Wi-Fi 2,4 GHz.</li>
-      <li>Opcjonalnie: karta microSD (FAT32) z <a href="#sd-card-pl">plikami na kartę SD</a> do żywych awatarów, Twoją muzyką i plikami tekstowymi; zewnętrzny wzmacniacz I2S; zewnętrzny mikrofon I2S (INMP441) albo czujnik temperatury DS18B20.</li>
-    </ul>
+    </details>
   </main>
 
   <main data-in="de" hidden>
@@ -822,135 +945,184 @@
     </div>
     <p>Der KI-Sprachassistent XiaoZhi mit einem Anime-Avatar, Internetradio, ein Musikplayer für die Speicherkarte und das
       Wetter. Beschrieben ist die Version 1.3.21.</p>
+    <div class="tiles">
+      <a href="#assistant-de"><svg aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><strong>KI-Assistent</strong><span>10 Aktivierungswörter, Nachrichten, Internetsuche, Home Assistant</span></a>
+      <a href="#notes-de"><svg aria-hidden="true"><use href="assets/icons.svg#note"/></svg><strong>Notizen und Timer</strong><span>Per Stimme, mit Erinnerungen; Dateien vorlesen</span></a>
+      <a href="#alarms-de"><svg aria-hidden="true"><use href="assets/icons.svg#bell"/></svg><strong>Wecker und Aufgaben</strong><span>Wecken mit Musik oder Radio, starten sie nach Zeit</span></a>
+      <a href="#avatars-de"><svg aria-hidden="true"><use href="assets/icons.svg#face"/></svg><strong>Avatare</strong><span>Anime-Gesicht, Neonaugen und 4 lebendige Figuren</span></a>
+      <a href="#music-de"><svg aria-hidden="true"><use href="assets/icons.svg#note8"/></svg><strong>Radio und Musik</strong><span>Radio, Audius, Bandcamp, Podcasts, MP3, WAV und FLAC von der Karte</span></a>
+      <a href="#weather-de"><svg aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><strong>Wetter und Bildschirm</strong><span>Vorhersage bis 7 Tage, 4 Themen, Bildschirmschoner mit Uhr</span></a>
+      <a href="#sound-de"><svg aria-hidden="true"><use href="assets/icons.svg#sound"/></svg><strong>Ton</strong><span>Eingebauter oder externer Verstärker, Mikrofon, Stereo</span></a>
+      <a href="#web-portal-de"><svg aria-hidden="true"><use href="assets/icons.svg#globe"/></svg><strong>Webportal</strong><span>Dateien, Sender und Einstellungen im Browser</span></a>
+    </div>
 
-    <h2>KI-Assistent</h2>
+    <h2 id="boards-de">Unterschiede der Boards</h2>
+    <div class="scroll"><table>
+      <tr><th></th><th>ES3C40P</th><th>ES3C28P</th></tr>
+      <tr><td>Bildschirm</td><td>4,0", 480 × 320</td><td>2,8", 320 × 240</td></tr>
+      <tr><td>Oberfläche</td><td>volle Größe</td><td>dieselbe, verkleinert: kleinere Schriften und kleinerer Avatar</td></tr>
+    </table></div>
+    <p>Beide Boards haben dieselben Funktionen, aber jedes hat seine eigene Firmware: Wählen Sie Ihr Board auf der Flasher-Seite.</p>
+
+    <h2 id="need-de">Was Sie brauchen</h2>
+    <ul>
+      <li>Ein Board ES3C40P oder ES3C28P (ESP32-S3, 16 MB Flash) und ein USB-Kabel.</li>
+      <li>Ein Wi-Fi-Netzwerk mit 2,4 GHz.</li>
+      <li><strong>Optional:</strong> eine microSD-Karte (FAT32) mit den <a href="#sd-card-de">Dateien für die SD-Karte</a> für die lebendigen Avatare, Ihrer Musik und Ihren Textdateien; ein externer I2S-Verstärker; ein externes I2S-Mikrofon (INMP441) oder ein Temperatursensor DS18B20.</li>
+    </ul>
+
+    <h2>Einzelheiten</h2>
+    <details class="more" id="assistant-de">
+      <summary><h2>KI-Assistent</h2></summary>
     <ul>
       <li>Gespräch per Stimme über den XiaoZhi-Server.</li>
-      <li>Zehn Aktivierungswörter zur Auswahl: Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy, Sophia, Hey Nova,
+      <li><strong>Zehn Aktivierungswörter zur Auswahl:</strong> Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy, Sophia, Hey Nova,
         Hey Buddy, „Привет ESP“ (Privet ESP, russisch für „Hallo ESP“).</li>
-      <li id="wake-words-de">Für die letzten vier Wörter muss der Teil „Modelle und Assets“ einmal von Hand mit dem
+      <li id="wake-words-de"><strong>Die letzten vier Wörter.</strong> Für die letzten vier Wörter muss der Teil „Modelle und Assets“ einmal von Hand mit dem
         <a href="./">Flasher</a> aktualisiert werden: Ein Update über Wi-Fi ändert ihn nicht. Schließen Sie das Board über USB an, wählen Sie
         „Update“, setzen Sie die Haken bei „Modelle und Assets“ und XiaoZhi und schreiben Sie. Einstellungen und Wi-Fi bleiben erhalten. Bis dahin
         enthält die Liste die sechs früheren Wörter.</li>
-      <li>Sprachbefehle: Radio, Musik, Playlists, Wetter, Lautstärke, Helligkeit, Notizen, Timer, Wecker, Aufgaben, Vorlesen von Dateien und Schreiben nach Diktat.</li>
-      <li>Das Aktivierungswort wird auch während Musik und Radio gehört: Das Board zieht seinen eigenen Ton vom Mikrofonsignal
+      <li><strong>Sprachbefehle:</strong> Radio, Musik, Playlists, Wetter, Lautstärke, Helligkeit, Notizen, Timer, Wecker, Aufgaben, Vorlesen von Dateien und Schreiben nach Diktat.</li>
+      <li><strong>Echounterdrückung.</strong> Das Aktivierungswort wird auch während Musik und Radio gehört: Das Board zieht seinen eigenen Ton vom Mikrofonsignal
         ab (Echounterdrückung), mit dem eingebauten und mit dem externen Verstärker.</li>
-      <li>Steuerung von Home Assistant; die Serveradresse wird im Webportal des Boards eingetragen: Einstellungen, Taste „Web portal“,
+      <li><strong>Smart Home.</strong> Steuerung von Home Assistant; die Serveradresse wird im Webportal des Boards eingetragen: Einstellungen, Taste „Web portal“,
         die Seite öffnet sich auf einem Computer oder Telefon im selben Netzwerk.</li>
-      <li id="portal-de">Im Webportal gibt es außerdem: eigene Radiosender, das Wetter, Musik auf der Karte (Hochladen,
-        Herunterladen, Löschen, Ordner), Playlists, Textdateien (im Browser ansehen und bearbeiten), Notizen, Wecker und Aufgaben.</li>
-      <li>Im Webportal, Reiter „Wi-Fi“: gespeicherte Netze, Hinzufügen mit Name und Passwort, Löschen; bis zu zehn Netze. Passwörter zeigt die Seite nicht an.</li>
-      <li>Im Webportal, Reiter „Settings“: Audius, Bandcamp, Podcasts und Musikerzeugung ein- oder ausschalten. Nach einer Änderung der Musikerzeugung startet das Board neu.</li>
-      <li>„Word threshold“ in den Toneinstellungen: Je niedriger, desto leichter hört das Board das Aktivierungswort, desto häufiger sind aber Fehlauslösungen.</li>
-      <li>„AI volume“ in den Toneinstellungen: Die Sprache des Assistenten wird getrennt von Musik, Radio und Signalen eingestellt.</li>
-      <li>Nachrichten: Feeds (RSS oder Atom) fügen Sie im Webportal hinzu, Reiter „News“, bis zu zehn. Der Assistent liest die Schlagzeilen vor und erzählt mehr über die gewählte Nachricht.</li>
-      <li>Internetsuche über <a href="https://tavily.com">Tavily</a>: Dafür brauchen Sie einen eigenen kostenlosen Schlüssel, den Sie im Webportal eintragen, Reiter „Settings“; starten Sie das Board danach neu. Eine Suche verbraucht einen Credit, die Anfragen gehen an die Server von Tavily.</li>
-      <li>Das Webportal gibt es auf Englisch, Russisch und Ukrainisch, in der polnischen Firmware auch auf Polnisch, mit hellem und dunklem Design.</li>
+      <li><strong>„Word threshold“ in den Toneinstellungen:</strong> Je niedriger, desto leichter hört das Board das Aktivierungswort, desto häufiger sind aber Fehlauslösungen.</li>
+      <li><strong>„AI volume“ in den Toneinstellungen:</strong> Die Sprache des Assistenten wird getrennt von Musik, Radio und Signalen eingestellt.</li>
+      <li><strong>Nachrichten:</strong> Feeds (RSS oder Atom) fügen Sie im Webportal hinzu, Reiter „News“, bis zu zehn. Der Assistent liest die Schlagzeilen vor und erzählt mehr über die gewählte Nachricht.</li>
+      <li><strong>Internetsuche über <a href="https://tavily.com">Tavily</a>:</strong> Dafür brauchen Sie einen eigenen kostenlosen Schlüssel, den Sie im Webportal eintragen, Reiter „Settings“; starten Sie das Board danach neu. Eine Suche verbraucht einen Credit, die Anfragen gehen an die Server von Tavily.</li>
     </ul>
+    </details>
 
-    <h2 id="notes-de">Notizen, Timer und Vorlesen</h2>
+    <details class="more" id="notes-de">
+      <summary><h2>Notizen, Timer und Vorlesen</h2></summary>
     <ul>
-      <li>Notizen per Stimme: „Mach eine Notiz: um 15:40 die Katze füttern“. Nur mit einer Uhrzeit erinnert das Board jeden Tag; mit
+      <li><strong>Notizen per Stimme:</strong> „Mach eine Notiz: um 15:40 die Katze füttern“. Nur mit einer Uhrzeit erinnert das Board jeden Tag; mit
         einem Tag dazu einmal; ohne Uhrzeit bleibt die Notiz einfach in der Liste. Bis zu 30 Notizen, sie bleiben nach einem Neustart erhalten.
         Wiederholungen an gewählten Wochentagen werden noch nicht unterstützt.</li>
-      <li>Zur eingestellten Zeit zeigt das Board ein Fenster mit der Notiz und spielt ein Signal. Bis Sie OK drücken, wiederholt sich das Signal
+      <li><strong>Erinnerung.</strong> Zur eingestellten Zeit zeigt das Board ein Fenster mit der Notiz und spielt ein Signal. Bis Sie OK drücken, wiederholt sich das Signal
         einmal pro Minute, insgesamt fünfmal, und das Fenster bleibt. Radio und Musik pausieren für das Signal. Eine einmalige
         Erinnerung, deren Zeit verstrichen ist, während das Board aus war, wird nach dem Start gezeigt, mit dem Vermerk „missed“.</li>
-      <li>Ein Timer per Stimme: „Stell einen Timer auf 10 Minuten“, bis zu 24 Stunden. Er steht anstelle des Wetters auf dem Startbildschirm und
+      <li><strong>Ein Timer per Stimme:</strong> „Stell einen Timer auf 10 Minuten“, bis zu 24 Stunden. Er steht anstelle des Wetters auf dem Startbildschirm und
         dem Bildschirmschoner und spielt am Ende ein Signal. Ein Tipp auf den Timer bietet an, ihn zu stoppen. Ein Neustart löscht den
         Timer.</li>
-      <li id="texts-de">Textdateien von der microSD-Karte: Legen Sie sie in den Ordner <code>texts</code> im Stammverzeichnis der
+      <li id="texts-de"><strong>Textdateien von der microSD-Karte:</strong> Legen Sie sie in den Ordner <code>texts</code> im Stammverzeichnis der
         Karte (.txt, .md, .csv, .json, .log). Die KI findet darin eine Antwort („Wie reinige ich die Kaffeemaschine?“) oder
         liest sie vor („Lies das Reisetagebuch vor“). Bei einem langen Text merkt sich das Board, wo es aufgehört hat: Sagen Sie „lies
         weiter“.</li>
       <li><strong>Der Text einer Datei, die die KI durchsucht oder vorliest, wird an den XiaoZhi-Server gesendet.</strong> Legen Sie keine
         Passwörter oder anderen privaten Daten in diesen Ordner.</li>
-      <li>Notizen und die Dateien des Ordners <code>texts</code> lassen sich auch im Webportal des Boards hinzufügen, bearbeiten
+      <li><strong>Vom Computer.</strong> Notizen und die Dateien des Ordners <code>texts</code> lassen sich auch im Webportal des Boards hinzufügen, bearbeiten
         und löschen, Reiter „Notes“ und „Texts“.</li>
-      <li>Die KI schreibt auch nach Diktat: „Schreib in die Datei Einkauf: Milch und Brot“. Sie legt eine Datei im Ordner <code>texts</code> an oder ergänzt eine vorhandene.</li>
-      <li>Die Taste „⋯“ des Menüs öffnet die Liste der Notizen, die Liste der Textdateien, die Seite „Alarms and tasks“ und die Seite „Apps“; der Pfeil führt zurück.</li>
-      <li>Auf der Seite „Apps“ gibt es das Spiel „Note Flight“: Die Note fällt, ein Tipp wirft sie hoch, und sie muss durch die Lücken zwischen Equalizer-Balken fliegen. Musik läuft weiter, der Rekord wird gespeichert.</li>
+      <li><strong>Die KI schreibt auch nach Diktat:</strong> „Schreib in die Datei Einkauf: Milch und Brot“. Sie legt eine Datei im Ordner <code>texts</code> an oder ergänzt eine vorhandene.</li>
+      <li><strong>Auf dem Bildschirm.</strong> Die Taste „⋯“ des Menüs öffnet die Liste der Notizen, die Liste der Textdateien, die Seite „Alarms and tasks“ und die Seite „Apps“; der Pfeil führt zurück.</li>
+      <li><strong>Auf der Seite „Apps“ gibt es das Spiel „Note Flight“:</strong> Die Note fällt, ein Tipp wirft sie hoch, und sie muss durch die Lücken zwischen Equalizer-Balken fliegen. Musik läuft weiter, der Rekord wird gespeichert.</li>
     </ul>
+    </details>
 
-    <h2 id="alarms-de">Wecker und Aufgaben</h2>
+    <details class="more" id="alarms-de">
+      <summary><h2>Wecker und Aufgaben</h2></summary>
     <ul>
-      <li>Wecker, bis zu zehn: Uhrzeit und Wochentage (ohne Tage klingelt der Wecker einmal). Geweckt wird mit einem Signal, allen Titeln der Karte, einer Playlist, erzeugter Musik oder einem Lieblingssender; die Lautstärke steigt bis zur eingestellten an. Ist die gewählte Musik nach 15 Sekunden nicht zu hören, ertönt das normale Signal.</li>
-      <li>Während ein Wecker klingelt, zeigt der Bildschirm die Tasten „+10 min“ und „Stop“; ohne Reaktion verstummt er nach 30 Minuten. Musik oder Radio, die vor dem Wecker liefen, laufen danach weiter.</li>
-      <li>Aufgaben, bis zu zehn: Zur eingestellten Zeit starten sie einen Radiosender, eine Playlist oder einen Titel (auf Wunsch gemischt und mit Wiederholung) oder schalten die Musik aus. Eine Aufgabe, die Musik startet, wird übersprungen, wenn schon etwas läuft.</li>
-      <li>Gestellt werden sie per Stimme („Weck mich um 7 Uhr morgens“, „Schalte um 8 Uhr morgens das Radio ein“), auf dem Bildschirm und im Webportal des Boards, Reiter „Alarms“ und „Tasks“.</li>
-      <li>Die Seite „Alarms and tasks“ auf dem Bildschirm: Tippen Sie auf Uhrzeit und Datum in der oberen Leiste oder auf die Wecker-Taste im Menü „⋯“. Die Taste „+“ fügt hinzu, ein Tipp auf eine Zeile öffnet den Editor, der Schalter schaltet einen Eintrag ein und aus.</li>
-      <li>Wecker und Aufgaben arbeiten nur, solange das Board eingeschaltet ist; nach einem Neustart bleiben sie erhalten.</li>
+      <li><strong>Wecker, bis zu zehn:</strong> Uhrzeit und Wochentage (ohne Tage klingelt der Wecker einmal). Geweckt wird mit einem Signal, allen Titeln der Karte, einer Playlist, erzeugter Musik oder einem Lieblingssender; die Lautstärke steigt bis zur eingestellten an. Ist die gewählte Musik nach 15 Sekunden nicht zu hören, ertönt das normale Signal.</li>
+      <li><strong>Klingeln.</strong> Während ein Wecker klingelt, zeigt der Bildschirm die Tasten „+10 min“ und „Stop“; ohne Reaktion verstummt er nach 30 Minuten. Musik oder Radio, die vor dem Wecker liefen, laufen danach weiter.</li>
+      <li><strong>Aufgaben, bis zu zehn:</strong> Zur eingestellten Zeit starten sie einen Radiosender, eine Playlist oder einen Titel (auf Wunsch gemischt und mit Wiederholung) oder schalten die Musik aus. Eine Aufgabe, die Musik startet, wird übersprungen, wenn schon etwas läuft.</li>
+      <li><strong>So wird gestellt.</strong> Gestellt werden sie per Stimme („Weck mich um 7 Uhr morgens“, „Schalte um 8 Uhr morgens das Radio ein“), auf dem Bildschirm und im Webportal des Boards, Reiter „Alarms“ und „Tasks“.</li>
+      <li><strong>Die Seite „Alarms and tasks“ auf dem Bildschirm:</strong> Tippen Sie auf Uhrzeit und Datum in der oberen Leiste oder auf die Wecker-Taste im Menü „⋯“. Die Taste „+“ fügt hinzu, ein Tipp auf eine Zeile öffnet den Editor, der Schalter schaltet einen Eintrag ein und aus.</li>
+      <li><strong>Wichtig.</strong> Wecker und Aufgaben arbeiten nur, solange das Board eingeschaltet ist; nach einem Neustart bleiben sie erhalten.</li>
     </ul>
+    </details>
 
-    <h2>Avatare</h2>
+    <details class="more" id="avatars-de">
+      <summary><h2>Avatare</h2></summary>
     <ul>
       <li>Ein Anime-Gesicht, das auf das Gespräch und auf Musik reagiert.</li>
       <li>Neon-Augen.</li>
-      <li>Lebendige Avatare, vier Figuren: „She“, „He“, „She 2“, „He 2“. 27 Gesichtsausdrücke, Blinzeln und Blicke, der Mund bewegt sich zum Ton der Assistentenstimme; bei Musik erscheinen Noten, und eine untätige Figur schläft ein.</li>
-      <li>Die lebendigen Avatare brauchen <a href="#sd-card-de">Dateien auf der Speicherkarte</a>. Solange sie fehlen, bleiben in der Avatar-Liste „Anime“ und „Neon“.</li>
+      <li><strong>Lebendige Avatare, vier Figuren:</strong> „She“, „He“, „She 2“, „He 2“. 27 Gesichtsausdrücke, Blinzeln und Blicke, der Mund bewegt sich zum Ton der Assistentenstimme; bei Musik erscheinen Noten, und eine untätige Figur schläft ein.</li>
+      <li><strong>Speicherkarte nötig.</strong> Die lebendigen Avatare brauchen <a href="#sd-card-de">Dateien auf der Speicherkarte</a>. Solange sie fehlen, bleiben in der Avatar-Liste „Anime“ und „Neon“.</li>
     </ul>
+    </details>
 
-    <h2>Radio und Musik</h2>
+    <details class="more" id="music-de">
+      <summary><h2>Radio und Musik</h2></summary>
     <ul>
-      <li>Internetradio: Sendersuche, Favoriten; eigene Sender (Name und Stream-Adresse, auch HLS .m3u8) werden im Webportal des Boards hinzugefügt.</li>
-      <li>Musik von <a href="https://audius.co/">Audius</a>: kostenlose Titel unabhängiger Künstler nach Stimmung und Genre, eine
+      <li><strong>Internetradio:</strong> Sendersuche, Favoriten; eigene Sender (Name und Stream-Adresse, auch HLS .m3u8) werden im Webportal des Boards hinzugefügt.</li>
+      <li><strong>Musik von <a href="https://audius.co/">Audius</a>:</strong> kostenlose Titel unabhängiger Künstler nach Stimmung und Genre, eine
         Warteschlange mit Zufallswiedergabe und Wiederholung, Start per Stimme. Es wird nur gestreamt, auf dem Board wird nichts gespeichert. Bedingungen des
         Dienstes: <a href="https://audius.co/legal/api-terms">API</a>,
         <a href="https://audius.co/legal/privacy-policy">Datenschutz</a>.</li>
-      <li>Hat Audius einen per Stimme gewünschten Titel nicht, wird er bei <a href="https://bandcamp.com/">Bandcamp</a> gesucht:
+      <li><strong>Bandcamp.</strong> Hat Audius einen per Stimme gewünschten Titel nicht, wird er bei <a href="https://bandcamp.com/">Bandcamp</a> gesucht:
         Die Titel des Künstlers erscheinen im Reiter BC, der auch eine Auswahl nach Stimmung und Genre bietet. Audius und Bandcamp
         lassen sich im Webportal des Boards abschalten, Reiter „Settings“.</li>
-      <li>Podcasts: Kanäle fügen Sie im Webportal hinzu, Reiter „Podcasts“, mit dem Namen oder der Adresse des Feeds (RSS), bis zu zehn. Einen neuen Kanal finden Sie auch per Stimme. Im Player der Reiter POD: die letzten zehn Folgen eines Kanals, Pause, Spulen auf dem Balken und mit den Tasten −15 und +30 Sekunden. Der Assistent startet eine Folge auf Wunsch. Abgespielt werden Folgen in MP3; die Stelle in einer Folge wird nach einem Neustart nicht gemerkt.</li>
-      <li>Lichtorgel: Die LED des Boards blitzt im Takt von Musik und Radio. Geschaltet wird sie durch langes Drücken auf das Cover oder den Equalizer im Player oder in den Toneinstellungen („Music light“).</li>
-      <li>Player für MP3, WAV und FLAC von der microSD-Karte: Titel aus dem Ordner <code>music</code> und seinen Unterordnern,
+      <li><strong>Podcasts:</strong> Kanäle fügen Sie im Webportal hinzu, Reiter „Podcasts“, mit dem Namen oder der Adresse des Feeds (RSS), bis zu zehn. Einen neuen Kanal finden Sie auch per Stimme. Im Player der Reiter POD: die letzten zehn Folgen eines Kanals, Pause, Spulen auf dem Balken und mit den Tasten −15 und +30 Sekunden. Der Assistent startet eine Folge auf Wunsch. Abgespielt werden Folgen in MP3; die Stelle in einer Folge wird nach einem Neustart nicht gemerkt.</li>
+      <li><strong>Lichtorgel:</strong> Die LED des Boards blitzt im Takt von Musik und Radio. Geschaltet wird sie durch langes Drücken auf das Cover oder den Equalizer im Player oder in den Toneinstellungen („Music light“).</li>
+      <li><strong>Player für MP3, WAV und FLAC von der microSD-Karte:</strong> Titel aus dem Ordner <code>music</code> und seinen Unterordnern,
         Cover aus den Dateien. Playlists werden im Webportal angelegt (Reiter „Playlists“) und mit den Pfeilen über
         der SD-Liste gewechselt.</li>
-      <li>Spektrumanalysator neben dem Titel des Stücks; ein Tipp wechselt zum Cover.</li>
+      <li><strong>Spektrum.</strong> Spektrumanalysator neben dem Titel des Stücks; ein Tipp wechselt zum Cover.</li>
       <li>Ein kurzer Signalton, wenn ein Sender nicht erreichbar ist.</li>
-      <li>Musik vom Computer und KI-generierte Titel mit <a href="bridge.html">FNK Music Bridge</a>.</li>
-      <li>KI-generierte Titel liegen auf der Speicherkarte und spielen im Reiter SD, Playlist „Generated music“.</li>
+      <li><strong>Vom Computer.</strong> Musik vom Computer und KI-generierte Titel mit <a href="bridge.html">FNK Music Bridge</a>.</li>
+      <li><strong>KI-Musik.</strong> KI-generierte Titel liegen auf der Speicherkarte und spielen im Reiter SD, Playlist „Generated music“.</li>
     </ul>
+    </details>
 
-    <h2>Wetter und Bildschirm</h2>
+    <details class="more" id="weather-de">
+      <summary><h2>Wetter und Bildschirm</h2></summary>
     <ul>
-      <li>Das Wetter auf dem Startbildschirm: Stadt, Symbol, Temperatur und Himmel. Ein Tipp öffnet eine ausführliche Seite: gefühlte
+      <li><strong>Das Wetter auf dem Startbildschirm:</strong> Stadt, Symbol, Temperatur und Himmel. Ein Tipp öffnet eine ausführliche Seite: gefühlte
         Temperatur, Luftfeuchtigkeit, Wind und Böen, Luftdruck, Bewölkung, Niederschlag, UV-Index, Sonnenauf- und -untergang, Vorhersage
         für 7 Tage. Von Open-Meteo, MET Norway oder Yandex Weather (nach Wahl); die Seite nennt die Quelle
         unten. Die Werte und die Zahl der Tage hängen von der Quelle ab.</li>
-      <li>Yandex Weather braucht einen eigenen kostenlosen Schlüssel für den Tarif
+      <li><strong>Yandex Weather.</strong> Yandex Weather braucht einen eigenen kostenlosen Schlüssel für den Tarif
         <a href="https://yandex.ru/pogoda/b2b/smarthome">Smart-Home-API</a>; er wird im Webportal des
         Boards eingetragen, Reiter „Weather“. Vorhersage für 2 Tage, einmal pro Stunde aktualisiert.</li>
-      <li>Ein Mini-Player auf dem Startbildschirm: was läuft, die Quelle und die Tasten zurück / Pause / weiter; ein
+      <li><strong>Ein Mini-Player auf dem Startbildschirm:</strong> was läuft, die Quelle und die Tasten zurück / Pause / weiter; ein
         Tipp öffnet die Liste dieser Quelle.</li>
-      <li>Quer- oder Hochformat: „Orientation“ in den Bildschirmeinstellungen, wirksam nach einem Neustart.</li>
-      <li>Bildschirmfrequenz in den Bildschirmeinstellungen: Wählen Sie die niedrigere, wenn auf dem Bildschirm Störlinien aufblitzen.</li>
-      <li>„Screen table“ in den Bildschirmeinstellungen: „Standard“ oder „Factory“, wirkt nach einem Neustart. Die Panels unterscheiden sich von Board zu Board: Wenn der Bildschirm flimmert oder eine Spur des vorigen Bildes hält, probieren Sie die andere Einstellung.</li>
+      <li><strong>Quer- oder Hochformat:</strong> „Orientation“ in den Bildschirmeinstellungen, wirksam nach einem Neustart.</li>
+      <li><strong>Bildschirmfrequenz in den Bildschirmeinstellungen:</strong> Wählen Sie die niedrigere, wenn auf dem Bildschirm Störlinien aufblitzen.</li>
+      <li><strong>„Screen table“ in den Bildschirmeinstellungen:</strong> „Standard“ oder „Factory“, wirkt nach einem Neustart. Die Panels unterscheiden sich von Board zu Board: Wenn der Bildschirm flimmert oder eine Spur des vorigen Bildes hält, probieren Sie die andere Einstellung.</li>
       <li>„Night time“ in den Bildschirmeinstellungen, standardmäßig von 21:00 bis 06:00: getrennte Helligkeit für Tag und Nacht, das Theme „Auto“ richtet sich nach derselben Zeit.</li>
-      <li>„Chat size“ in den Bildschirmeinstellungen: eine Laufzeile oder der Antworttext mit Zeilenumbruch auf der halben oder der ganzen Avatarfläche.</li>
-      <li>Helligkeit; zwei Bildschirmschoner zur Auswahl, mit Uhrzeit, Datum, Wetter und einem Zeichen für laufendes
+      <li><strong>„Chat size“ in den Bildschirmeinstellungen:</strong> eine Laufzeile oder der Antworttext mit Zeilenumbruch auf der halben oder der ganzen Avatarfläche.</li>
+      <li><strong>Bildschirmschoner.</strong> Helligkeit; zwei Bildschirmschoner zur Auswahl, mit Uhrzeit, Datum, Wetter und einem Zeichen für laufendes
         Radio oder laufende Musik: eine große Uhr oder eine Klappuhr mit Sekunden; Bildschirm aus nach einer eingestellten Zeit: Die Hintergrundbeleuchtung erlischt und das Panel selbst wird ausgeschaltet.</li>
       <li>Der Bildschirmschoner zeigt außerdem eine Akkuanzeige mit Prozent und den Namen dessen, was gerade läuft.</li>
-      <li id="temperature-de">Raumtemperatur: ein Sensor DS18B20 anstelle des externen Mikrofons. VDD an 3,3 V, GND an GND, DQ an GPIO3 (IO3) und ein Widerstand von 4,7 kΩ zwischen DQ und 3,3 V; ein Sensor an der Leitung. Eingeschaltet wird er in den Toneinstellungen, Zeile „Temp sensor (IO3)“, danach startet das Board neu; „Home 22.5°“ erscheint auf der Wetterkarte und auf dem Bildschirmschoner.</li>
+      <li id="temperature-de"><strong>Raumtemperatur:</strong> ein Sensor DS18B20 anstelle des externen Mikrofons. VDD an 3,3 V, GND an GND, DQ an GPIO3 (IO3) und ein Widerstand von 4,7 kΩ zwischen DQ und 3,3 V; ein Sensor an der Leitung. Eingeschaltet wird er in den Toneinstellungen, Zeile „Temp sensor (IO3)“, danach startet das Board neu; „Home 22.5°“ erscheint auf der Wetterkarte und auf dem Bildschirmschoner.</li>
       <li>Eine Uhr in der oberen Leiste; Korrektur der Uhrzeit in den Systemeinstellungen von −10 bis +10 Stunden.</li>
       <li>Bildschirmdrehung um 180° in den Bildschirmeinstellungen, sofort, ohne Neustart.</li>
-      <li>Vier Farbthemen zur Auswahl: „Blue night“, „Sunset“, „Emerald“, „Graphite“, jedes dunkel oder hell; „Auto“
+      <li><strong>Vier Farbthemen zur Auswahl:</strong> „Blue night“, „Sunset“, „Emerald“, „Graphite“, jedes dunkel oder hell; „Auto“
         nimmt tagsüber die helle und nachts die dunkle Fassung. Das Thema, seine Fassung und der Avatar wechseln sofort, ohne
         Neustart.</li>
     </ul>
+    </details>
 
-    <h2>Ton</h2>
+    <details class="more" id="sound-de">
+      <summary><h2>Ton</h2></summary>
     <ul>
       <li>Lautstärke, Mikrofonpegel, Wiedergabe beim Start.</li>
-      <li>Der Verstärker wird in den Toneinstellungen gewählt: der eingebaute oder ein externer I2S-Verstärker (MAX98357A-kompatibel) an BCLK GPIO2,
+      <li><strong>Der Verstärker wird in den Toneinstellungen gewählt:</strong> der eingebaute oder ein externer I2S-Verstärker (MAX98357A-kompatibel) an BCLK GPIO2,
         WS GPIO21, DIN GPIO14. Die Änderung gilt nach einem Neustart.</li>
-      <li>Mono oder Stereo am externen Ausgang: Musik und Radio auf zwei Lautsprechern über ein Stereo-Modul MAX98357A oder
+      <li><strong>Mono oder Stereo am externen Ausgang:</strong> Musik und Radio auf zwei Lautsprechern über ein Stereo-Modul MAX98357A oder
         ein PCM5102A-Modul. <a href="#stereo-de">Anschlusspläne</a>.</li>
-      <li>Das Mikrofon wird in den Toneinstellungen gewählt: das eingebaute oder ein externes I2S-Mikrofon (INMP441) an SCK GPIO2, WS GPIO21,
+      <li><strong>Das Mikrofon wird in den Toneinstellungen gewählt:</strong> das eingebaute oder ein externes I2S-Mikrofon (INMP441) an SCK GPIO2, WS GPIO21,
         SD GPIO3. Die Änderung gilt nach einem Neustart. Die Mikrofonverstärkung ändert sich sofort in Schritten von 3&nbsp;dB und wird
         für das eingebaute und das externe Mikrofon getrennt gemerkt.</li>
     </ul>
+    </details>
 
-    <h2 id="amplifier-de">Externen Verstärker und externes Mikrofon anschließen</h2>
+    <details class="more" id="web-portal-de">
+      <summary><h2>Webportal</h2></summary>
+    <p>Eine Seite des Boards selbst: Sie öffnet sich im Browser eines Computers oder Telefons im selben Netzwerk. Eingeschaltet wird sie in den Einstellungen des Boards, Taste „Web portal“.</p>
+    <ul>
+      <li id="portal-de"><strong>Was die Seiten bieten:</strong> eigene Radiosender, das Wetter, Musik auf der Karte (Hochladen,
+        Herunterladen, Löschen, Ordner), Playlists, Textdateien (im Browser ansehen und bearbeiten), Notizen, Wecker und Aufgaben.</li>
+      <li><strong>Reiter „Wi-Fi“:</strong> gespeicherte Netze, Hinzufügen mit Name und Passwort, Löschen; bis zu zehn Netze. Passwörter zeigt die Seite nicht an.</li>
+      <li><strong>Reiter „Settings“:</strong> Audius, Bandcamp, Podcasts und Musikerzeugung ein- oder ausschalten. Nach einer Änderung der Musikerzeugung startet das Board neu.</li>
+      <li><strong>Sprachen des Portals.</strong> Das Webportal gibt es auf Englisch, Russisch und Ukrainisch, in der polnischen Firmware auch auf Polnisch, mit hellem und dunklem Design.</li>
+    </ul>
+    </details>
+
+    <h2>Board, Anschluss und Updates</h2>
+    <details class="more" id="amplifier-de">
+      <summary><h2>Externen Verstärker und externes Mikrofon anschließen</h2></summary>
     <p>Ein externer Verstärker (ein I2S-Modul MAX98357A und ein Lautsprecher mit 4 Ω) und ein externes Mikrofon (ein I2S-Modul INMP441) lassen sich zusammen oder einzeln anschließen. Das Bild zeigt das 4,0"-Board; das 2,8"-Board wird genauso verdrahtet: Es hat denselben 4-poligen Anschluss. Die Leitung BCLK (SCK) an IO2 und die Leitung LRCLK (WS) an IO21 werden gemeinsam genutzt und laufen parallel; nur DIN des Verstärkers (IO14) und SD des Mikrofons (IO3) unterscheiden sich. Der Verstärker bekommt 5 V vom UART-Anschluss, das Mikrofon nur 3,3 V vom I2C-Anschluss. Ein Tipp auf den Plan öffnet ihn in voller Größe.</p>
     <a href="assets/boards/es3c-audio.jpg"><img class="wiring" src="assets/boards/es3c-audio.jpg" alt="Anschluss: ein Verstärker MAX98357A mit Lautsprecher und ein Mikrofon INMP441 am Board"></a>
     <h3 id="amplifier-wiring-de">Verstärker</h3>
@@ -997,7 +1169,7 @@
     </table></div>
     <ul>
       <li>Die Zeile „External“ (Ausgang) wirkt nur, wenn der externe Verstärker gewählt ist. Die Änderung gilt nach einem Neustart.</li>
-      <li>Die Stimme des Assistenten und die Systemtöne bleiben mono: Sie sind in beiden Kanälen gleich.</li>
+      <li><strong>Die Stimme des Assistenten und die Systemtöne bleiben mono:</strong> Sie sind in beiden Kanälen gleich.</li>
       <li>Das externe Mikrofon arbeitet auch zusammen mit Stereo und wird wie im Plan oben angeschlossen.</li>
       <li>Die Boards 4,0" und 2,8" werden gleich verdrahtet. Nur bei ausgeschalteter Stromversorgung verdrahten.</li>
     </ul>
@@ -1007,27 +1179,23 @@
     <h4 id="stereo-pcm5102a-de">PCM5102A-Modul</h4>
     <p>Es hat einen Line-Ausgang: Es braucht einen eigenen Verstärker oder Aktivlautsprecher, niemals einen direkt angeschlossenen Lautsprecher. Verbinden Sie SCK mit GND, sonst kann es Rauschen oder Stille geben. FMT, FLT und DEMP gehen an GND und XSMT an 3.3V; auf vielen Modulen erledigen das bereits Lötbrücken.</p>
     <a href="assets/boards/es3c-stereo-pcm5102a-en.svg"><img class="wiring" src="assets/boards/es3c-stereo-pcm5102a-en.svg" loading="lazy" alt="Anschluss: ein PCM5102A-Modul, VIN an 5V, GND und SCK an GND, BCK an IO2, LCK an IO21, DIN an IO14, der Line-Ausgang an einen Verstärker"></a>
+    </details>
 
-    <h2>Updates und Sprachen</h2>
+    <details class="more" id="updates-de">
+      <summary><h2>Updates und Sprachen</h2></summary>
     <ul>
-      <li>Oberfläche auf Russisch, Englisch, Ukrainisch und Polnisch (Polnisch wird vorerst per USB installiert). Wird die Sprache in den Systemeinstellungen gewechselt, lädt das Board
+      <li><strong>Sprachen.</strong> Oberfläche auf Russisch, Englisch, Ukrainisch und Polnisch (Polnisch wird vorerst per USB installiert). Wird die Sprache in den Systemeinstellungen gewechselt, lädt das Board
         die Fassung in dieser Sprache über Wi-Fi.</li>
-      <li>Updates über Wi-Fi gehen in den Reserve-Slot: Die vorige Version bleibt auf dem Board. Der Teil „Modelle und Assets“
+      <li><strong>Updates über Wi-Fi gehen in den Reserve-Slot:</strong> Die vorige Version bleibt auf dem Board. Der Teil „Modelle und Assets“
         (Aktivierungswörter, Schriften) wird auf diesem Weg nicht aktualisiert, nur über USB.</li>
-      <li>Findet eine Prüfung eine neue Version, zeigt das Board, was sich geändert hat, und fragt, ob aktualisiert werden soll.</li>
+      <li><strong>Versionsprüfung.</strong> Findet eine Prüfung eine neue Version, zeigt das Board, was sich geändert hat, und fragt, ob aktualisiert werden soll.</li>
       <li>Installation und Wiederherstellung über USB auf der <a href="./">Flasher</a>-Seite.</li>
       <li>Die Taste „Reset“ in den Systemeinstellungen startet das Board neu.</li>
     </ul>
+    </details>
 
-    <h2>Unterschiede der Boards</h2>
-    <div class="scroll"><table>
-      <tr><th></th><th>ES3C40P</th><th>ES3C28P</th></tr>
-      <tr><td>Bildschirm</td><td>4,0", 480 × 320</td><td>2,8", 320 × 240</td></tr>
-      <tr><td>Oberfläche</td><td>volle Größe</td><td>dieselbe, verkleinert: kleinere Schriften und kleinerer Avatar</td></tr>
-    </table></div>
-    <p>Beide Boards haben dieselben Funktionen, aber jedes hat seine eigene Firmware: Wählen Sie Ihr Board auf der Flasher-Seite.</p>
-
-    <h2 id="case-de">Ein Gehäuse für das 4,0"-Board</h2>
+    <details class="more" id="case-de">
+      <summary><h2>Ein Gehäuse für das 4,0"-Board</h2></summary>
     <div class="download">
       <span><strong>ES3C40P_case_V22.zip, 6,4 MB</strong><small>Modelle für den 3D-Druck: STL zum Drucken, STEP zum Ändern und eine 3MF-Baugruppe.</small></span>
       <a class="button" href="factory/ES3C40P/ES3C40P_case_V22.zip" download>Herunterladen</a>
@@ -1038,11 +1206,11 @@
     </details>
     <p><strong>Das Gehäuse wurde weder gedruckt noch praktisch erprobt.</strong> Vergleichen Sie die Modelle vor dem Druck mit Ihrem Board und Ihrem Lautsprecher.</p>
     <ul>
-      <li>Das Gehäuse: 180 × 73 × 45 mm (<code>FNK0104S_case_V22</code>).</li>
-      <li>Der Rückdeckel, in das Gehäuse eingelassen: 174,6 × 67,6 mm (<code>FNK0104S_back_cover_V22</code>).</li>
+      <li><strong>Das Gehäuse:</strong> 180 × 73 × 45 mm (<code>FNK0104S_case_V22</code>).</li>
+      <li><strong>Der Rückdeckel, in das Gehäuse eingelassen:</strong> 174,6 × 67,6 mm (<code>FNK0104S_back_cover_V22</code>).</li>
       <li>Eine Halteklammer für den runden Lautsprecher, 58 × 58 mm (<code>YD50_clamp_V22</code>).</li>
       <li>Die Stirnwand hat ein markiertes Fenster von 13 × 8,6 mm für einen Miniatur-Wippschalter mit einer Blende von 15 × 10,5 mm. Ein Stopfen an dünnen Stegen verschließt es: Schneiden Sie ihn heraus, wenn Sie einen Schalter einbauen.</li>
-      <li>Nur für das ES3C40P: Dieses Gehäuse passt nicht zum 2,8"-Board.</li>
+      <li><strong>Nur für das ES3C40P:</strong> Dieses Gehäuse passt nicht zum 2,8"-Board.</li>
     </ul>
 
     <h3>Lautsprechergrößen, für die das Gehäuse ausgelegt ist</h3>
@@ -1054,8 +1222,10 @@
       <tr><td>Befestigung</td><td>mit der Halteklammer aus dem Archiv, 4 Schrauben</td><td>Flanschlöcher 43 × 43 ± 2 mm (60 ± 2 mm diagonal)</td></tr>
     </table></div>
     <p>Die Schraublöcher für den Lautsprecher bilden im Modell ein Quadrat von 42,4 × 42,4 mm.</p>
+    </details>
 
-    <h2 id="sd-card-de">Speicherkarte</h2>
+    <details class="more" id="sd-card-de">
+      <summary><h2>Speicherkarte</h2></summary>
     <p>Die Karte wird für die lebendigen Avatare, Ihre Musik und Ihre Textdateien gebraucht. Das Archiv mit den <a href="./">Dateien für die SD-Karte</a> wird auf der Flasher-Seite heruntergeladen. Entpacken Sie es am Computer in das Stammverzeichnis einer microSD-Karte (FAT32) und stecken Sie die Karte in das Board.</p>
     <div class="scroll"><table>
       <tr><th>Auf der Karte</th><th>Wofür</th></tr>
@@ -1063,13 +1233,7 @@
       <tr><td><code>music</code></td><td>Ihre Musik (MP3, WAV, FLAC), Unterordner sind möglich. Playlists liegen in <code>music/playlists</code>.</td></tr>
       <tr><td><code>texts</code></td><td>Textdateien für den Assistenten: .txt, .md, .csv, .json, .log.</td></tr>
     </table></div>
-
-    <h2>Was Sie brauchen</h2>
-    <ul>
-      <li>Ein Board ES3C40P oder ES3C28P (ESP32-S3, 16 MB Flash) und ein USB-Kabel.</li>
-      <li>Ein Wi-Fi-Netzwerk mit 2,4 GHz.</li>
-      <li>Optional: eine microSD-Karte (FAT32) mit den <a href="#sd-card-de">Dateien für die SD-Karte</a> für die lebendigen Avatare, Ihrer Musik und Ihren Textdateien; ein externer I2S-Verstärker; ein externes I2S-Mikrofon (INMP441) oder ein Temperatursensor DS18B20.</li>
-    </ul>
+    </details>
   </main>
 
   <main data-in="uk" hidden>
@@ -1080,135 +1244,184 @@
     </div>
     <p>Голосовий ШІ-помічник XiaoZhi з аніме-аватаром, інтернет-радіо, музичний плеєр для карти пам'яті та
       погода. Тут описано версію 1.3.21.</p>
+    <div class="tiles">
+      <a href="#assistant-uk"><svg aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><strong>ШІ-помічник</strong><span>10 слів активації, новини, пошук в інтернеті, Home Assistant</span></a>
+      <a href="#notes-uk"><svg aria-hidden="true"><use href="assets/icons.svg#note"/></svg><strong>Нотатки й таймер</strong><span>Голосом, з нагадуваннями; читання файлів уголос</span></a>
+      <a href="#alarms-uk"><svg aria-hidden="true"><use href="assets/icons.svg#bell"/></svg><strong>Будильники і завдання</strong><span>Будять музикою або радіо, вмикають їх за часом</span></a>
+      <a href="#avatars-uk"><svg aria-hidden="true"><use href="assets/icons.svg#face"/></svg><strong>Аватари</strong><span>Аніме-обличчя, неонові очі та 4 живі персонажі</span></a>
+      <a href="#music-uk"><svg aria-hidden="true"><use href="assets/icons.svg#note8"/></svg><strong>Радіо і музика</strong><span>Радіо, Audius, Bandcamp, подкасти, MP3, WAV і FLAC з карти</span></a>
+      <a href="#weather-uk"><svg aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><strong>Погода та екран</strong><span>Прогноз до 7 днів, 4 теми, заставки з годинником</span></a>
+      <a href="#sound-uk"><svg aria-hidden="true"><use href="assets/icons.svg#sound"/></svg><strong>Звук</strong><span>Вбудований або зовнішній підсилювач і мікрофон, стерео</span></a>
+      <a href="#web-portal-uk"><svg aria-hidden="true"><use href="assets/icons.svg#globe"/></svg><strong>Вебпортал</strong><span>Файли, станції та налаштування з браузера</span></a>
+    </div>
 
-    <h2>ШІ-помічник</h2>
+    <h2 id="boards-uk">Чим відрізняються плати</h2>
+    <div class="scroll"><table>
+      <tr><th></th><th>ES3C40P</th><th>ES3C28P</th></tr>
+      <tr><td>Екран</td><td>4.0", 480 × 320</td><td>2.8", 320 × 240</td></tr>
+      <tr><td>Інтерфейс</td><td>повний розмір</td><td>той самий, зменшений: менші шрифти й аватар</td></tr>
+    </table></div>
+    <p>Можливості обох плат однакові, але в кожної своя прошивка: оберіть свою плату на сторінці прошивальника.</p>
+
+    <h2 id="need-uk">Що знадобиться</h2>
+    <ul>
+      <li>Плата ES3C40P або ES3C28P (ESP32-S3, 16 МБ флеш-пам'яті) і кабель USB.</li>
+      <li>Мережа Wi-Fi 2,4 ГГц.</li>
+      <li><strong>За бажанням:</strong> карта microSD (FAT32) з <a href="#sd-card-uk">файлами для SD-карти</a> для живих аватарів, вашою музикою і текстовими файлами; зовнішній підсилювач I2S; зовнішній мікрофон I2S (INMP441) або датчик температури DS18B20.</li>
+    </ul>
+
+    <h2>Докладніше</h2>
+    <details class="more" id="assistant-uk">
+      <summary><h2>ШІ-помічник</h2></summary>
     <ul>
       <li>Розмова голосом через сервер XiaoZhi.</li>
-      <li>Десять слів активації на вибір: Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy, Sophia, Hey Nova,
+      <li><strong>Десять слів активації на вибір:</strong> Hey Kira, Alexa, Jarvis, Hey Wanda, Hi Jason, Hi Andy, Sophia, Hey Nova,
         Hey Buddy, «Привет ESP» (російською «Привіт, ESP»).</li>
-      <li id="wake-words-uk">Для останніх чотирьох слів потрібно один раз вручну оновити частину «Моделі та ресурси»
+      <li id="wake-words-uk"><strong>Останні чотири слова.</strong> Для останніх чотирьох слів потрібно один раз вручну оновити частину «Моделі та ресурси»
         за допомогою <a href="./">прошивальника</a>: оновлення через Wi-Fi її не змінює. Підключіть плату через USB, оберіть
         «Оновити», позначте «Моделі та ресурси» і XiaoZhi та запишіть. Налаштування і Wi-Fi зберігаються. До цього
         у списку залишаються шість попередніх слів.</li>
-      <li>Команди голосом: радіо, музика, плейлисти, погода, гучність, яскравість, нотатки, таймер, будильники, завдання, читання файлів і запис під диктовку.</li>
-      <li>Плата чує слово активації й під час музики та радіо: вона віднімає власний звук від сигналу мікрофона
+      <li><strong>Команди голосом:</strong> радіо, музика, плейлисти, погода, гучність, яскравість, нотатки, таймер, будильники, завдання, читання файлів і запис під диктовку.</li>
+      <li><strong>Придушення відлуння.</strong> Плата чує слово активації й під час музики та радіо: вона віднімає власний звук від сигналу мікрофона
         (придушення відлуння), з вбудованим і з зовнішнім підсилювачем.</li>
-      <li>Керування Home Assistant; адреса сервера задається на вебпорталі плати: налаштування, кнопка «Веб-портал»,
+      <li><strong>Розумний дім.</strong> Керування Home Assistant; адреса сервера задається на вебпорталі плати: налаштування, кнопка «Веб-портал»,
         сторінка відкривається на комп'ютері або телефоні в тій самій мережі.</li>
-      <li id="portal-uk">На вебпорталі також є: власні радіостанції, погода, музика на карті (завантаження,
-        скачування, видалення, папки), плейлисти, текстові файли (перегляд і редагування в браузері), нотатки, будильники і завдання.</li>
-      <li>На вебпорталі, вкладка «Wi-Fi»: збережені мережі, додавання за назвою і паролем, видалення; до десяти мереж. Паролі сторінка не показує.</li>
-      <li>На вебпорталі, вкладка «Налаштування»: увімкнути або вимкнути Audius, Bandcamp, подкасти і генерацію музики. Після зміни генерації музики плата перезавантажується.</li>
-      <li>«Поріг слова» в налаштуваннях звуку: що він менший, то легше плата чує слово активації, але то частіші хибні спрацювання.</li>
-      <li>«Гучність ШІ» в налаштуваннях звуку: мовлення асистента регулюється окремо від музики, радіо і сигналів.</li>
-      <li>Новини: стрічки (RSS або Atom) додаються на вебпорталі, вкладка «Новини», до десяти. Асистент читає заголовки і розповідає докладніше про вибрану новину.</li>
-      <li>Пошук в інтернеті через <a href="https://tavily.com">Tavily</a>: потрібен свій безкоштовний ключ, він вводиться на вебпорталі, вкладка «Налаштування»; після цього перезавантажте плату. Один пошук витрачає один кредит, запити надсилаються на сервери Tavily.</li>
-      <li>Вебпортал українською, російською та англійською, у польській прошивці й польською, зі світлою і темною темами.</li>
+      <li><strong>«Поріг слова» в налаштуваннях звуку:</strong> що він менший, то легше плата чує слово активації, але то частіші хибні спрацювання.</li>
+      <li><strong>«Гучність ШІ» в налаштуваннях звуку:</strong> мовлення асистента регулюється окремо від музики, радіо і сигналів.</li>
+      <li><strong>Новини:</strong> стрічки (RSS або Atom) додаються на вебпорталі, вкладка «Новини», до десяти. Асистент читає заголовки і розповідає докладніше про вибрану новину.</li>
+      <li><strong>Пошук в інтернеті через <a href="https://tavily.com">Tavily</a>:</strong> потрібен свій безкоштовний ключ, він вводиться на вебпорталі, вкладка «Налаштування»; після цього перезавантажте плату. Один пошук витрачає один кредит, запити надсилаються на сервери Tavily.</li>
     </ul>
+    </details>
 
-    <h2 id="notes-uk">Нотатки, таймер і читання вголос</h2>
+    <details class="more" id="notes-uk">
+      <summary><h2>Нотатки, таймер і читання вголос</h2></summary>
     <ul>
-      <li>Нотатки голосом: «Зроби нотатку: о 15:40 погодувати кота». Якщо вказано лише час, плата нагадує щодня; якщо ще
+      <li><strong>Нотатки голосом:</strong> «Зроби нотатку: о 15:40 погодувати кота». Якщо вказано лише час, плата нагадує щодня; якщо ще
         й день — один раз; без часу нотатка просто зберігається у списку. До 30 нотаток, після перезавантаження вони залишаються.
         Повтор в обрані дні тижня поки що не підтримується.</li>
-      <li>У призначений час плата показує вікно з нотаткою і подає сигнал. Поки ви не натиснете «ОК», сигнал повторюється
+      <li><strong>Нагадування.</strong> У призначений час плата показує вікно з нотаткою і подає сигнал. Поки ви не натиснете «ОК», сигнал повторюється
         раз на хвилину, усього п'ять разів, а вікно залишається. Радіо і музика на час сигналу ставляться на паузу. Одноразове
         нагадування, час якого минув, поки плата була вимкнена, показується після запуску з позначкою «пропущено».</li>
-      <li>Таймер голосом: «Постав таймер на 10 хвилин», до 24 годин. Він займає місце погоди на головному екрані та
+      <li><strong>Таймер голосом:</strong> «Постав таймер на 10 хвилин», до 24 годин. Він займає місце погоди на головному екрані та
         на заставці й подає сигнал наприкінці. Дотик до таймера пропонує зупинити його. Перезавантаження скидає
         таймер.</li>
-      <li id="texts-uk">Текстові файли з карти microSD: покладіть їх у папку <code>texts</code> у корені
+      <li id="texts-uk"><strong>Текстові файли з карти microSD:</strong> покладіть їх у папку <code>texts</code> у корені
         карти (.txt, .md, .csv, .json, .log). ШІ знаходить у них відповідь («Як почистити кавоварку?») або
         читає їх уголос («Прочитай щоденник подорожі»). Плата запам'ятовує, де зупинилася в довгому тексті: скажіть «читай
         далі».</li>
       <li><strong>Текст файлу, у якому ШІ шукає або який читає, надсилається на сервер XiaoZhi.</strong> Не кладіть
         у цю папку паролі та інші особисті дані.</li>
-      <li>Нотатки і файли з папки <code>texts</code> можна також додавати, змінювати й видаляти на вебпорталі
+      <li><strong>З комп'ютера.</strong> Нотатки і файли з папки <code>texts</code> можна також додавати, змінювати й видаляти на вебпорталі
         плати, вкладки «Нотатки» і «Тексти».</li>
-      <li>ШІ записує і під диктовку: «Запиши у файл покупки: молоко і хліб». Він створює файл у папці <code>texts</code> або дописує в наявний.</li>
-      <li>Кнопка «⋯» у меню відкриває список нотаток, список текстових файлів, сторінку «Будильники і завдання» і сторінку «Застосунки»; стрілка повертає назад.</li>
-      <li>На сторінці «Застосунки» гра «Політ ноти»: нота падає, дотик підкидає її, треба пролітати між стовпчиками еквалайзера. Музика при цьому грає далі, рекорд зберігається.</li>
+      <li><strong>ШІ записує і під диктовку:</strong> «Запиши у файл покупки: молоко і хліб». Він створює файл у папці <code>texts</code> або дописує в наявний.</li>
+      <li><strong>На екрані плати.</strong> Кнопка «⋯» у меню відкриває список нотаток, список текстових файлів, сторінку «Будильники і завдання» і сторінку «Застосунки»; стрілка повертає назад.</li>
+      <li><strong>На сторінці «Застосунки» гра «Політ ноти»:</strong> нота падає, дотик підкидає її, треба пролітати між стовпчиками еквалайзера. Музика при цьому грає далі, рекорд зберігається.</li>
     </ul>
+    </details>
 
-    <h2 id="alarms-uk">Будильники і завдання</h2>
+    <details class="more" id="alarms-uk">
+      <summary><h2>Будильники і завдання</h2></summary>
     <ul>
-      <li>Будильники, до десяти: час і дні тижня (без днів будильник спрацює один раз). Будить сигнал, усі треки карти, плейлист, створена музика або обрана радіостанція; гучність наростає до заданої. Якщо обрана музика не заграла за 15 секунд, звучить звичайний сигнал.</li>
-      <li>Коли будильник дзвонить, на екрані кнопки «+10 хв» і «Стоп»; без відповіді він замовкає через 30 хвилин. Музика або радіо, що грали до будильника, після нього продовжуються.</li>
-      <li>Завдання, до десяти: у заданий час вмикають радіостанцію, плейлист або трек (можна навперемішку і з повтором) або вимикають музику. Завдання на ввімкнення пропускається, якщо щось уже грає.</li>
-      <li>Ставляться голосом («Розбуди мене о 7 ранку», «О 8 ранку ввімкни радіо»), на екрані та на вебпорталі плати, вкладки «Будильники» і «Завдання».</li>
-      <li>Сторінка «Будильники і завдання» на екрані: натисніть на час і дату у верхньому рядку або на кнопку зі значком будильника в меню «⋯». Кнопка «+» додає, дотик до рядка відкриває редактор, перемикач вмикає і вимикає.</li>
-      <li>Будильники і завдання працюють, лише поки плату ввімкнено, і зберігаються після перезавантаження.</li>
+      <li><strong>Будильники, до десяти:</strong> час і дні тижня (без днів будильник спрацює один раз). Будить сигнал, усі треки карти, плейлист, створена музика або обрана радіостанція; гучність наростає до заданої. Якщо обрана музика не заграла за 15 секунд, звучить звичайний сигнал.</li>
+      <li><strong>Сигнал.</strong> Коли будильник дзвонить, на екрані кнопки «+10 хв» і «Стоп»; без відповіді він замовкає через 30 хвилин. Музика або радіо, що грали до будильника, після нього продовжуються.</li>
+      <li><strong>Завдання, до десяти:</strong> у заданий час вмикають радіостанцію, плейлист або трек (можна навперемішку і з повтором) або вимикають музику. Завдання на ввімкнення пропускається, якщо щось уже грає.</li>
+      <li><strong>Як поставити.</strong> Ставляться голосом («Розбуди мене о 7 ранку», «О 8 ранку ввімкни радіо»), на екрані та на вебпорталі плати, вкладки «Будильники» і «Завдання».</li>
+      <li><strong>Сторінка «Будильники і завдання» на екрані:</strong> натисніть на час і дату у верхньому рядку або на кнопку зі значком будильника в меню «⋯». Кнопка «+» додає, дотик до рядка відкриває редактор, перемикач вмикає і вимикає.</li>
+      <li><strong>Важливо.</strong> Будильники і завдання працюють, лише поки плату ввімкнено, і зберігаються після перезавантаження.</li>
     </ul>
+    </details>
 
-    <h2>Аватари</h2>
+    <details class="more" id="avatars-uk">
+      <summary><h2>Аватари</h2></summary>
     <ul>
       <li>Аніме-обличчя, яке реагує на розмову і на музику.</li>
       <li>Неонові очі.</li>
-      <li>Живі аватари, чотири персонажі: «Вона», «Він», «Вона 2», «Він 2». 27 виразів обличчя, моргання і погляд, рот рухається за звуком мовлення асистента; під музику з'являються ноти, без діла персонаж засинає.</li>
-      <li>Живим аватарам потрібні <a href="#sd-card-uk">файли на карті пам'яті</a>. Поки їх немає, у списку аватарів залишаються «Аніме» і «Неон».</li>
+      <li><strong>Живі аватари, чотири персонажі:</strong> «Вона», «Він», «Вона 2», «Він 2». 27 виразів обличчя, моргання і погляд, рот рухається за звуком мовлення асистента; під музику з'являються ноти, без діла персонаж засинає.</li>
+      <li><strong>Потрібна карта пам'яті.</strong> Живим аватарам потрібні <a href="#sd-card-uk">файли на карті пам'яті</a>. Поки їх немає, у списку аватарів залишаються «Аніме» і «Неон».</li>
     </ul>
+    </details>
 
-    <h2>Радіо і музика</h2>
+    <details class="more" id="music-uk">
+      <summary><h2>Радіо і музика</h2></summary>
     <ul>
-      <li>Інтернет-радіо: пошук станцій, обране; власні станції (назва й адреса потоку, зокрема HLS .m3u8) додаються на вебпорталі плати.</li>
-      <li>Музика з <a href="https://audius.co/">Audius</a>: безкоштовні треки незалежних виконавців за настроєм і жанром,
+      <li><strong>Інтернет-радіо:</strong> пошук станцій, обране; власні станції (назва й адреса потоку, зокрема HLS .m3u8) додаються на вебпорталі плати.</li>
+      <li><strong>Музика з <a href="https://audius.co/">Audius</a>:</strong> безкоштовні треки незалежних виконавців за настроєм і жанром,
         черга з перемішуванням і повтором, запуск голосом. Музика грає лише з інтернету, на плату нічого не зберігається. Умови
         сервісу: <a href="https://audius.co/legal/api-terms">API</a>,
         <a href="https://audius.co/legal/privacy-policy">конфіденційність</a>.</li>
-      <li>Якщо в Audius немає пісні, яку ви попросили голосом, її шукають на <a href="https://bandcamp.com/">Bandcamp</a>:
+      <li><strong>Bandcamp.</strong> Якщо в Audius немає пісні, яку ви попросили голосом, її шукають на <a href="https://bandcamp.com/">Bandcamp</a>:
         пісні виконавця з'являються на вкладці BC, де є також добірки за настроєм і жанром. Audius і Bandcamp
         вимикаються на вебпорталі плати, вкладка «Налаштування».</li>
-      <li>Подкасти: канали додаються на вебпорталі, вкладка «Подкасти», за назвою або адресою стрічки (RSS), до десяти. Новий канал можна знайти і голосом. У плеєрі вкладка POD: останні десять випусків каналу, пауза, перемотування на смузі та кнопками −15 і +30 секунд. Асистент вмикає випуск на прохання. Грають випуски в MP3; місце у випуску після перезавантаження не запам'ятовується.</li>
-      <li>Світломузика: світлодіод плати спалахує в такт музиці та радіо. Вмикається утриманням на обкладинці або еквалайзері в плеєрі чи в налаштуваннях звуку.</li>
-      <li>Плеєр MP3, WAV і FLAC з карти microSD: пісні з папки <code>music</code> та її вкладених папок,
+      <li><strong>Подкасти:</strong> канали додаються на вебпорталі, вкладка «Подкасти», за назвою або адресою стрічки (RSS), до десяти. Новий канал можна знайти і голосом. У плеєрі вкладка POD: останні десять випусків каналу, пауза, перемотування на смузі та кнопками −15 і +30 секунд. Асистент вмикає випуск на прохання. Грають випуски в MP3; місце у випуску після перезавантаження не запам'ятовується.</li>
+      <li><strong>Світломузика:</strong> світлодіод плати спалахує в такт музиці та радіо. Вмикається утриманням на обкладинці або еквалайзері в плеєрі чи в налаштуваннях звуку.</li>
+      <li><strong>Плеєр MP3, WAV і FLAC з карти microSD:</strong> пісні з папки <code>music</code> та її вкладених папок,
         обкладинки з файлів. Плейлисти складаються на вебпорталі (вкладка «Плейлисти») і перемикаються стрілками над
         списком SD.</li>
-      <li>Аналізатор спектра поруч із назвою треку; дотик перемикає на обкладинку.</li>
+      <li><strong>Спектр.</strong> Аналізатор спектра поруч із назвою треку; дотик перемикає на обкладинку.</li>
       <li>Короткий сигнал, якщо станція недоступна.</li>
-      <li>Музика з комп'ютера і створені ШІ треки — через програму <a href="bridge.html">FNK Music Bridge</a>.</li>
-      <li>Створені ШІ треки лежать на карті пам'яті і грають у вкладці SD, плейлист «Створена музика».</li>
+      <li><strong>З комп'ютера.</strong> Музика з комп'ютера і створені ШІ треки — через програму <a href="bridge.html">FNK Music Bridge</a>.</li>
+      <li><strong>Музика від ШІ.</strong> Створені ШІ треки лежать на карті пам'яті і грають у вкладці SD, плейлист «Створена музика».</li>
     </ul>
+    </details>
 
-    <h2>Погода та екран</h2>
+    <details class="more" id="weather-uk">
+      <summary><h2>Погода та екран</h2></summary>
     <ul>
-      <li>Погода на головному екрані: місто, значок, температура і стан неба. Дотик відкриває докладну сторінку: температура
+      <li><strong>Погода на головному екрані:</strong> місто, значок, температура і стан неба. Дотик відкриває докладну сторінку: температура
         за відчуттям, вологість, вітер і пориви, тиск, хмарність, опади, УФ-індекс, схід і захід сонця, прогноз на
         7 днів. Дані з Open-Meteo, MET Norway або Яндекс Погоди (на вибір); джерело вказано внизу
         сторінки. Показники й кількість днів залежать від джерела.</li>
-      <li>Для Яндекс Погоди потрібен власний безкоштовний ключ тарифу
+      <li><strong>Яндекс Погода.</strong> Для Яндекс Погоди потрібен власний безкоштовний ключ тарифу
         <a href="https://yandex.ru/pogoda/b2b/smarthome">«API розумного дому»</a>, який вводиться на вебпорталі
         плати, вкладка «Погода». Прогноз на 2 дні, оновлюється раз на годину.</li>
-      <li>Мініплеєр на головному екрані: що грає, джерело і кнопки назад / пауза / далі;
+      <li><strong>Мініплеєр на головному екрані:</strong> що грає, джерело і кнопки назад / пауза / далі;
         дотик відкриває список цього джерела.</li>
-      <li>Горизонтальна або вертикальна орієнтація: пункт «Орієнтація» в налаштуваннях екрана, застосовується після перезавантаження.</li>
-      <li>Частота екрана в налаштуваннях екрана: оберіть нижчу, якщо на екрані миготять сторонні лінії.</li>
-      <li>Таблиця екрана в налаштуваннях екрана: «Стандартна» або «Заводська», застосовується після перезавантаження. Панелі на платах відрізняються: якщо екран брижить або тримає слід попередньої картинки, спробуйте іншу.</li>
+      <li><strong>Горизонтальна або вертикальна орієнтація:</strong> пункт «Орієнтація» в налаштуваннях екрана, застосовується після перезавантаження.</li>
+      <li><strong>Частота екрана в налаштуваннях екрана:</strong> оберіть нижчу, якщо на екрані миготять сторонні лінії.</li>
+      <li><strong>Таблиця екрана в налаштуваннях екрана:</strong> «Стандартна» або «Заводська», застосовується після перезавантаження. Панелі на платах відрізняються: якщо екран брижить або тримає слід попередньої картинки, спробуйте іншу.</li>
       <li>«Нічний час» у налаштуваннях екрана, типово з 21:00 до 06:00: окрема яскравість для дня та ночі, тема «Авто» змінюється за цим самим часом.</li>
-      <li>«Розмір чату» в налаштуваннях екрана: рухомий рядок або текст відповіді з перенесенням на половину чи на всю ділянку аватара.</li>
-      <li>Яскравість; дві заставки на вибір, із часом, датою, погодою і позначкою радіо чи музики,
+      <li><strong>«Розмір чату» в налаштуваннях екрана:</strong> рухомий рядок або текст відповіді з перенесенням на половину чи на всю ділянку аватара.</li>
+      <li><strong>Заставки.</strong> Яскравість; дві заставки на вибір, із часом, датою, погодою і позначкою радіо чи музики,
         що грає: великий годинник або перекидний годинник із секундами; вимкнення екрана через заданий час: гасне підсвітка і вимикається сама матриця.</li>
       <li>На заставці також індикатор батареї з відсотками і назва того, що грає.</li>
-      <li id="temperature-uk">Температура в кімнаті: датчик DS18B20 замість зовнішнього мікрофона. VDD до 3,3 В, GND до GND, DQ до GPIO3 (IO3) і резистор 4,7 кОм між DQ і 3,3 В; на лінії один датчик. Вмикається в налаштуваннях звуку, рядок «Датчик t° (IO3)», після перезавантаження; «Вдома 22,5°» з'являється на картці погоди і на заставці.</li>
+      <li id="temperature-uk"><strong>Температура в кімнаті:</strong> датчик DS18B20 замість зовнішнього мікрофона. VDD до 3,3 В, GND до GND, DQ до GPIO3 (IO3) і резистор 4,7 кОм між DQ і 3,3 В; на лінії один датчик. Вмикається в налаштуваннях звуку, рядок «Датчик t° (IO3)», після перезавантаження; «Вдома 22,5°» з'являється на картці погоди і на заставці.</li>
       <li>Годинник у верхньому рядку; поправка годинника в системних налаштуваннях від −10 до +10 годин.</li>
       <li>Поворот екрана на 180° у налаштуваннях екрана, одразу, без перезавантаження.</li>
-      <li>Чотири кольорові теми на вибір: «Синя ніч», «Захід сонця», «Смарагд», «Графіт», кожна темна або світла; «Авто»
+      <li><strong>Чотири кольорові теми на вибір:</strong> «Синя ніч», «Захід сонця», «Смарагд», «Графіт», кожна темна або світла; «Авто»
         вмикає світлу вдень і темну вночі. Тема, її вигляд і аватар змінюються одразу, без
         перезавантаження.</li>
     </ul>
+    </details>
 
-    <h2>Звук</h2>
+    <details class="more" id="sound-uk">
+      <summary><h2>Звук</h2></summary>
     <ul>
       <li>Гучність, рівень мікрофона, відтворення одразу після запуску.</li>
-      <li>Вибір підсилювача в налаштуваннях звуку: вбудований або зовнішній I2S (сумісний із MAX98357A) на BCLK GPIO2,
+      <li><strong>Вибір підсилювача в налаштуваннях звуку:</strong> вбудований або зовнішній I2S (сумісний із MAX98357A) на BCLK GPIO2,
         WS GPIO21, DIN GPIO14. Зміна застосовується після перезавантаження.</li>
-      <li>Моно або стерео на зовнішньому виході: музика й радіо на двох динаміках через стереомодуль MAX98357A або
+      <li><strong>Моно або стерео на зовнішньому виході:</strong> музика й радіо на двох динаміках через стереомодуль MAX98357A або
         модуль PCM5102A. <a href="#stereo-uk">Схеми підключення</a>.</li>
-      <li>Вибір мікрофона в налаштуваннях звуку: вбудований або зовнішній I2S (INMP441) на SCK GPIO2, WS GPIO21,
+      <li><strong>Вибір мікрофона в налаштуваннях звуку:</strong> вбудований або зовнішній I2S (INMP441) на SCK GPIO2, WS GPIO21,
         SD GPIO3. Зміна застосовується після перезавантаження. Підсилення мікрофона змінюється кроками по 3&nbsp;дБ одразу
         і запам'ятовується окремо для вбудованого та зовнішнього мікрофона.</li>
     </ul>
+    </details>
 
-    <h2 id="amplifier-uk">Підключення зовнішнього підсилювача і мікрофона</h2>
+    <details class="more" id="web-portal-uk">
+      <summary><h2>Вебпортал</h2></summary>
+    <p>Сторінка самої плати: відкривається в браузері комп'ютера або телефона в тій самій мережі. Вмикається в налаштуваннях плати, кнопка «Веб-портал».</p>
+    <ul>
+      <li id="portal-uk"><strong>Що є на сторінках:</strong> власні радіостанції, погода, музика на карті (завантаження,
+        скачування, видалення, папки), плейлисти, текстові файли (перегляд і редагування в браузері), нотатки, будильники і завдання.</li>
+      <li><strong>Вкладка «Wi-Fi»:</strong> збережені мережі, додавання за назвою і паролем, видалення; до десяти мереж. Паролі сторінка не показує.</li>
+      <li><strong>Вкладка «Налаштування»:</strong> увімкнути або вимкнути Audius, Bandcamp, подкасти і генерацію музики. Після зміни генерації музики плата перезавантажується.</li>
+      <li><strong>Мови порталу.</strong> Вебпортал українською, російською та англійською, у польській прошивці й польською, зі світлою і темною темами.</li>
+    </ul>
+    </details>
+
+    <h2>Плата, підключення та оновлення</h2>
+    <details class="more" id="amplifier-uk">
+      <summary><h2>Підключення зовнішнього підсилювача і мікрофона</h2></summary>
     <p>Зовнішній підсилювач (модуль I2S MAX98357A і динамік 4 Ом) та зовнішній мікрофон (модуль I2S INMP441) можна підключити разом або окремо. На зображенні показано плату 4.0"; плата 2.8" підключається так само: на ній такий самий 4-контактний роз'єм. Лінія BCLK (SCK) на IO2 і лінія LRCLK (WS) на IO21 спільні й ідуть паралельно; відрізняються лише DIN підсилювача (IO14) і SD мікрофона (IO3). Підсилювач бере 5 В із роз'єму UART, мікрофон — лише 3,3 В із роз'єму I2C. Натисніть на схему, щоб відкрити її в повному розмірі.</p>
     <a href="assets/boards/es3c-audio.jpg"><img class="wiring" src="assets/boards/es3c-audio.jpg" alt="Підключення: підсилювач MAX98357A з динаміком і мікрофон INMP441, приєднані до плати"></a>
     <h3 id="amplifier-wiring-uk">Підсилювач</h3>
@@ -1255,7 +1468,7 @@
     </table></div>
     <ul>
       <li>Рядок «Зовнішній» (вихід) працює лише тоді, коли обрано зовнішній підсилювач. Зміна застосовується після перезавантаження.</li>
-      <li>Голос асистента і системні звуки залишаються моно: вони однакові в обох каналах.</li>
+      <li><strong>Голос асистента і системні звуки залишаються моно:</strong> вони однакові в обох каналах.</li>
       <li>Зовнішній мікрофон працює разом зі стерео і підключається, як на схемі вище.</li>
       <li>Плати 4.0" і 2.8" підключаються однаково. Підключайте з вимкненим живленням.</li>
     </ul>
@@ -1265,27 +1478,23 @@
     <h4 id="stereo-pcm5102a-uk">Модуль PCM5102A</h4>
     <p>У нього лінійний вихід: потрібен окремий підсилювач або активні колонки, динамік безпосередньо до нього підключати не можна. З'єднайте SCK із GND, інакше можливі шум або тиша. FMT, FLT і DEMP ідуть на GND, а XSMT — на 3.3V; на багатьох модулях це вже зроблено паяними перемичками.</p>
     <a href="assets/boards/es3c-stereo-pcm5102a-en.svg"><img class="wiring" src="assets/boards/es3c-stereo-pcm5102a-en.svg" loading="lazy" alt="Підключення: модуль PCM5102A, VIN до 5V, GND і SCK до GND, BCK до IO2, LCK до IO21, DIN до IO14, лінійний вихід на підсилювач"></a>
+    </details>
 
-    <h2>Оновлення і мови</h2>
+    <details class="more" id="updates-uk">
+      <summary><h2>Оновлення і мови</h2></summary>
     <ul>
-      <li>Інтерфейс російською, англійською, українською та польською (польська поки встановлюється через USB). Після зміни мови в системних налаштуваннях плата завантажує
+      <li><strong>Мови.</strong> Інтерфейс російською, англійською, українською та польською (польська поки встановлюється через USB). Після зміни мови в системних налаштуваннях плата завантажує
         збірку цією мовою через Wi-Fi.</li>
-      <li>Оновлення через Wi-Fi записуються в запасний розділ: попередня версія залишається на платі. Частина «Моделі
+      <li><strong>Оновлення через Wi-Fi записуються в запасний розділ:</strong> попередня версія залишається на платі. Частина «Моделі
         та ресурси» (слова активації, шрифти) так не оновлюється, лише через USB.</li>
-      <li>Коли перевірка знаходить нову версію, плата показує, що змінилося, і запитує, чи оновлювати.</li>
+      <li><strong>Перевірка версії.</strong> Коли перевірка знаходить нову версію, плата показує, що змінилося, і запитує, чи оновлювати.</li>
       <li>Встановлення і відновлення через USB на сторінці <a href="./">прошивальника</a>.</li>
       <li>Кнопка «Reset» у системних налаштуваннях перезавантажує плату.</li>
     </ul>
+    </details>
 
-    <h2>Чим відрізняються плати</h2>
-    <div class="scroll"><table>
-      <tr><th></th><th>ES3C40P</th><th>ES3C28P</th></tr>
-      <tr><td>Екран</td><td>4.0", 480 × 320</td><td>2.8", 320 × 240</td></tr>
-      <tr><td>Інтерфейс</td><td>повний розмір</td><td>той самий, зменшений: менші шрифти й аватар</td></tr>
-    </table></div>
-    <p>Можливості обох плат однакові, але в кожної своя прошивка: оберіть свою плату на сторінці прошивальника.</p>
-
-    <h2 id="case-uk">Корпус для плати 4.0"</h2>
+    <details class="more" id="case-uk">
+      <summary><h2>Корпус для плати 4.0"</h2></summary>
     <div class="download">
       <span><strong>ES3C40P_case_V22.zip, 6,4 МБ</strong><small>Моделі для 3D-друку: STL для друку, STEP для змін і складена модель 3MF.</small></span>
       <a class="button" href="factory/ES3C40P/ES3C40P_case_V22.zip" download>Завантажити</a>
@@ -1296,11 +1505,11 @@
     </details>
     <p><strong>Корпус не друкувався і фізично не перевірявся.</strong> Перед друком порівняйте моделі зі своєю платою і динаміком.</p>
     <ul>
-      <li>Корпус: 180 × 73 × 45 мм (<code>FNK0104S_case_V22</code>).</li>
-      <li>Задня кришка, що вставляється в корпус: 174,6 × 67,6 мм (<code>FNK0104S_back_cover_V22</code>).</li>
+      <li><strong>Корпус:</strong> 180 × 73 × 45 мм (<code>FNK0104S_case_V22</code>).</li>
+      <li><strong>Задня кришка, що вставляється в корпус:</strong> 174,6 × 67,6 мм (<code>FNK0104S_back_cover_V22</code>).</li>
       <li>Притискач для круглого динаміка, 58 × 58 мм (<code>YD50_clamp_V22</code>).</li>
       <li>У торцевій стінці намічено вікно 13 × 8,6 мм для мініатюрного клавішного вимикача з рамкою 15 × 10,5 мм. Воно закрите заглушкою на тонких перемичках: виріжте її, якщо ставите вимикач.</li>
-      <li>Лише для ES3C40P: до плати 2.8" цей корпус не підходить.</li>
+      <li><strong>Лише для ES3C40P:</strong> до плати 2.8" цей корпус не підходить.</li>
     </ul>
 
     <h3>Розміри динаміків, на які розраховано корпус</h3>
@@ -1312,8 +1521,10 @@
       <tr><td>Кріплення</td><td>притискачем з архіву, 4 гвинти</td><td>отвори фланця 43 × 43 ± 2 мм (60 ± 2 мм по діагоналі)</td></tr>
     </table></div>
     <p>Отвори під гвинти динаміка в моделі утворюють квадрат 42,4 × 42,4 мм.</p>
+    </details>
 
-    <h2 id="sd-card-uk">Карта пам'яті</h2>
+    <details class="more" id="sd-card-uk">
+      <summary><h2>Карта пам'яті</h2></summary>
     <p>Карта потрібна для живих аватарів, вашої музики і текстових файлів. Архів із <a href="./">файлами для SD-карти</a> завантажується на сторінці прошивальника. Розпакуйте його на комп'ютері в корінь карти microSD (FAT32) і вставте карту в плату.</p>
     <div class="scroll"><table>
       <tr><th>На карті</th><th>Для чого</th></tr>
@@ -1321,13 +1532,7 @@
       <tr><td><code>music</code></td><td>Ваша музика (MP3, WAV, FLAC), можна з вкладеними папками. Плейлисти лежать у <code>music/playlists</code>.</td></tr>
       <tr><td><code>texts</code></td><td>Текстові файли для асистента: .txt, .md, .csv, .json, .log.</td></tr>
     </table></div>
-
-    <h2>Що знадобиться</h2>
-    <ul>
-      <li>Плата ES3C40P або ES3C28P (ESP32-S3, 16 МБ флеш-пам'яті) і кабель USB.</li>
-      <li>Мережа Wi-Fi 2,4 ГГц.</li>
-      <li>За бажанням: карта microSD (FAT32) з <a href="#sd-card-uk">файлами для SD-карти</a> для живих аватарів, вашою музикою і текстовими файлами; зовнішній підсилювач I2S; зовнішній мікрофон I2S (INMP441) або датчик температури DS18B20.</li>
-    </ul>
+    </details>
   </main>
 
   <footer>

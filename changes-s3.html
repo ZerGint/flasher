@@ -7,7 +7,7 @@
   <title>Что нового в прошивке ES3C</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="assets/lang.js?v=aa7e318f"></script>
-  <link rel="stylesheet" href="assets/style.css?v=5b7f4cbe">
+  <link rel="stylesheet" href="assets/style.css?v=4cb628b6">
 </head>
 <body>
   <header><div class="in">
@@ -57,7 +57,8 @@
       <li>Локальный сервер пока в разработке.</li>
     </ul>
 
-    <h2>1.3.20 <small>30 декабря 2026</small></h2>
+    <details class="more">
+      <summary><h2>1.3.20 <small>30 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.19 и более ранних: настройки системы, проверка обновления. Настройки сохраняются. Файлы для карты памяти те же, что для 1.3.17.</p>
     <ul>
       <li>Новое: подкасты. Канал добавляется на веб-портале, вкладка «Подкасты»: вставьте адрес ленты (RSS), до десяти каналов. После этого в плеере рядом с SD, AS и BC появляется POD с последними десятью выпусками. Есть пауза, перемотка по полосе и кнопками −15 и +30 секунд. Ассистент включает выпуск по просьбе, а если канал или выпуск не назван, уточняет. Играют выпуски в MP3. Место в выпуске после перезагрузки или другого выпуска не запоминается.</li>
@@ -68,16 +69,18 @@
       <li>Настройки звука: «Громкость ИИ», речь ассистента регулируется отдельно от музыки, радио и сигналов.</li>
       <li>Настройки звука: «Порог слова». Чем он меньше, тем легче плата слышит слово активации, но тем чаще ложные срабатывания. Действует сразу, для каждого слова хранится отдельно.</li>
     </ul>
-
-    <h2>1.3.19 <small>29 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.19 <small>29 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.18 и более ранних: настройки системы, проверка обновления. Настройки сохраняются. Файлы для карты памяти те же, что для 1.3.17.</p>
     <ul>
       <li>Экран по умолчанию снова запускается так же, как до 1.3.18. Настройки экрана из 1.3.18 подошли не всем платам: на одних они убрали рябь и след прежней картинки, на других остаточное изображение, наоборот, появилось. Панели на платах с одним названием отличаются.</li>
       <li>Новое в настройках экрана, внизу страницы: «Таблица экрана», «Стандартная» или «Заводская»; применяется после перезагрузки. «Стандартная» работала во всех версиях до 1.3.18, «Заводская» — то, что включала 1.3.18. Если 1.3.18 улучшила ваш экран, выберите «Заводская»; если экран рябит или держит след картинки, попробуйте другую.</li>
       <li>Плата 4.0": в заводской таблице исправлен пропущенный параметр (ток выходных каскадов матрицы).</li>
     </ul>
-
-    <h2>1.3.18 <small>29 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.18 <small>29 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.17 и более ранних: настройки системы, проверка обновления. Настройки сохраняются. Файлы для карты памяти те же, что для 1.3.17.</p>
     <ul>
       <li>Экран 2.8" (ES3C28P) запускается с заводскими настройками платы вместо стандартных настроек драйвера: другие напряжения матрицы и гамма. На плате, где экран держал след прежней картинки и показывал чёрточки на заставке, чёрточки пропали, а след стал слабее. Уже появившийся след сходит не сразу.</li>
@@ -85,8 +88,9 @@
       <li>«Гасить экран» теперь выключает не только подсветку, но и саму матрицу: через минуту после появления заставки. Касание, кнопка или разговор с ассистентом включают экран, как раньше.</li>
       <li>Новое: страница «Приложения», четвёртая кнопка в меню «⋯». На ней первая игра, «Полёт ноты»: нота падает, касание подбрасывает её, нужно пролетать между столбиками эквалайзера. Музыка при этом продолжает играть, рекорд сохраняется; игра ждёт, пока говорит ассистент или звонит будильник.</li>
     </ul>
-
-    <h2>1.3.17 <small>27 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.17 <small>27 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.16 и более ранних: настройки системы, проверка обновления. Настройки сохраняются.</p>
     <ul>
       <li>Новое: живые аватары, четыре персонажа: «Она», «Он», «Она 2», «Он 2». Лицо моргает, смотрит по сторонам и меняет выражение по настроению ответа, рот двигается по звуку речи ассистента; под музыку появляются ноты, без дела персонаж засыпает. Файлы персонажей лежат на карте памяти: скачайте архив «Файлы для SD-карты» на <a href="./">странице прошивки</a> и распакуйте его в корень карты. Пока файлов на карте нет, в списке аватаров остаются «Аниме» и «Неон».</li>
@@ -102,16 +106,18 @@
       <li>Настройки экрана: аватар и тема выбираются из выпадающего списка.</li>
       <li>Исправлено: на плате 2.8" в окне с адресом веб-портала кнопка закрывала адрес.</li>
     </ul>
-
-    <h2>1.3.16 <small>21 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.16 <small>21 декабря 2026</small></h2></summary>
     <p>Срочное исправление. Приходит обновлением по Wi-Fi с 1.3.15 и более ранних: настройки системы, проверка
       обновления. Настройки сохраняются.</p>
     <ul>
       <li>Исправлено: в 1.3.15 плата перезагружалась, если после включения первой командой попросить голосом
         включить музыку с карты памяти.</li>
     </ul>
-
-    <h2>1.3.15 <small>21 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.15 <small>21 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.14 и более ранних: настройки системы, проверка обновления. Настройки
       сохраняются.</p>
     <ul>
@@ -133,8 +139,9 @@
         играет.</li>
       <li>В настройках звука строка «Внешний выход» называется короче: «Внешний».</li>
     </ul>
-
-    <h2>1.3.14 <small>20 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.14 <small>20 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.13 и более ранних: настройки системы, проверка обновления. Настройки
       сохраняются.</p>
     <ul>
@@ -146,8 +153,9 @@
       <li>Плеер и мини-плеер показывают источник и формат: «SD · FLAC», «AS · MP3», «BC · MP3», «Радио · AAC».
         Длинная строка бежит вбок.</li>
     </ul>
-
-    <h2>1.3.13 <small>19 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.13 <small>19 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.12 и более ранних: настройки системы, проверка обновления. Настройки
       сохраняются.</p>
     <ul>
@@ -168,8 +176,9 @@
       <li>Радио: надписи пустых вкладок «Мои» и «★» хорошо видны, между вкладками не выглядывает заголовок.</li>
       <li>Плата 2.8": касания у верхнего и нижнего края экрана засчитываются точнее.</li>
     </ul>
-
-    <h2>1.3.12 <small>13 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.12 <small>13 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.11 и более ранних: настройки системы, проверка обновления. Настройки
       сохраняются.</p>
     <ul>
@@ -177,8 +186,9 @@
         принимает сервер XiaoZhi. Похожие инструменты объединены, функции остались прежними.</li>
       <li>ИИ называет текстовые файлы без «txt» и подчёркиваний: «рецепт борща».</li>
     </ul>
-
-    <h2>1.3.11 <small>13 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.11 <small>13 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.10: настройки системы, проверка обновления. Настройки сохраняются.</p>
     <ul>
       <li>Новое: заметки и напоминания голосом. «Сделай заметку: в 15:40 покормить кота»: в нужное время плата
@@ -200,8 +210,9 @@
     </ul>
     <p><a href="about-s3.html#notes">Подробнее о заметках, таймере и чтении</a>. На плате 2.8" новые окна проверены
       только расчётом, не на самой плате. Если что-то не помещается, напишите.</p>
-
-    <h2>1.3.10 <small>13 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.10 <small>13 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.9: настройки системы, проверка обновления. Настройки сохраняются.</p>
     <ul>
       <li>Новое: стерео на внешнем выходе. Музыка и радио играют на два динамика через стереомодуль MAX98357A или
@@ -219,8 +230,9 @@
       <li>Радио: увеличен сетевой буфер, чтобы при неровной связи было меньше пауз.</li>
       <li>Исправлено: на плате 2.8" в вертикальном виде температура с минусом переносилась на вторую строку.</li>
     </ul>
-
-    <h2>1.3.9 <small>12 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.9 <small>12 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.8: настройки системы, проверка обновления. Настройки сохраняются.</p>
     <ul>
       <li>Новое: вертикальный экран. В настройках экрана «Ориентация»: горизонтальная или вертикальная, применяется
@@ -237,8 +249,9 @@
     </ul>
     <p>Вертикальный вид на плате 2.8" проверен только на макете, не на самой плате. Если что-то не помещается или
       касание не совпадает с картинкой, напишите.</p>
-
-    <h2>1.3.8 <small>11 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.8 <small>11 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.7: настройки системы, проверка обновления. Настройки сохраняются.</p>
     <ul>
       <li>Новое: светлые темы. В настройках экрана «Вид темы»: тёмная, светлая или «Авто» (днём светлая,
@@ -257,8 +270,9 @@
         перенесена в настройки звука.</li>
       <li>Верхняя строка, кнопки и списки радио и музыки окрашиваются по выбранной теме.</li>
     </ul>
-
-    <h2>1.3.7 <small>8 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.7 <small>8 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.6: настройки системы, проверка обновления. Настройки сохраняются.</p>
     <ul>
       <li>Исправлено: после кнопки «Проверить» в настройках системы плата могла зависнуть. Экран и кнопки
@@ -267,8 +281,9 @@
       <li>Исправлено: окно с описанием изменений после проверки не открывалось. Теперь, если есть новая
         версия, оно показывается.</li>
     </ul>
-
-    <h2>1.3.6 <small>8 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.6 <small>8 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.5: настройки системы, проверка обновления. Настройки сохраняются.</p>
     <ul>
       <li>Исправлено: после долгого простоя на заставке плата слышала слово активации, но начинала слушать
@@ -278,8 +293,9 @@
         несколько секунд сама снова включает слово активации. Раньше помогал только перезапуск или
         переключение микрофона.</li>
     </ul>
-
-    <h2>1.3.5 <small>7 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.5 <small>7 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.4: настройки системы, проверка обновления. Настройки сохраняются.</p>
     <ul>
       <li>Новое: что нового в обновлении. Если кнопка «Проверить» нашла новую версию, открывается окно с кратким
@@ -287,15 +303,17 @@
         начиная с перехода с 1.3.5 на более новую версию.</li>
       <li>Поправка часов в настройках системы: от −10 до +10 часов вместо −2…+2. Выбранная поправка сохраняется.</li>
     </ul>
-
-    <h2>1.3.4 <small>5 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.4 <small>5 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.3: настройки системы, проверка обновления. Настройки сохраняются.</p>
     <ul>
       <li>Новое: поворот экрана. Настройки, «Экран», карточка «Поворот экрана» внизу страницы: 0° или 180°.
         Изображение и касания переворачиваются сразу, без перезагрузки; выбор сохраняется.</li>
     </ul>
-
-    <h2>1.3.3 <small>4 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.3 <small>4 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.2: настройки системы, проверка обновления. Настройки сохраняются.</p>
     <ul>
       <li>Новое: свои радиостанции. Название и адрес потока вводятся на веб-портале платы: Настройки, карточка «Home
@@ -307,8 +325,9 @@
       <li>Радио: звук накапливается до 4 секунд вместо 1,8 (у HLS до 5), воспроизведение по-прежнему начинается через
         1,8 секунды. Индикатор буфера на странице плеера считает от полной ёмкости.</li>
     </ul>
-
-    <h2>1.3.2 <small>2 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.2 <small>2 декабря 2026</small></h2></summary>
     <p>Приходит обновлением по Wi-Fi с 1.3.1: настройки системы, проверка обновления. Настройки сохраняются.</p>
     <ul>
       <li>Новое: внешний микрофон I2S (INMP441), подключается к 4-контактному разъёму (IO2, IO21, IO3). Выбор микрофона в
@@ -319,8 +338,9 @@
       <li>Audius: если несколько треков подряд не запустились, в списке появляется подсказка «Audius не отвечает. Нажмите,
         чтобы повторить».</li>
     </ul>
-
-    <h2>1.3.1 <small>2 декабря 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.1 <small>2 декабря 2026</small></h2></summary>
     <p>С 1.3.0 обновление приходит по Wi-Fi: настройки системы, проверка обновления. Настройки сохраняются.</p>
     <ul>
       <li>Новое: музыка из <a href="https://audius.co/">Audius</a> в плеере, переключатель <code>SD</code> |
@@ -345,8 +365,9 @@
       <li>Условия Audius: <a href="https://audius.co/legal/api-terms">API</a>,
         <a href="https://audius.co/legal/privacy-policy">конфиденциальность</a>.</li>
     </ul>
-
-    <h2>1.3.0 <small>30 ноября 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.0 <small>30 ноября 2026</small></h2></summary>
     <p><strong>Переход с прошивок до 1.3.0 — только по USB.</strong> В 1.3.0 новая разметка памяти, а старые версии
       ищут обновления в другом месте, поэтому по Wi-Fi 1.3.0 на них не придёт. Один раз прошейте плату на странице
       <a href="./">прошивки</a>. Полная установка стирает настройки: Wi-Fi и остальное нужно будет задать заново.</p>
@@ -362,6 +383,7 @@
       <li>Убраны поиск и проигрывание музыки из интернета; радио и музыка с карты памяти остаются.</li>
       <li>Списки компонентов и лицензий: на странице <a href="licenses/">лицензий</a>.</li>
     </ul>
+    </details>
   </main>
 
   <main data-in="en" hidden>
@@ -381,7 +403,8 @@
       <li>The local server is still in development.</li>
     </ul>
 
-    <h2>1.3.20 <small>30 December 2026</small></h2>
+    <details class="more">
+      <summary><h2>1.3.20 <small>30 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.19 and earlier: system settings, check for updates. Your settings are kept. The files for the memory card are the same as for 1.3.17.</p>
     <ul>
       <li>New: podcasts. Add a channel on the web portal, the "Podcasts" tab: paste the address of the feed (RSS), up to ten channels. POD then appears in the player next to SD, AS and BC, with the last ten episodes. There is a pause, seeking on the bar and with the −15 and +30 seconds buttons. The assistant plays an episode when asked, and asks back if you did not name the channel or the episode. Episodes in MP3 play. The place in an episode is not remembered after a restart or another episode.</li>
@@ -392,16 +415,18 @@
       <li>Sound settings: "AI volume", the speech of the assistant is set apart from music, radio and signals.</li>
       <li>Sound settings: "Word threshold". The lower it is, the easier the board hears the wake word, but the more false starts there are. It works at once and is kept for each word separately.</li>
     </ul>
-
-    <h2>1.3.19 <small>29 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.19 <small>29 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.18 and earlier: system settings, check for updates. Your settings are kept. The files for the memory card are the same as for 1.3.17.</p>
     <ul>
       <li>By default the screen starts the way it did before 1.3.18 again. The screen settings of 1.3.18 did not suit every board: on some they removed the ripple and the trace of the previous picture, on others a ghost image appeared instead. Panels on boards of the same name differ.</li>
       <li>New in the screen settings, at the bottom of the page: "Screen table", "Standard" or "Factory"; a restart applies it. "Standard" is what every version before 1.3.18 used, "Factory" is what 1.3.18 switched on. If 1.3.18 made your screen better, choose "Factory"; if the screen ripples or keeps a trace of the picture, try the other one.</li>
       <li>The 4.0" board: a missing value in the factory table is fixed (the driving current of the panel outputs).</li>
     </ul>
-
-    <h2>1.3.18 <small>29 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.18 <small>29 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.17 and earlier: system settings, check for updates. Your settings are kept. The files for the memory card are the same as for 1.3.17.</p>
     <ul>
       <li>The 2.8" screen (ES3C28P) starts with the board's factory settings instead of the driver's standard ones: different panel voltages and gamma. On a board whose screen kept a trace of the previous picture and showed dashes on the screensaver, the dashes are gone and the trace is weaker. A trace that has already formed fades slowly.</li>
@@ -409,8 +434,9 @@
       <li>"Screen off" now switches off the panel itself, not only the backlight: one minute after the screensaver appears. A touch, the button or a conversation with the assistant turns the screen on as before.</li>
       <li>New: the "Apps" page, the fourth button of the "⋯" menu. It holds the first game, "Note Flight": the note falls, a tap tosses it up, and you fly it through the gaps between equalizer bars. Music keeps playing, the best score is saved; the game waits while the assistant talks or an alarm rings.</li>
     </ul>
-
-    <h2>1.3.17 <small>27 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.17 <small>27 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.16 and earlier: system settings, check for updates. Your settings are kept.</p>
     <ul>
       <li>New: live avatars, four characters: "She", "He", "She 2", "He 2". The face blinks, glances around and changes its expression with the mood of the answer, the mouth moves with the sound of the assistant's speech; notes appear with music, and an idle character falls asleep. The character files are kept on the memory card: download the "Files for the SD card" archive on the <a href="./">flasher page</a> and unpack it into the root of the card. Until the files are on the card, the avatar list keeps "Anime" and "Neon".</li>
@@ -426,16 +452,18 @@
       <li>Screen settings: the avatar and the theme are chosen from drop-down lists.</li>
       <li>Fixed: on the 2.8" board the button covered the address in the web portal address window.</li>
     </ul>
-
-    <h2>1.3.16 <small>21 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.16 <small>21 December 2026</small></h2></summary>
     <p>An urgent fix. Arrives over Wi-Fi from 1.3.15 and earlier: system settings, check for updates. Your settings are
       kept.</p>
     <ul>
       <li>Fixed: in 1.3.15 the board restarted when the first thing asked by voice after power-on was to play music from
         the memory card.</li>
     </ul>
-
-    <h2>1.3.15 <small>21 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.15 <small>21 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.14 and earlier: system settings, check for updates. Your settings are kept.</p>
     <ul>
       <li>New: the wake word is heard during music and radio too. The board subtracts its own sound from the microphone
@@ -454,8 +482,9 @@
       <li>After "next track", "previous" and "resume" the board does not wait for more talk and plays at once.</li>
       <li>In the sound settings the "External output" row is now called just "External".</li>
     </ul>
-
-    <h2>1.3.14 <small>20 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.14 <small>20 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.13 and earlier: system settings, check for updates. Your settings are kept.</p>
     <ul>
       <li>Fixed: switching the track with the "next" button during a FLAC file restarted the board.</li>
@@ -466,8 +495,9 @@
       <li>The player and the mini player show the source and the format: "SD · FLAC", "AS · MP3", "BC · MP3",
         "Radio · AAC". A long line runs sideways.</li>
     </ul>
-
-    <h2>1.3.13 <small>19 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.13 <small>19 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.12 and earlier: system settings, check for updates. Your settings are kept.</p>
     <ul>
       <li>Fixed: saying the wake word while the face slept with closed eyes could hang the board: the face woke up, but
@@ -488,16 +518,18 @@
         tabs.</li>
       <li>2.8" board: touches near the top and bottom edges of the screen land more accurately.</li>
     </ul>
-
-    <h2>1.3.12 <small>13 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.12 <small>13 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.11 and earlier: system settings, check for updates. Your settings are kept.</p>
     <ul>
       <li>Fixed: with the GEN tab (generated music) on, a board with 1.3.11 gave the AI more tools than the XiaoZhi
         server accepts. Similar tools are merged; nothing they can do was removed.</li>
       <li>The AI names text files without "txt" and underscores: "borscht recipe".</li>
     </ul>
-
-    <h2>1.3.11 <small>13 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.11 <small>13 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.10: system settings, check for updates. Your settings are kept.</p>
     <ul>
       <li>New: notes and reminders by voice. "Make a note: feed the cat at 15:40": at that time the board shows a window
@@ -518,8 +550,9 @@
     </ul>
     <p><a href="about-s3.html#notes-en">More about notes, the timer and reading</a>. On the 2.8" board the new windows
       were checked by calculation only, not on the board itself. If something does not fit, write to us.</p>
-
-    <h2>1.3.10 <small>13 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.10 <small>13 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.9: system settings, check for updates. Your settings are kept.</p>
     <ul>
       <li>New: stereo on the external output. Music and radio play on two speakers through a MAX98357A stereo module
@@ -537,8 +570,9 @@
       <li>Radio: a larger network buffer, for fewer pauses on an uneven connection.</li>
       <li>Fixed: on the 2.8" board in portrait a temperature with a minus wrapped to a second line.</li>
     </ul>
-
-    <h2>1.3.9 <small>12 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.9 <small>12 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.8: system settings, check for updates. Your settings are kept.</p>
     <ul>
       <li>New: portrait screen. In the screen settings, Orientation: landscape or portrait, applied after a restart.
@@ -555,8 +589,9 @@
     </ul>
     <p>The portrait view of the 2.8" board was checked on a mock-up only, not on the board itself. If something does
       not fit or a touch does not match the picture, please tell us.</p>
-
-    <h2>1.3.8 <small>11 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.8 <small>11 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.7: system settings, check for updates. Your settings are kept.</p>
     <ul>
       <li>New: light themes. In the screen settings, Theme mode: dark, light or Auto (light by day, dark at night,
@@ -575,8 +610,9 @@
         sound settings.</li>
       <li>The top bar, the buttons and the radio and music lists follow the chosen theme.</li>
     </ul>
-
-    <h2>1.3.7 <small>8 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.7 <small>8 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.6: system settings, check for updates. Your settings are kept.</p>
     <ul>
       <li>Fixed: after the "Check" button in the system settings the board could hang. The screen and the
@@ -585,8 +621,9 @@
       <li>Fixed: the window with the changes did not open after a check. It now appears when there is a new
         version.</li>
     </ul>
-
-    <h2>1.3.6 <small>8 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.6 <small>8 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.5: system settings, check for updates. Your settings are kept.</p>
     <ul>
       <li>Fixed: after a long idle on the screensaver the board heard the wake word but started listening only
@@ -596,8 +633,9 @@
         wake word back on by itself within a few seconds. Before, only a restart or switching the microphone
         helped.</li>
     </ul>
-
-    <h2>1.3.5 <small>7 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.5 <small>7 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.4: system settings, check for updates. Your settings are kept.</p>
     <ul>
       <li>New: what is new in an update. When the "Check" button finds a new version, a window shows a short
@@ -606,15 +644,17 @@
       <li>Clock correction in the system settings: from −10 to +10 hours instead of −2…+2. The chosen correction is
         kept.</li>
     </ul>
-
-    <h2>1.3.4 <small>5 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.4 <small>5 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.3: system settings, check for updates. Your settings are kept.</p>
     <ul>
       <li>New: screen rotation. Settings, "Screen", the "Screen rotation" card at the bottom of the page: 0° or 180°.
         The picture and the touch turn at once, without a restart; the choice is kept.</li>
     </ul>
-
-    <h2>1.3.3 <small>4 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.3 <small>4 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.2: system settings, check for updates. Your settings are kept.</p>
     <ul>
       <li>New: your own radio stations. Enter a name and the address of the stream on the web portal of the board:
@@ -628,8 +668,9 @@
       <li>Radio: the sound is buffered up to 4 seconds instead of 1.8 (5 for HLS); playback still starts after 1.8
         seconds. The buffer bar of the player counts from the full capacity.</li>
     </ul>
-
-    <h2>1.3.2 <small>2 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.2 <small>2 December 2026</small></h2></summary>
     <p>Arrives over Wi-Fi from 1.3.1: system settings, check for updates. Your settings are kept.</p>
     <ul>
       <li>New: an external I2S microphone (INMP441), connected to the 4-pin connector (IO2, IO21, IO3). Choose it in the
@@ -640,8 +681,9 @@
       <li>Audius: when several tracks in a row do not start, a note "Audius is not responding. Tap to try again" appears in
         the list.</li>
     </ul>
-
-    <h2>1.3.1 <small>2 December 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.1 <small>2 December 2026</small></h2></summary>
     <p>From 1.3.0 the update arrives over Wi-Fi: system settings, check for updates. Your settings are kept.</p>
     <ul>
       <li>New: music from <a href="https://audius.co/">Audius</a> in the player, an <code>SD</code> |
@@ -666,8 +708,9 @@
       <li>Audius terms: <a href="https://audius.co/legal/api-terms">API</a>,
         <a href="https://audius.co/legal/privacy-policy">privacy</a>.</li>
     </ul>
-
-    <h2>1.3.0 <small>30 November 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.0 <small>30 November 2026</small></h2></summary>
     <p><strong>Moving from firmware older than 1.3.0 needs USB.</strong> 1.3.0 has a new memory layout, and older
       versions look for updates elsewhere, so 1.3.0 will not reach them over Wi-Fi. Flash the board once on the
       <a href="./">flasher</a> page. A full installation erases the settings: you will set up Wi-Fi and the rest
@@ -684,6 +727,7 @@
       <li>Searching and playing music from the internet is removed; radio and music from the memory card stay.</li>
       <li>Component and licence lists: on the <a href="licenses/">licences</a> page.</li>
     </ul>
+    </details>
   </main>
 
   <main data-in="pl" hidden>
@@ -703,7 +747,8 @@
       <li>Serwer lokalny jest nadal w przygotowaniu.</li>
     </ul>
 
-    <h2>1.3.20 <small>30 grudnia 2026</small></h2>
+    <details class="more">
+      <summary><h2>1.3.20 <small>30 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.19 i starszych: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane. Pliki na kartę pamięci są te same co dla 1.3.17.</p>
     <ul>
       <li>Nowość: podcasty. Kanał dodaje się na portalu WWW, zakładka „Podcasts”: wklej adres kanału RSS, do dziesięciu kanałów. W odtwarzaczu obok SD, AS i BC pojawia się wtedy POD z dziesięcioma ostatnimi odcinkami. Jest pauza, przewijanie na pasku i przyciskami −15 i +30 sekund. Asystent włącza odcinek na prośbę, a jeśli nie podasz kanału lub odcinka, dopyta. Odtwarzane są odcinki w MP3. Miejsce w odcinku nie jest pamiętane po ponownym uruchomieniu ani po innym odcinku.</li>
@@ -714,16 +759,18 @@
       <li>Ustawienia dźwięku: „AI volume”, mowę asystenta ustawia się osobno od muzyki, radia i sygnałów.</li>
       <li>Ustawienia dźwięku: „Word threshold”. Im niższy próg, tym łatwiej płytka słyszy słowo aktywacji, ale tym częstsze są fałszywe reakcje. Działa od razu, dla każdego słowa zapisywany jest osobno.</li>
     </ul>
-
-    <h2>1.3.19 <small>29 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.19 <small>29 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.18 i starszych: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane. Pliki na kartę pamięci są te same co dla 1.3.17.</p>
     <ul>
       <li>Ekran domyślnie znów uruchamia się tak jak przed 1.3.18. Ustawienia ekranu z 1.3.18 nie pasowały do każdej płytki: na jednych usunęły falowanie i ślad poprzedniego obrazu, na innych pozostający obraz właśnie się pojawił. Panele na płytkach o tej samej nazwie różnią się.</li>
       <li>Nowość w ustawieniach ekranu, na dole strony: „Screen table”, „Standard” albo „Factory”; działa po ponownym uruchomieniu. „Standard” to ustawienia wszystkich wersji przed 1.3.18, „Factory” to te, które włączała 1.3.18. Jeśli 1.3.18 poprawiła twój ekran, wybierz „Factory”; jeśli ekran faluje albo trzyma ślad obrazu, spróbuj drugiej opcji.</li>
       <li>Płytka 4.0": w tabeli fabrycznej poprawiono brakujący parametr (prąd wyjść matrycy).</li>
     </ul>
-
-    <h2>1.3.18 <small>29 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.18 <small>29 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.17 i starszych: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane. Pliki na kartę pamięci są te same co dla 1.3.17.</p>
     <ul>
       <li>Ekran 2.8" (ES3C28P) uruchamia się z fabrycznymi ustawieniami płytki zamiast standardowych ustawień sterownika: inne napięcia matrycy i gamma. Na płytce, której ekran trzymał ślad poprzedniego obrazu i pokazywał kreski na wygaszaczu, kreski zniknęły, a ślad jest słabszy. Ślad, który już powstał, znika powoli.</li>
@@ -731,8 +778,9 @@
       <li>„Screen off” wyłącza teraz nie tylko podświetlenie, ale i samą matrycę: minutę po pojawieniu się wygaszacza. Dotyk, przycisk albo rozmowa z asystentem włączają ekran jak dotąd.</li>
       <li>Nowość: strona „Apps”, czwarty przycisk w menu „⋯”. Jest na niej pierwsza gra, „Note Flight”: nuta spada, dotknięcie ją podbija, trzeba przelatywać przez przerwy między słupkami korektora. Muzyka gra dalej, rekord jest zapisywany; gra czeka, gdy mówi asystent albo dzwoni budzik.</li>
     </ul>
-
-    <h2>1.3.17 <small>27 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.17 <small>27 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.16 i starszych: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
     <ul>
       <li>Nowość: żywe awatary, cztery postacie: „She”, „He”, „She 2”, „He 2”. Twarz mruga, rozgląda się i zmienia wyraz zależnie od nastroju odpowiedzi, usta poruszają się zgodnie z mową asystenta; przy muzyce pojawiają się nuty, a bezczynna postać zasypia. Pliki postaci leżą na karcie pamięci: pobierz archiwum „Pliki na kartę SD” na <a href="./">stronie flashera</a> i rozpakuj je do katalogu głównego karty. Dopóki plików nie ma na karcie, na liście awatarów zostają „Anime” i „Neon”.</li>
@@ -748,16 +796,18 @@
       <li>Ustawienia ekranu: awatar i motyw wybiera się z listy rozwijanej.</li>
       <li>Poprawiono: na płytce 2.8" w oknie z adresem portalu WWW przycisk zasłaniał adres.</li>
     </ul>
-
-    <h2>1.3.16 <small>21 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.16 <small>21 grudnia 2026</small></h2></summary>
     <p>Pilna poprawka. Dostępna przez Wi-Fi z wersji 1.3.15 i starszych: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia
       zostają zachowane.</p>
     <ul>
       <li>Poprawiono: w 1.3.15 płytka uruchamiała się ponownie, gdy pierwszym poleceniem głosowym po włączeniu zasilania było
         odtworzenie muzyki z karty pamięci.</li>
     </ul>
-
-    <h2>1.3.15 <small>21 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.15 <small>21 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.14 i starszych: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
     <ul>
       <li>Nowość: słowo aktywujące jest słyszane także podczas muzyki i radia. Płytka odejmuje własny dźwięk od sygnału mikrofonu
@@ -776,8 +826,9 @@
       <li>Po poleceniach „następny utwór”, „poprzedni” i „wznów” płytka nie czeka na dalszą rozmowę i od razu gra.</li>
       <li>W ustawieniach dźwięku wiersz „External output” nazywa się teraz po prostu „External”.</li>
     </ul>
-
-    <h2>1.3.14 <small>20 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.14 <small>20 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.13 i starszych: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
     <ul>
       <li>Poprawiono: zmiana utworu przyciskiem „następny” podczas odtwarzania pliku FLAC powodowała ponowne uruchomienie płytki.</li>
@@ -788,8 +839,9 @@
       <li>Odtwarzacz i miniodtwarzacz pokazują źródło i format: „SD · FLAC”, „AS · MP3”, „BC · MP3”,
         „Radio · AAC”. Długi wiersz przewija się w bok.</li>
     </ul>
-
-    <h2>1.3.13 <small>19 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.13 <small>19 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.12 i starszych: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
     <ul>
       <li>Poprawiono: wypowiedzenie słowa aktywującego, gdy twarz spała z zamkniętymi oczami, mogło zawiesić płytkę: twarz się budziła, ale
@@ -810,16 +862,18 @@
         tytuł.</li>
       <li>Płytka 2.8": dotknięcia przy górnej i dolnej krawędzi ekranu trafiają dokładniej.</li>
     </ul>
-
-    <h2>1.3.12 <small>13 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.12 <small>13 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.11 i starszych: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
     <ul>
       <li>Poprawiono: z włączoną zakładką GEN (muzyka generowana) płytka z 1.3.11 dawała AI więcej narzędzi, niż przyjmuje serwer
         XiaoZhi. Podobne narzędzia połączono; żadna z ich możliwości nie została usunięta.</li>
       <li>AI podaje nazwy plików tekstowych bez „txt” i podkreśleń: „przepis na barszcz”.</li>
     </ul>
-
-    <h2>1.3.11 <small>13 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.11 <small>13 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.10: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
     <ul>
       <li>Nowość: notatki i przypomnienia głosem. „Zrób notatkę: o 15:40 nakarmić kota”: o tej porze płytka pokazuje okno
@@ -840,8 +894,9 @@
     </ul>
     <p><a href="about-s3.html#notes-pl">Więcej o notatkach, minutniku i czytaniu</a>. Na płytce 2.8" nowe okna
       sprawdzono tylko obliczeniowo, nie na samej płytce. Jeśli coś się nie mieści, napisz do nas.</p>
-
-    <h2>1.3.10 <small>13 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.10 <small>13 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.9: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
     <ul>
       <li>Nowość: stereo na wyjściu zewnętrznym. Muzyka i radio grają na dwóch głośnikach przez moduł stereo MAX98357A
@@ -859,8 +914,9 @@
       <li>Radio: większy bufor sieciowy, czyli mniej przerw przy nierównym połączeniu.</li>
       <li>Poprawiono: na płytce 2.8" w orientacji pionowej temperatura z minusem zawijała się do drugiego wiersza.</li>
     </ul>
-
-    <h2>1.3.9 <small>12 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.9 <small>12 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.8: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
     <ul>
       <li>Nowość: ekran pionowy. W ustawieniach ekranu, „Orientation”: poziomo lub pionowo, zmiana działa po ponownym uruchomieniu.
@@ -877,8 +933,9 @@
     </ul>
     <p>Widok pionowy na płytce 2.8" sprawdzono tylko na makiecie, nie na samej płytce. Jeśli coś się
       nie mieści albo dotyk nie zgadza się z obrazem, daj nam znać.</p>
-
-    <h2>1.3.8 <small>11 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.8 <small>11 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.7: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
     <ul>
       <li>Nowość: jasne motywy. W ustawieniach ekranu, „Theme mode”: ciemny, jasny albo „Auto” (jasny w dzień, ciemny w nocy,
@@ -897,8 +954,9 @@
         do ustawień dźwięku.</li>
       <li>Górny pasek, przyciski oraz listy radia i muzyki dopasowują się do wybranego motywu.</li>
     </ul>
-
-    <h2>1.3.7 <small>8 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.7 <small>8 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.6: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
     <ul>
       <li>Poprawiono: po naciśnięciu przycisku „Check” w ustawieniach systemu płytka mogła się zawiesić. Ekran i
@@ -907,8 +965,9 @@
       <li>Poprawiono: okno ze zmianami nie otwierało się po sprawdzeniu. Teraz pojawia się, gdy jest nowa
         wersja.</li>
     </ul>
-
-    <h2>1.3.6 <small>8 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.6 <small>8 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.5: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
     <ul>
       <li>Poprawiono: po długiej bezczynności na wygaszaczu ekranu płytka słyszała słowo aktywujące, ale zaczynała słuchać dopiero
@@ -918,8 +977,9 @@
         włącza słowo aktywujące z powrotem w ciągu kilku sekund. Wcześniej pomagało tylko ponowne uruchomienie albo przełączenie
         mikrofonu.</li>
     </ul>
-
-    <h2>1.3.5 <small>7 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.5 <small>7 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.4: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
     <ul>
       <li>Nowość: co nowego w aktualizacji. Gdy przycisk „Check” znajdzie nową wersję, okno pokazuje krótki
@@ -928,15 +988,17 @@
       <li>Korekta zegara w ustawieniach systemu: od −10 do +10 godzin zamiast −2…+2. Wybrana korekta jest
         zapamiętywana.</li>
     </ul>
-
-    <h2>1.3.4 <small>5 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.4 <small>5 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.3: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
     <ul>
       <li>Nowość: obrót ekranu. Ustawienia, „Screen”, karta „Screen rotation” na dole strony: 0° lub 180°.
         Obraz i dotyk obracają się od razu, bez ponownego uruchamiania; wybór jest zapamiętywany.</li>
     </ul>
-
-    <h2>1.3.3 <small>4 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.3 <small>4 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.2: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
     <ul>
       <li>Nowość: własne stacje radiowe. Wpisz nazwę i adres strumienia w portalu WWW płytki:
@@ -950,8 +1012,9 @@
       <li>Radio: dźwięk jest buforowany do 4 sekund zamiast 1,8 (5 dla HLS); odtwarzanie nadal zaczyna się po 1,8
         sekundy. Pasek bufora w odtwarzaczu liczy od pełnej pojemności.</li>
     </ul>
-
-    <h2>1.3.2 <small>2 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.2 <small>2 grudnia 2026</small></h2></summary>
     <p>Dostępna przez Wi-Fi z wersji 1.3.1: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
     <ul>
       <li>Nowość: zewnętrzny mikrofon I2S (INMP441), podłączany do 4-pinowego złącza (IO2, IO21, IO3). Wybiera się go w
@@ -961,8 +1024,9 @@
         dla mikrofonu wbudowanego (domyślnie 3&nbsp;dB) i zewnętrznego (6&nbsp;dB).</li>
       <li>Audius: gdy kilka utworów z rzędu się nie uruchamia, na liście pojawia się komunikat „Audius is not responding. Tap to try again”.</li>
     </ul>
-
-    <h2>1.3.1 <small>2 grudnia 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.1 <small>2 grudnia 2026</small></h2></summary>
     <p>Z wersji 1.3.0 aktualizacja jest dostępna przez Wi-Fi: ustawienia systemu, sprawdzanie aktualizacji. Ustawienia zostają zachowane.</p>
     <ul>
       <li>Nowość: muzyka z <a href="https://audius.co/">Audius</a> w odtwarzaczu, przełącznik <code>SD</code> |
@@ -987,8 +1051,9 @@
       <li>Warunki Audius: <a href="https://audius.co/legal/api-terms">API</a>,
         <a href="https://audius.co/legal/privacy-policy">prywatność</a>.</li>
     </ul>
-
-    <h2>1.3.0 <small>30 listopada 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.0 <small>30 listopada 2026</small></h2></summary>
     <p><strong>Przejście z firmware starszego niż 1.3.0 wymaga USB.</strong> 1.3.0 ma nowy układ pamięci, a starsze
       wersje szukają aktualizacji w innym miejscu, więc 1.3.0 nie dotrze do nich przez Wi-Fi. Wgraj firmware raz na stronie
       <a href="./">flashera</a>. Pełna instalacja kasuje ustawienia: Wi-Fi i resztę trzeba będzie ustawić
@@ -1005,6 +1070,7 @@
       <li>Wyszukiwanie i odtwarzanie muzyki z internetu usunięto; radio i muzyka z karty pamięci zostają.</li>
       <li>Listy komponentów i licencji: na stronie <a href="licenses/">licencji</a>.</li>
     </ul>
+    </details>
   </main>
 
   <main data-in="de" hidden>
@@ -1024,7 +1090,8 @@
       <li>Der lokale Server ist noch in Entwicklung.</li>
     </ul>
 
-    <h2>1.3.20 <small>30. Dezember 2026</small></h2>
+    <details class="more">
+      <summary><h2>1.3.20 <small>30. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.19 und älter: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten. Die Dateien für die Speicherkarte sind dieselben wie für 1.3.17.</p>
     <ul>
       <li>Neu: Podcasts. Einen Kanal fügen Sie im Webportal hinzu, Reiter „Podcasts“: Adresse des Feeds (RSS) einfügen, bis zu zehn Kanäle. Danach erscheint im Player neben SD, AS und BC der Reiter POD mit den letzten zehn Folgen. Es gibt Pause, Spulen auf dem Balken und mit den Tasten −15 und +30 Sekunden. Der Assistent startet eine Folge auf Wunsch und fragt nach, wenn Kanal oder Folge fehlt. Abgespielt werden Folgen in MP3. Die Stelle in einer Folge wird nach einem Neustart oder einer anderen Folge nicht gemerkt.</li>
@@ -1035,16 +1102,18 @@
       <li>Toneinstellungen: „AI volume“, die Sprache des Assistenten wird getrennt von Musik, Radio und Signalen eingestellt.</li>
       <li>Toneinstellungen: „Word threshold“. Je niedriger, desto leichter hört das Board das Aktivierungswort, desto häufiger sind aber Fehlauslösungen. Wirkt sofort und wird für jedes Wort getrennt gespeichert.</li>
     </ul>
-
-    <h2>1.3.19 <small>29. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.19 <small>29. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.18 und älter: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten. Die Dateien für die Speicherkarte sind dieselben wie für 1.3.17.</p>
     <ul>
       <li>Der Bildschirm startet standardmäßig wieder so wie vor 1.3.18. Die Bildschirmeinstellungen aus 1.3.18 passten nicht zu jedem Board: Auf manchen beseitigten sie das Flimmern und die Spur des vorigen Bildes, auf anderen entstand dadurch erst ein Geisterbild. Die Panels auf Boards gleichen Namens unterscheiden sich.</li>
       <li>Neu in den Bildschirmeinstellungen, unten auf der Seite: „Screen table“, „Standard“ oder „Factory“; wirkt nach einem Neustart. „Standard“ nutzten alle Versionen vor 1.3.18, „Factory“ ist das, was 1.3.18 einschaltete. Wenn 1.3.18 Ihren Bildschirm verbessert hat, wählen Sie „Factory“; wenn der Bildschirm flimmert oder eine Bildspur hält, probieren Sie die andere Einstellung.</li>
       <li>Das 4,0"-Board: In der Werkstabelle ist ein fehlender Wert korrigiert (Treiberstrom der Panel-Ausgänge).</li>
     </ul>
-
-    <h2>1.3.18 <small>29. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.18 <small>29. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.17 und älter: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten. Die Dateien für die Speicherkarte sind dieselben wie für 1.3.17.</p>
     <ul>
       <li>Der 2,8"-Bildschirm (ES3C28P) startet mit den Werkseinstellungen des Boards statt mit den Standardwerten des Treibers: andere Panelspannungen und Gamma. Auf einem Board, dessen Bildschirm eine Spur des vorigen Bildes hielt und Striche auf dem Bildschirmschoner zeigte, sind die Striche verschwunden und die Spur ist schwächer. Eine schon entstandene Spur verblasst nur langsam.</li>
@@ -1052,8 +1121,9 @@
       <li>„Screen off“ schaltet jetzt nicht nur die Hintergrundbeleuchtung, sondern auch das Panel selbst aus: eine Minute nach dem Erscheinen des Bildschirmschoners. Eine Berührung, die Taste oder ein Gespräch mit dem Assistenten schalten den Bildschirm wie bisher ein.</li>
       <li>Neu: die Seite „Apps“, die vierte Taste im Menü „⋯“. Dort gibt es das erste Spiel, „Note Flight“: Die Note fällt, ein Tipp wirft sie hoch, und sie muss durch die Lücken zwischen Equalizer-Balken fliegen. Musik läuft weiter, der Rekord wird gespeichert; das Spiel wartet, solange der Assistent spricht oder ein Wecker klingelt.</li>
     </ul>
-
-    <h2>1.3.17 <small>27. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.17 <small>27. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.16 und älter: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
     <ul>
       <li>Neu: lebendige Avatare, vier Figuren: „She“, „He“, „She 2“, „He 2“. Das Gesicht blinzelt, schaut sich um und wechselt den Ausdruck je nach Stimmung der Antwort, der Mund bewegt sich zum Ton der Assistentenstimme; bei Musik erscheinen Noten, und eine untätige Figur schläft ein. Die Dateien der Figuren liegen auf der Speicherkarte: Laden Sie das Archiv „Dateien für die SD-Karte“ auf der <a href="./">Flasher-Seite</a> herunter und entpacken Sie es in das Stammverzeichnis der Karte. Solange die Dateien nicht auf der Karte sind, bleiben in der Avatar-Liste „Anime“ und „Neon“.</li>
@@ -1069,16 +1139,18 @@
       <li>Bildschirmeinstellungen: Avatar und Thema werden aus Auswahllisten gewählt.</li>
       <li>Behoben: Auf dem 2,8"-Board verdeckte die Taste die Adresse im Fenster mit der Webportal-Adresse.</li>
     </ul>
-
-    <h2>1.3.16 <small>21. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.16 <small>21. Dezember 2026</small></h2></summary>
     <p>Eine dringende Korrektur. Kommt über Wi-Fi auf Boards mit 1.3.15 und älter: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen
       bleiben erhalten.</p>
     <ul>
       <li>Behoben: In 1.3.15 startete das Board neu, wenn nach dem Einschalten als Erstes per Stimme Musik von der
         Speicherkarte verlangt wurde.</li>
     </ul>
-
-    <h2>1.3.15 <small>21. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.15 <small>21. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.14 und älter: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
     <ul>
       <li>Neu: Das Aktivierungswort wird auch während Musik und Radio gehört. Das Board zieht seinen eigenen Ton vom Mikrofonsignal
@@ -1097,8 +1169,9 @@
       <li>Nach „nächster Titel“, „zurück“ und „fortsetzen“ wartet das Board nicht auf weiteres Sprechen und spielt sofort.</li>
       <li>In den Toneinstellungen heißt die Zeile „External output“ jetzt nur noch „External“.</li>
     </ul>
-
-    <h2>1.3.14 <small>20. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.14 <small>20. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.13 und älter: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
     <ul>
       <li>Behoben: Ein Titelwechsel mit der Taste „weiter“ während einer FLAC-Datei ließ das Board neu starten.</li>
@@ -1109,8 +1182,9 @@
       <li>Der Player und der Mini-Player zeigen die Quelle und das Format: „SD · FLAC“, „AS · MP3“, „BC · MP3“,
         „Radio · AAC“. Eine lange Zeile läuft seitlich durch.</li>
     </ul>
-
-    <h2>1.3.13 <small>19. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.13 <small>19. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.12 und älter: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
     <ul>
       <li>Behoben: Wurde das Aktivierungswort gesagt, während das Gesicht mit geschlossenen Augen schlief, konnte das Board hängen bleiben: Das Gesicht wachte auf, aber
@@ -1131,16 +1205,18 @@
         mehr hervor.</li>
       <li>2,8"-Board: Berührungen nahe dem oberen und unteren Bildschirmrand werden genauer erkannt.</li>
     </ul>
-
-    <h2>1.3.12 <small>13. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.12 <small>13. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.11 und älter: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
     <ul>
       <li>Behoben: Bei eingeschaltetem Reiter GEN (generierte Musik) gab ein Board mit 1.3.11 der KI mehr Werkzeuge, als der XiaoZhi-Server
         annimmt. Ähnliche Werkzeuge sind zusammengelegt; von dem, was sie können, wurde nichts entfernt.</li>
       <li>Die KI nennt Textdateien ohne „txt“ und Unterstriche: „Rezept für Borschtsch“.</li>
     </ul>
-
-    <h2>1.3.11 <small>13. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.11 <small>13. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.10: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
     <ul>
       <li>Neu: Notizen und Erinnerungen per Stimme. „Mach eine Notiz: um 15:40 die Katze füttern“: Zu dieser Zeit zeigt das Board ein Fenster
@@ -1161,8 +1237,9 @@
     </ul>
     <p><a href="about-s3.html#notes-de">Mehr über Notizen, den Timer und das Vorlesen</a>. Beim 2,8"-Board wurden die neuen Fenster
       nur rechnerisch geprüft, nicht auf dem Board selbst. Wenn etwas nicht passt, schreiben Sie uns.</p>
-
-    <h2>1.3.10 <small>13. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.10 <small>13. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.9: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
     <ul>
       <li>Neu: Stereo am externen Ausgang. Musik und Radio spielen auf zwei Lautsprechern über ein Stereo-Modul MAX98357A
@@ -1180,8 +1257,9 @@
       <li>Radio: ein größerer Netzwerkpuffer, für weniger Pausen bei ungleichmäßiger Verbindung.</li>
       <li>Behoben: Beim 2,8"-Board im Hochformat brach eine Temperatur mit Minus in eine zweite Zeile um.</li>
     </ul>
-
-    <h2>1.3.9 <small>12. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.9 <small>12. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.8: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
     <ul>
       <li>Neu: Hochformat. In den Bildschirmeinstellungen, „Orientation“: Quer- oder Hochformat, wirksam nach einem Neustart.
@@ -1198,8 +1276,9 @@
     </ul>
     <p>Das Hochformat des 2,8"-Boards wurde nur an einem Mock-up geprüft, nicht auf dem Board selbst. Wenn etwas nicht
       passt oder eine Berührung nicht zum Bild passt, melden Sie es uns bitte.</p>
-
-    <h2>1.3.8 <small>11. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.8 <small>11. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.7: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
     <ul>
       <li>Neu: helle Themen. In den Bildschirmeinstellungen, „Theme mode“: dunkel, hell oder „Auto“ (tagsüber hell, nachts dunkel,
@@ -1218,8 +1297,9 @@
         Toneinstellungen umgezogen.</li>
       <li>Die obere Leiste, die Tasten und die Listen von Radio und Musik folgen dem gewählten Thema.</li>
     </ul>
-
-    <h2>1.3.7 <small>8. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.7 <small>8. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.6: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
     <ul>
       <li>Behoben: Nach der Taste „Check“ in den Systemeinstellungen konnte das Board hängen bleiben. Der Bildschirm und die
@@ -1228,8 +1308,9 @@
       <li>Behoben: Das Fenster mit den Änderungen öffnete sich nach einer Prüfung nicht. Jetzt erscheint es, wenn es eine neue
         Version gibt.</li>
     </ul>
-
-    <h2>1.3.6 <small>8. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.6 <small>8. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.5: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
     <ul>
       <li>Behoben: Nach langem Leerlauf auf dem Bildschirmschoner hörte das Board das Aktivierungswort, begann aber erst
@@ -1239,8 +1320,9 @@
         Aktivierungswort innerhalb weniger Sekunden von selbst wieder ein. Früher half nur ein Neustart oder das Umschalten
         des Mikrofons.</li>
     </ul>
-
-    <h2>1.3.5 <small>7. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.5 <small>7. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.4: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
     <ul>
       <li>Neu: die Neuerungen eines Updates. Findet die Taste „Check“ eine neue Version, zeigt ein Fenster eine kurze
@@ -1249,15 +1331,17 @@
       <li>Korrektur der Uhrzeit in den Systemeinstellungen: von −10 bis +10 Stunden statt −2…+2. Die gewählte Korrektur bleibt
         erhalten.</li>
     </ul>
-
-    <h2>1.3.4 <small>5. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.4 <small>5. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.3: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
     <ul>
       <li>Neu: Bildschirmdrehung. Einstellungen, „Screen“, die Karte „Screen rotation“ unten auf der Seite: 0° oder 180°.
         Bild und Touch drehen sich sofort, ohne Neustart; die Auswahl bleibt erhalten.</li>
     </ul>
-
-    <h2>1.3.3 <small>4. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.3 <small>4. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.2: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
     <ul>
       <li>Neu: eigene Radiosender. Tragen Sie einen Namen und die Adresse des Streams im Webportal des Boards ein:
@@ -1271,8 +1355,9 @@
       <li>Radio: Der Ton wird bis zu 4 Sekunden gepuffert statt 1,8 (5 bei HLS); die Wiedergabe beginnt weiterhin nach 1,8
         Sekunden. Der Pufferbalken des Players zählt von der vollen Kapazität.</li>
     </ul>
-
-    <h2>1.3.2 <small>2. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.2 <small>2. Dezember 2026</small></h2></summary>
     <p>Kommt über Wi-Fi auf Boards mit 1.3.1: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
     <ul>
       <li>Neu: ein externes I2S-Mikrofon (INMP441), angeschlossen am 4-poligen Anschluss (IO2, IO21, IO3). Wählen Sie es in den
@@ -1283,8 +1368,9 @@
       <li>Audius: Starten mehrere Titel hintereinander nicht, erscheint in der Liste der Hinweis „Audius is not responding. Tap to try
         again“.</li>
     </ul>
-
-    <h2>1.3.1 <small>2. Dezember 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.1 <small>2. Dezember 2026</small></h2></summary>
     <p>Auf Boards mit 1.3.0 kommt das Update über Wi-Fi: Systemeinstellungen, nach Updates suchen. Ihre Einstellungen bleiben erhalten.</p>
     <ul>
       <li>Neu: Musik von <a href="https://audius.co/">Audius</a> im Player, ein Umschalter <code>SD</code> |
@@ -1309,8 +1395,9 @@
       <li>Bedingungen von Audius: <a href="https://audius.co/legal/api-terms">API</a>,
         <a href="https://audius.co/legal/privacy-policy">Datenschutz</a>.</li>
     </ul>
-
-    <h2>1.3.0 <small>30. November 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.0 <small>30. November 2026</small></h2></summary>
     <p><strong>Der Wechsel von einer Firmware älter als 1.3.0 braucht USB.</strong> 1.3.0 hat eine neue Speicheraufteilung, und ältere
       Versionen suchen Updates an anderer Stelle, deshalb erreicht 1.3.0 sie nicht über Wi-Fi. Flashen Sie das Board einmal auf der
       <a href="./">Flasher</a>-Seite. Eine vollständige Installation löscht die Einstellungen: Wi-Fi und alles Übrige richten Sie
@@ -1327,6 +1414,7 @@
       <li>Suche und Wiedergabe von Musik aus dem Internet sind entfernt; Radio und Musik von der Speicherkarte bleiben.</li>
       <li>Listen der Komponenten und Lizenzen: auf der Seite <a href="licenses/">Lizenzen</a>.</li>
     </ul>
+    </details>
   </main>
 
   <main data-in="uk" hidden>
@@ -1346,7 +1434,8 @@
       <li>Локальний сервер поки в розробці.</li>
     </ul>
 
-    <h2>1.3.20 <small>30 грудня 2026</small></h2>
+    <details class="more">
+      <summary><h2>1.3.20 <small>30 грудня 2026</small></h2></summary>
     <p>Приходить оновленням через Wi-Fi з 1.3.19 і раніших: налаштування системи, перевірка оновлення. Налаштування зберігаються. Файли для карти пам'яті ті самі, що для 1.3.17.</p>
     <ul>
       <li>Нове: подкасти. Канал додається на вебпорталі, вкладка «Подкасти»: вставте адресу стрічки (RSS), до десяти каналів. Після цього в плеєрі поруч із SD, AS і BC з'являється POD з останніми десятьма випусками. Є пауза, перемотування на смузі та кнопками −15 і +30 секунд. Асистент вмикає випуск на прохання, а якщо канал чи випуск не названо, уточнює. Грають випуски в MP3. Місце у випуску після перезавантаження або іншого випуску не запам'ятовується.</li>
@@ -1357,16 +1446,18 @@
       <li>Налаштування звуку: «Гучність ШІ», мовлення асистента регулюється окремо від музики, радіо і сигналів.</li>
       <li>Налаштування звуку: «Поріг слова». Що він менший, то легше плата чує слово активації, але то частіші хибні спрацювання. Діє одразу, для кожного слова зберігається окремо.</li>
     </ul>
-
-    <h2>1.3.19 <small>29 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.19 <small>29 грудня 2026</small></h2></summary>
     <p>Приходить оновленням через Wi-Fi з 1.3.18 і раніших: налаштування системи, перевірка оновлення. Налаштування зберігаються. Файли для карти пам'яті ті самі, що для 1.3.17.</p>
     <ul>
       <li>Екран типово знову запускається так само, як до 1.3.18. Налаштування екрана з 1.3.18 підійшли не всім платам: на одних вони прибрали брижі та слід попередньої картинки, на інших залишкове зображення, навпаки, з'явилося. Панелі на платах з однаковою назвою відрізняються.</li>
       <li>Нове в налаштуваннях екрана, внизу сторінки: «Таблиця екрана», «Стандартна» або «Заводська»; застосовується після перезавантаження. «Стандартна» працювала в усіх версіях до 1.3.18, «Заводська» — те, що вмикала 1.3.18. Якщо 1.3.18 покращила ваш екран, оберіть «Заводська»; якщо екран брижить або тримає слід картинки, спробуйте іншу.</li>
       <li>Плата 4.0": у заводській таблиці виправлено пропущений параметр (струм вихідних каскадів матриці).</li>
     </ul>
-
-    <h2>1.3.18 <small>29 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.18 <small>29 грудня 2026</small></h2></summary>
     <p>Приходить оновленням через Wi-Fi з 1.3.17 і раніших: налаштування системи, перевірка оновлення. Налаштування зберігаються. Файли для карти пам'яті ті самі, що для 1.3.17.</p>
     <ul>
       <li>Екран 2.8" (ES3C28P) запускається із заводськими налаштуваннями плати замість стандартних налаштувань драйвера: інші напруги матриці та гама. На платі, де екран тримав слід попередньої картинки і показував рисочки на заставці, рисочки зникли, а слід став слабшим. Слід, що вже з'явився, сходить не одразу.</li>
@@ -1374,8 +1465,9 @@
       <li>«Гасити екран» тепер вимикає не лише підсвітку, а й саму матрицю: через хвилину після появи заставки. Дотик, кнопка або розмова з асистентом вмикають екран, як і раніше.</li>
       <li>Нове: сторінка «Застосунки», четверта кнопка в меню «⋯». На ній перша гра, «Політ ноти»: нота падає, дотик підкидає її, треба пролітати між стовпчиками еквалайзера. Музика при цьому грає далі, рекорд зберігається; гра чекає, поки говорить асистент або дзвонить будильник.</li>
     </ul>
-
-    <h2>1.3.17 <small>27 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.17 <small>27 грудня 2026</small></h2></summary>
     <p>Приходить оновленням через Wi-Fi з 1.3.16 і раніших: налаштування системи, перевірка оновлення. Налаштування зберігаються.</p>
     <ul>
       <li>Нове: живі аватари, чотири персонажі: «Вона», «Він», «Вона 2», «Він 2». Обличчя моргає, дивиться на боки і змінює вираз за настроєм відповіді, рот рухається за звуком мовлення асистента; під музику з'являються ноти, без діла персонаж засинає. Файли персонажів лежать на карті пам'яті: завантажте архів «Файли для SD-карти» на <a href="./">сторінці прошивальника</a> і розпакуйте його в корінь карти. Поки файлів на карті немає, у списку аватарів залишаються «Аніме» і «Неон».</li>
@@ -1391,16 +1483,18 @@
       <li>Налаштування екрана: аватар і тема обираються з випадного списку.</li>
       <li>Виправлено: на платі 2.8" у вікні з адресою вебпорталу кнопка закривала адресу.</li>
     </ul>
-
-    <h2>1.3.16 <small>21 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.16 <small>21 грудня 2026</small></h2></summary>
     <p>Термінове виправлення. Встановлюється через Wi-Fi з версії 1.3.15 і раніших: системні налаштування, перевірка оновлень. Ваші
       налаштування зберігаються.</p>
     <ul>
       <li>Виправлено: у версії 1.3.15 плата перезавантажувалася, якщо першим голосовим проханням після ввімкнення було заграти
         музику з карти пам'яті.</li>
     </ul>
-
-    <h2>1.3.15 <small>21 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.15 <small>21 грудня 2026</small></h2></summary>
     <p>Встановлюється через Wi-Fi з версії 1.3.14 і раніших: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
     <ul>
       <li>Нове: плата чує слово активації й під час музики та радіо. Вона віднімає власний звук від сигналу мікрофона
@@ -1419,8 +1513,9 @@
       <li>Після команд «наступний трек», «попередній» і «продовжити» плата не чекає продовження розмови і грає одразу.</li>
       <li>У налаштуваннях звуку рядок «Зовнішній вихід» тепер називається просто «Зовнішній».</li>
     </ul>
-
-    <h2>1.3.14 <small>20 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.14 <small>20 грудня 2026</small></h2></summary>
     <p>Встановлюється через Wi-Fi з версії 1.3.13 і раніших: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
     <ul>
       <li>Виправлено: перемикання треку кнопкою «далі» під час відтворення файлу FLAC перезавантажувало плату.</li>
@@ -1431,8 +1526,9 @@
       <li>Плеєр і мініплеєр показують джерело і формат: «SD · FLAC», «AS · MP3», «BC · MP3»,
         «Радіо · AAC». Довгий рядок прокручується вбік.</li>
     </ul>
-
-    <h2>1.3.13 <small>19 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.13 <small>19 грудня 2026</small></h2></summary>
     <p>Встановлюється через Wi-Fi з версії 1.3.12 і раніших: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
     <ul>
       <li>Виправлено: слово активації, сказане, коли обличчя спало із заплющеними очима, могло спричинити зависання плати: обличчя
@@ -1453,16 +1549,18 @@
         заголовок.</li>
       <li>Плата 2.8": дотики біля верхнього і нижнього країв екрана розпізнаються точніше.</li>
     </ul>
-
-    <h2>1.3.12 <small>13 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.12 <small>13 грудня 2026</small></h2></summary>
     <p>Встановлюється через Wi-Fi з версії 1.3.11 і раніших: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
     <ul>
       <li>Виправлено: з увімкненою вкладкою GEN (створена музика) плата з 1.3.11 давала ШІ більше інструментів, ніж приймає
         сервер XiaoZhi. Схожі інструменти об'єднано; жодної можливості не прибрано.</li>
       <li>ШІ називає текстові файли без «txt» і підкреслень: «рецепт борщу».</li>
     </ul>
-
-    <h2>1.3.11 <small>13 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.11 <small>13 грудня 2026</small></h2></summary>
     <p>Встановлюється через Wi-Fi з версії 1.3.10: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
     <ul>
       <li>Нове: нотатки й нагадування голосом. «Зроби нотатку: о 15:40 погодувати кота»: у цей час плата показує вікно
@@ -1483,8 +1581,9 @@
     </ul>
     <p><a href="about-s3.html#notes-uk">Докладніше про нотатки, таймер і читання</a>. На платі 2.8" нові вікна
       перевірено лише розрахунком, а не на самій платі. Якщо щось не вміщується, напишіть нам.</p>
-
-    <h2>1.3.10 <small>13 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.10 <small>13 грудня 2026</small></h2></summary>
     <p>Встановлюється через Wi-Fi з версії 1.3.9: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
     <ul>
       <li>Нове: стерео на зовнішньому виході. Музика й радіо грають на двох динаміках через стереомодуль MAX98357A
@@ -1502,8 +1601,9 @@
       <li>Радіо: більший мережевий буфер, щоб було менше пауз за нестабільного з'єднання.</li>
       <li>Виправлено: на платі 2.8" у вертикальній орієнтації температура з мінусом переносилася на другий рядок.</li>
     </ul>
-
-    <h2>1.3.9 <small>12 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.9 <small>12 грудня 2026</small></h2></summary>
     <p>Встановлюється через Wi-Fi з версії 1.3.8: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
     <ul>
       <li>Нове: вертикальний екран. У налаштуваннях екрана пункт «Орієнтація»: горизонтальна або вертикальна, застосовується після перезавантаження.
@@ -1520,8 +1620,9 @@
     </ul>
     <p>Вертикальний вигляд плати 2.8" перевірено лише на макеті, а не на самій платі. Якщо щось
       не вміщується або дотик не збігається із зображенням, будь ласка, повідомте нам.</p>
-
-    <h2>1.3.8 <small>11 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.8 <small>11 грудня 2026</small></h2></summary>
     <p>Встановлюється через Wi-Fi з версії 1.3.7: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
     <ul>
       <li>Нове: світлі теми. У налаштуваннях екрана пункт «Вигляд теми»: темна, світла або «Авто» (світла вдень, темна вночі,
@@ -1540,8 +1641,9 @@
         до налаштувань звуку.</li>
       <li>Верхній рядок, кнопки і списки радіо та музики відповідають обраній темі.</li>
     </ul>
-
-    <h2>1.3.7 <small>8 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.7 <small>8 грудня 2026</small></h2></summary>
     <p>Встановлюється через Wi-Fi з версії 1.3.6: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
     <ul>
       <li>Виправлено: після кнопки «Перевірити» в системних налаштуваннях плата могла зависнути. Екран і
@@ -1550,8 +1652,9 @@
       <li>Виправлено: вікно зі змінами не відкривалося після перевірки. Тепер воно з'являється, коли є нова
         версія.</li>
     </ul>
-
-    <h2>1.3.6 <small>8 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.6 <small>8 грудня 2026</small></h2></summary>
     <p>Встановлюється через Wi-Fi з версії 1.3.5: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
     <ul>
       <li>Виправлено: після тривалого простою на заставці плата чула слово активації, але починала слухати лише
@@ -1561,8 +1664,9 @@
         знову вмикає слово активації за кілька секунд. Раніше допомагало лише перезавантаження або перемикання
         мікрофона.</li>
     </ul>
-
-    <h2>1.3.5 <small>7 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.5 <small>7 грудня 2026</small></h2></summary>
     <p>Встановлюється через Wi-Fi з версії 1.3.4: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
     <ul>
       <li>Нове: що нового в оновленні. Коли кнопка «Перевірити» знаходить нову версію, вікно показує короткий
@@ -1571,15 +1675,17 @@
       <li>Поправка годинника в системних налаштуваннях: від −10 до +10 годин замість −2…+2. Обрана поправка
         зберігається.</li>
     </ul>
-
-    <h2>1.3.4 <small>5 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.4 <small>5 грудня 2026</small></h2></summary>
     <p>Встановлюється через Wi-Fi з версії 1.3.3: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
     <ul>
       <li>Нове: поворот екрана. Налаштування, «Екран», картка «Поворот екрана» внизу сторінки: 0° або 180°.
         Зображення і сенсор повертаються одразу, без перезавантаження; вибір зберігається.</li>
     </ul>
-
-    <h2>1.3.3 <small>4 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.3 <small>4 грудня 2026</small></h2></summary>
     <p>Встановлюється через Wi-Fi з версії 1.3.2: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
     <ul>
       <li>Нове: власні радіостанції. Введіть назву й адресу потоку на вебпорталі плати:
@@ -1593,8 +1699,9 @@
       <li>Радіо: звук буферизується до 4 секунд замість 1,8 (5 для HLS); відтворення, як і раніше, починається через 1,8
         секунди. Смуга буфера у плеєрі відлічується від повної місткості.</li>
     </ul>
-
-    <h2>1.3.2 <small>2 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.2 <small>2 грудня 2026</small></h2></summary>
     <p>Встановлюється через Wi-Fi з версії 1.3.1: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
     <ul>
       <li>Нове: зовнішній мікрофон I2S (INMP441), який підключається до 4-контактного роз'єму (IO2, IO21, IO3). Оберіть його в
@@ -1605,8 +1712,9 @@
       <li>Audius: якщо кілька треків поспіль не запускаються, у списку з'являється напис «Audius не відповідає. Натисніть, щоб
         повторити».</li>
     </ul>
-
-    <h2>1.3.1 <small>2 грудня 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.1 <small>2 грудня 2026</small></h2></summary>
     <p>З версії 1.3.0 оновлення встановлюється через Wi-Fi: системні налаштування, перевірка оновлень. Ваші налаштування зберігаються.</p>
     <ul>
       <li>Нове: музика з <a href="https://audius.co/">Audius</a> у плеєрі, перемикач <code>SD</code> |
@@ -1631,8 +1739,9 @@
       <li>Умови Audius: <a href="https://audius.co/legal/api-terms">API</a>,
         <a href="https://audius.co/legal/privacy-policy">конфіденційність</a>.</li>
     </ul>
-
-    <h2>1.3.0 <small>30 листопада 2026</small></h2>
+    </details>
+    <details class="more">
+      <summary><h2>1.3.0 <small>30 листопада 2026</small></h2></summary>
     <p><strong>Для переходу з прошивки, старішої за 1.3.0, потрібен USB.</strong> У 1.3.0 нова розмітка пам'яті, а старіші
       версії шукають оновлення в іншому місці, тому через Wi-Fi 1.3.0 до них не дійде. Прошийте плату один раз на сторінці
       <a href="./">прошивальника</a>. Повне встановлення стирає налаштування: Wi-Fi та решту доведеться налаштувати
@@ -1649,6 +1758,7 @@
       <li>Пошук і відтворення музики з інтернету вилучено; радіо і музика з карти пам'яті залишаються.</li>
       <li>Списки компонентів і ліцензій: на сторінці <a href="licenses/">ліцензій</a>.</li>
     </ul>
+    </details>
   </main>
 
   <footer>

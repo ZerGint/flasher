@@ -2,6 +2,8 @@ export const TEXT = {
   ru: {
     docTitle: 'Прошивка XiaoZhi для ESP32-P4 и ES3C — установка из браузера',
     photoSides: ['спереди', 'сзади'],
+    photosLarge: 'Фото крупно',
+    photosClose: 'Закрыть',
     testCatalog: 'ПРОВЕРОЧНЫЙ РЕЖИМ (?local): прошивки берутся из пробного каталога на этом компьютере, а не из выпуска.',
     lead: 'Прошивка устанавливается прямо из браузера по USB. Нужен Chrome или Edge на компьютере.',
     stepBoard: 'Выберите плату',
@@ -100,6 +102,8 @@ export const TEXT = {
   en: {
     docTitle: 'XiaoZhi firmware for ESP32-P4 and ES3C boards — install from the browser',
     photoSides: ['front', 'back'],
+    photosLarge: 'Large photos',
+    photosClose: 'Close',
     testCatalog: 'TEST MODE (?local): the firmware comes from a trial catalog on this computer, not from a release.',
     lead: 'The firmware is installed straight from the browser over USB. You need Chrome or Edge on a computer.',
     stepBoard: 'Choose your board',
@@ -198,6 +202,8 @@ export const TEXT = {
   pl: {
     docTitle: 'Firmware XiaoZhi dla płytek ESP32-P4 i ES3C — instalacja z przeglądarki',
     photoSides: ['przód', 'tył'],
+    photosLarge: 'Duże zdjęcia',
+    photosClose: 'Zamknij',
     testCatalog: 'TRYB TESTOWY (?local): firmware pochodzi z próbnego katalogu na tym komputerze, a nie z wydania.',
     lead: 'Firmware instaluje się prosto z przeglądarki przez USB. Potrzebny jest Chrome lub Edge na komputerze.',
     stepBoard: 'Wybierz płytkę',
@@ -296,6 +302,8 @@ export const TEXT = {
   de: {
     docTitle: 'XiaoZhi-Firmware für ESP32-P4- und ES3C-Boards — Installation aus dem Browser',
     photoSides: ['Vorderseite', 'Rückseite'],
+    photosLarge: 'Große Fotos',
+    photosClose: 'Schließen',
     testCatalog: 'TESTMODUS (?local): Die Firmware kommt aus einem Probekatalog auf diesem Computer, nicht aus einem Release.',
     lead: 'Die Firmware wird direkt aus dem Browser über USB installiert. Nötig ist Chrome oder Edge auf einem Computer.',
     stepBoard: 'Board wählen',
@@ -394,6 +402,8 @@ export const TEXT = {
   uk: {
     docTitle: 'Прошивка XiaoZhi для плат ESP32-P4 і ES3C — встановлення з браузера',
     photoSides: ['спереду', 'ззаду'],
+    photosLarge: 'Великі фото',
+    photosClose: 'Закрити',
     testCatalog: 'ТЕСТОВИЙ РЕЖИМ (?local): прошивки беруться з пробного каталогу на цьому комп\'ютері, а не з випуску.',
     lead: 'Прошивка встановлюється просто з браузера через USB. Потрібен Chrome або Edge на комп\'ютері.',
     stepBoard: 'Оберіть плату',

@@ -1,5 +1,5 @@
 import { Transport } from '../vendor/esptool-js/bundle.js';
-import { LANGUAGE_NAMES, TEXT, initialLanguage, rememberLanguage } from './i18n.js?v=bc1c62fb';
+import { LANGUAGE_NAMES, TEXT, initialLanguage, rememberLanguage } from './i18n.js?v=99e12be0';
 import { checkDevice, downloadParts, writeParts } from './flash.js?v=132c737d';
 import { BoardLoader } from './loader.js?v=93da2ef5';
 import { FLASHES, VISITS, countFlash, countModuleFlash, countVisit, readCount } from './stats.js?v=5dfe5750';
@@ -65,17 +65,21 @@ function boardCard(b) {
   input.checked = b.id === boardId;
   input.disabled = busy || Boolean(session);
   input.addEventListener('change', () => { boardId = b.id; status(''); render(); });
-  const picture = document.createElement(b.photos ? 'img' : 'span');
-  if (b.photos) { picture.src = b.photos[0]; picture.alt = ''; }
-  picture.className = `picture ${b.picture || ''}`;
+  const picture = document.createElement('span');
+  picture.className = b.photos ? 'sides' : `picture ${b.picture || ''}`;
+  if (b.photos) picture.append(...b.photos.slice(0, 2).map((src) => photo(src.replace(/\.jpg$/, '-thumb.webp'), '')));
+  const brand = document.createElement('small');
+  brand.className = 'brand';
+  brand.textContent = b.brand || '';
   const name = document.createElement('strong');
-  name.textContent = b.name;
+  name.textContent = b.brand ? b.name.slice(b.brand.length).trim() : b.name;
   const info = document.createElement('small');
   info.textContent = b.info;
   const state = document.createElement('em');
   state.textContent = b.release ? `${t().version} ${b.release.version}` : t().soon;
   state.className = b.release ? 'ready' : '';
-  card.append(input, picture, name, info, state);
+  card.append(input, picture, brand, name, info, state);
+  if (b.photos) card.append(zoomButton(b));
   return card;
 }
 
@@ -101,17 +105,27 @@ function photo(src, alt) {
   return image;
 }
 
-// The photographs of the chosen board, except the first one that its card already shows. It sits in the grid of cards:
-// right under the chosen card on a phone, under all the cards on a wide screen.
-function gallery() {
-  const b = board();
-  const photos = b?.photos?.slice(1) || [];
-  if (!photos.length) return null;
-  const box = document.createElement('div');
-  box.className = 'gallery';
-  box.append(...photos.map((src, i) => photo(src, `${b.name}, ${t().photoSides[i + 1] || t().photoSides.at(-1)}`)));
-  return box;
+// Opens the photographs of a board in full size: on the back are the connectors by which the board is recognised.
+function zoomButton(b) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'zoom';
+  button.title = t().photosLarge;
+  button.setAttribute('aria-label', `${t().photosLarge}: ${b.name}`);
+  button.addEventListener('click', () => {
+    $('photosName').textContent = b.name;
+    $('photosBox').replaceChildren(...b.photos.map((src, i) => {
+      const figure = document.createElement('figure');
+      const caption = document.createElement('figcaption');
+      caption.textContent = t().photoSides[i] || t().photoSides.at(-1);
+      figure.append(photo(src, `${b.name}, ${caption.textContent}`), caption);
+      return figure;
+    }));
+    $('photos').showModal();
+  });
+  return button;
 }
+$('photos').addEventListener('click', (event) => { if (event.target === $('photos')) $('photos').close(); }); // the dimmed page around
 
 function link(href, text) {
   const item = document.createElement('li');
@@ -209,10 +223,7 @@ function render() {
     button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
   }
   renderStats();
-  const cards = boards.map(boardCard);
-  const pictures = gallery();
-  if (pictures) cards.splice(boards.indexOf(board()) + 1, 0, pictures);
-  $('boards').replaceChildren(...cards);
+  $('boards').replaceChildren(...boards.map(boardCard));
   for (const page of ['about', 'changes']) $(page).href = `${page}-${board()?.pages || 'p4'}.html`;
 
   $('languages').replaceChildren(...(board()?.languages || []).map(languageChoice));

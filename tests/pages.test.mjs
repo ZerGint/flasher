@@ -103,3 +103,14 @@ test('the language set before the first drawing is the one the modules choose', 
 test('the addresses of styles and scripts carry the marks of their contents', async () => {
   assert.deepEqual(Object.keys(await stale()), [], 'run: node tools/stamp.mjs');
 });
+
+test('every photograph of a board has its small copy for the card, and a brand begins the name', async () => {
+  const catalog = JSON.parse(await readFile(new URL('catalog.json', root), 'utf8'));
+  for (const b of catalog.boards) {
+    for (const src of b.photos ?? []) {
+      await access(new URL(src, root));
+      await access(new URL(src.replace(/\.jpg$/, '-thumb.webp'), root));
+    }
+    if (b.brand) assert.ok(b.name.startsWith(`${b.brand} `), b.name);
+  }
+});

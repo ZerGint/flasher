@@ -79,3 +79,22 @@ test('a page opens in the chosen language when it has it, else in English', () =
     delete globalThis.localStorage;
   }
 });
+
+test('the language set before the first drawing is the one the modules choose', async () => {
+  const code = await readFile(new URL('assets/lang.js', root), 'utf8');
+  for (const html of Object.values(pages)) assert.ok(html.indexOf('assets/lang.js') > 0 && html.indexOf('assets/lang.js') < html.indexOf('<body'));
+  const real = { storage: globalThis.localStorage, navigator: Object.getOwnPropertyDescriptor(globalThis, 'navigator') };
+  try {
+    for (const stored of [null, 'ru', 'pl', 'xx']) for (const language of ['de-DE', 'uk', 'fr-FR', '']) {
+      const storage = { getItem: () => stored };
+      Object.defineProperty(globalThis, 'localStorage', { value: storage, configurable: true });
+      Object.defineProperty(globalThis, 'navigator', { value: { language }, configurable: true });
+      const document = { documentElement: {}, addEventListener() {} };
+      new Function('document', 'localStorage', 'navigator', 'MutationObserver', code)(document, storage, { language }, class { observe() {} });
+      assert.equal(document.documentElement.lang, initialLanguage(), `stored ${stored}, browser ${language}`);
+    }
+  } finally {
+    Object.defineProperty(globalThis, 'localStorage', { value: real.storage, configurable: true });
+    if (real.navigator) Object.defineProperty(globalThis, 'navigator', real.navigator);
+  }
+});

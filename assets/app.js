@@ -203,6 +203,8 @@ function render() {
   for (const node of document.querySelectorAll('[data-t]')) {
     node.textContent = wordings.map((wording) => t()[node.dataset.t + wording]).find((text) => text !== undefined);
   }
+  // the heading and the tabs carry their languages in the page, as on the other pages
+  for (const node of document.querySelectorAll('[data-in]')) node.hidden = node.dataset.in !== lang;
   for (const button of document.querySelectorAll('[data-lang]')) {
     button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
   }

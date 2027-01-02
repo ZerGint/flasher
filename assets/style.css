@@ -179,8 +179,6 @@ th, td { text-align: left; vertical-align: top; padding: .5rem; border: 1px soli
 footer { color: var(--dim); font-size: .85rem; padding-top: 2.5rem; padding-bottom: 2rem; }
 .supporters { columns: 12rem; padding-left: 1.2rem; }
 .supporters:has(li) + .supporters-empty { display: none; }
-.wallet { user-select: all; word-break: break-all; }
-.copy { margin-top: .4rem; }
 /* screens of the device: small copies, a click opens the full picture over the page */
 .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .75rem; margin-top: .75rem; }
 .shots + small { margin-top: .4rem; }
@@ -198,9 +196,6 @@ dialog.viewer img { display: block; width: 800px; max-width: 100%; height: auto;
 dialog.viewer .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .5rem; }
 dialog.viewer .bar p { flex: 1 1 10rem; margin: 0; }
 dialog.viewer .bar small { display: inline; margin-left: .4rem; }
-details.crypto { margin-top: 1rem; }
-details.crypto > summary { padding: .75rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; font-weight: 600; }
-details.crypto[open] > summary { margin-bottom: 0; }
 .download .buttons { flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: .5rem; }
 details.more { margin: .6rem 0; }
 details.more[open] { margin-bottom: 1.5rem; }

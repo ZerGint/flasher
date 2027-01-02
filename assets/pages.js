@@ -34,31 +34,6 @@ document.addEventListener('click', (event) => {
 });
 unfold(location.hash)?.scrollIntoView();
 
-// The "Copy" buttons of the wallet addresses.
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const area = document.createElement('textarea');   // an older browser, or a page that is not secure
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.style.position = 'fixed';
-    document.body.append(area);
-    area.select();
-    const done = document.execCommand('copy');
-    area.remove();
-    return done;
-  }
-}
-for (const button of document.querySelectorAll('button.copy')) {
-  button.addEventListener('click', async () => {
-    if (!(await copyText(button.dataset.copy))) return;
-    button.textContent = button.dataset.done;
-    setTimeout(() => { button.textContent = button.dataset.label; }, 1500);
-  });
-}
-
 // Screens of the device: a click on a small copy opens the full picture over the page.
 // Without this script the link simply opens the picture.
 const shots = [...document.querySelectorAll('.shots a')];

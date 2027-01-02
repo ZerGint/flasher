@@ -1,0 +1,10 @@
+1.3.21
+- Pierwsza wersja z polskim interfejsem płytki i portalu WWW.
+- Wiadomości głosem: dodaj kanały (RSS) na portalu WWW, sekcja "Wiadomości".
+- Podcasty: wyszukiwanie kanału po nazwie na portalu WWW i głosem.
+- Wyszukiwanie w internecie głosem przez Tavily. Potrzebny własny klucz: portal WWW, "Ustawienia", potem restart płytki.
+- Iluminofonia: dioda LED płytki błyska w takt muzyki. Przytrzymaj okładkę w odtwarzaczu albo użyj ustawień dźwięku.
+- Portal WWW: nowy wygląd, jasny i ciemny motyw.
+- Utworzona muzyka: playlista w zakładce SD.
+- Pogoda: przycisk "Yandex" jest widoczny tylko po zapisaniu klucza.
+- Serwer lokalny: w przygotowaniu.

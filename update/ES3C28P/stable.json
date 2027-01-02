@@ -39,6 +39,18 @@
       "sha256": "b587de39a18e44bb0fd1c4beebca0902be6ab1746c57ed7ed56bebe47359e8ef",
       "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.21/UK/firmware.bin",
       "notes": "Версія 1.3.21:\n- Новини голосом: стрічки на веб-порталі.\n- Пошук подкастів за назвою, на порталі та голосом.\n- Пошук в інтернеті через Tavily (свій ключ, потім перезавантаження).\n- Світломузика: утримання на обкладинці в плеєрі.\n- Веб-портал: новий вигляд і українська мова.\n- Створена музика: плейлист у вкладці SD.\nЗ 1.3.20:\n- Подкасти, вкладка POD.\n- \"Нічний час\", \"Гучність ШІ\", \"Поріг слова\", \"Розмір чату\".\nЗ 1.3.19:\n- \"Таблиця екрана\".\nЗ 1.3.17:\n- Живі аватари, будильники і завдання."
+    },
+    "PL": {
+      "language": "PL",
+      "release_id": "1.3.21-PL-414395a1",
+      "version": "1.3.21",
+      "build": "d0ffc7243373764c6095db9a20b6a33e003cb16c-PL",
+      "board": "es3c28p",
+      "chip": "esp32s3",
+      "size": 5231552,
+      "sha256": "414395a171c0423c7dc41ea08c701d1f37c977682125d8e2e3f3a5c4711d1b07",
+      "url": "https://raw.githubusercontent.com/ZerGint/flasher/main/update/ES3C28P/1.3.21/PL/firmware.bin",
+      "notes": "Wersja 1.3.21, pierwsza po polsku:\n- Polski interfejs płytki i portalu WWW.\n- Wiadomości głosem: kanały RSS na portalu WWW.\n- Wyszukiwanie podcastów po nazwie, na portalu i głosem.\n- Wyszukiwanie w internecie przez Tavily (własny klucz, potem restart).\n- Iluminofonia: przytrzymaj okładkę w odtwarzaczu.\n- Portal WWW: nowy wygląd.\n- Utworzona muzyka: playlista w zakładce SD."
     }
   }
 }

@@ -2,7 +2,7 @@
 // plain sight, and the modules run only after the whole page is read: without this it flashes at every opening.
 // A classic script in the head. The choice is the one of initialLanguage() in i18n.js, which a test compares.
 (() => {
-  const available = ['ru', 'en', 'pl', 'de', 'uk'];
+  const available = ['ru', 'en', 'pl', 'uk'];   // German is off for now, see PAUSED in i18n.js
   let lang = '';
   try { lang = localStorage.getItem('lang') || ''; } catch { /* storage may be unavailable */ }
   if (!lang) lang = (navigator.language || '').toLowerCase().slice(0, 2);

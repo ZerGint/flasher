@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir, access } from 'node:fs/promises';
-import { TEXT, initialLanguage } from '../assets/i18n.js';
+import { TEXT, initialLanguage, offeredFirmware } from '../assets/i18n.js';
 import { stale } from '../tools/stamp.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -74,6 +74,8 @@ test('a page opens in the chosen language when it has it, else in English', () =
     assert.equal(initialLanguage(['ru', 'en']), 'en');
     chosen('ru');
     assert.equal(initialLanguage(['ru', 'en']), 'ru');
+    chosen('de');                                      // off for now
+    assert.equal(initialLanguage(['ru', 'en', 'de']), 'en');
     chosen('xx');
     assert.equal(initialLanguage(['ru', 'en', 'pl']), 'en');
   } finally {
@@ -81,12 +83,17 @@ test('a page opens in the chosen language when it has it, else in English', () =
   }
 });
 
+test('German firmware is not offered for now', () => {
+  assert.deepEqual(offeredFirmware(['RU', 'EN', 'PL', 'UK', 'DE']), ['RU', 'EN', 'PL', 'UK']);
+  assert.deepEqual(offeredFirmware(undefined), []);
+});
+
 test('the language set before the first drawing is the one the modules choose', async () => {
   const code = await readFile(new URL('assets/lang.js', root), 'utf8');
   for (const html of Object.values(pages)) assert.ok(html.indexOf('assets/lang.js') > 0 && html.indexOf('assets/lang.js') < html.indexOf('<body'));
   const real = { storage: globalThis.localStorage, navigator: Object.getOwnPropertyDescriptor(globalThis, 'navigator') };
   try {
-    for (const stored of [null, 'ru', 'pl', 'xx']) for (const language of ['de-DE', 'uk', 'fr-FR', '']) {
+    for (const stored of [null, 'ru', 'pl', 'de', 'xx']) for (const language of ['de-DE', 'uk', 'fr-FR', '']) {
       const storage = { getItem: () => stored };
       Object.defineProperty(globalThis, 'localStorage', { value: storage, configurable: true });
       Object.defineProperty(globalThis, 'navigator', { value: { language }, configurable: true });

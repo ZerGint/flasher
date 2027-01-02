@@ -504,13 +504,18 @@ export const TEXT = {
 // firmware languages, each written in itself
 export const LANGUAGE_NAMES = { RU: 'Русский', EN: 'English', PL: 'Polski', UK: 'Українська', DE: 'Deutsch' };
 
+// German is off for now: no button, no German page, no German firmware to install. Its texts and files stay. To bring
+// it back: empty this list, add 'de' to the list in lang.js, drop the rule of [data-lang="de"] in style.css.
+export const PAUSED = ['de'];
+export const offeredFirmware = (languages = []) => languages.filter((language) => !PAUSED.includes(language.toLowerCase()));
+
 // The language a page opens in: the one chosen before, else the browser's, when the page has it; else English.
 // A page lists its languages; the flasher page has those of its text table.
 export function initialLanguage(available = Object.keys(TEXT)) {
   let wanted = '';
   try { wanted = localStorage.getItem('lang') || ''; } catch { /* storage may be unavailable */ }
   if (!wanted) wanted = (globalThis.navigator?.language || '').toLowerCase().slice(0, 2);
-  return available.includes(wanted) ? wanted : 'en';
+  return available.includes(wanted) && !PAUSED.includes(wanted) ? wanted : 'en';
 }
 
 export function rememberLanguage(lang) {

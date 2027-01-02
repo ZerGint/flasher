@@ -1,5 +1,5 @@
 import { Transport } from '../vendor/esptool-js/bundle.js';
-import { LANGUAGE_NAMES, TEXT, initialLanguage, rememberLanguage } from './i18n.js?v=99e12be0';
+import { LANGUAGE_NAMES, TEXT, initialLanguage, rememberLanguage, offeredFirmware } from './i18n.js?v=671805b3';
 import { checkDevice, downloadParts, writeParts } from './flash.js?v=132c737d';
 import { BoardLoader } from './loader.js?v=93da2ef5';
 import { FLASHES, VISITS, countFlash, countModuleFlash, countVisit, readCount } from './stats.js?v=5dfe5750';
@@ -28,7 +28,7 @@ const board = () => boards.find((b) => b.id === boardId);
 const hasGames = () => (board()?.pages || 'p4') === 'p4';
 
 function firmwareLanguage() {
-  const offered = board()?.languages || [];
+  const offered = offeredFirmware(board()?.languages);
   const wanted = chosenLanguage || lang.toUpperCase();
   return offered.includes(wanted) ? wanted : offered[0];
 }
@@ -226,7 +226,7 @@ function render() {
   $('boards').replaceChildren(...boards.map(boardCard));
   for (const page of ['about', 'changes']) $(page).href = `${page}-${board()?.pages || 'p4'}.html`;
 
-  $('languages').replaceChildren(...(board()?.languages || []).map(languageChoice));
+  $('languages').replaceChildren(...offeredFirmware(board()?.languages).map(languageChoice));
 
   const release = board()?.release;
   const ready = Boolean(selectedRelease());

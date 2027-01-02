@@ -7,7 +7,7 @@
   <title>Возможности прошивки</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="assets/lang.js?v=aa7e318f"></script>
-  <link rel="stylesheet" href="assets/style.css?v=4cb628b6">
+  <link rel="stylesheet" href="assets/style.css?v=4dc259b6">
 </head>
 <body>
   <header><div class="in">
@@ -46,34 +46,62 @@
       <img src="assets/boards/waveshare-p4-4.3-front.jpg" alt="Плата спереди">
       <img src="assets/boards/waveshare-p4-4.3-back.jpg" alt="Плата сзади">
     </div>
+    <div class="tiles">
+      <a href="#assistant"><svg aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><strong>ИИ-помощник</strong><span>8 слов активации, заметки, чтение файлов, Home Assistant</span></a>
+      <a href="#avatars"><svg aria-hidden="true"><use href="assets/icons.svg#face"/></svg><strong>Аватары</strong><span>AnimeFace, AnimeFace5 с редактором, Avatar2, неоновые глаза</span></a>
+      <a href="#music"><svg aria-hidden="true"><use href="assets/icons.svg#note8"/></svg><strong>Музыка и радио</strong><span>MP3, WAV, FLAC, Audius, Bandcamp, эквалайзер, спектр</span></a>
+      <a href="#video-format"><svg aria-hidden="true"><use href="assets/icons.svg#film"/></svg><strong>Видео</strong><span>AVI с карты памяти, до 800 × 448</span></a>
+      <a href="#game-os"><svg aria-hidden="true"><use href="assets/icons.svg#pad"/></svg><strong>Game OS</strong><span>NES, SNES, Mega Drive, GBA, GB и GBC, геймпады Xbox</span></a>
+      <a href="#weather"><svg aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><strong>Время, погода и дом</strong><span>Будильники, задания, прогноз на 7 дней, заставки</span></a>
+      <a href="#portal"><svg aria-hidden="true"><use href="assets/icons.svg#globe"/></svg><strong>Веб-портал</strong><span>Файлы, плейлисты и настройки из браузера</span></a>
+      <a href="#modules"><svg aria-hidden="true"><use href="assets/icons.svg#chip"/></svg><strong>Модули</strong><span>Bluetooth-звук, светодиоды, часы, усилитель</span></a>
+    </div>
 
-    <h2>ИИ-помощник</h2>
+    <div class="shots">
+      <a href="assets/screens/p4/home.png"><img src="assets/screens/p4/home-thumb.webp" width="400" height="240" loading="lazy" alt="Главный экран: аватар помощника, плеер, температура в комнате и погода"><span>Главный экран</span></a>
+      <a href="assets/screens/p4/player.png"><img src="assets/screens/p4/player-thumb.webp" width="400" height="240" loading="lazy" alt="Плеер: трек в формате FLAC, список альбома, кнопка эквалайзера"><span>Плеер: музыка с карты</span></a>
+      <a href="assets/screens/p4/radio.png"><img src="assets/screens/p4/radio-thumb.webp" width="400" height="240" loading="lazy" alt="Интернет-радио: станция, название песни, список станций"><span>Интернет-радио</span></a>
+      <a href="assets/screens/p4/weather.png"><img src="assets/screens/p4/weather-thumb.webp" width="400" height="240" loading="lazy" alt="Погода: сейчас и прогноз на семь дней"><span>Погода на неделю</span></a>
+    </div>
+    <small>Нажмите на картинку, чтобы открыть её в полном размере.</small>
+
+    <h2 id="need">Что понадобится</h2>
     <ul>
-      <li>Разговор голосом: сервер XiaoZhi в облаке или локальный сервер в вашей сети (выбирается в настройках). Локальный сервер — собственная реализация, пока в разработке.</li>
-      <li>Восемь слов активации на выбор: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. Слова английские: произносите их по-английски.</li>
-      <li>Включено эхоподавление: звук динамика вычитается из сигнала микрофона, в том числе во время музыки.</li>
+      <li>Плата с чипом ESP32-P4 ревизии 3.1 или новее.</li>
+      <li>Карта microSD (FAT32) с <a href="#sd-card">файлами для SD-карты</a> для аватаров, эмуляторов и вашей музыки.</li>
+      <li><strong>По желанию:</strong> камера, часы DS3231 (температура в комнате), адресные светодиоды (светомузыка), внешний усилитель, плата ESP32 DevKit для Bluetooth.</li>
+    </ul>
+
+    <h2>Подробнее</h2>
+    <details class="more" id="assistant">
+      <summary><h2>ИИ-помощник</h2></summary>
+    <ul>
+      <li><strong>Сервер.</strong> Разговор голосом: сервер XiaoZhi в облаке или локальный сервер в вашей сети (выбирается в настройках). Локальный сервер — собственная реализация, пока в разработке.</li>
+      <li><strong>Восемь слов активации на выбор:</strong> Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. Слова английские: произносите их по-английски.</li>
+      <li><strong>Включено эхоподавление:</strong> звук динамика вычитается из сигнала микрофона, в том числе во время музыки.</li>
       <li>Команды голосом: музыка, плейлисты, радио, видео, запуск игр, погода, громкость, яркость, будильники, задания, таймер.</li>
-      <li>Заметки и напоминания голосом, например: «Сделай заметку: в 15:40 покормить кота». В назначенное время устройство показывает напоминание и подаёт сигнал.</li>
-      <li>Текстовые файлы: ассистент находит и читает вслух файлы из папки <code>texts</code> на карте памяти и записывает в них под диктовку. Текст уходит на сервер ассистента: кладите туда только то, чем можно поделиться.</li>
+      <li><strong>Заметки и напоминания голосом, например:</strong> «Сделай заметку: в 15:40 покормить кота». В назначенное время устройство показывает напоминание и подаёт сигнал.</li>
+      <li><strong>Текстовые файлы:</strong> ассистент находит и читает вслух файлы из папки <code>texts</code> на карте памяти и записывает в них под диктовку. Текст уходит на сервер ассистента: кладите туда только то, чем можно поделиться.</li>
       <li>Управление Home Assistant.</li>
-      <li>Прерывание голосом: ответ ИИ можно перебить словом (настройки, страница «Аватар»). Посторонние звуки, например
+      <li><strong>Прерывание голосом:</strong> ответ ИИ можно перебить словом (настройки, страница «Аватар»). Посторонние звуки, например
         фильм или ТВ, тоже прерывают ответ.</li>
-      <li>При первом запуске мастер спрашивает слово активации и внешний вид помощника.</li>
+      <li><strong>Первый запуск.</strong> При первом запуске мастер спрашивает слово активации и внешний вид помощника.</li>
     </ul>
 
     <div class="shots">
       <a href="assets/screens/p4/home.png"><img src="assets/screens/p4/home-thumb.webp" width="400" height="240" loading="lazy" alt="Главный экран: аватар помощника, плеер, температура в комнате и погода"><span>Главный экран</span></a>
       <a href="assets/screens/p4/texts.png"><img src="assets/screens/p4/texts-thumb.webp" width="400" height="240" loading="lazy" alt="Список текстовых файлов на карте памяти"><span>Текстовые файлы</span></a>
     </div>
-    <small>Нажмите на картинку, чтобы открыть её в полном размере.</small>
+    </details>
 
-    <h2>Аватары</h2>
+    <details class="more" id="avatars">
+      <summary><h2>Аватары</h2></summary>
     <ul>
-      <li>AnimeFace: аниме-персонаж из видеороликов с карты памяти.</li>
-      <li>AnimeFace5: аниме-персонаж, которого плата сама собирает из набора на карте памяти. В редакторе выбираются девушка или парень, причёска (24), одежда (22), аксессуар (21), фон (21) и цвета. 27 эмоций, под музыку персонаж танцует. Нужен файл <code>animeface5/animeface5.af5s</code> из <a href="#sd-card">архива для SD-карты</a>.</li>
-      <li>Avatar2: рисованный персонаж, два женских и два мужских на выбор. 27 эмоций, рот двигается по голосу ассистента, под музыку персонаж покачивается и подпевает. Нужна папка <code>avatar2</code> из <a href="#sd-card">архива для SD-карты</a>.</li>
+      <li><strong>AnimeFace:</strong> аниме-персонаж из видеороликов с карты памяти.</li>
+      <li><strong>AnimeFace5:</strong> аниме-персонаж, которого плата сама собирает из набора на карте памяти. В редакторе выбираются девушка или парень, причёска (24), одежда (22), аксессуар (21), фон (21) и цвета. 27 эмоций, под музыку персонаж танцует. Нужен файл <code>animeface5/animeface5.af5s</code> из <a href="#sd-card">архива для SD-карты</a>.</li>
+      <li><strong>Avatar2:</strong> рисованный персонаж, два женских и два мужских на выбор. 27 эмоций, рот двигается по голосу ассистента, под музыку персонаж покачивается и подпевает. Нужна папка <code>avatar2</code> из <a href="#sd-card">архива для SD-карты</a>.</li>
       <li>Неоновые глаза.</li>
-      <li>Светодиод ИИ (если установлен адресный светодиод) показывает состояние ассистента: слушает — синий, думает —
+      <li><strong>Светодиод ИИ.</strong> Светодиод ИИ (если установлен адресный светодиод) показывает состояние ассистента: слушает — синий, думает —
         янтарный, говорит — зелёный, ошибка — красный. Выкл, тускло или ярко: настройки, страница «Аватар».</li>
     </ul>
 
@@ -81,18 +109,20 @@
       <a href="assets/screens/p4/avatar-editor.png"><img src="assets/screens/p4/avatar-editor-thumb.webp" width="400" height="240" loading="lazy" alt="Редактор аватара: персонаж и список деталей"><span>Редактор аватара</span></a>
       <a href="assets/screens/p4/avatar-settings.png"><img src="assets/screens/p4/avatar-settings-thumb.webp" width="400" height="240" loading="lazy" alt="Настройки: аватар, светодиод, прерывание голосом, слово активации"><span>Настройки помощника</span></a>
     </div>
+    </details>
 
-    <h2>Музыка, радио и видео</h2>
+    <details class="more" id="music">
+      <summary><h2>Музыка, радио и видео</h2></summary>
     <ul>
-      <li>Плеер MP3, WAV и FLAC с карты памяти: обложки, песни из вложенных папок, избранное и плейлисты .m3u, перемешивание и повтор. Плейлисты составляются на <a href="#portal">веб-портале</a>; ассистент включает их по просьбе.</li>
-      <li>Эквалайзер: кнопка EQ в плеере, шесть полос, готовые настройки (рок, поп, джаз, классика, бас, вокал) и свои.</li>
-      <li>Интернет-радио: поиск станций, избранное, значки станций, свои станции (имя и адрес потока) через веб-портал, потоки HLS, название песни, которое сообщает станция.</li>
-      <li>Музыка из <a href="https://audius.co/">Audius</a>: бесплатные треки независимых исполнителей по настроению и жанру, очередь с перемешиванием и повтором, запуск голосом. Играет только из интернета, на карту ничего не сохраняется. Условия сервиса: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">конфиденциальность</a>.</li>
-      <li>Музыка с <a href="https://bandcamp.com/">Bandcamp</a>, вкладка BC: подборка по настроению и жанру, песни исполнителя, которого вы назвали ассистенту. Если в Audius песни нет, голосовой поиск продолжается в Bandcamp.</li>
-      <li>Анализатор спектра и волна звука в нескольких стилях; двойное нажатие открывает визуализатор на весь экран.</li>
-      <li>Bluetooth (с необязательной платой ESP32 DevKit): звук на беспроводные наушники, в том числе в играх, или режим колонки, когда телефон играет через устройство. Подключение и ограничения: <a href="#bluetooth">ниже</a>, прошивка модуля: на странице <a href="./#bluetooth-module">прошивки</a>.</li>
-      <li>Видео AVI с карты памяти, на весь экран и в окне.</li>
-      <li>Музыка с компьютера, созданные ИИ треки и преобразование видео — через программу
+      <li><strong>Плеер MP3, WAV и FLAC с карты памяти:</strong> обложки, песни из вложенных папок, избранное и плейлисты .m3u, перемешивание и повтор. Плейлисты составляются на <a href="#portal">веб-портале</a>; ассистент включает их по просьбе.</li>
+      <li><strong>Эквалайзер:</strong> кнопка EQ в плеере, шесть полос, готовые настройки (рок, поп, джаз, классика, бас, вокал) и свои.</li>
+      <li><strong>Интернет-радио:</strong> поиск станций, избранное, значки станций, свои станции (имя и адрес потока) через веб-портал, потоки HLS, название песни, которое сообщает станция.</li>
+      <li><strong>Музыка из <a href="https://audius.co/">Audius</a>:</strong> бесплатные треки независимых исполнителей по настроению и жанру, очередь с перемешиванием и повтором, запуск голосом. Играет только из интернета, на карту ничего не сохраняется. Условия сервиса: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">конфиденциальность</a>.</li>
+      <li><strong>Музыка с <a href="https://bandcamp.com/">Bandcamp</a>, вкладка BC:</strong> подборка по настроению и жанру, песни исполнителя, которого вы назвали ассистенту. Если в Audius песни нет, голосовой поиск продолжается в Bandcamp.</li>
+      <li><strong>Спектр.</strong> Анализатор спектра и волна звука в нескольких стилях; двойное нажатие открывает визуализатор на весь экран.</li>
+      <li><strong>Bluetooth (с необязательной платой ESP32 DevKit):</strong> звук на беспроводные наушники, в том числе в играх, или режим колонки, когда телефон играет через устройство. Подключение и ограничения: <a href="#bluetooth">ниже</a>, прошивка модуля: на странице <a href="./#bluetooth-module">прошивки</a>.</li>
+      <li><strong>Видео.</strong> Видео AVI с карты памяти, на весь экран и в окне.</li>
+      <li><strong>С компьютера.</strong> Музыка с компьютера, созданные ИИ треки и преобразование видео — через программу
         <a href="bridge.html">FNK Music Bridge</a>.</li>
     </ul>
 
@@ -115,20 +145,22 @@
       <a href="assets/screens/p4/radio.png"><img src="assets/screens/p4/radio-thumb.webp" width="400" height="240" loading="lazy" alt="Интернет-радио: станция, название песни, список станций"><span>Интернет-радио</span></a>
       <a href="assets/screens/p4/equalizer.png"><img src="assets/screens/p4/equalizer-thumb.webp" width="400" height="240" loading="lazy" alt="Эквалайзер: готовые настройки и шесть полос"><span>Эквалайзер</span></a>
     </div>
+    </details>
 
-    <h2>Время, погода и дом</h2>
+    <details class="more" id="weather">
+      <summary><h2>Время, погода и дом</h2></summary>
     <ul>
-      <li>Будильники: один раз, каждый день, по будням, по выходным или по выбранным дням недели. Будит сигнал, радиостанция, песня или плейлист; громкость нарастает; кнопка «Ещё 10 минут». Нажатие на время на главном экране открывает список, долгое нажатие в плеере ставит на будильник то, что играет.</li>
-      <li>Задания: в заданное время включают радиостанцию, плейлист или трек (можно вперемешку и с повтором) либо выключают музыку. Задание на включение пропускается, если что-то уже играет; на выключение — если ничего не играет.</li>
-      <li>Таймер голосом, обратный отсчёт виден на экране.</li>
-      <li>Погода на главном экране и отдельная страница: давление, УФ-индекс, восход и закат, облачность, порывы ветра, прогноз на 7 дней. Источник на выбор: Open-Meteo или MET Norway.</li>
-      <li>Четыре цветовые темы, у каждой тёмный и светлый вид и режим «Авто». Заставка с экономией энергии: часы и погода или перекидные часы.</li>
-      <li id="portal">Веб-портал: страница устройства, которая открывается в браузере компьютера или телефона в той же
+      <li><strong>Будильники:</strong> один раз, каждый день, по будням, по выходным или по выбранным дням недели. Будит сигнал, радиостанция, песня или плейлист; громкость нарастает; кнопка «Ещё 10 минут». Нажатие на время на главном экране открывает список, долгое нажатие в плеере ставит на будильник то, что играет.</li>
+      <li><strong>Задания:</strong> в заданное время включают радиостанцию, плейлист или трек (можно вперемешку и с повтором) либо выключают музыку. Задание на включение пропускается, если что-то уже играет; на выключение — если ничего не играет.</li>
+      <li><strong>Таймер.</strong> Таймер голосом, обратный отсчёт виден на экране.</li>
+      <li><strong>Погода на главном экране и отдельная страница:</strong> давление, УФ-индекс, восход и закат, облачность, порывы ветра, прогноз на 7 дней. Источник на выбор: Open-Meteo или MET Norway.</li>
+      <li><strong>Темы и заставка.</strong> Четыре цветовые темы, у каждой тёмный и светлый вид и режим «Авто». Заставка с экономией энергии: часы и погода или перекидные часы.</li>
+      <li id="portal"><strong>Веб-портал:</strong> страница устройства, которая открывается в браузере компьютера или телефона в той же
         сети. Вкладки: файлы на карте памяти (загрузка, скачивание, папки), плейлисты, тексты (открыть, править, создать),
         будильники, задания, заметки, радиостанции (свои, сохранённые и избранное), Home Assistant, настройки. Включается в настройках, вкладка
         «Сеть», кнопка «Веб-портал: файлы и радио»; адрес страницы показывается на экране. Страница закрывается сама
         через 10 минут без действий.</li>
-      <li>Камера и галерея снимков, если подключён модуль камеры; поворот изображения, если камера стоит в корпусе
+      <li><strong>Камера.</strong> Камера и галерея снимков, если подключён модуль камеры; поворот изображения, если камера стоит в корпусе
         повёрнутой.</li>
     </ul>
 
@@ -137,15 +169,18 @@
       <a href="assets/screens/p4/alarm.png"><img src="assets/screens/p4/alarm-thumb.webp" width="400" height="240" loading="lazy" alt="Новый будильник: время, сигнал, громкость и дни недели"><span>Новый будильник</span></a>
       <a href="assets/screens/p4/tasks.png"><img src="assets/screens/p4/tasks-thumb.webp" width="400" height="240" loading="lazy" alt="Задания: включить музыку в 10:00 и выключить в 21:23"><span>Задания по расписанию</span></a>
     </div>
+    </details>
 
-    <h2>Game OS</h2>
+    <details class="more" id="game-os">
+      <summary><h2>Game OS</h2></summary>
     <ul>
-      <li>NES, SNES, Mega Drive, Game Boy Advance, Game Boy и Game Boy Color; раздел приложений.</li>
+      <li><strong>Приставки.</strong> NES, SNES, Mega Drive, Game Boy Advance, Game Boy и Game Boy Color; раздел приложений.</li>
       <li><a href="#game-covers">Обложки игр</a>, сохранение и загрузка состояния, сенсорное управление.</li>
-      <li>Беспроводные геймпады Xbox по Bluetooth.</li>
-      <li>Звук игр идёт на встроенный динамик, на внешний усилитель (моно или стерео) или в Bluetooth-наушники, если они были подключены в ассистенте.</li>
-      <li>Игры и BIOS приставок не прилагаются: используйте только то, на что у вас есть право.</li>
+      <li><strong>Геймпады.</strong> Беспроводные геймпады Xbox по Bluetooth.</li>
+      <li><strong>Звук игр.</strong> Звук игр идёт на встроенный динамик, на внешний усилитель (моно или стерео) или в Bluetooth-наушники, если они были подключены в ассистенте.</li>
+      <li><strong>Игры и BIOS приставок не прилагаются:</strong> используйте только то, на что у вас есть право.</li>
     </ul>
+    </details>
 
     <details class="more" id="game-covers">
       <summary>Обложки игр: размер и куда положить</summary>
@@ -159,32 +194,28 @@
       <tr><td>Game Boy, Game Boy Color</td><td>152 × 152</td><td><code>emulator/roms/gbc/image</code></td></tr>
     </table></div>
     <ul>
-      <li>Имя картинки должно совпадать с именем файла игры, отличается только расширение. Для игры <code>emulator/roms/snes/My Game.sfc</code> обложка называется <code>emulator/roms/snes/image/My Game.jpg</code>.</li>
-      <li>Формат: цветной JPEG, <code>.jpg</code> или <code>.jpeg</code>, обычный, не прогрессивный. PNG не подходит.</li>
-      <li>Другой размер тоже можно: картинка масштабируется с сохранением пропорций, но чётче всего выглядит размер из таблицы. Предел — 512 × 512 точек и 1 МБ; ширина и высота должны делиться на 8.</li>
+      <li><strong>Имя файла.</strong> Имя картинки должно совпадать с именем файла игры, отличается только расширение. Для игры <code>emulator/roms/snes/My Game.sfc</code> обложка называется <code>emulator/roms/snes/image/My Game.jpg</code>.</li>
+      <li><strong>Формат:</strong> цветной JPEG, <code>.jpg</code> или <code>.jpeg</code>, обычный, не прогрессивный. PNG не подходит.</li>
+      <li><strong>Другой размер тоже можно:</strong> картинка масштабируется с сохранением пропорций, но чётче всего выглядит размер из таблицы. Предел — 512 × 512 точек и 1 МБ; ширина и высота должны делиться на 8.</li>
       <li>Если обложки нет или она не подходит, игра всё равно есть в списке и запускается.</li>
     </ul>
     </details>
 
-    <h2>Обновления и языки</h2>
+    <h2>Обновления и обслуживание</h2>
+    <details class="more" id="updates">
+      <summary><h2>Обновления и языки</h2></summary>
     <ul>
-      <li>Русский, английский, польский, украинский и немецкий язык интерфейса; при смене языка в настройках устройство загружает по Wi-Fi
+      <li><strong>Языки.</strong> Русский, английский, польский, украинский и немецкий язык интерфейса; при смене языка в настройках устройство загружает по Wi-Fi
         сборку на этом языке.</li>
-      <li>Обновление по Wi-Fi в запасной слот: прежняя версия остаётся, на неё можно вернуться. Окно обновления показывает, что нового во всех версиях после установленной.</li>
-      <li>Обновление по Wi-Fi меняет только прошивку ассистента. Game OS, эмуляторы и модуль Bluetooth обновляются по USB на странице <a href="./">прошивки</a>, каждую часть можно записать отдельно.</li>
+      <li><strong>Обновление по Wi-Fi в запасной слот:</strong> прежняя версия остаётся, на неё можно вернуться. Окно обновления показывает, что нового во всех версиях после установленной.</li>
+      <li><strong>Что обновляется по USB.</strong> Обновление по Wi-Fi меняет только прошивку ассистента. Game OS, эмуляторы и модуль Bluetooth обновляются по USB на странице <a href="./">прошивки</a>, каждую часть можно записать отдельно.</li>
       <li>Установка и восстановление по USB на странице <a href="./">прошивки</a>.</li>
     </ul>
 
     <div class="shots">
       <a href="assets/screens/p4/system.png"><img src="assets/screens/p4/system-thumb.webp" width="400" height="240" loading="lazy" alt="Система: версия, память, язык, разделы прошивки, проверка обновления"><span>Система и обновление</span></a>
     </div>
-
-    <h2>Что понадобится</h2>
-    <ul>
-      <li>Плата с чипом ESP32-P4 ревизии 3.1 или новее.</li>
-      <li>Карта microSD (FAT32) с <a href="#sd-card">файлами для SD-карты</a> для аватаров, эмуляторов и вашей музыки.</li>
-      <li>По желанию: камера, часы DS3231 (температура в комнате), адресные светодиоды (светомузыка), внешний усилитель, плата ESP32 DevKit для Bluetooth.</li>
-    </ul>
+    </details>
 
     <details class="more" id="sd-card">
       <summary><h2>Карта памяти</h2></summary>
@@ -203,6 +234,21 @@
     </table></div>
     </details>
 
+    <details class="more" id="service">
+      <summary><h2>Служебное меню</h2></summary>
+    <p>Скрытое меню с редкими настройками. Открывается так: настройки, вкладка «Система», три быстрых нажатия по номеру версии.</p>
+    <div class="scroll"><table>
+      <tr><th>Пункт</th><th>Что делает</th></tr>
+      <tr><td>Предел громкости</td><td>От 50 до 100 %: какой настоящей громкости соответствуют «100» в системе.</td></tr>
+      <tr><td>Внешний усилитель</td><td>Выключен, моно или стерео: переключает звук на MAX98357A; при включении показывает памятку по подключению.</td></tr>
+      <tr><td>Смещение времени</td><td>От −10 до +10 часов: сдвигает часы, будильники и задания, если сервер сообщает время другого часового пояса.</td></tr>
+      <tr><td>Обновить прошивку C6 (SD)</td><td>Прошивает сопроцессор Wi-Fi из файла <code>c6/network_adapter.bin</code> на карте памяти, после подтверждения. Не отключайте питание во время обновления.</td></tr>
+      <tr><td>Светодиоды: нет, 1, 2 или 4</td><td>Сколько адресных светодиодов установлено. Пока стоит «нет», лампа камеры,
+        светомузыка и светодиод ИИ выключены, их кнопки скрыты.</td></tr>
+      <tr><td>Микрофон</td><td>Анализатор: уровень на входе, звук динамика и то, что остаётся после подавления эха.</td></tr>
+    </table></div>
+    </details>
+
     <h2 id="modules">Дополнительные модули: распиновка</h2>
     <p>Все модули необязательны и подключаются к 40-контактной гребёнке платы. Номера ниже — это номера контактов гребёнки; где находится контакт 1, смотрите в <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3">документации Waveshare</a>. Подключайте только при отключённом питании.</p>
     <p>Готовая плата-шилд, на которой эти модули уже разведены, и корпус к ней: страница <a href="builds.html#p4-1speaker">«Проекты»</a>.</p>
@@ -216,11 +262,11 @@
       <tr><td>GND</td><td>13</td><td>GND</td></tr>
     </table></div>
     <ul>
-      <li>Один, два или четыре светодиода цепочкой: выход DOUT одного идёт на DIN следующего. При четырёх порядок в цепочке:
+      <li><strong>Один, два или четыре светодиода цепочкой:</strong> выход DOUT одного идёт на DIN следующего. При четырёх порядок в цепочке:
         левый внутренний, левый внешний, правый внутренний, правый внешний.</li>
-      <li>Светомузыка включается в настройках звука, её эффекты повторяют стиль визуализатора; ассистент может включать
+      <li><strong>Светомузыка.</strong> Светомузыка включается в настройках звука, её эффекты повторяют стиль визуализатора; ассистент может включать
         светодиод как фонарик; светодиод ИИ показывает состояние ассистента.</li>
-      <li>После подключения укажите число светодиодов в <a href="#service">служебном меню</a>: сами светодиоды о
+      <li><strong>Число светодиодов.</strong> После подключения укажите число светодиодов в <a href="#service">служебном меню</a>: сами светодиоды о
         себе не сообщают, и без этого лампа, светомузыка и светодиод ИИ не работают, а их кнопки скрыты.</li>
     </ul>
     </details>
@@ -236,7 +282,7 @@
     </table></div>
     <ul>
       <li><strong>Питание только 3,3 В.</strong> Линии SDA и SCL общие с сенсорным экраном и звуком, 5 В на них может повредить плату.</li>
-      <li>Модуль определяется сам при запуске: часы верны ещё до подключения Wi-Fi, на главном экране появляется температура в комнате.</li>
+      <li><strong>Модуль определяется сам при запуске:</strong> часы верны ещё до подключения Wi-Fi, на главном экране появляется температура в комнате.</li>
     </ul>
     </details>
 
@@ -254,8 +300,8 @@
     <ul>
       <li>Динамик подключается только к выходам + и − усилителя, не соединяйте их с GND.</li>
       <li>Включается пунктом «Внешний усилитель» в <a href="#service">служебном меню</a>: выключен, моно или стерео. По умолчанию он выключен; при включении встроенный динамик замолкает.</li>
-      <li>Моно: один модуль MAX98357A. Стерео: стереомодуль MAX98357A (две микросхемы на одной плате) на тех же линиях, музыка и радио играют на два динамика.</li>
-      <li>Если при питании от 5 В в динамике слышен фон, запитайте усилитель от 3V3 (контакт 2 или 18).</li>
+      <li><strong>Моно:</strong> один модуль MAX98357A. Стерео: стереомодуль MAX98357A (две микросхемы на одной плате) на тех же линиях, музыка и радио играют на два динамика.</li>
+      <li><strong>Если слышен фон.</strong> Если при питании от 5 В в динамике слышен фон, запитайте усилитель от 3V3 (контакт 2 или 18).</li>
       <li>Усилитель работает и в Game OS, и в эмуляторах.</li>
     </ul>
     </details>
@@ -277,21 +323,6 @@
       <li>Питание DevKit берётся с 3V3 гребёнки; пока оно соединено, USB в DevKit не втыкать. Подключайте только при отключённом питании.</li>
     </ul>
     </details>
-
-    <details class="more" id="service">
-      <summary><h2>Служебное меню</h2></summary>
-    <p>Скрытое меню с редкими настройками. Открывается так: настройки, вкладка «Система», три быстрых нажатия по номеру версии.</p>
-    <div class="scroll"><table>
-      <tr><th>Пункт</th><th>Что делает</th></tr>
-      <tr><td>Предел громкости</td><td>От 50 до 100 %: какой настоящей громкости соответствуют «100» в системе.</td></tr>
-      <tr><td>Внешний усилитель</td><td>Выключен, моно или стерео: переключает звук на MAX98357A; при включении показывает памятку по подключению.</td></tr>
-      <tr><td>Смещение времени</td><td>От −10 до +10 часов: сдвигает часы, будильники и задания, если сервер сообщает время другого часового пояса.</td></tr>
-      <tr><td>Обновить прошивку C6 (SD)</td><td>Прошивает сопроцессор Wi-Fi из файла <code>c6/network_adapter.bin</code> на карте памяти, после подтверждения. Не отключайте питание во время обновления.</td></tr>
-      <tr><td>Светодиоды: нет, 1, 2 или 4</td><td>Сколько адресных светодиодов установлено. Пока стоит «нет», лампа камеры,
-        светомузыка и светодиод ИИ выключены, их кнопки скрыты.</td></tr>
-      <tr><td>Микрофон</td><td>Анализатор: уровень на входе, звук динамика и то, что остаётся после подавления эха.</td></tr>
-    </table></div>
-    </details>
   </main>
 
   <main data-in="en" hidden>
@@ -301,34 +332,62 @@
       <img src="assets/boards/waveshare-p4-4.3-front.jpg" alt="Front of the board">
       <img src="assets/boards/waveshare-p4-4.3-back.jpg" alt="Back of the board">
     </div>
+    <div class="tiles">
+      <a href="#assistant-en"><svg aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><strong>AI assistant</strong><span>8 wake words, notes, reading files, Home Assistant</span></a>
+      <a href="#avatars-en"><svg aria-hidden="true"><use href="assets/icons.svg#face"/></svg><strong>Avatars</strong><span>AnimeFace, AnimeFace5 with an editor, Avatar2, neon eyes</span></a>
+      <a href="#music-en"><svg aria-hidden="true"><use href="assets/icons.svg#note8"/></svg><strong>Music and radio</strong><span>MP3, WAV, FLAC, Audius, Bandcamp, equalizer, spectrum</span></a>
+      <a href="#video-format-en"><svg aria-hidden="true"><use href="assets/icons.svg#film"/></svg><strong>Video</strong><span>AVI from the memory card, up to 800 × 448</span></a>
+      <a href="#game-os-en"><svg aria-hidden="true"><use href="assets/icons.svg#pad"/></svg><strong>Game OS</strong><span>NES, SNES, Mega Drive, GBA, GB and GBC, Xbox gamepads</span></a>
+      <a href="#weather-en"><svg aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><strong>Time, weather and home</strong><span>Alarms, tasks, a 7-day forecast, screensavers</span></a>
+      <a href="#portal-en"><svg aria-hidden="true"><use href="assets/icons.svg#globe"/></svg><strong>Web portal</strong><span>Files, playlists and settings in the browser</span></a>
+      <a href="#modules-en"><svg aria-hidden="true"><use href="assets/icons.svg#chip"/></svg><strong>Modules</strong><span>Bluetooth audio, LEDs, a clock, an amplifier</span></a>
+    </div>
 
-    <h2>AI assistant</h2>
+    <div class="shots">
+      <a href="assets/screens/p4/home.png"><img src="assets/screens/p4/home-thumb.webp" width="400" height="240" loading="lazy" alt="Home screen: the assistant avatar, the player, room temperature and weather"><span>Home screen</span></a>
+      <a href="assets/screens/p4/player.png"><img src="assets/screens/p4/player-thumb.webp" width="400" height="240" loading="lazy" alt="Player: a FLAC track, the album list, the equalizer button"><span>Player: music from the card</span></a>
+      <a href="assets/screens/p4/radio.png"><img src="assets/screens/p4/radio-thumb.webp" width="400" height="240" loading="lazy" alt="Internet radio: the station, the song title, the station list"><span>Internet radio</span></a>
+      <a href="assets/screens/p4/weather.png"><img src="assets/screens/p4/weather-thumb.webp" width="400" height="240" loading="lazy" alt="Weather: now and the forecast for seven days"><span>Weather for the week</span></a>
+    </div>
+    <small>Click a picture to open it full size. The screens are shown with the Russian interface.</small>
+
+    <h2 id="need-en">What you need</h2>
     <ul>
-      <li>Voice conversation through the XiaoZhi cloud or a local server in your network (chosen in Settings). The local server is the author's own implementation, still in development.</li>
-      <li>Eight wake words to choose from: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. The words are English: say them the English way.</li>
-      <li>Echo cancellation is on: the speaker sound is subtracted from the microphone signal, during music too.</li>
+      <li>A board with an ESP32-P4 chip of revision 3.1 or newer.</li>
+      <li>A microSD card (FAT32) with the <a href="#sd-card-en">SD card files</a> for avatars, emulators and your music.</li>
+      <li><strong>Optional:</strong> a camera, a DS3231 clock (room temperature), addressable LEDs (light show), an external amplifier, an ESP32 DevKit board for Bluetooth.</li>
+    </ul>
+
+    <h2>Details</h2>
+    <details class="more" id="assistant-en">
+      <summary><h2>AI assistant</h2></summary>
+    <ul>
+      <li><strong>Server.</strong> Voice conversation through the XiaoZhi cloud or a local server in your network (chosen in Settings). The local server is the author's own implementation, still in development.</li>
+      <li><strong>Eight wake words to choose from:</strong> Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. The words are English: say them the English way.</li>
+      <li><strong>Echo cancellation is on:</strong> the speaker sound is subtracted from the microphone signal, during music too.</li>
       <li>Voice commands for music, playlists, radio, video, games, weather, volume, brightness, alarms, tasks and a timer.</li>
-      <li>Notes and reminders by voice, for example: "Make a note: feed the cat at 15:40". At the set time the device shows the reminder and plays a sound.</li>
-      <li>Text files: the assistant finds the files of the <code>texts</code> folder on the memory card, reads them aloud and writes to them from dictation. The text goes to the assistant's server: put there only what may be shared.</li>
+      <li><strong>Notes and reminders by voice, for example:</strong> "Make a note: feed the cat at 15:40". At the set time the device shows the reminder and plays a sound.</li>
+      <li><strong>Text files:</strong> the assistant finds the files of the <code>texts</code> folder on the memory card, reads them aloud and writes to them from dictation. The text goes to the assistant's server: put there only what may be shared.</li>
       <li>Home Assistant control.</li>
-      <li>Voice interruption: you can cut into the AI's answer by speaking (settings, the "Avatar" page). Other sounds,
+      <li><strong>Voice interruption:</strong> you can cut into the AI's answer by speaking (settings, the "Avatar" page). Other sounds,
         such as a film or the TV, interrupt it too.</li>
-      <li>At the first start a wizard asks for the wake word and the look of the assistant.</li>
+      <li><strong>First start.</strong> At the first start a wizard asks for the wake word and the look of the assistant.</li>
     </ul>
 
     <div class="shots">
       <a href="assets/screens/p4/home.png"><img src="assets/screens/p4/home-thumb.webp" width="400" height="240" loading="lazy" alt="Home screen: the assistant avatar, the player, room temperature and weather"><span>Home screen</span></a>
       <a href="assets/screens/p4/texts.png"><img src="assets/screens/p4/texts-thumb.webp" width="400" height="240" loading="lazy" alt="The list of text files on the memory card"><span>Text files</span></a>
     </div>
-    <small>Click a picture to open it full size. The screens are shown with the Russian interface.</small>
+    </details>
 
-    <h2>Avatars</h2>
+    <details class="more" id="avatars-en">
+      <summary><h2>Avatars</h2></summary>
     <ul>
-      <li>AnimeFace: an anime character from video clips on the SD card.</li>
-      <li>AnimeFace5: an anime character the board builds itself from a set on the memory card. The editor offers a girl or a boy, a hairstyle (24), an outfit (22), an accessory (21), a background (21) and colours. 27 emotions, and the character dances to music. It needs the file <code>animeface5/animeface5.af5s</code> of the <a href="#sd-card-en">SD card archive</a>.</li>
-      <li>Avatar2: a drawn character, two female and two male ones to choose from. 27 emotions, the mouth follows the assistant's voice, with music the character sways and sings along. Needs the <code>avatar2</code> folder of the <a href="#sd-card-en">SD card archive</a>.</li>
+      <li><strong>AnimeFace:</strong> an anime character from video clips on the SD card.</li>
+      <li><strong>AnimeFace5:</strong> an anime character the board builds itself from a set on the memory card. The editor offers a girl or a boy, a hairstyle (24), an outfit (22), an accessory (21), a background (21) and colours. 27 emotions, and the character dances to music. It needs the file <code>animeface5/animeface5.af5s</code> of the <a href="#sd-card-en">SD card archive</a>.</li>
+      <li><strong>Avatar2:</strong> a drawn character, two female and two male ones to choose from. 27 emotions, the mouth follows the assistant's voice, with music the character sways and sings along. Needs the <code>avatar2</code> folder of the <a href="#sd-card-en">SD card archive</a>.</li>
       <li>Neon eyes.</li>
-      <li>AI LED (with an addressable LED fitted) shows the assistant's state: listening blue, thinking amber, speaking
+      <li><strong>AI LED.</strong> AI LED (with an addressable LED fitted) shows the assistant's state: listening blue, thinking amber, speaking
         green, error red. Off, dim or bright: settings, the "Avatar" page.</li>
     </ul>
 
@@ -336,18 +395,20 @@
       <a href="assets/screens/p4/avatar-editor.png"><img src="assets/screens/p4/avatar-editor-thumb.webp" width="400" height="240" loading="lazy" alt="Avatar editor: the character and the list of details"><span>Avatar editor</span></a>
       <a href="assets/screens/p4/avatar-settings.png"><img src="assets/screens/p4/avatar-settings-thumb.webp" width="400" height="240" loading="lazy" alt="Settings: avatar, light, voice interruption, wake word"><span>Assistant settings</span></a>
     </div>
+    </details>
 
-    <h2>Music, radio and video</h2>
+    <details class="more" id="music-en">
+      <summary><h2>Music, radio and video</h2></summary>
     <ul>
-      <li>MP3, WAV and FLAC player for the SD card: covers, songs of nested folders, favourites and .m3u playlists, shuffle and repeat. Playlists are put together on the <a href="#portal-en">web portal</a>; the assistant starts them on request.</li>
-      <li>Equalizer: the EQ button in the player, six bands, ready settings (rock, pop, jazz, classical, bass, vocal) and your own.</li>
-      <li>Internet radio: station search, favourites, station pictures, your own stations (name and stream address) from the web portal, HLS streams, the song title the station reports.</li>
-      <li>Music from <a href="https://audius.co/">Audius</a>: free tracks of independent artists by mood and genre, a queue with shuffle and repeat, voice start. It plays from the internet only; nothing is saved on the card. Service terms: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">privacy</a>.</li>
-      <li>Music from <a href="https://bandcamp.com/">Bandcamp</a>, the BC tab: a selection by mood and genre, songs of an artist you name to the assistant. When Audius has no such song, the voice search goes on to Bandcamp.</li>
-      <li>Spectrum analyser and sound wave in several styles; a double tap opens the visualizer over the whole screen.</li>
-      <li>Bluetooth (with an optional ESP32 DevKit board): sound to wireless headphones, in the games too, or speaker mode where a phone plays through the device. Wiring and limits: <a href="#bluetooth-en">below</a>, the module firmware: on the <a href="./#bluetooth-module">flasher</a> page.</li>
-      <li>AVI video from the SD card, full screen or in a window.</li>
-      <li>Music from your computer, AI-generated tracks and video conversion through
+      <li><strong>MP3, WAV and FLAC player for the SD card:</strong> covers, songs of nested folders, favourites and .m3u playlists, shuffle and repeat. Playlists are put together on the <a href="#portal-en">web portal</a>; the assistant starts them on request.</li>
+      <li><strong>Equalizer:</strong> the EQ button in the player, six bands, ready settings (rock, pop, jazz, classical, bass, vocal) and your own.</li>
+      <li><strong>Internet radio:</strong> station search, favourites, station pictures, your own stations (name and stream address) from the web portal, HLS streams, the song title the station reports.</li>
+      <li><strong>Music from <a href="https://audius.co/">Audius</a>:</strong> free tracks of independent artists by mood and genre, a queue with shuffle and repeat, voice start. It plays from the internet only; nothing is saved on the card. Service terms: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">privacy</a>.</li>
+      <li><strong>Music from <a href="https://bandcamp.com/">Bandcamp</a>, the BC tab:</strong> a selection by mood and genre, songs of an artist you name to the assistant. When Audius has no such song, the voice search goes on to Bandcamp.</li>
+      <li><strong>Spectrum.</strong> Spectrum analyser and sound wave in several styles; a double tap opens the visualizer over the whole screen.</li>
+      <li><strong>Bluetooth (with an optional ESP32 DevKit board):</strong> sound to wireless headphones, in the games too, or speaker mode where a phone plays through the device. Wiring and limits: <a href="#bluetooth-en">below</a>, the module firmware: on the <a href="./#bluetooth-module">flasher</a> page.</li>
+      <li><strong>Video.</strong> AVI video from the SD card, full screen or in a window.</li>
+      <li><strong>From a computer.</strong> Music from your computer, AI-generated tracks and video conversion through
         <a href="bridge.html">FNK Music Bridge</a>.</li>
     </ul>
 
@@ -370,20 +431,22 @@
       <a href="assets/screens/p4/radio.png"><img src="assets/screens/p4/radio-thumb.webp" width="400" height="240" loading="lazy" alt="Internet radio: the station, the song title, the station list"><span>Internet radio</span></a>
       <a href="assets/screens/p4/equalizer.png"><img src="assets/screens/p4/equalizer-thumb.webp" width="400" height="240" loading="lazy" alt="Equalizer: presets and six bands"><span>Equalizer</span></a>
     </div>
+    </details>
 
-    <h2>Time, weather and home</h2>
+    <details class="more" id="weather-en">
+      <summary><h2>Time, weather and home</h2></summary>
     <ul>
-      <li>Alarms: once, every day, on weekdays, on weekends or on chosen days of the week. A signal, a radio station, a song or a playlist wakes you; the volume rises; a "10 more minutes" button. A tap on the time on the home screen opens the list, a long press in the player sets what is playing as the alarm.</li>
-      <li>Tasks: at a set time they start a radio station, a playlist or a track (shuffle and repeat if you like) or stop the music. A task that starts music is skipped when something is already playing; one that stops it, when nothing is playing.</li>
-      <li>A timer by voice, the countdown shows on the screen.</li>
-      <li>Weather on the home screen and a page of its own: pressure, UV index, sunrise and sunset, cloud cover, wind gusts, a 7-day forecast. The source is your choice: Open-Meteo or MET Norway.</li>
-      <li>Four colour themes, each with a dark and a light version and an Auto mode. A power-saving screensaver: clock and weather, or a flip clock.</li>
-      <li id="portal-en">Web portal: a page of the device that opens in the browser of a computer or phone in the same
+      <li><strong>Alarms:</strong> once, every day, on weekdays, on weekends or on chosen days of the week. A signal, a radio station, a song or a playlist wakes you; the volume rises; a "10 more minutes" button. A tap on the time on the home screen opens the list, a long press in the player sets what is playing as the alarm.</li>
+      <li><strong>Tasks:</strong> at a set time they start a radio station, a playlist or a track (shuffle and repeat if you like) or stop the music. A task that starts music is skipped when something is already playing; one that stops it, when nothing is playing.</li>
+      <li><strong>Timer.</strong> A timer by voice, the countdown shows on the screen.</li>
+      <li><strong>Weather on the home screen and a page of its own:</strong> pressure, UV index, sunrise and sunset, cloud cover, wind gusts, a 7-day forecast. The source is your choice: Open-Meteo or MET Norway.</li>
+      <li><strong>Themes and screensaver.</strong> Four colour themes, each with a dark and a light version and an Auto mode. A power-saving screensaver: clock and weather, or a flip clock.</li>
+      <li id="portal-en"><strong>Web portal:</strong> a page of the device that opens in the browser of a computer or phone in the same
         network. Tabs: the files on the memory card (upload, download, folders), playlists, texts (open, edit, create),
         alarms, tasks, notes, radio stations (your own, saved and favorites), Home Assistant, settings. Switch it on in Settings, the Network
         tab, the "Web portal: files and radio" button; the address of the page is shown on the screen. The page closes
         itself after 10 minutes without activity.</li>
-      <li>Camera and photo gallery when a camera module is attached; image rotation for a camera mounted turned in the
+      <li><strong>Camera.</strong> Camera and photo gallery when a camera module is attached; image rotation for a camera mounted turned in the
         case.</li>
     </ul>
 
@@ -392,15 +455,18 @@
       <a href="assets/screens/p4/alarm.png"><img src="assets/screens/p4/alarm-thumb.webp" width="400" height="240" loading="lazy" alt="A new alarm: time, sound, volume and days of the week"><span>New alarm</span></a>
       <a href="assets/screens/p4/tasks.png"><img src="assets/screens/p4/tasks-thumb.webp" width="400" height="240" loading="lazy" alt="Tasks: start music at 10:00 and stop it at 21:23"><span>Scheduled tasks</span></a>
     </div>
+    </details>
 
-    <h2>Game OS</h2>
+    <details class="more" id="game-os-en">
+      <summary><h2>Game OS</h2></summary>
     <ul>
-      <li>NES, SNES, Mega Drive, Game Boy Advance, Game Boy and Game Boy Color; an apps section.</li>
+      <li><strong>Consoles.</strong> NES, SNES, Mega Drive, Game Boy Advance, Game Boy and Game Boy Color; an apps section.</li>
       <li><a href="#game-covers-en">Game covers</a>, save and load state, touch controls.</li>
-      <li>Wireless Xbox gamepads over Bluetooth.</li>
-      <li>The game sound goes to the built-in speaker, to the external amplifier (mono or stereo) or to Bluetooth headphones if they were connected in the assistant.</li>
-      <li>No games or console BIOS are included: use only what you are entitled to use.</li>
+      <li><strong>Gamepads.</strong> Wireless Xbox gamepads over Bluetooth.</li>
+      <li><strong>Game sound.</strong> The game sound goes to the built-in speaker, to the external amplifier (mono or stereo) or to Bluetooth headphones if they were connected in the assistant.</li>
+      <li><strong>No games or console BIOS are included:</strong> use only what you are entitled to use.</li>
     </ul>
+    </details>
 
     <details class="more" id="game-covers-en">
       <summary>Game covers: size and where to put them</summary>
@@ -414,32 +480,28 @@
       <tr><td>Game Boy, Game Boy Color</td><td>152 × 152</td><td><code>emulator/roms/gbc/image</code></td></tr>
     </table></div>
     <ul>
-      <li>The name of the picture must match the name of the game file; only the extension differs. For the game <code>emulator/roms/snes/My Game.sfc</code> the cover is <code>emulator/roms/snes/image/My Game.jpg</code>.</li>
-      <li>Format: colour JPEG, <code>.jpg</code> or <code>.jpeg</code>, baseline, not progressive. PNG does not work.</li>
-      <li>Another size works too: the picture is scaled with its proportions kept, but the size from the table looks sharpest. The limit is 512 × 512 pixels and 1 MB; the width and the height must be divisible by 8.</li>
+      <li><strong>File name.</strong> The name of the picture must match the name of the game file; only the extension differs. For the game <code>emulator/roms/snes/My Game.sfc</code> the cover is <code>emulator/roms/snes/image/My Game.jpg</code>.</li>
+      <li><strong>Format:</strong> colour JPEG, <code>.jpg</code> or <code>.jpeg</code>, baseline, not progressive. PNG does not work.</li>
+      <li><strong>Another size works too:</strong> the picture is scaled with its proportions kept, but the size from the table looks sharpest. The limit is 512 × 512 pixels and 1 MB; the width and the height must be divisible by 8.</li>
       <li>Without a cover, or with one that does not fit, the game is still in the list and starts.</li>
     </ul>
     </details>
 
-    <h2>Updates and languages</h2>
+    <h2>Updates and upkeep</h2>
+    <details class="more" id="updates-en">
+      <summary><h2>Updates and languages</h2></summary>
     <ul>
-      <li>Russian, English, Polish, Ukrainian and German interface; when you change the language in the settings, the device downloads
+      <li><strong>Languages.</strong> Russian, English, Polish, Ukrainian and German interface; when you change the language in the settings, the device downloads
         the build in that language over Wi-Fi.</li>
-      <li>Wi-Fi updates go to the spare slot: the previous version stays and can be selected again. The update window shows what is new in every version since the installed one.</li>
-      <li>A Wi-Fi update changes the assistant firmware only. Game OS, the emulators and the Bluetooth module are updated over USB on the <a href="./">flasher page</a>, each part can be written separately.</li>
+      <li><strong>Wi-Fi updates go to the spare slot:</strong> the previous version stays and can be selected again. The update window shows what is new in every version since the installed one.</li>
+      <li><strong>What is updated over USB.</strong> A Wi-Fi update changes the assistant firmware only. Game OS, the emulators and the Bluetooth module are updated over USB on the <a href="./">flasher page</a>, each part can be written separately.</li>
       <li>Installation and recovery over USB on the <a href="./">flasher page</a>.</li>
     </ul>
 
     <div class="shots">
       <a href="assets/screens/p4/system.png"><img src="assets/screens/p4/system-thumb.webp" width="400" height="240" loading="lazy" alt="System: version, memory, language, firmware slots, update check"><span>System and update</span></a>
     </div>
-
-    <h2>What you need</h2>
-    <ul>
-      <li>A board with an ESP32-P4 chip of revision 3.1 or newer.</li>
-      <li>A microSD card (FAT32) with the <a href="#sd-card-en">SD card files</a> for avatars, emulators and your music.</li>
-      <li>Optional: a camera, a DS3231 clock (room temperature), addressable LEDs (light show), an external amplifier, an ESP32 DevKit board for Bluetooth.</li>
-    </ul>
+    </details>
 
     <details class="more" id="sd-card-en">
       <summary><h2>Memory card</h2></summary>
@@ -458,6 +520,21 @@
     </table></div>
     </details>
 
+    <details class="more" id="service-en">
+      <summary><h2>Service menu</h2></summary>
+    <p>A hidden menu with rarely needed settings. To open it: settings, the System tab, three quick taps on the version number.</p>
+    <div class="scroll"><table>
+      <tr><th>Item</th><th>What it does</th></tr>
+      <tr><td>Volume limit</td><td>50 to 100 %: the real volume that the system "100" stands for.</td></tr>
+      <tr><td>External amplifier</td><td>Off, mono or stereo: moves the sound to a MAX98357A; turning it on shows a wiring note.</td></tr>
+      <tr><td>Time offset</td><td>From −10 to +10 hours: shifts the clock, alarms and tasks when the server reports the time of another time zone.</td></tr>
+      <tr><td>Update C6 firmware (SD)</td><td>Flashes the Wi-Fi coprocessor from <code>c6/network_adapter.bin</code> on the memory card after a confirmation. Keep the power on during the update.</td></tr>
+      <tr><td>LEDs: none, 1, 2 or 4</td><td>How many addressable LEDs are fitted. While it says "none", the camera lamp, the
+        light show and the AI LED are off and their buttons are hidden.</td></tr>
+      <tr><td>Microphone</td><td>Analyser: the input level, the speaker sound and what is left after echo cancelling.</td></tr>
+    </table></div>
+    </details>
+
     <h2 id="modules-en">Optional modules: pinout</h2>
     <p>All modules are optional and connect to the 40-pin header of the board. The numbers below are header pin numbers; see the <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3">Waveshare documentation</a> for the position of pin 1. Wire them with the power off.</p>
     <p>A ready-made shield board with these modules already routed, and an enclosure for it, are on the <a href="builds.html#p4-1speaker-en">Projects</a> page.</p>
@@ -471,11 +548,11 @@
       <tr><td>GND</td><td>13</td><td>GND</td></tr>
     </table></div>
     <ul>
-      <li>One, two or four LEDs in a chain: DOUT of one goes to DIN of the next. With four, the order on the chain is
+      <li><strong>One, two or four LEDs in a chain:</strong> DOUT of one goes to DIN of the next. With four, the order on the chain is
         inner left, outer left, inner right, outer right.</li>
-      <li>The light show is switched on in the sound settings, its effects follow the visualizer style; the assistant
+      <li><strong>Music light.</strong> The light show is switched on in the sound settings, its effects follow the visualizer style; the assistant
         can use the LED as a torch; the AI LED shows the assistant's state.</li>
-      <li>Once they are connected, set the number of LEDs in the <a href="#service-en">service menu</a>: the LEDs cannot
+      <li><strong>Number of LEDs.</strong> Once they are connected, set the number of LEDs in the <a href="#service-en">service menu</a>: the LEDs cannot
         report themselves, and without it the lamp, the light show and the AI LED do nothing and their buttons are hidden.</li>
     </ul>
     </details>
@@ -491,7 +568,7 @@
     </table></div>
     <ul>
       <li><strong>3.3 V power only.</strong> SDA and SCL are shared with the touch screen and the audio chips; 5 V on them can damage the board.</li>
-      <li>The module is found at start-up: the clock is right before Wi-Fi connects, and the room temperature appears on the home screen.</li>
+      <li><strong>The module is found at start-up:</strong> the clock is right before Wi-Fi connects, and the room temperature appears on the home screen.</li>
     </ul>
     </details>
 
@@ -509,8 +586,8 @@
     <ul>
       <li>The speaker goes to the + and − outputs of the amplifier only; do not connect them to GND.</li>
       <li>Turn it on with External amplifier in the <a href="#service-en">service menu</a>: off, mono or stereo. It is off by default; while it is on, the built-in speaker is silent.</li>
-      <li>Mono: one MAX98357A module. Stereo: a stereo MAX98357A module (two chips on one board) on the same lines, music and radio play on two speakers.</li>
-      <li>If the speaker hums with 5 V power, feed the amplifier from 3V3 (pin 2 or 18).</li>
+      <li><strong>Mono:</strong> one MAX98357A module. Stereo: a stereo MAX98357A module (two chips on one board) on the same lines, music and radio play on two speakers.</li>
+      <li><strong>If you hear hum.</strong> If the speaker hums with 5 V power, feed the amplifier from 3V3 (pin 2 or 18).</li>
       <li>The amplifier works in Game OS and in the emulators too.</li>
     </ul>
     </details>
@@ -532,21 +609,6 @@
       <li>The DevKit is powered from the 3V3 of the header; while it is connected, do not plug USB into the DevKit. Connect only with the power off.</li>
     </ul>
     </details>
-
-    <details class="more" id="service-en">
-      <summary><h2>Service menu</h2></summary>
-    <p>A hidden menu with rarely needed settings. To open it: settings, the System tab, three quick taps on the version number.</p>
-    <div class="scroll"><table>
-      <tr><th>Item</th><th>What it does</th></tr>
-      <tr><td>Volume limit</td><td>50 to 100 %: the real volume that the system "100" stands for.</td></tr>
-      <tr><td>External amplifier</td><td>Off, mono or stereo: moves the sound to a MAX98357A; turning it on shows a wiring note.</td></tr>
-      <tr><td>Time offset</td><td>From −10 to +10 hours: shifts the clock, alarms and tasks when the server reports the time of another time zone.</td></tr>
-      <tr><td>Update C6 firmware (SD)</td><td>Flashes the Wi-Fi coprocessor from <code>c6/network_adapter.bin</code> on the memory card after a confirmation. Keep the power on during the update.</td></tr>
-      <tr><td>LEDs: none, 1, 2 or 4</td><td>How many addressable LEDs are fitted. While it says "none", the camera lamp, the
-        light show and the AI LED are off and their buttons are hidden.</td></tr>
-      <tr><td>Microphone</td><td>Analyser: the input level, the speaker sound and what is left after echo cancelling.</td></tr>
-    </table></div>
-    </details>
   </main>
 
   <main data-in="pl" hidden>
@@ -556,34 +618,62 @@
       <img src="assets/boards/waveshare-p4-4.3-front.jpg" alt="Płytka z przodu">
       <img src="assets/boards/waveshare-p4-4.3-back.jpg" alt="Płytka z tyłu">
     </div>
+    <div class="tiles">
+      <a href="#assistant-pl"><svg aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><strong>Asystent AI</strong><span>8 słów aktywujących, notatki, czytanie plików, Home Assistant</span></a>
+      <a href="#avatars-pl"><svg aria-hidden="true"><use href="assets/icons.svg#face"/></svg><strong>Awatary</strong><span>AnimeFace, AnimeFace5 z edytorem, Avatar2, neonowe oczy</span></a>
+      <a href="#music-pl"><svg aria-hidden="true"><use href="assets/icons.svg#note8"/></svg><strong>Muzyka i radio</strong><span>MP3, WAV, FLAC, Audius, Bandcamp, korektor, widmo</span></a>
+      <a href="#video-format-pl"><svg aria-hidden="true"><use href="assets/icons.svg#film"/></svg><strong>Wideo</strong><span>AVI z karty pamięci, do 800 × 448</span></a>
+      <a href="#game-os-pl"><svg aria-hidden="true"><use href="assets/icons.svg#pad"/></svg><strong>Game OS</strong><span>NES, SNES, Mega Drive, GBA, GB i GBC, gamepady Xbox</span></a>
+      <a href="#weather-pl"><svg aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><strong>Czas, pogoda i dom</strong><span>Budziki, zadania, prognoza na 7 dni, wygaszacze</span></a>
+      <a href="#portal-pl"><svg aria-hidden="true"><use href="assets/icons.svg#globe"/></svg><strong>Portal WWW</strong><span>Pliki, playlisty i ustawienia w przeglądarce</span></a>
+      <a href="#modules-pl"><svg aria-hidden="true"><use href="assets/icons.svg#chip"/></svg><strong>Moduły</strong><span>Dźwięk Bluetooth, diody LED, zegar, wzmacniacz</span></a>
+    </div>
 
-    <h2>Asystent AI</h2>
+    <div class="shots">
+      <a href="assets/screens/p4/home.png"><img src="assets/screens/p4/home-thumb.webp" width="400" height="240" loading="lazy" alt="Ekran główny: awatar asystenta, odtwarzacz, temperatura w pokoju i pogoda"><span>Ekran główny</span></a>
+      <a href="assets/screens/p4/player.png"><img src="assets/screens/p4/player-thumb.webp" width="400" height="240" loading="lazy" alt="Odtwarzacz: utwór FLAC, lista albumu, przycisk korektora"><span>Odtwarzacz: muzyka z karty</span></a>
+      <a href="assets/screens/p4/radio.png"><img src="assets/screens/p4/radio-thumb.webp" width="400" height="240" loading="lazy" alt="Radio internetowe: stacja, tytuł utworu, lista stacji"><span>Radio internetowe</span></a>
+      <a href="assets/screens/p4/weather.png"><img src="assets/screens/p4/weather-thumb.webp" width="400" height="240" loading="lazy" alt="Pogoda: teraz i prognoza na siedem dni"><span>Pogoda na tydzień</span></a>
+    </div>
+    <small>Kliknij obrazek, aby otworzyć go w pełnym rozmiarze. Ekrany pokazano z rosyjskim interfejsem.</small>
+
+    <h2 id="need-pl">Co będzie potrzebne</h2>
     <ul>
-      <li>Rozmowa głosem przez chmurę XiaoZhi albo lokalny serwer w Twojej sieci (do wyboru w ustawieniach). Serwer lokalny to własna implementacja autora, nadal w rozwoju.</li>
-      <li>Osiem słów aktywujących do wyboru: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. Słowa są angielskie: wymawiaj je po angielsku.</li>
-      <li>Usuwanie echa jest włączone: dźwięk głośnika jest odejmowany od sygnału mikrofonu, także podczas muzyki.</li>
+      <li>Płytka z układem ESP32-P4 w rewizji 3.1 lub nowszej.</li>
+      <li>Karta microSD (FAT32) z <a href="#sd-card-pl">plikami na kartę SD</a>: awatary, emulatory i Twoja muzyka.</li>
+      <li><strong>Opcjonalnie:</strong> kamera, zegar DS3231 (temperatura w pokoju), diody adresowalne (pokaz świetlny), zewnętrzny wzmacniacz, płytka ESP32 DevKit do Bluetooth.</li>
+    </ul>
+
+    <h2>Szczegóły</h2>
+    <details class="more" id="assistant-pl">
+      <summary><h2>Asystent AI</h2></summary>
+    <ul>
+      <li><strong>Serwer.</strong> Rozmowa głosem przez chmurę XiaoZhi albo lokalny serwer w Twojej sieci (do wyboru w ustawieniach). Serwer lokalny to własna implementacja autora, nadal w rozwoju.</li>
+      <li><strong>Osiem słów aktywujących do wyboru:</strong> Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. Słowa są angielskie: wymawiaj je po angielsku.</li>
+      <li><strong>Usuwanie echa jest włączone:</strong> dźwięk głośnika jest odejmowany od sygnału mikrofonu, także podczas muzyki.</li>
       <li>Polecenia głosowe: muzyka, playlisty, radio, wideo, gry, pogoda, głośność, jasność, budziki, zadania i minutnik.</li>
-      <li>Notatki i przypomnienia głosem, na przykład: „Zrób notatkę: o 15:40 nakarmić kota”. O ustawionej porze urządzenie pokazuje przypomnienie i odtwarza sygnał.</li>
-      <li>Pliki tekstowe: asystent znajduje pliki z folderu <code>texts</code> na karcie pamięci, czyta je na głos i zapisuje w nich tekst pod dyktando. Tekst trafia na serwer asystenta: trzymaj tam tylko to, czym można się podzielić.</li>
+      <li><strong>Notatki i przypomnienia głosem, na przykład:</strong> „Zrób notatkę: o 15:40 nakarmić kota”. O ustawionej porze urządzenie pokazuje przypomnienie i odtwarza sygnał.</li>
+      <li><strong>Pliki tekstowe:</strong> asystent znajduje pliki z folderu <code>texts</code> na karcie pamięci, czyta je na głos i zapisuje w nich tekst pod dyktando. Tekst trafia na serwer asystenta: trzymaj tam tylko to, czym można się podzielić.</li>
       <li>Sterowanie Home Assistant.</li>
-      <li>Przerywanie głosem: odpowiedź AI można przerwać, odzywając się (ustawienia, strona „Awatar”). Inne dźwięki,
+      <li><strong>Przerywanie głosem:</strong> odpowiedź AI można przerwać, odzywając się (ustawienia, strona „Awatar”). Inne dźwięki,
         na przykład film lub telewizor, też ją przerywają.</li>
-      <li>Przy pierwszym uruchomieniu kreator pyta o słowo aktywujące i wygląd asystenta.</li>
+      <li><strong>Pierwsze uruchomienie.</strong> Przy pierwszym uruchomieniu kreator pyta o słowo aktywujące i wygląd asystenta.</li>
     </ul>
 
     <div class="shots">
       <a href="assets/screens/p4/home.png"><img src="assets/screens/p4/home-thumb.webp" width="400" height="240" loading="lazy" alt="Ekran główny: awatar asystenta, odtwarzacz, temperatura w pokoju i pogoda"><span>Ekran główny</span></a>
       <a href="assets/screens/p4/texts.png"><img src="assets/screens/p4/texts-thumb.webp" width="400" height="240" loading="lazy" alt="Lista plików tekstowych na karcie pamięci"><span>Pliki tekstowe</span></a>
     </div>
-    <small>Kliknij obrazek, aby otworzyć go w pełnym rozmiarze. Ekrany pokazano z rosyjskim interfejsem.</small>
+    </details>
 
-    <h2>Awatary</h2>
+    <details class="more" id="avatars-pl">
+      <summary><h2>Awatary</h2></summary>
     <ul>
-      <li>AnimeFace: postać anime z klipów wideo na karcie pamięci.</li>
-      <li>AnimeFace5: postać anime, którą płytka sama składa z zestawu na karcie pamięci. W edytorze wybiera się dziewczynę lub chłopaka, fryzurę (24), strój (22), dodatek (21), tło (21) i kolory. 27 emocji, a przy muzyce postać tańczy. Potrzebny jest plik <code>animeface5/animeface5.af5s</code> z <a href="#sd-card-pl">archiwum na kartę SD</a>.</li>
-      <li>Avatar2: rysowana postać, do wyboru dwie kobiece i dwie męskie. 27 emocji, usta poruszają się w rytm głosu asystenta, przy muzyce postać kołysze się i podśpiewuje. Potrzebny jest folder <code>avatar2</code> z <a href="#sd-card-pl">archiwum na kartę SD</a>.</li>
+      <li><strong>AnimeFace:</strong> postać anime z klipów wideo na karcie pamięci.</li>
+      <li><strong>AnimeFace5:</strong> postać anime, którą płytka sama składa z zestawu na karcie pamięci. W edytorze wybiera się dziewczynę lub chłopaka, fryzurę (24), strój (22), dodatek (21), tło (21) i kolory. 27 emocji, a przy muzyce postać tańczy. Potrzebny jest plik <code>animeface5/animeface5.af5s</code> z <a href="#sd-card-pl">archiwum na kartę SD</a>.</li>
+      <li><strong>Avatar2:</strong> rysowana postać, do wyboru dwie kobiece i dwie męskie. 27 emocji, usta poruszają się w rytm głosu asystenta, przy muzyce postać kołysze się i podśpiewuje. Potrzebny jest folder <code>avatar2</code> z <a href="#sd-card-pl">archiwum na kartę SD</a>.</li>
       <li>Neonowe oczy.</li>
-      <li>Dioda AI (gdy zamontowano diodę adresowalną) pokazuje stan asystenta: słucha — niebieski, myśli — bursztynowy,
+      <li><strong>Dioda AI.</strong> Dioda AI (gdy zamontowano diodę adresowalną) pokazuje stan asystenta: słucha — niebieski, myśli — bursztynowy,
         mówi — zielony, błąd — czerwony. Wyłączona, przyciemniona lub jasna: ustawienia, strona „Awatar”.</li>
     </ul>
 
@@ -591,18 +681,20 @@
       <a href="assets/screens/p4/avatar-editor.png"><img src="assets/screens/p4/avatar-editor-thumb.webp" width="400" height="240" loading="lazy" alt="Edytor awatara: postać i lista dodatków"><span>Edytor awatara</span></a>
       <a href="assets/screens/p4/avatar-settings.png"><img src="assets/screens/p4/avatar-settings-thumb.webp" width="400" height="240" loading="lazy" alt="Ustawienia: awatar, dioda, przerywanie głosem, słowo aktywujące"><span>Ustawienia asystenta</span></a>
     </div>
+    </details>
 
-    <h2>Muzyka, radio i wideo</h2>
+    <details class="more" id="music-pl">
+      <summary><h2>Muzyka, radio i wideo</h2></summary>
     <ul>
-      <li>Odtwarzacz MP3, WAV i FLAC z karty pamięci: okładki, utwory z zagnieżdżonych folderów, ulubione i playlisty .m3u, losowo i w pętli. Playlisty układa się w <a href="#portal-pl">portalu WWW</a>; asystent włącza je na prośbę.</li>
-      <li>Korektor: przycisk EQ w odtwarzaczu, sześć pasm, gotowe ustawienia (rock, pop, jazz, klasyka, bas, wokal) i własne.</li>
-      <li>Radio internetowe: wyszukiwanie stacji, ulubione, obrazki stacji, własne stacje (nazwa i adres strumienia) dodawane w portalu WWW, strumienie HLS, tytuł utworu podawany przez stację.</li>
-      <li>Muzyka z <a href="https://audius.co/">Audius</a>: darmowe utwory niezależnych wykonawców według nastroju i gatunku, kolejka z losowaniem i pętlą, uruchamianie głosem. Gra tylko z internetu; na karcie nic się nie zapisuje. Warunki serwisu: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">prywatność</a>.</li>
-      <li>Muzyka z <a href="https://bandcamp.com/">Bandcamp</a>, zakładka BC: wybór według nastroju i gatunku, utwory wykonawcy, którego podasz asystentowi. Gdy Audius nie ma takiego utworu, wyszukiwanie głosowe przechodzi do Bandcamp.</li>
-      <li>Analizator widma i fala dźwięku w kilku stylach; podwójne dotknięcie otwiera wizualizator na cały ekran.</li>
-      <li>Bluetooth (z opcjonalną płytką ESP32 DevKit): dźwięk do słuchawek bezprzewodowych, także w grach, albo tryb głośnika, w którym telefon gra przez urządzenie. Podłączenie i ograniczenia: <a href="#bluetooth-pl">niżej</a>, firmware modułu: na stronie <a href="./#bluetooth-module">flashera</a>.</li>
-      <li>Wideo AVI z karty pamięci, na cały ekran lub w oknie.</li>
-      <li>Muzyka z komputera, utwory generowane przez AI i konwersja wideo przez
+      <li><strong>Odtwarzacz MP3, WAV i FLAC z karty pamięci:</strong> okładki, utwory z zagnieżdżonych folderów, ulubione i playlisty .m3u, losowo i w pętli. Playlisty układa się w <a href="#portal-pl">portalu WWW</a>; asystent włącza je na prośbę.</li>
+      <li><strong>Korektor:</strong> przycisk EQ w odtwarzaczu, sześć pasm, gotowe ustawienia (rock, pop, jazz, klasyka, bas, wokal) i własne.</li>
+      <li><strong>Radio internetowe:</strong> wyszukiwanie stacji, ulubione, obrazki stacji, własne stacje (nazwa i adres strumienia) dodawane w portalu WWW, strumienie HLS, tytuł utworu podawany przez stację.</li>
+      <li><strong>Muzyka z <a href="https://audius.co/">Audius</a>:</strong> darmowe utwory niezależnych wykonawców według nastroju i gatunku, kolejka z losowaniem i pętlą, uruchamianie głosem. Gra tylko z internetu; na karcie nic się nie zapisuje. Warunki serwisu: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">prywatność</a>.</li>
+      <li><strong>Muzyka z <a href="https://bandcamp.com/">Bandcamp</a>, zakładka BC:</strong> wybór według nastroju i gatunku, utwory wykonawcy, którego podasz asystentowi. Gdy Audius nie ma takiego utworu, wyszukiwanie głosowe przechodzi do Bandcamp.</li>
+      <li><strong>Widmo.</strong> Analizator widma i fala dźwięku w kilku stylach; podwójne dotknięcie otwiera wizualizator na cały ekran.</li>
+      <li><strong>Bluetooth (z opcjonalną płytką ESP32 DevKit):</strong> dźwięk do słuchawek bezprzewodowych, także w grach, albo tryb głośnika, w którym telefon gra przez urządzenie. Podłączenie i ograniczenia: <a href="#bluetooth-pl">niżej</a>, firmware modułu: na stronie <a href="./#bluetooth-module">flashera</a>.</li>
+      <li><strong>Wideo.</strong> Wideo AVI z karty pamięci, na cały ekran lub w oknie.</li>
+      <li><strong>Z komputera.</strong> Muzyka z komputera, utwory generowane przez AI i konwersja wideo przez
         <a href="bridge.html">FNK Music Bridge</a>.</li>
     </ul>
 
@@ -625,20 +717,22 @@
       <a href="assets/screens/p4/radio.png"><img src="assets/screens/p4/radio-thumb.webp" width="400" height="240" loading="lazy" alt="Radio internetowe: stacja, tytuł utworu, lista stacji"><span>Radio internetowe</span></a>
       <a href="assets/screens/p4/equalizer.png"><img src="assets/screens/p4/equalizer-thumb.webp" width="400" height="240" loading="lazy" alt="Korektor: gotowe ustawienia i sześć pasm"><span>Korektor</span></a>
     </div>
+    </details>
 
-    <h2>Czas, pogoda i dom</h2>
+    <details class="more" id="weather-pl">
+      <summary><h2>Czas, pogoda i dom</h2></summary>
     <ul>
-      <li>Budziki: jednorazowo, codziennie, w dni robocze, w weekendy albo w wybrane dni tygodnia. Budzi sygnał, stacja radiowa, utwór lub playlista; głośność narasta; przycisk „Jeszcze 10 minut”. Dotknięcie godziny na ekranie głównym otwiera listę, a długie naciśnięcie w odtwarzaczu ustawia grany utwór jako budzik.</li>
-      <li>Zadania: o ustawionej porze włączają stację radiową, playlistę lub utwór (jeśli chcesz, losowo i w pętli) albo wyłączają muzykę. Zadanie, które włącza muzykę, jest pomijane, gdy coś już gra; to, które ją wyłącza — gdy nic nie gra.</li>
-      <li>Minutnik ustawiany głosem, odliczanie widać na ekranie.</li>
-      <li>Pogoda na ekranie głównym i na osobnej stronie: ciśnienie, indeks UV, wschód i zachód słońca, zachmurzenie, porywy wiatru, prognoza na 7 dni. Źródło do wyboru: Open-Meteo albo MET Norway.</li>
-      <li>Cztery motywy kolorów, każdy w wersji ciemnej i jasnej oraz tryb automatyczny. Energooszczędny wygaszacz ekranu: zegar i pogoda albo zegar klapkowy.</li>
-      <li id="portal-pl">Portal WWW: strona urządzenia otwierana w przeglądarce komputera lub telefonu w tej samej
+      <li><strong>Budziki:</strong> jednorazowo, codziennie, w dni robocze, w weekendy albo w wybrane dni tygodnia. Budzi sygnał, stacja radiowa, utwór lub playlista; głośność narasta; przycisk „Jeszcze 10 minut”. Dotknięcie godziny na ekranie głównym otwiera listę, a długie naciśnięcie w odtwarzaczu ustawia grany utwór jako budzik.</li>
+      <li><strong>Zadania:</strong> o ustawionej porze włączają stację radiową, playlistę lub utwór (jeśli chcesz, losowo i w pętli) albo wyłączają muzykę. Zadanie, które włącza muzykę, jest pomijane, gdy coś już gra; to, które ją wyłącza — gdy nic nie gra.</li>
+      <li><strong>Minutnik.</strong> Minutnik ustawiany głosem, odliczanie widać na ekranie.</li>
+      <li><strong>Pogoda na ekranie głównym i na osobnej stronie:</strong> ciśnienie, indeks UV, wschód i zachód słońca, zachmurzenie, porywy wiatru, prognoza na 7 dni. Źródło do wyboru: Open-Meteo albo MET Norway.</li>
+      <li><strong>Motywy i wygaszacz.</strong> Cztery motywy kolorów, każdy w wersji ciemnej i jasnej oraz tryb automatyczny. Energooszczędny wygaszacz ekranu: zegar i pogoda albo zegar klapkowy.</li>
+      <li id="portal-pl"><strong>Portal WWW:</strong> strona urządzenia otwierana w przeglądarce komputera lub telefonu w tej samej
         sieci. Zakładki: pliki na karcie pamięci (wysyłanie, pobieranie, foldery), playlisty, teksty (otwieranie,
         edycja, tworzenie), budziki, zadania, notatki, stacje radiowe (własne, zapisane i ulubione), Home Assistant, ustawienia. Włącza się go
         w ustawieniach, zakładka „Sieć”, przycisk „Portal WWW: pliki i radio”; adres strony jest pokazany na ekranie.
         Strona zamyka się sama po 10 minutach bez aktywności.</li>
-      <li>Kamera i galeria zdjęć, gdy podłączono moduł kamery; obrót obrazu dla kamery zamontowanej w obudowie
+      <li><strong>Kamera.</strong> Kamera i galeria zdjęć, gdy podłączono moduł kamery; obrót obrazu dla kamery zamontowanej w obudowie
         w obróconej pozycji.</li>
     </ul>
 
@@ -647,15 +741,18 @@
       <a href="assets/screens/p4/alarm.png"><img src="assets/screens/p4/alarm-thumb.webp" width="400" height="240" loading="lazy" alt="Nowy budzik: godzina, sygnał, głośność i dni tygodnia"><span>Nowy budzik</span></a>
       <a href="assets/screens/p4/tasks.png"><img src="assets/screens/p4/tasks-thumb.webp" width="400" height="240" loading="lazy" alt="Zadania: włączyć muzykę o 10:00 i wyłączyć o 21:23"><span>Zadania według harmonogramu</span></a>
     </div>
+    </details>
 
-    <h2>Game OS</h2>
+    <details class="more" id="game-os-pl">
+      <summary><h2>Game OS</h2></summary>
     <ul>
-      <li>NES, SNES, Mega Drive, Game Boy Advance, Game Boy i Game Boy Color; sekcja aplikacji.</li>
+      <li><strong>Konsole.</strong> NES, SNES, Mega Drive, Game Boy Advance, Game Boy i Game Boy Color; sekcja aplikacji.</li>
       <li><a href="#game-covers-pl">Okładki gier</a>, zapis i odczyt stanu, sterowanie dotykiem.</li>
-      <li>Bezprzewodowe gamepady Xbox przez Bluetooth.</li>
-      <li>Dźwięk gry trafia do wbudowanego głośnika, do zewnętrznego wzmacniacza (mono lub stereo) albo do słuchawek Bluetooth, jeśli połączono je w asystencie.</li>
-      <li>Gier ani BIOS-ów konsol nie ma w zestawie: używaj tylko tego, do czego masz prawo.</li>
+      <li><strong>Gamepady.</strong> Bezprzewodowe gamepady Xbox przez Bluetooth.</li>
+      <li><strong>Dźwięk gier.</strong> Dźwięk gry trafia do wbudowanego głośnika, do zewnętrznego wzmacniacza (mono lub stereo) albo do słuchawek Bluetooth, jeśli połączono je w asystencie.</li>
+      <li><strong>Gier ani BIOS-ów konsol nie ma w zestawie:</strong> używaj tylko tego, do czego masz prawo.</li>
     </ul>
+    </details>
 
     <details class="more" id="game-covers-pl">
       <summary>Okładki gier: rozmiar i gdzie je umieścić</summary>
@@ -669,32 +766,28 @@
       <tr><td>Game Boy, Game Boy Color</td><td>152 × 152</td><td><code>emulator/roms/gbc/image</code></td></tr>
     </table></div>
     <ul>
-      <li>Nazwa obrazka musi być taka sama jak nazwa pliku gry, różni się tylko rozszerzenie. Dla gry <code>emulator/roms/snes/My Game.sfc</code> okładka to <code>emulator/roms/snes/image/My Game.jpg</code>.</li>
-      <li>Format: kolorowy JPEG, <code>.jpg</code> lub <code>.jpeg</code>, zwykły (baseline), nie progresywny. PNG nie działa.</li>
-      <li>Inny rozmiar też zadziała: obrazek zostanie przeskalowany z zachowaniem proporcji, ale najostrzej wygląda rozmiar z tabeli. Limit to 512 × 512 pikseli i 1 MB; szerokość i wysokość muszą być podzielne przez 8.</li>
+      <li><strong>Nazwa pliku.</strong> Nazwa obrazka musi być taka sama jak nazwa pliku gry, różni się tylko rozszerzenie. Dla gry <code>emulator/roms/snes/My Game.sfc</code> okładka to <code>emulator/roms/snes/image/My Game.jpg</code>.</li>
+      <li><strong>Format:</strong> kolorowy JPEG, <code>.jpg</code> lub <code>.jpeg</code>, zwykły (baseline), nie progresywny. PNG nie działa.</li>
+      <li><strong>Inny rozmiar też zadziała:</strong> obrazek zostanie przeskalowany z zachowaniem proporcji, ale najostrzej wygląda rozmiar z tabeli. Limit to 512 × 512 pikseli i 1 MB; szerokość i wysokość muszą być podzielne przez 8.</li>
       <li>Gdy okładki brak albo nie pasuje, gra i tak jest na liście i się uruchamia.</li>
     </ul>
     </details>
 
-    <h2>Aktualizacje i języki</h2>
+    <h2>Aktualizacje i obsługa</h2>
+    <details class="more" id="updates-pl">
+      <summary><h2>Aktualizacje i języki</h2></summary>
     <ul>
-      <li>Interfejs po rosyjsku, angielsku, polsku, ukraińsku i niemiecku; po zmianie języka w ustawieniach urządzenie pobiera
+      <li><strong>Języki.</strong> Interfejs po rosyjsku, angielsku, polsku, ukraińsku i niemiecku; po zmianie języka w ustawieniach urządzenie pobiera
         przez Wi-Fi wersję w tym języku.</li>
-      <li>Aktualizacje przez Wi-Fi trafiają do zapasowej partycji: poprzednia wersja zostaje i można do niej wrócić. Okno aktualizacji pokazuje, co nowego w każdej wersji od zainstalowanej.</li>
-      <li>Aktualizacja przez Wi-Fi zmienia tylko firmware asystenta. Game OS, emulatory i moduł Bluetooth aktualizuje się przez USB na <a href="./">stronie flashera</a>, każdą część można wgrać osobno.</li>
+      <li><strong>Aktualizacje przez Wi-Fi trafiają do zapasowej partycji:</strong> poprzednia wersja zostaje i można do niej wrócić. Okno aktualizacji pokazuje, co nowego w każdej wersji od zainstalowanej.</li>
+      <li><strong>Co aktualizuje się przez USB.</strong> Aktualizacja przez Wi-Fi zmienia tylko firmware asystenta. Game OS, emulatory i moduł Bluetooth aktualizuje się przez USB na <a href="./">stronie flashera</a>, każdą część można wgrać osobno.</li>
       <li>Instalacja i odzyskiwanie przez USB na <a href="./">stronie flashera</a>.</li>
     </ul>
 
     <div class="shots">
       <a href="assets/screens/p4/system.png"><img src="assets/screens/p4/system-thumb.webp" width="400" height="240" loading="lazy" alt="System: wersja, pamięć, język, partycje firmware, sprawdzanie aktualizacji"><span>System i aktualizacja</span></a>
     </div>
-
-    <h2>Co będzie potrzebne</h2>
-    <ul>
-      <li>Płytka z układem ESP32-P4 w rewizji 3.1 lub nowszej.</li>
-      <li>Karta microSD (FAT32) z <a href="#sd-card-pl">plikami na kartę SD</a>: awatary, emulatory i Twoja muzyka.</li>
-      <li>Opcjonalnie: kamera, zegar DS3231 (temperatura w pokoju), diody adresowalne (pokaz świetlny), zewnętrzny wzmacniacz, płytka ESP32 DevKit do Bluetooth.</li>
-    </ul>
+    </details>
 
     <details class="more" id="sd-card-pl">
       <summary><h2>Karta pamięci</h2></summary>
@@ -713,6 +806,21 @@
     </table></div>
     </details>
 
+    <details class="more" id="service-pl">
+      <summary><h2>Menu serwisowe</h2></summary>
+    <p>Ukryte menu z rzadko potrzebnymi ustawieniami. Otwieranie: ustawienia, zakładka „System”, trzy szybkie dotknięcia numeru wersji.</p>
+    <div class="scroll"><table>
+      <tr><th>Pozycja</th><th>Co robi</th></tr>
+      <tr><td>Limit głośności</td><td>Od 50 do 100 %: rzeczywista głośność, której odpowiada systemowe „100”.</td></tr>
+      <tr><td>Wzmacniacz zewnętrzny</td><td>Wyłączony, mono lub stereo: przenosi dźwięk na MAX98357A; przy włączaniu pokazuje notkę o podłączeniu.</td></tr>
+      <tr><td>Przesunięcie czasu</td><td>Od −10 do +10 godzin: przesuwa zegar, budziki i zadania, gdy serwer podaje czas innej strefy czasowej.</td></tr>
+      <tr><td>Aktualizacja firmware C6 (SD)</td><td>Wgrywa koprocesor Wi-Fi z pliku <code>c6/network_adapter.bin</code> na karcie pamięci, po potwierdzeniu. Nie wyłączaj zasilania podczas aktualizacji.</td></tr>
+      <tr><td>Diody: brak, 1, 2 lub 4</td><td>Ile diod adresowalnych zamontowano. Dopóki jest „brak”, lampa kamery,
+        pokaz świetlny i dioda AI są wyłączone, a ich przyciski ukryte.</td></tr>
+      <tr><td>Mikrofon</td><td>Analizator: poziom wejścia, dźwięk głośnika i to, co zostaje po usunięciu echa.</td></tr>
+    </table></div>
+    </details>
+
     <h2 id="modules-pl">Moduły opcjonalne: wyprowadzenia</h2>
     <p>Wszystkie moduły są opcjonalne i podłącza się je do 40-pinowego złącza płytki. Liczby poniżej to numery pinów złącza; położenie pinu 1 pokazuje <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3">dokumentacja Waveshare</a>. Podłączaj przy wyłączonym zasilaniu.</p>
     <p>Gotowa płytka-nakładka, na której te moduły są już poprowadzone, oraz obudowa do niej są na stronie <a href="builds.html#p4-1speaker-pl">Projekty</a>.</p>
@@ -726,11 +834,11 @@
       <tr><td>GND</td><td>13</td><td>GND</td></tr>
     </table></div>
     <ul>
-      <li>Jedna, dwie lub cztery diody w łańcuchu: DOUT jednej idzie do DIN następnej. Przy czterech kolejność w łańcuchu to:
+      <li><strong>Jedna, dwie lub cztery diody w łańcuchu:</strong> DOUT jednej idzie do DIN następnej. Przy czterech kolejność w łańcuchu to:
         wewnętrzna lewa, zewnętrzna lewa, wewnętrzna prawa, zewnętrzna prawa.</li>
-      <li>Pokaz świetlny włącza się w ustawieniach dźwięku, jego efekty zależą od stylu wizualizatora; asystent
+      <li><strong>Światło w rytm muzyki.</strong> Pokaz świetlny włącza się w ustawieniach dźwięku, jego efekty zależą od stylu wizualizatora; asystent
         może używać diody jako latarki; dioda AI pokazuje stan asystenta.</li>
-      <li>Po podłączeniu ustaw liczbę diod w <a href="#service-pl">menu serwisowym</a>: diody nie potrafią zgłosić się
+      <li><strong>Liczba diod.</strong> Po podłączeniu ustaw liczbę diod w <a href="#service-pl">menu serwisowym</a>: diody nie potrafią zgłosić się
         same, a bez tego lampa, pokaz świetlny i dioda AI nie działają, a ich przyciski są ukryte.</li>
     </ul>
     </details>
@@ -746,7 +854,7 @@
     </table></div>
     <ul>
       <li><strong>Zasilanie tylko 3,3 V.</strong> SDA i SCL są wspólne z ekranem dotykowym i układami audio; 5 V na nich może uszkodzić płytkę.</li>
-      <li>Moduł jest wykrywany przy starcie: zegar jest dobry, zanim połączy się Wi-Fi, a na ekranie głównym pojawia się temperatura w pokoju.</li>
+      <li><strong>Moduł jest wykrywany przy starcie:</strong> zegar jest dobry, zanim połączy się Wi-Fi, a na ekranie głównym pojawia się temperatura w pokoju.</li>
     </ul>
     </details>
 
@@ -764,8 +872,8 @@
     <ul>
       <li>Głośnik podłącza się tylko do wyjść + i − wzmacniacza; nie łącz ich z GND.</li>
       <li>Włącza się go pozycją „Wzmacniacz zewnętrzny” w <a href="#service-pl">menu serwisowym</a>: wyłączony, mono lub stereo. Domyślnie jest wyłączony; gdy jest włączony, wbudowany głośnik milczy.</li>
-      <li>Mono: jeden moduł MAX98357A. Stereo: moduł stereo MAX98357A (dwa układy na jednej płytce) na tych samych liniach, muzyka i radio grają na dwóch głośnikach.</li>
-      <li>Jeśli przy zasilaniu 5 V głośnik buczy, zasil wzmacniacz z 3V3 (pin 2 lub 18).</li>
+      <li><strong>Mono:</strong> jeden moduł MAX98357A. Stereo: moduł stereo MAX98357A (dwa układy na jednej płytce) na tych samych liniach, muzyka i radio grają na dwóch głośnikach.</li>
+      <li><strong>Gdy słychać przydźwięk.</strong> Jeśli przy zasilaniu 5 V głośnik buczy, zasil wzmacniacz z 3V3 (pin 2 lub 18).</li>
       <li>Wzmacniacz działa także w Game OS i w emulatorach.</li>
     </ul>
     </details>
@@ -787,21 +895,6 @@
       <li>DevKit jest zasilany z 3V3 złącza; gdy jest podłączony, nie wkładaj USB do DevKit. Podłączaj tylko przy wyłączonym zasilaniu.</li>
     </ul>
     </details>
-
-    <details class="more" id="service-pl">
-      <summary><h2>Menu serwisowe</h2></summary>
-    <p>Ukryte menu z rzadko potrzebnymi ustawieniami. Otwieranie: ustawienia, zakładka „System”, trzy szybkie dotknięcia numeru wersji.</p>
-    <div class="scroll"><table>
-      <tr><th>Pozycja</th><th>Co robi</th></tr>
-      <tr><td>Limit głośności</td><td>Od 50 do 100 %: rzeczywista głośność, której odpowiada systemowe „100”.</td></tr>
-      <tr><td>Wzmacniacz zewnętrzny</td><td>Wyłączony, mono lub stereo: przenosi dźwięk na MAX98357A; przy włączaniu pokazuje notkę o podłączeniu.</td></tr>
-      <tr><td>Przesunięcie czasu</td><td>Od −10 do +10 godzin: przesuwa zegar, budziki i zadania, gdy serwer podaje czas innej strefy czasowej.</td></tr>
-      <tr><td>Aktualizacja firmware C6 (SD)</td><td>Wgrywa koprocesor Wi-Fi z pliku <code>c6/network_adapter.bin</code> na karcie pamięci, po potwierdzeniu. Nie wyłączaj zasilania podczas aktualizacji.</td></tr>
-      <tr><td>Diody: brak, 1, 2 lub 4</td><td>Ile diod adresowalnych zamontowano. Dopóki jest „brak”, lampa kamery,
-        pokaz świetlny i dioda AI są wyłączone, a ich przyciski ukryte.</td></tr>
-      <tr><td>Mikrofon</td><td>Analizator: poziom wejścia, dźwięk głośnika i to, co zostaje po usunięciu echa.</td></tr>
-    </table></div>
-    </details>
   </main>
 
   <main data-in="de" hidden>
@@ -812,34 +905,62 @@
       <img src="assets/boards/waveshare-p4-4.3-front.jpg" alt="Vorderseite des Boards">
       <img src="assets/boards/waveshare-p4-4.3-back.jpg" alt="Rückseite des Boards">
     </div>
+    <div class="tiles">
+      <a href="#assistant-de"><svg aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><strong>KI-Assistent</strong><span>8 Aktivierungswörter, Notizen, Dateien vorlesen, Home Assistant</span></a>
+      <a href="#avatars-de"><svg aria-hidden="true"><use href="assets/icons.svg#face"/></svg><strong>Avatare</strong><span>AnimeFace, AnimeFace5 mit Editor, Avatar2, Neonaugen</span></a>
+      <a href="#music-de"><svg aria-hidden="true"><use href="assets/icons.svg#note8"/></svg><strong>Musik und Radio</strong><span>MP3, WAV, FLAC, Audius, Bandcamp, Equalizer, Spektrum</span></a>
+      <a href="#video-format-de"><svg aria-hidden="true"><use href="assets/icons.svg#film"/></svg><strong>Video</strong><span>AVI von der Speicherkarte, bis 800 × 448</span></a>
+      <a href="#game-os-de"><svg aria-hidden="true"><use href="assets/icons.svg#pad"/></svg><strong>Game OS</strong><span>NES, SNES, Mega Drive, GBA, GB und GBC, Xbox-Gamepads</span></a>
+      <a href="#weather-de"><svg aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><strong>Zeit, Wetter und Zuhause</strong><span>Wecker, Aufgaben, 7-Tage-Vorhersage, Bildschirmschoner</span></a>
+      <a href="#portal-de"><svg aria-hidden="true"><use href="assets/icons.svg#globe"/></svg><strong>Webportal</strong><span>Dateien, Playlists und Einstellungen im Browser</span></a>
+      <a href="#modules-de"><svg aria-hidden="true"><use href="assets/icons.svg#chip"/></svg><strong>Module</strong><span>Bluetooth-Ton, LEDs, Uhr, Verstärker</span></a>
+    </div>
 
-    <h2>KI-Assistent</h2>
+    <div class="shots">
+      <a href="assets/screens/p4/home.png"><img src="assets/screens/p4/home-thumb.webp" width="400" height="240" loading="lazy" alt="Startbildschirm: Avatar des Assistenten, Player, Raumtemperatur und Wetter"><span>Startbildschirm</span></a>
+      <a href="assets/screens/p4/player.png"><img src="assets/screens/p4/player-thumb.webp" width="400" height="240" loading="lazy" alt="Player: ein FLAC-Titel, die Albumliste, die Equalizer-Taste"><span>Player: Musik von der Karte</span></a>
+      <a href="assets/screens/p4/radio.png"><img src="assets/screens/p4/radio-thumb.webp" width="400" height="240" loading="lazy" alt="Internetradio: Sender, Songtitel, Senderliste"><span>Internetradio</span></a>
+      <a href="assets/screens/p4/weather.png"><img src="assets/screens/p4/weather-thumb.webp" width="400" height="240" loading="lazy" alt="Wetter: jetzt und die Vorhersage für sieben Tage"><span>Wetter für die Woche</span></a>
+    </div>
+    <small>Ein Klick auf ein Bild öffnet es in voller Größe. Die Bildschirme sind mit russischer Oberfläche gezeigt.</small>
+
+    <h2 id="need-de">Was Sie brauchen</h2>
     <ul>
-      <li>Gespräch per Stimme über die XiaoZhi-Cloud oder einen lokalen Server im eigenen Netzwerk (Auswahl in den Einstellungen). Der lokale Server ist eine eigene Implementierung des Autors und noch in Entwicklung.</li>
-      <li>Acht Aktivierungswörter zur Auswahl: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. Die Wörter sind englisch: Sprechen Sie sie englisch aus.</li>
-      <li>Die Echounterdrückung ist eingeschaltet: Der Ton des Lautsprechers wird vom Mikrofonsignal abgezogen, auch während Musik läuft.</li>
+      <li>Ein Board mit einem ESP32-P4-Chip der Revision 3.1 oder neuer.</li>
+      <li>Eine microSD-Karte (FAT32) mit den <a href="#sd-card-de">Dateien für die SD-Karte</a>: Avatare, Emulatoren und Ihre Musik.</li>
+      <li><strong>Optional:</strong> eine Kamera, eine DS3231-Uhr (Raumtemperatur), adressierbare LEDs (Lichtorgel), ein externer Verstärker, ein ESP32-DevKit-Board für Bluetooth.</li>
+    </ul>
+
+    <h2>Einzelheiten</h2>
+    <details class="more" id="assistant-de">
+      <summary><h2>KI-Assistent</h2></summary>
+    <ul>
+      <li><strong>Server.</strong> Gespräch per Stimme über die XiaoZhi-Cloud oder einen lokalen Server im eigenen Netzwerk (Auswahl in den Einstellungen). Der lokale Server ist eine eigene Implementierung des Autors und noch in Entwicklung.</li>
+      <li><strong>Acht Aktivierungswörter zur Auswahl:</strong> Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. Die Wörter sind englisch: Sprechen Sie sie englisch aus.</li>
+      <li><strong>Die Echounterdrückung ist eingeschaltet:</strong> Der Ton des Lautsprechers wird vom Mikrofonsignal abgezogen, auch während Musik läuft.</li>
       <li>Sprachbefehle für Musik, Playlists, Radio, Video, Spiele, Wetter, Lautstärke, Helligkeit, Wecker, Aufgaben und einen Timer.</li>
-      <li>Notizen und Erinnerungen per Stimme, zum Beispiel: „Mach eine Notiz: um 15:40 die Katze füttern“. Zur eingestellten Zeit zeigt das Gerät die Erinnerung und spielt ein Signal.</li>
-      <li>Textdateien: Der Assistent findet die Dateien im Ordner <code>texts</code> auf der Speicherkarte, liest sie vor und schreibt nach Diktat hinein. Der Text geht an den Server des Assistenten: Legen Sie dort nur ab, was geteilt werden darf.</li>
+      <li><strong>Notizen und Erinnerungen per Stimme, zum Beispiel:</strong> „Mach eine Notiz: um 15:40 die Katze füttern“. Zur eingestellten Zeit zeigt das Gerät die Erinnerung und spielt ein Signal.</li>
+      <li><strong>Textdateien:</strong> Der Assistent findet die Dateien im Ordner <code>texts</code> auf der Speicherkarte, liest sie vor und schreibt nach Diktat hinein. Der Text geht an den Server des Assistenten: Legen Sie dort nur ab, was geteilt werden darf.</li>
       <li>Steuerung von Home Assistant.</li>
-      <li>Unterbrechen per Stimme: Die Antwort der KI lässt sich durch Sprechen unterbrechen (Einstellungen, Seite „Avatar“).
+      <li><strong>Unterbrechen per Stimme:</strong> Die Antwort der KI lässt sich durch Sprechen unterbrechen (Einstellungen, Seite „Avatar“).
         Andere Geräusche, etwa ein Film oder der Fernseher, unterbrechen sie ebenfalls.</li>
-      <li>Beim ersten Start fragt die Einrichtungshilfe nach dem Aktivierungswort und dem Aussehen des Assistenten.</li>
+      <li><strong>Erster Start.</strong> Beim ersten Start fragt die Einrichtungshilfe nach dem Aktivierungswort und dem Aussehen des Assistenten.</li>
     </ul>
 
     <div class="shots">
       <a href="assets/screens/p4/home.png"><img src="assets/screens/p4/home-thumb.webp" width="400" height="240" loading="lazy" alt="Startbildschirm: Avatar des Assistenten, Player, Raumtemperatur und Wetter"><span>Startbildschirm</span></a>
       <a href="assets/screens/p4/texts.png"><img src="assets/screens/p4/texts-thumb.webp" width="400" height="240" loading="lazy" alt="Liste der Textdateien auf der Speicherkarte"><span>Textdateien</span></a>
     </div>
-    <small>Ein Klick auf ein Bild öffnet es in voller Größe. Die Bildschirme sind mit russischer Oberfläche gezeigt.</small>
+    </details>
 
-    <h2>Avatare</h2>
+    <details class="more" id="avatars-de">
+      <summary><h2>Avatare</h2></summary>
     <ul>
-      <li>AnimeFace: eine Anime-Figur aus Videoclips auf der Speicherkarte.</li>
-      <li>AnimeFace5: eine Anime-Figur, die das Board selbst aus einem Satz auf der Speicherkarte zusammensetzt. Im Editor wählt man Mädchen oder Junge, Frisur (24), Kleidung (22), Accessoire (21), Hintergrund (21) und Farben. 27 Emotionen, zur Musik tanzt die Figur. Nötig ist die Datei <code>animeface5/animeface5.af5s</code> aus dem <a href="#sd-card-de">Archiv für die SD-Karte</a>.</li>
-      <li>Avatar2: eine gezeichnete Figur, zur Auswahl zwei weibliche und zwei männliche. 27 Emotionen, der Mund bewegt sich zur Stimme des Assistenten, zur Musik wiegt sich die Figur und singt mit. Nötig ist der Ordner <code>avatar2</code> aus dem <a href="#sd-card-de">Archiv für die SD-Karte</a>.</li>
+      <li><strong>AnimeFace:</strong> eine Anime-Figur aus Videoclips auf der Speicherkarte.</li>
+      <li><strong>AnimeFace5:</strong> eine Anime-Figur, die das Board selbst aus einem Satz auf der Speicherkarte zusammensetzt. Im Editor wählt man Mädchen oder Junge, Frisur (24), Kleidung (22), Accessoire (21), Hintergrund (21) und Farben. 27 Emotionen, zur Musik tanzt die Figur. Nötig ist die Datei <code>animeface5/animeface5.af5s</code> aus dem <a href="#sd-card-de">Archiv für die SD-Karte</a>.</li>
+      <li><strong>Avatar2:</strong> eine gezeichnete Figur, zur Auswahl zwei weibliche und zwei männliche. 27 Emotionen, der Mund bewegt sich zur Stimme des Assistenten, zur Musik wiegt sich die Figur und singt mit. Nötig ist der Ordner <code>avatar2</code> aus dem <a href="#sd-card-de">Archiv für die SD-Karte</a>.</li>
       <li>Neon-Augen.</li>
-      <li>Die KI-LED (wenn eine adressierbare LED eingebaut ist) zeigt den Zustand des Assistenten: hört zu — blau, denkt — bernsteinfarben,
+      <li><strong>KI-LED.</strong> Die KI-LED (wenn eine adressierbare LED eingebaut ist) zeigt den Zustand des Assistenten: hört zu — blau, denkt — bernsteinfarben,
         spricht — grün, Fehler — rot. Aus, gedimmt oder hell: Einstellungen, Seite „Avatar“.</li>
     </ul>
 
@@ -847,18 +968,20 @@
       <a href="assets/screens/p4/avatar-editor.png"><img src="assets/screens/p4/avatar-editor-thumb.webp" width="400" height="240" loading="lazy" alt="Avatar-Editor: die Figur und die Liste der Details"><span>Avatar-Editor</span></a>
       <a href="assets/screens/p4/avatar-settings.png"><img src="assets/screens/p4/avatar-settings-thumb.webp" width="400" height="240" loading="lazy" alt="Einstellungen: Avatar, LED, Unterbrechen per Stimme, Aktivierungswort"><span>Einstellungen des Assistenten</span></a>
     </div>
+    </details>
 
-    <h2>Musik, Radio und Video</h2>
+    <details class="more" id="music-de">
+      <summary><h2>Musik, Radio und Video</h2></summary>
     <ul>
-      <li>Player für MP3, WAV und FLAC von der Speicherkarte: Cover, Titel aus Unterordnern, Favoriten und .m3u-Playlists, Zufallswiedergabe und Wiederholung. Playlists stellt man im <a href="#portal-de">Webportal</a> zusammen; der Assistent startet sie auf Wunsch.</li>
-      <li>Equalizer: die Taste EQ im Player, sechs Bänder, fertige Einstellungen (Rock, Pop, Jazz, Klassik, Bass, Gesang) und eigene.</li>
-      <li>Internetradio: Sendersuche, Favoriten, Senderbilder, eigene Sender (Name und Stream-Adresse) über das Webportal, HLS-Streams, der Songtitel, den der Sender meldet.</li>
-      <li>Musik von <a href="https://audius.co/">Audius</a>: kostenlose Titel unabhängiger Künstler nach Stimmung und Genre, eine Warteschlange mit Zufallswiedergabe und Wiederholung, Start per Stimme. Es wird nur aus dem Internet gespielt; auf der Karte wird nichts gespeichert. Bedingungen des Dienstes: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">Datenschutz</a>.</li>
-      <li>Musik von <a href="https://bandcamp.com/">Bandcamp</a>, der Reiter BC: eine Auswahl nach Stimmung und Genre, Titel eines Künstlers, den Sie dem Assistenten nennen. Hat Audius einen Titel nicht, sucht die Sprachsuche bei Bandcamp weiter.</li>
-      <li>Spektrumanalysator und Schallwelle in mehreren Stilen; ein Doppeltipp öffnet den Visualizer im Vollbild.</li>
-      <li>Bluetooth (mit einem optionalen ESP32-DevKit-Board): Ton auf kabellose Kopfhörer, auch in den Spielen, oder Lautsprechermodus, bei dem ein Telefon über das Gerät spielt. Anschluss und Grenzen: <a href="#bluetooth-de">unten</a>, die Firmware des Moduls: auf der <a href="./#bluetooth-module">Flasher</a>-Seite.</li>
-      <li>AVI-Video von der Speicherkarte, im Vollbild oder im Fenster.</li>
-      <li>Musik vom Computer, KI-generierte Titel und Videokonvertierung mit
+      <li><strong>Player für MP3, WAV und FLAC von der Speicherkarte:</strong> Cover, Titel aus Unterordnern, Favoriten und .m3u-Playlists, Zufallswiedergabe und Wiederholung. Playlists stellt man im <a href="#portal-de">Webportal</a> zusammen; der Assistent startet sie auf Wunsch.</li>
+      <li><strong>Equalizer:</strong> die Taste EQ im Player, sechs Bänder, fertige Einstellungen (Rock, Pop, Jazz, Klassik, Bass, Gesang) und eigene.</li>
+      <li><strong>Internetradio:</strong> Sendersuche, Favoriten, Senderbilder, eigene Sender (Name und Stream-Adresse) über das Webportal, HLS-Streams, der Songtitel, den der Sender meldet.</li>
+      <li><strong>Musik von <a href="https://audius.co/">Audius</a>:</strong> kostenlose Titel unabhängiger Künstler nach Stimmung und Genre, eine Warteschlange mit Zufallswiedergabe und Wiederholung, Start per Stimme. Es wird nur aus dem Internet gespielt; auf der Karte wird nichts gespeichert. Bedingungen des Dienstes: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">Datenschutz</a>.</li>
+      <li><strong>Musik von <a href="https://bandcamp.com/">Bandcamp</a>, der Reiter BC:</strong> eine Auswahl nach Stimmung und Genre, Titel eines Künstlers, den Sie dem Assistenten nennen. Hat Audius einen Titel nicht, sucht die Sprachsuche bei Bandcamp weiter.</li>
+      <li><strong>Spektrum.</strong> Spektrumanalysator und Schallwelle in mehreren Stilen; ein Doppeltipp öffnet den Visualizer im Vollbild.</li>
+      <li><strong>Bluetooth (mit einem optionalen ESP32-DevKit-Board):</strong> Ton auf kabellose Kopfhörer, auch in den Spielen, oder Lautsprechermodus, bei dem ein Telefon über das Gerät spielt. Anschluss und Grenzen: <a href="#bluetooth-de">unten</a>, die Firmware des Moduls: auf der <a href="./#bluetooth-module">Flasher</a>-Seite.</li>
+      <li><strong>Video.</strong> AVI-Video von der Speicherkarte, im Vollbild oder im Fenster.</li>
+      <li><strong>Vom Computer.</strong> Musik vom Computer, KI-generierte Titel und Videokonvertierung mit
         <a href="bridge.html">FNK Music Bridge</a>.</li>
     </ul>
 
@@ -881,20 +1004,22 @@
       <a href="assets/screens/p4/radio.png"><img src="assets/screens/p4/radio-thumb.webp" width="400" height="240" loading="lazy" alt="Internetradio: Sender, Songtitel, Senderliste"><span>Internetradio</span></a>
       <a href="assets/screens/p4/equalizer.png"><img src="assets/screens/p4/equalizer-thumb.webp" width="400" height="240" loading="lazy" alt="Equalizer: Voreinstellungen und sechs Bänder"><span>Equalizer</span></a>
     </div>
+    </details>
 
-    <h2>Zeit, Wetter und Zuhause</h2>
+    <details class="more" id="weather-de">
+      <summary><h2>Zeit, Wetter und Zuhause</h2></summary>
     <ul>
-      <li>Wecker: einmalig, täglich, an Werktagen, am Wochenende oder an gewählten Wochentagen. Geweckt wird mit einem Signal, einem Radiosender, einem Titel oder einer Playlist; die Lautstärke steigt an; eine Taste „Noch 10 Minuten“. Ein Tipp auf die Uhrzeit auf dem Startbildschirm öffnet die Liste, ein langer Druck im Player macht den laufenden Titel zum Wecker.</li>
-      <li>Aufgaben: Zur eingestellten Zeit starten sie einen Radiosender, eine Playlist oder einen Titel (auf Wunsch mit Zufallswiedergabe und Wiederholung) oder stoppen die Musik. Eine Aufgabe, die Musik startet, wird übersprungen, wenn schon etwas läuft; eine, die sie stoppt, wenn nichts läuft.</li>
-      <li>Ein Timer per Stimme, der Countdown steht auf dem Bildschirm.</li>
-      <li>Wetter auf dem Startbildschirm und auf einer eigenen Seite: Luftdruck, UV-Index, Sonnenauf- und -untergang, Bewölkung, Windböen, Vorhersage für 7 Tage. Die Quelle ist wählbar: Open-Meteo oder MET Norway.</li>
-      <li>Vier Farbthemen, jedes in dunkler und heller Fassung, dazu ein Auto-Modus. Ein stromsparender Bildschirmschoner: Uhr und Wetter oder eine Klappuhr.</li>
-      <li id="portal-de">Webportal: eine Seite des Geräts, die im Browser eines Computers oder Telefons im selben
+      <li><strong>Wecker:</strong> einmalig, täglich, an Werktagen, am Wochenende oder an gewählten Wochentagen. Geweckt wird mit einem Signal, einem Radiosender, einem Titel oder einer Playlist; die Lautstärke steigt an; eine Taste „Noch 10 Minuten“. Ein Tipp auf die Uhrzeit auf dem Startbildschirm öffnet die Liste, ein langer Druck im Player macht den laufenden Titel zum Wecker.</li>
+      <li><strong>Aufgaben:</strong> Zur eingestellten Zeit starten sie einen Radiosender, eine Playlist oder einen Titel (auf Wunsch mit Zufallswiedergabe und Wiederholung) oder stoppen die Musik. Eine Aufgabe, die Musik startet, wird übersprungen, wenn schon etwas läuft; eine, die sie stoppt, wenn nichts läuft.</li>
+      <li><strong>Timer.</strong> Ein Timer per Stimme, der Countdown steht auf dem Bildschirm.</li>
+      <li><strong>Wetter auf dem Startbildschirm und auf einer eigenen Seite:</strong> Luftdruck, UV-Index, Sonnenauf- und -untergang, Bewölkung, Windböen, Vorhersage für 7 Tage. Die Quelle ist wählbar: Open-Meteo oder MET Norway.</li>
+      <li><strong>Themen und Bildschirmschoner.</strong> Vier Farbthemen, jedes in dunkler und heller Fassung, dazu ein Auto-Modus. Ein stromsparender Bildschirmschoner: Uhr und Wetter oder eine Klappuhr.</li>
+      <li id="portal-de"><strong>Webportal:</strong> eine Seite des Geräts, die im Browser eines Computers oder Telefons im selben
         Netzwerk geöffnet wird. Reiter: die Dateien auf der Speicherkarte (Hochladen, Herunterladen, Ordner), Playlists,
         Texte (öffnen, bearbeiten, anlegen), Wecker, Aufgaben, Notizen, Radiosender (eigene, gespeicherte und Favoriten), Home Assistant, Einstellungen.
         Eingeschaltet wird es in den Einstellungen, Reiter „Netzwerk“, Taste „Webportal: Dateien und Radio“; die Adresse
         der Seite steht auf dem Bildschirm. Nach 10 Minuten ohne Aktivität schließt sich die Seite von selbst.</li>
-      <li>Kamera und Fotogalerie, wenn ein Kameramodul angeschlossen ist; Bilddrehung für eine Kamera, die gedreht im
+      <li><strong>Kamera.</strong> Kamera und Fotogalerie, wenn ein Kameramodul angeschlossen ist; Bilddrehung für eine Kamera, die gedreht im
         Gehäuse sitzt.</li>
     </ul>
 
@@ -903,15 +1028,18 @@
       <a href="assets/screens/p4/alarm.png"><img src="assets/screens/p4/alarm-thumb.webp" width="400" height="240" loading="lazy" alt="Neuer Wecker: Uhrzeit, Signal, Lautstärke und Wochentage"><span>Neuer Wecker</span></a>
       <a href="assets/screens/p4/tasks.png"><img src="assets/screens/p4/tasks-thumb.webp" width="400" height="240" loading="lazy" alt="Aufgaben: Musik um 10:00 starten und um 21:23 stoppen"><span>Aufgaben nach Zeitplan</span></a>
     </div>
+    </details>
 
-    <h2>Game OS</h2>
+    <details class="more" id="game-os-de">
+      <summary><h2>Game OS</h2></summary>
     <ul>
-      <li>NES, SNES, Mega Drive, Game Boy Advance, Game Boy und Game Boy Color; ein Bereich für Apps.</li>
+      <li><strong>Konsolen.</strong> NES, SNES, Mega Drive, Game Boy Advance, Game Boy und Game Boy Color; ein Bereich für Apps.</li>
       <li><a href="#game-covers-de">Spielecover</a>, Spielstand speichern und laden, Touch-Steuerung.</li>
-      <li>Kabellose Xbox-Gamepads über Bluetooth.</li>
-      <li>Der Spielton geht auf den eingebauten Lautsprecher, auf den externen Verstärker (Mono oder Stereo) oder auf Bluetooth-Kopfhörer, wenn sie im Assistenten verbunden wurden.</li>
-      <li>Spiele und Konsolen-BIOS sind nicht enthalten: Verwenden Sie nur, wozu Sie berechtigt sind.</li>
+      <li><strong>Gamepads.</strong> Kabellose Xbox-Gamepads über Bluetooth.</li>
+      <li><strong>Spielton.</strong> Der Spielton geht auf den eingebauten Lautsprecher, auf den externen Verstärker (Mono oder Stereo) oder auf Bluetooth-Kopfhörer, wenn sie im Assistenten verbunden wurden.</li>
+      <li><strong>Spiele und Konsolen-BIOS sind nicht enthalten:</strong> Verwenden Sie nur, wozu Sie berechtigt sind.</li>
     </ul>
+    </details>
 
     <details class="more" id="game-covers-de">
       <summary>Spielecover: Größe und Ablageort</summary>
@@ -925,32 +1053,28 @@
       <tr><td>Game Boy, Game Boy Color</td><td>152 × 152</td><td><code>emulator/roms/gbc/image</code></td></tr>
     </table></div>
     <ul>
-      <li>Der Name des Bildes muss dem Namen der Spieldatei entsprechen, nur die Endung ist anders. Zum Spiel <code>emulator/roms/snes/My Game.sfc</code> gehört das Cover <code>emulator/roms/snes/image/My Game.jpg</code>.</li>
-      <li>Format: farbiges JPEG, <code>.jpg</code> oder <code>.jpeg</code>, Baseline, nicht progressiv. PNG funktioniert nicht.</li>
-      <li>Eine andere Größe geht auch: Das Bild wird mit gleichen Proportionen skaliert, am schärfsten ist die Größe aus der Tabelle. Die Grenze liegt bei 512 × 512 Pixeln und 1 MB; Breite und Höhe müssen durch 8 teilbar sein.</li>
+      <li><strong>Dateiname.</strong> Der Name des Bildes muss dem Namen der Spieldatei entsprechen, nur die Endung ist anders. Zum Spiel <code>emulator/roms/snes/My Game.sfc</code> gehört das Cover <code>emulator/roms/snes/image/My Game.jpg</code>.</li>
+      <li><strong>Format:</strong> farbiges JPEG, <code>.jpg</code> oder <code>.jpeg</code>, Baseline, nicht progressiv. PNG funktioniert nicht.</li>
+      <li><strong>Eine andere Größe geht auch:</strong> Das Bild wird mit gleichen Proportionen skaliert, am schärfsten ist die Größe aus der Tabelle. Die Grenze liegt bei 512 × 512 Pixeln und 1 MB; Breite und Höhe müssen durch 8 teilbar sein.</li>
       <li>Ohne Cover oder mit einem unpassenden steht das Spiel trotzdem in der Liste und startet.</li>
     </ul>
     </details>
 
-    <h2>Updates und Sprachen</h2>
+    <h2>Updates und Wartung</h2>
+    <details class="more" id="updates-de">
+      <summary><h2>Updates und Sprachen</h2></summary>
     <ul>
-      <li>Oberfläche auf Russisch, Englisch, Polnisch, Ukrainisch und Deutsch; wird die Sprache in den Einstellungen gewechselt, lädt das Gerät
+      <li><strong>Sprachen.</strong> Oberfläche auf Russisch, Englisch, Polnisch, Ukrainisch und Deutsch; wird die Sprache in den Einstellungen gewechselt, lädt das Gerät
         die Fassung in dieser Sprache über Wi-Fi.</li>
-      <li>Updates über Wi-Fi gehen in den Reserve-Slot: Die vorige Version bleibt erhalten und lässt sich wieder auswählen. Das Update-Fenster zeigt, was in jeder Version seit der installierten neu ist.</li>
-      <li>Ein Update über Wi-Fi ändert nur die Firmware des Assistenten. Game OS, die Emulatoren und das Bluetooth-Modul werden über USB auf der <a href="./">Flasher-Seite</a> aktualisiert, jeder Teil lässt sich einzeln schreiben.</li>
+      <li><strong>Updates über Wi-Fi gehen in den Reserve-Slot:</strong> Die vorige Version bleibt erhalten und lässt sich wieder auswählen. Das Update-Fenster zeigt, was in jeder Version seit der installierten neu ist.</li>
+      <li><strong>Was über USB aktualisiert wird.</strong> Ein Update über Wi-Fi ändert nur die Firmware des Assistenten. Game OS, die Emulatoren und das Bluetooth-Modul werden über USB auf der <a href="./">Flasher-Seite</a> aktualisiert, jeder Teil lässt sich einzeln schreiben.</li>
       <li>Installation und Wiederherstellung über USB auf der <a href="./">Flasher-Seite</a>.</li>
     </ul>
 
     <div class="shots">
       <a href="assets/screens/p4/system.png"><img src="assets/screens/p4/system-thumb.webp" width="400" height="240" loading="lazy" alt="System: Version, Speicher, Sprache, Firmware-Slots, Update-Prüfung"><span>System und Update</span></a>
     </div>
-
-    <h2>Was Sie brauchen</h2>
-    <ul>
-      <li>Ein Board mit einem ESP32-P4-Chip der Revision 3.1 oder neuer.</li>
-      <li>Eine microSD-Karte (FAT32) mit den <a href="#sd-card-de">Dateien für die SD-Karte</a>: Avatare, Emulatoren und Ihre Musik.</li>
-      <li>Optional: eine Kamera, eine DS3231-Uhr (Raumtemperatur), adressierbare LEDs (Lichtorgel), ein externer Verstärker, ein ESP32-DevKit-Board für Bluetooth.</li>
-    </ul>
+    </details>
 
     <details class="more" id="sd-card-de">
       <summary><h2>Speicherkarte</h2></summary>
@@ -969,6 +1093,21 @@
     </table></div>
     </details>
 
+    <details class="more" id="service-de">
+      <summary><h2>Servicemenü</h2></summary>
+    <p>Ein verstecktes Menü mit selten gebrauchten Einstellungen. Öffnen: Einstellungen, Reiter „System“, dreimal schnell auf die Versionsnummer tippen.</p>
+    <div class="scroll"><table>
+      <tr><th>Punkt</th><th>Was er tut</th></tr>
+      <tr><td>Lautstärkelimit</td><td>50 bis 100 %: die tatsächliche Lautstärke, für die die „100“ des Systems steht.</td></tr>
+      <tr><td>Externer Verstärker</td><td>Aus, Mono oder Stereo: legt den Ton auf einen MAX98357A; beim Einschalten erscheint ein Hinweis zum Anschluss.</td></tr>
+      <tr><td>Zeitverschiebung</td><td>Von −10 bis +10 Stunden: verschiebt Uhr, Wecker und Aufgaben, wenn der Server die Zeit einer anderen Zeitzone meldet.</td></tr>
+      <tr><td>C6-Firmware-Update (SD)</td><td>Flasht den Wi-Fi-Koprozessor aus <code>c6/network_adapter.bin</code> auf der Speicherkarte, nach einer Bestätigung. Während des Updates die Stromversorgung nicht trennen.</td></tr>
+      <tr><td>LEDs: keine, 1, 2 oder 4</td><td>Wie viele adressierbare LEDs eingebaut sind. Solange „keine“ gewählt ist, sind die Kameralampe,
+        die Lichtorgel und die KI-LED aus und ihre Tasten ausgeblendet.</td></tr>
+      <tr><td>Mikrofon</td><td>Analysator: der Eingangspegel, der Ton des Lautsprechers und was nach der Echounterdrückung übrig bleibt.</td></tr>
+    </table></div>
+    </details>
+
     <h2 id="modules-de">Optionale Module: Anschlussbelegung</h2>
     <p>Alle Module sind optional und werden an die 40-polige Stiftleiste des Boards angeschlossen. Die Zahlen unten sind die Pin-Nummern der Leiste; wo Pin 1 liegt, zeigt die <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3">Waveshare-Dokumentation</a>. Nur bei ausgeschalteter Stromversorgung verdrahten.</p>
     <p>Eine fertige Aufsteckplatine, auf der diese Module schon verdrahtet sind, und ein Gehäuse dazu stehen auf der Seite <a href="builds.html#p4-1speaker-de">Projekte</a>.</p>
@@ -982,11 +1121,11 @@
       <tr><td>GND</td><td>13</td><td>GND</td></tr>
     </table></div>
     <ul>
-      <li>Eine, zwei oder vier LEDs in einer Kette: DOUT der einen geht an DIN der nächsten. Bei vier ist die Reihenfolge in der Kette:
+      <li><strong>Eine, zwei oder vier LEDs in einer Kette:</strong> DOUT der einen geht an DIN der nächsten. Bei vier ist die Reihenfolge in der Kette:
         innen links, außen links, innen rechts, außen rechts.</li>
-      <li>Die Lichtorgel wird in den Toneinstellungen eingeschaltet, ihre Effekte folgen dem Stil des Visualizers; der Assistent
+      <li><strong>Lichtorgel.</strong> Die Lichtorgel wird in den Toneinstellungen eingeschaltet, ihre Effekte folgen dem Stil des Visualizers; der Assistent
         kann die LED als Taschenlampe nutzen; die KI-LED zeigt den Zustand des Assistenten.</li>
-      <li>Nach dem Anschließen die Zahl der LEDs im <a href="#service-de">Servicemenü</a> einstellen: Die LEDs können sich nicht
+      <li><strong>Anzahl der LEDs.</strong> Nach dem Anschließen die Zahl der LEDs im <a href="#service-de">Servicemenü</a> einstellen: Die LEDs können sich nicht
         selbst melden, und ohne diese Angabe tun Lampe, Lichtorgel und KI-LED nichts und ihre Tasten sind ausgeblendet.</li>
     </ul>
     </details>
@@ -1002,7 +1141,7 @@
     </table></div>
     <ul>
       <li><strong>Nur 3,3 V Versorgung.</strong> SDA und SCL werden mit dem Touchscreen und den Audio-Chips geteilt; 5 V daran können das Board beschädigen.</li>
-      <li>Das Modul wird beim Start erkannt: Die Uhr stimmt, bevor Wi-Fi verbunden ist, und auf dem Startbildschirm erscheint die Raumtemperatur.</li>
+      <li><strong>Das Modul wird beim Start erkannt:</strong> Die Uhr stimmt, bevor Wi-Fi verbunden ist, und auf dem Startbildschirm erscheint die Raumtemperatur.</li>
     </ul>
     </details>
 
@@ -1020,8 +1159,8 @@
     <ul>
       <li>Der Lautsprecher kommt nur an die Ausgänge + und − des Verstärkers; verbinden Sie sie nicht mit GND.</li>
       <li>Eingeschaltet wird er mit „Externer Verstärker“ im <a href="#service-de">Servicemenü</a>: aus, Mono oder Stereo. Ab Werk ist er aus; solange er eingeschaltet ist, bleibt der eingebaute Lautsprecher stumm.</li>
-      <li>Mono: ein MAX98357A-Modul. Stereo: ein Stereo-Modul MAX98357A (zwei Chips auf einer Platine) an denselben Leitungen, Musik und Radio spielen auf zwei Lautsprechern.</li>
-      <li>Brummt der Lautsprecher bei 5-V-Versorgung, den Verstärker aus 3V3 speisen (Pin 2 oder 18).</li>
+      <li><strong>Mono:</strong> ein MAX98357A-Modul. Stereo: ein Stereo-Modul MAX98357A (zwei Chips auf einer Platine) an denselben Leitungen, Musik und Radio spielen auf zwei Lautsprechern.</li>
+      <li><strong>Bei Brummen.</strong> Brummt der Lautsprecher bei 5-V-Versorgung, den Verstärker aus 3V3 speisen (Pin 2 oder 18).</li>
       <li>Der Verstärker arbeitet auch in Game OS und in den Emulatoren.</li>
     </ul>
     </details>
@@ -1043,21 +1182,6 @@
       <li>Das DevKit wird aus den 3V3 der Leiste versorgt; solange es angeschlossen ist, kein USB an das DevKit stecken. Nur bei ausgeschalteter Stromversorgung anschließen.</li>
     </ul>
     </details>
-
-    <details class="more" id="service-de">
-      <summary><h2>Servicemenü</h2></summary>
-    <p>Ein verstecktes Menü mit selten gebrauchten Einstellungen. Öffnen: Einstellungen, Reiter „System“, dreimal schnell auf die Versionsnummer tippen.</p>
-    <div class="scroll"><table>
-      <tr><th>Punkt</th><th>Was er tut</th></tr>
-      <tr><td>Lautstärkelimit</td><td>50 bis 100 %: die tatsächliche Lautstärke, für die die „100“ des Systems steht.</td></tr>
-      <tr><td>Externer Verstärker</td><td>Aus, Mono oder Stereo: legt den Ton auf einen MAX98357A; beim Einschalten erscheint ein Hinweis zum Anschluss.</td></tr>
-      <tr><td>Zeitverschiebung</td><td>Von −10 bis +10 Stunden: verschiebt Uhr, Wecker und Aufgaben, wenn der Server die Zeit einer anderen Zeitzone meldet.</td></tr>
-      <tr><td>C6-Firmware-Update (SD)</td><td>Flasht den Wi-Fi-Koprozessor aus <code>c6/network_adapter.bin</code> auf der Speicherkarte, nach einer Bestätigung. Während des Updates die Stromversorgung nicht trennen.</td></tr>
-      <tr><td>LEDs: keine, 1, 2 oder 4</td><td>Wie viele adressierbare LEDs eingebaut sind. Solange „keine“ gewählt ist, sind die Kameralampe,
-        die Lichtorgel und die KI-LED aus und ihre Tasten ausgeblendet.</td></tr>
-      <tr><td>Mikrofon</td><td>Analysator: der Eingangspegel, der Ton des Lautsprechers und was nach der Echounterdrückung übrig bleibt.</td></tr>
-    </table></div>
-    </details>
   </main>
 
   <main data-in="uk" hidden>
@@ -1067,34 +1191,62 @@
       <img src="assets/boards/waveshare-p4-4.3-front.jpg" alt="Плата спереду">
       <img src="assets/boards/waveshare-p4-4.3-back.jpg" alt="Плата ззаду">
     </div>
+    <div class="tiles">
+      <a href="#assistant-uk"><svg aria-hidden="true"><use href="assets/icons.svg#mic"/></svg><strong>ШІ-помічник</strong><span>8 слів активації, нотатки, читання файлів, Home Assistant</span></a>
+      <a href="#avatars-uk"><svg aria-hidden="true"><use href="assets/icons.svg#face"/></svg><strong>Аватари</strong><span>AnimeFace, AnimeFace5 з редактором, Avatar2, неонові очі</span></a>
+      <a href="#music-uk"><svg aria-hidden="true"><use href="assets/icons.svg#note8"/></svg><strong>Музика і радіо</strong><span>MP3, WAV, FLAC, Audius, Bandcamp, еквалайзер, спектр</span></a>
+      <a href="#video-format-uk"><svg aria-hidden="true"><use href="assets/icons.svg#film"/></svg><strong>Відео</strong><span>AVI з карти пам'яті, до 800 × 448</span></a>
+      <a href="#game-os-uk"><svg aria-hidden="true"><use href="assets/icons.svg#pad"/></svg><strong>Game OS</strong><span>NES, SNES, Mega Drive, GBA, GB і GBC, геймпади Xbox</span></a>
+      <a href="#weather-uk"><svg aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><strong>Час, погода і дім</strong><span>Будильники, завдання, прогноз на 7 днів, заставки</span></a>
+      <a href="#portal-uk"><svg aria-hidden="true"><use href="assets/icons.svg#globe"/></svg><strong>Вебпортал</strong><span>Файли, плейлисти та налаштування з браузера</span></a>
+      <a href="#modules-uk"><svg aria-hidden="true"><use href="assets/icons.svg#chip"/></svg><strong>Модулі</strong><span>Bluetooth-звук, світлодіоди, годинник, підсилювач</span></a>
+    </div>
 
-    <h2>ШІ-помічник</h2>
+    <div class="shots">
+      <a href="assets/screens/p4/home.png"><img src="assets/screens/p4/home-thumb.webp" width="400" height="240" loading="lazy" alt="Головний екран: аватар помічника, плеєр, температура в кімнаті та погода"><span>Головний екран</span></a>
+      <a href="assets/screens/p4/player.png"><img src="assets/screens/p4/player-thumb.webp" width="400" height="240" loading="lazy" alt="Плеєр: трек у форматі FLAC, список альбому, кнопка еквалайзера"><span>Плеєр: музика з карти</span></a>
+      <a href="assets/screens/p4/radio.png"><img src="assets/screens/p4/radio-thumb.webp" width="400" height="240" loading="lazy" alt="Інтернет-радіо: станція, назва пісні, список станцій"><span>Інтернет-радіо</span></a>
+      <a href="assets/screens/p4/weather.png"><img src="assets/screens/p4/weather-thumb.webp" width="400" height="240" loading="lazy" alt="Погода: зараз і прогноз на сім днів"><span>Погода на тиждень</span></a>
+    </div>
+    <small>Натисніть на зображення, щоб відкрити його в повному розмірі. Екрани показано з російським інтерфейсом.</small>
+
+    <h2 id="need-uk">Що знадобиться</h2>
     <ul>
-      <li>Розмова голосом: сервер XiaoZhi у хмарі або локальний сервер у вашій мережі (обирається в налаштуваннях). Локальний сервер — власна реалізація автора, поки що в розробці.</li>
-      <li>Вісім слів активації на вибір: Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. Слова англійські: вимовляйте їх англійською.</li>
-      <li>Увімкнено придушення відлуння: звук динаміка віднімається від сигналу мікрофона, зокрема під час музики.</li>
+      <li>Плата з чипом ESP32-P4 ревізії 3.1 або новішої.</li>
+      <li>Карта microSD (FAT32) з <a href="#sd-card-uk">файлами для SD-карти</a>: аватари, емулятори і ваша музика.</li>
+      <li><strong>За бажанням:</strong> камера, годинник DS3231 (температура в кімнаті), адресні світлодіоди (світломузика), зовнішній підсилювач, плата ESP32 DevKit для Bluetooth.</li>
+    </ul>
+
+    <h2>Докладніше</h2>
+    <details class="more" id="assistant-uk">
+      <summary><h2>ШІ-помічник</h2></summary>
+    <ul>
+      <li><strong>Сервер.</strong> Розмова голосом: сервер XiaoZhi у хмарі або локальний сервер у вашій мережі (обирається в налаштуваннях). Локальний сервер — власна реалізація автора, поки що в розробці.</li>
+      <li><strong>Вісім слів активації на вибір:</strong> Hey Kira, Hey Wanda, Hi Jason, Hi Andy, Hey Gigi, Alexa, Jarvis, Sophia. Слова англійські: вимовляйте їх англійською.</li>
+      <li><strong>Увімкнено придушення відлуння:</strong> звук динаміка віднімається від сигналу мікрофона, зокрема під час музики.</li>
       <li>Команди голосом: музика, плейлисти, радіо, відео, запуск ігор, погода, гучність, яскравість, будильники, завдання, таймер.</li>
-      <li>Нотатки й нагадування голосом, наприклад: «Зроби нотатку: о 15:40 погодувати кота». У призначений час пристрій показує нагадування і подає сигнал.</li>
-      <li>Текстові файли: асистент знаходить файли з папки <code>texts</code> на карті пам'яті, читає їх уголос і записує в них під диктування. Текст надходить на сервер асистента: кладіть туди лише те, чим можна поділитися.</li>
+      <li><strong>Нотатки й нагадування голосом, наприклад:</strong> «Зроби нотатку: о 15:40 погодувати кота». У призначений час пристрій показує нагадування і подає сигнал.</li>
+      <li><strong>Текстові файли:</strong> асистент знаходить файли з папки <code>texts</code> на карті пам'яті, читає їх уголос і записує в них під диктування. Текст надходить на сервер асистента: кладіть туди лише те, чим можна поділитися.</li>
       <li>Керування Home Assistant.</li>
-      <li>Переривання голосом: відповідь ШІ можна перебити словом (налаштування, сторінка «Аватар»). Сторонні звуки,
+      <li><strong>Переривання голосом:</strong> відповідь ШІ можна перебити словом (налаштування, сторінка «Аватар»). Сторонні звуки,
         наприклад фільм або телевізор, теж переривають відповідь.</li>
-      <li>Під час першого запуску майстер запитує слово активації та зовнішній вигляд помічника.</li>
+      <li><strong>Перший запуск.</strong> Під час першого запуску майстер запитує слово активації та зовнішній вигляд помічника.</li>
     </ul>
 
     <div class="shots">
       <a href="assets/screens/p4/home.png"><img src="assets/screens/p4/home-thumb.webp" width="400" height="240" loading="lazy" alt="Головний екран: аватар помічника, плеєр, температура в кімнаті та погода"><span>Головний екран</span></a>
       <a href="assets/screens/p4/texts.png"><img src="assets/screens/p4/texts-thumb.webp" width="400" height="240" loading="lazy" alt="Список текстових файлів на карті пам'яті"><span>Текстові файли</span></a>
     </div>
-    <small>Натисніть на зображення, щоб відкрити його в повному розмірі. Екрани показано з російським інтерфейсом.</small>
+    </details>
 
-    <h2>Аватари</h2>
+    <details class="more" id="avatars-uk">
+      <summary><h2>Аватари</h2></summary>
     <ul>
-      <li>AnimeFace: аніме-персонаж із відеороликів на карті пам'яті.</li>
-      <li>AnimeFace5: аніме-персонаж, якого плата сама складає з набору на карті пам'яті. У редакторі обираються дівчина або хлопець, зачіска (24), одяг (22), аксесуар (21), тло (21) і кольори. 27 емоцій, під музику персонаж танцює. Потрібен файл <code>animeface5/animeface5.af5s</code> з <a href="#sd-card-uk">архіву для SD-карти</a>.</li>
-      <li>Avatar2: мальований персонаж, два жіночі та два чоловічі на вибір. 27 емоцій, рот рухається за голосом асистента, під музику персонаж погойдується й підспівує. Потрібна папка <code>avatar2</code> з <a href="#sd-card-uk">архіву для SD-карти</a>.</li>
+      <li><strong>AnimeFace:</strong> аніме-персонаж із відеороликів на карті пам'яті.</li>
+      <li><strong>AnimeFace5:</strong> аніме-персонаж, якого плата сама складає з набору на карті пам'яті. У редакторі обираються дівчина або хлопець, зачіска (24), одяг (22), аксесуар (21), тло (21) і кольори. 27 емоцій, під музику персонаж танцює. Потрібен файл <code>animeface5/animeface5.af5s</code> з <a href="#sd-card-uk">архіву для SD-карти</a>.</li>
+      <li><strong>Avatar2:</strong> мальований персонаж, два жіночі та два чоловічі на вибір. 27 емоцій, рот рухається за голосом асистента, під музику персонаж погойдується й підспівує. Потрібна папка <code>avatar2</code> з <a href="#sd-card-uk">архіву для SD-карти</a>.</li>
       <li>Неонові очі.</li>
-      <li>Світлодіод ШІ (якщо встановлено адресний світлодіод) показує стан асистента: слухає — синій, думає —
+      <li><strong>Світлодіод ШІ.</strong> Світлодіод ШІ (якщо встановлено адресний світлодіод) показує стан асистента: слухає — синій, думає —
         бурштиновий, говорить — зелений, помилка — червоний. Вимкнено, тьмяно або яскраво: налаштування, сторінка «Аватар».</li>
     </ul>
 
@@ -1102,18 +1254,20 @@
       <a href="assets/screens/p4/avatar-editor.png"><img src="assets/screens/p4/avatar-editor-thumb.webp" width="400" height="240" loading="lazy" alt="Редактор аватара: персонаж і список деталей"><span>Редактор аватара</span></a>
       <a href="assets/screens/p4/avatar-settings.png"><img src="assets/screens/p4/avatar-settings-thumb.webp" width="400" height="240" loading="lazy" alt="Налаштування: аватар, світлодіод, переривання голосом, слово активації"><span>Налаштування помічника</span></a>
     </div>
+    </details>
 
-    <h2>Музика, радіо та відео</h2>
+    <details class="more" id="music-uk">
+      <summary><h2>Музика, радіо та відео</h2></summary>
     <ul>
-      <li>Плеєр MP3, WAV і FLAC з карти пам'яті: обкладинки, пісні з вкладених папок, обране і плейлисти .m3u, перемішування та повтор. Плейлисти складаються на <a href="#portal-uk">вебпорталі</a>; асистент вмикає їх на прохання.</li>
-      <li>Еквалайзер: кнопка EQ у плеєрі, шість смуг, готові налаштування (рок, поп, джаз, класика, бас, вокал) і власні.</li>
-      <li>Інтернет-радіо: пошук станцій, обране, значки станцій, власні станції (назва й адреса потоку) через вебпортал, потоки HLS, назва пісні, яку повідомляє станція.</li>
-      <li>Музика з <a href="https://audius.co/">Audius</a>: безкоштовні треки незалежних виконавців за настроєм і жанром, черга з перемішуванням і повтором, запуск голосом. Грає лише з інтернету, на карту нічого не зберігається. Умови сервісу: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">конфіденційність</a>.</li>
-      <li>Музика з <a href="https://bandcamp.com/">Bandcamp</a>, вкладка BC: добірка за настроєм і жанром, пісні виконавця, якого ви назвали асистенту. Якщо в Audius пісні немає, голосовий пошук продовжується в Bandcamp.</li>
-      <li>Аналізатор спектра і хвиля звуку в кількох стилях; подвійний дотик відкриває візуалізатор на весь екран.</li>
-      <li>Bluetooth (з необов'язковою платою ESP32 DevKit): звук на бездротові навушники, зокрема в іграх, або режим колонки, коли телефон грає через пристрій. Підключення та обмеження: <a href="#bluetooth-uk">нижче</a>, прошивка модуля: на сторінці <a href="./#bluetooth-module">прошивальника</a>.</li>
-      <li>Відео AVI з карти пам'яті, на весь екран і у вікні.</li>
-      <li>Музика з комп'ютера, створені ШІ треки та перетворення відео — через програму
+      <li><strong>Плеєр MP3, WAV і FLAC з карти пам'яті:</strong> обкладинки, пісні з вкладених папок, обране і плейлисти .m3u, перемішування та повтор. Плейлисти складаються на <a href="#portal-uk">вебпорталі</a>; асистент вмикає їх на прохання.</li>
+      <li><strong>Еквалайзер:</strong> кнопка EQ у плеєрі, шість смуг, готові налаштування (рок, поп, джаз, класика, бас, вокал) і власні.</li>
+      <li><strong>Інтернет-радіо:</strong> пошук станцій, обране, значки станцій, власні станції (назва й адреса потоку) через вебпортал, потоки HLS, назва пісні, яку повідомляє станція.</li>
+      <li><strong>Музика з <a href="https://audius.co/">Audius</a>:</strong> безкоштовні треки незалежних виконавців за настроєм і жанром, черга з перемішуванням і повтором, запуск голосом. Грає лише з інтернету, на карту нічого не зберігається. Умови сервісу: <a href="https://audius.co/legal/api-terms">API</a>, <a href="https://audius.co/legal/privacy-policy">конфіденційність</a>.</li>
+      <li><strong>Музика з <a href="https://bandcamp.com/">Bandcamp</a>, вкладка BC:</strong> добірка за настроєм і жанром, пісні виконавця, якого ви назвали асистенту. Якщо в Audius пісні немає, голосовий пошук продовжується в Bandcamp.</li>
+      <li><strong>Спектр.</strong> Аналізатор спектра і хвиля звуку в кількох стилях; подвійний дотик відкриває візуалізатор на весь екран.</li>
+      <li><strong>Bluetooth (з необов'язковою платою ESP32 DevKit):</strong> звук на бездротові навушники, зокрема в іграх, або режим колонки, коли телефон грає через пристрій. Підключення та обмеження: <a href="#bluetooth-uk">нижче</a>, прошивка модуля: на сторінці <a href="./#bluetooth-module">прошивальника</a>.</li>
+      <li><strong>Відео.</strong> Відео AVI з карти пам'яті, на весь екран і у вікні.</li>
+      <li><strong>З комп'ютера.</strong> Музика з комп'ютера, створені ШІ треки та перетворення відео — через програму
         <a href="bridge.html">FNK Music Bridge</a>.</li>
     </ul>
 
@@ -1136,20 +1290,22 @@
       <a href="assets/screens/p4/radio.png"><img src="assets/screens/p4/radio-thumb.webp" width="400" height="240" loading="lazy" alt="Інтернет-радіо: станція, назва пісні, список станцій"><span>Інтернет-радіо</span></a>
       <a href="assets/screens/p4/equalizer.png"><img src="assets/screens/p4/equalizer-thumb.webp" width="400" height="240" loading="lazy" alt="Еквалайзер: готові налаштування і шість смуг"><span>Еквалайзер</span></a>
     </div>
+    </details>
 
-    <h2>Час, погода і дім</h2>
+    <details class="more" id="weather-uk">
+      <summary><h2>Час, погода і дім</h2></summary>
     <ul>
-      <li>Будильники: один раз, щодня, у будні, у вихідні або в обрані дні тижня. Будить сигнал, радіостанція, пісня чи плейлист; гучність наростає; кнопка «Ще 10 хвилин». Дотик до часу на головному екрані відкриває список, довге натискання у плеєрі ставить те, що грає, на будильник.</li>
-      <li>Завдання: у призначений час вмикають радіостанцію, плейлист або трек (за бажанням із перемішуванням і повтором) чи вимикають музику. Завдання, яке вмикає музику, пропускається, якщо щось уже грає; яке вимикає — якщо нічого не грає.</li>
-      <li>Таймер голосом, відлік видно на екрані.</li>
-      <li>Погода на головному екрані й на окремій сторінці: тиск, УФ-індекс, схід і захід сонця, хмарність, пориви вітру, прогноз на 7 днів. Джерело на вибір: Open-Meteo або MET Norway.</li>
-      <li>Чотири кольорові теми, кожна в темному і світлому варіанті, та режим «Авто». Енергоощадна заставка: годинник і погода або перекидний годинник.</li>
-      <li id="portal-uk">Вебпортал: сторінка пристрою, що відкривається в браузері комп'ютера або телефона в тій самій
+      <li><strong>Будильники:</strong> один раз, щодня, у будні, у вихідні або в обрані дні тижня. Будить сигнал, радіостанція, пісня чи плейлист; гучність наростає; кнопка «Ще 10 хвилин». Дотик до часу на головному екрані відкриває список, довге натискання у плеєрі ставить те, що грає, на будильник.</li>
+      <li><strong>Завдання:</strong> у призначений час вмикають радіостанцію, плейлист або трек (за бажанням із перемішуванням і повтором) чи вимикають музику. Завдання, яке вмикає музику, пропускається, якщо щось уже грає; яке вимикає — якщо нічого не грає.</li>
+      <li><strong>Таймер.</strong> Таймер голосом, відлік видно на екрані.</li>
+      <li><strong>Погода на головному екрані й на окремій сторінці:</strong> тиск, УФ-індекс, схід і захід сонця, хмарність, пориви вітру, прогноз на 7 днів. Джерело на вибір: Open-Meteo або MET Norway.</li>
+      <li><strong>Теми і заставка.</strong> Чотири кольорові теми, кожна в темному і світлому варіанті, та режим «Авто». Енергоощадна заставка: годинник і погода або перекидний годинник.</li>
+      <li id="portal-uk"><strong>Вебпортал:</strong> сторінка пристрою, що відкривається в браузері комп'ютера або телефона в тій самій
         мережі. Вкладки: файли на карті пам'яті (завантаження, скачування, папки), плейлисти, тексти (відкрити,
         змінити, створити), будильники, завдання, нотатки, радіостанції (власні, збережені та обране), Home Assistant, налаштування.
         Вмикається в налаштуваннях, вкладка «Мережа», кнопка «Вебпортал: файли та радіо»; адресу сторінки показано
         на екрані. Сторінка закривається сама після 10 хвилин без активності.</li>
-      <li>Камера і галерея фотографій, якщо підключено модуль камери; поворот зображення для камери, встановленої в
+      <li><strong>Камера.</strong> Камера і галерея фотографій, якщо підключено модуль камери; поворот зображення для камери, встановленої в
         корпусі в повернутому положенні.</li>
     </ul>
 
@@ -1158,15 +1314,18 @@
       <a href="assets/screens/p4/alarm.png"><img src="assets/screens/p4/alarm-thumb.webp" width="400" height="240" loading="lazy" alt="Новий будильник: час, сигнал, гучність і дні тижня"><span>Новий будильник</span></a>
       <a href="assets/screens/p4/tasks.png"><img src="assets/screens/p4/tasks-thumb.webp" width="400" height="240" loading="lazy" alt="Завдання: увімкнути музику о 10:00 і вимкнути о 21:23"><span>Завдання за розкладом</span></a>
     </div>
+    </details>
 
-    <h2>Game OS</h2>
+    <details class="more" id="game-os-uk">
+      <summary><h2>Game OS</h2></summary>
     <ul>
-      <li>NES, SNES, Mega Drive, Game Boy Advance, Game Boy і Game Boy Color; розділ застосунків.</li>
+      <li><strong>Приставки.</strong> NES, SNES, Mega Drive, Game Boy Advance, Game Boy і Game Boy Color; розділ застосунків.</li>
       <li><a href="#game-covers-uk">Обкладинки ігор</a>, збереження і завантаження стану, сенсорне керування.</li>
-      <li>Бездротові геймпади Xbox через Bluetooth.</li>
-      <li>Звук ігор іде на вбудований динамік, на зовнішній підсилювач (моно або стерео) чи на Bluetooth-навушники, якщо їх підключено в асистенті.</li>
-      <li>Ігор і BIOS приставок у комплекті немає: використовуйте лише те, на що маєте право.</li>
+      <li><strong>Геймпади.</strong> Бездротові геймпади Xbox через Bluetooth.</li>
+      <li><strong>Звук ігор.</strong> Звук ігор іде на вбудований динамік, на зовнішній підсилювач (моно або стерео) чи на Bluetooth-навушники, якщо їх підключено в асистенті.</li>
+      <li><strong>Ігор і BIOS приставок у комплекті немає:</strong> використовуйте лише те, на що маєте право.</li>
     </ul>
+    </details>
 
     <details class="more" id="game-covers-uk">
       <summary>Обкладинки ігор: розмір і куди покласти</summary>
@@ -1180,32 +1339,28 @@
       <tr><td>Game Boy, Game Boy Color</td><td>152 × 152</td><td><code>emulator/roms/gbc/image</code></td></tr>
     </table></div>
     <ul>
-      <li>Ім'я картинки має збігатися з ім'ям файлу гри, відрізняється лише розширення. Для гри <code>emulator/roms/snes/My Game.sfc</code> обкладинка називається <code>emulator/roms/snes/image/My Game.jpg</code>.</li>
-      <li>Формат: кольоровий JPEG, <code>.jpg</code> або <code>.jpeg</code>, звичайний, не прогресивний. PNG не підходить.</li>
-      <li>Інший розмір теж можна: картинка масштабується зі збереженням пропорцій, але найчіткіше виглядає розмір із таблиці. Межа — 512 × 512 точок і 1 МБ; ширина і висота мають ділитися на 8.</li>
+      <li><strong>Ім'я файлу.</strong> Ім'я картинки має збігатися з ім'ям файлу гри, відрізняється лише розширення. Для гри <code>emulator/roms/snes/My Game.sfc</code> обкладинка називається <code>emulator/roms/snes/image/My Game.jpg</code>.</li>
+      <li><strong>Формат:</strong> кольоровий JPEG, <code>.jpg</code> або <code>.jpeg</code>, звичайний, не прогресивний. PNG не підходить.</li>
+      <li><strong>Інший розмір теж можна:</strong> картинка масштабується зі збереженням пропорцій, але найчіткіше виглядає розмір із таблиці. Межа — 512 × 512 точок і 1 МБ; ширина і висота мають ділитися на 8.</li>
       <li>Якщо обкладинки немає або вона не підходить, гра все одно є у списку і запускається.</li>
     </ul>
     </details>
 
-    <h2>Оновлення і мови</h2>
+    <h2>Оновлення та обслуговування</h2>
+    <details class="more" id="updates-uk">
+      <summary><h2>Оновлення і мови</h2></summary>
     <ul>
-      <li>Інтерфейс російською, англійською, польською, українською та німецькою; після зміни мови в налаштуваннях пристрій сам
+      <li><strong>Мови.</strong> Інтерфейс російською, англійською, польською, українською та німецькою; після зміни мови в налаштуваннях пристрій сам
         завантажує збірку цією мовою через Wi-Fi.</li>
-      <li>Оновлення через Wi-Fi записуються в запасний розділ: попередня версія залишається, до неї можна повернутися. Вікно оновлення показує, що нового в кожній версії після встановленої.</li>
-      <li>Оновлення через Wi-Fi змінює лише прошивку асистента. Game OS, емулятори і модуль Bluetooth оновлюються через USB на <a href="./">сторінці прошивальника</a>, кожну частину можна записати окремо.</li>
+      <li><strong>Оновлення через Wi-Fi записуються в запасний розділ:</strong> попередня версія залишається, до неї можна повернутися. Вікно оновлення показує, що нового в кожній версії після встановленої.</li>
+      <li><strong>Що оновлюється через USB.</strong> Оновлення через Wi-Fi змінює лише прошивку асистента. Game OS, емулятори і модуль Bluetooth оновлюються через USB на <a href="./">сторінці прошивальника</a>, кожну частину можна записати окремо.</li>
       <li>Встановлення і відновлення через USB на <a href="./">сторінці прошивальника</a>.</li>
     </ul>
 
     <div class="shots">
       <a href="assets/screens/p4/system.png"><img src="assets/screens/p4/system-thumb.webp" width="400" height="240" loading="lazy" alt="Система: версія, пам'ять, мова, розділи прошивки, перевірка оновлення"><span>Система й оновлення</span></a>
     </div>
-
-    <h2>Що знадобиться</h2>
-    <ul>
-      <li>Плата з чипом ESP32-P4 ревізії 3.1 або новішої.</li>
-      <li>Карта microSD (FAT32) з <a href="#sd-card-uk">файлами для SD-карти</a>: аватари, емулятори і ваша музика.</li>
-      <li>За бажанням: камера, годинник DS3231 (температура в кімнаті), адресні світлодіоди (світломузика), зовнішній підсилювач, плата ESP32 DevKit для Bluetooth.</li>
-    </ul>
+    </details>
 
     <details class="more" id="sd-card-uk">
       <summary><h2>Карта пам'яті</h2></summary>
@@ -1224,6 +1379,21 @@
     </table></div>
     </details>
 
+    <details class="more" id="service-uk">
+      <summary><h2>Службове меню</h2></summary>
+    <p>Приховане меню з налаштуваннями, які потрібні рідко. Щоб відкрити: налаштування, вкладка «Система», три швидкі дотики до номера версії.</p>
+    <div class="scroll"><table>
+      <tr><th>Пункт</th><th>Що робить</th></tr>
+      <tr><td>Межа гучності</td><td>Від 50 до 100 %: справжня гучність, якій відповідає системна «100».</td></tr>
+      <tr><td>Зовнішній підсилювач</td><td>Вимкнено, моно або стерео: переводить звук на MAX98357A; під час увімкнення показує підказку про підключення.</td></tr>
+      <tr><td>Зсув часу</td><td>Від −10 до +10 годин: зсуває годинник, будильники та завдання, якщо сервер повідомляє час іншого часового поясу.</td></tr>
+      <tr><td>Оновити прошивку C6 (SD)</td><td>Прошиває співпроцесор Wi-Fi з файлу <code>c6/network_adapter.bin</code> на карті пам'яті після підтвердження. Не вимикайте живлення під час оновлення.</td></tr>
+      <tr><td>Світлодіоди: немає, 1, 2 або 4</td><td>Скільки адресних світлодіодів встановлено. Поки вказано «немає», лампа камери,
+        світломузика і світлодіод ШІ вимкнені, а їхні кнопки приховано.</td></tr>
+      <tr><td>Мікрофон</td><td>Аналізатор: рівень входу, звук динаміка і те, що залишається після придушення відлуння.</td></tr>
+    </table></div>
+    </details>
+
     <h2 id="modules-uk">Додаткові модулі: розпіновка</h2>
     <p>Усі модулі необов'язкові й підключаються до 40-контактної гребінки плати. Числа нижче — номери контактів гребінки; де розташований контакт 1, показано в <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3">документації Waveshare</a>. Підключайте з вимкненим живленням.</p>
     <p>Готова плата-шилд, на якій ці модулі вже розведені, і корпус до неї: сторінка <a href="builds.html#p4-1speaker-uk">«Проєкти»</a>.</p>
@@ -1237,11 +1407,11 @@
       <tr><td>GND</td><td>13</td><td>GND</td></tr>
     </table></div>
     <ul>
-      <li>Один, два або чотири світлодіоди ланцюжком: DOUT одного йде на DIN наступного. Для чотирьох порядок у ланцюжку:
+      <li><strong>Один, два або чотири світлодіоди ланцюжком:</strong> DOUT одного йде на DIN наступного. Для чотирьох порядок у ланцюжку:
         внутрішній лівий, зовнішній лівий, внутрішній правий, зовнішній правий.</li>
-      <li>Світломузика вмикається в налаштуваннях звуку, її ефекти залежать від стилю візуалізатора; асистент
+      <li><strong>Світломузика.</strong> Світломузика вмикається в налаштуваннях звуку, її ефекти залежать від стилю візуалізатора; асистент
         може використовувати світлодіод як ліхтарик; світлодіод ШІ показує стан асистента.</li>
-      <li>Після підключення вкажіть кількість світлодіодів у <a href="#service-uk">службовому меню</a>: світлодіоди не можуть
+      <li><strong>Кількість світлодіодів.</strong> Після підключення вкажіть кількість світлодіодів у <a href="#service-uk">службовому меню</a>: світлодіоди не можуть
         повідомити про себе самі, і без цього лампа, світломузика та світлодіод ШІ не працюють, а їхні кнопки приховано.</li>
     </ul>
     </details>
@@ -1257,7 +1427,7 @@
     </table></div>
     <ul>
       <li><strong>Живлення лише 3,3 В.</strong> SDA і SCL спільні із сенсорним екраном та аудіочипами; 5 В на них може пошкодити плату.</li>
-      <li>Модуль знаходиться під час запуску: годинник правильний ще до підключення Wi-Fi, а на головному екрані з'являється температура в кімнаті.</li>
+      <li><strong>Модуль знаходиться під час запуску:</strong> годинник правильний ще до підключення Wi-Fi, а на головному екрані з'являється температура в кімнаті.</li>
     </ul>
     </details>
 
@@ -1275,8 +1445,8 @@
     <ul>
       <li>Динамік підключається лише до виходів + і − підсилювача; не з'єднуйте їх із GND.</li>
       <li>Вмикається пунктом «Зовнішній підсилювач» у <a href="#service-uk">службовому меню</a>: вимкнено, моно або стерео. Типово вимкнено; поки він увімкнений, вбудований динамік мовчить.</li>
-      <li>Моно: один модуль MAX98357A. Стерео: стереомодуль MAX98357A (два чипи на одній платі) на тих самих лініях, музика й радіо грають на двох динаміках.</li>
-      <li>Якщо з живленням 5 В динамік гуде, живіть підсилювач від 3V3 (контакт 2 або 18).</li>
+      <li><strong>Моно:</strong> один модуль MAX98357A. Стерео: стереомодуль MAX98357A (два чипи на одній платі) на тих самих лініях, музика й радіо грають на двох динаміках.</li>
+      <li><strong>Якщо чути фон.</strong> Якщо з живленням 5 В динамік гуде, живіть підсилювач від 3V3 (контакт 2 або 18).</li>
       <li>Підсилювач працює також у Game OS і в емуляторах.</li>
     </ul>
     </details>
@@ -1297,21 +1467,6 @@
       <li><strong>Не працює як гарнітура:</strong> розмовляти з асистентом через мікрофон Bluetooth-навушників не можна; мікрофон навушників вимкнено. Асистент чує вбудований мікрофон пристрою.</li>
       <li>DevKit живиться від 3V3 гребінки; поки він підключений, не вставляйте USB у DevKit. Підключайте лише з вимкненим живленням.</li>
     </ul>
-    </details>
-
-    <details class="more" id="service-uk">
-      <summary><h2>Службове меню</h2></summary>
-    <p>Приховане меню з налаштуваннями, які потрібні рідко. Щоб відкрити: налаштування, вкладка «Система», три швидкі дотики до номера версії.</p>
-    <div class="scroll"><table>
-      <tr><th>Пункт</th><th>Що робить</th></tr>
-      <tr><td>Межа гучності</td><td>Від 50 до 100 %: справжня гучність, якій відповідає системна «100».</td></tr>
-      <tr><td>Зовнішній підсилювач</td><td>Вимкнено, моно або стерео: переводить звук на MAX98357A; під час увімкнення показує підказку про підключення.</td></tr>
-      <tr><td>Зсув часу</td><td>Від −10 до +10 годин: зсуває годинник, будильники та завдання, якщо сервер повідомляє час іншого часового поясу.</td></tr>
-      <tr><td>Оновити прошивку C6 (SD)</td><td>Прошиває співпроцесор Wi-Fi з файлу <code>c6/network_adapter.bin</code> на карті пам'яті після підтвердження. Не вимикайте живлення під час оновлення.</td></tr>
-      <tr><td>Світлодіоди: немає, 1, 2 або 4</td><td>Скільки адресних світлодіодів встановлено. Поки вказано «немає», лампа камери,
-        світломузика і світлодіод ШІ вимкнені, а їхні кнопки приховано.</td></tr>
-      <tr><td>Мікрофон</td><td>Аналізатор: рівень входу, звук динаміка і те, що залишається після придушення відлуння.</td></tr>
-    </table></div>
     </details>
   </main>
 

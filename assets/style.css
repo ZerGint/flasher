@@ -216,4 +216,6 @@ details.more > summary { padding: .6rem 1rem; background: var(--panel); border: 
 .tiles svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .tiles span { color: var(--dim); font-size: .85rem; line-height: 1.35; }
 @media (max-width: 30rem) { .tiles { grid-template-columns: 1fr 1fr; } }
+.tiles + .shots { grid-template-columns: 1fr 1fr; }
+@media (min-width: 40rem) { .tiles + .shots { grid-template-columns: repeat(4, 1fr); } }
 details.more li + li { margin-top: .45rem; }

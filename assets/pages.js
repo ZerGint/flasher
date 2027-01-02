@@ -20,7 +20,19 @@ for (const button of document.querySelectorAll('[data-lang]')) {
 }
 countVisit();   // before the title follows the language: the counter keeps one title for a page
 show(initialLanguage([...document.querySelectorAll('[data-lang]')].map((button) => button.dataset.lang)));
-if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+
+// A link to a folded section opens it.
+function unfold(hash) {
+  const target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+  const fold = target?.closest('details');
+  if (fold) fold.open = true;
+  return target;
+}
+document.addEventListener('click', (event) => {
+  const link = event.target.closest?.('a[href^="#"]');
+  if (link) unfold(link.getAttribute('href'));
+});
+unfold(location.hash)?.scrollIntoView();
 
 // The "Copy" buttons of the wallet addresses.
 async function copyText(text) {

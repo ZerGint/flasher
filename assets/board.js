@@ -1,5 +1,5 @@
 // What a board already holds: read-only, so that an update writes just the parts that differ from the release.
-import { FlashProblem, sha256Hex } from './flash.js';
+import { FlashProblem, sha256Hex } from './flash.js?v=132c737d';
 
 const view = (bytes) => new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 const text = (bytes) => new TextDecoder().decode(bytes).split('\u0000')[0];

@@ -1,9 +1,9 @@
 import { Transport } from '../vendor/esptool-js/bundle.js';
-import { LANGUAGE_NAMES, TEXT, initialLanguage, rememberLanguage } from './i18n.js';
-import { checkDevice, downloadParts, writeParts } from './flash.js';
-import { BoardLoader } from './loader.js';
-import { FLASHES, VISITS, countFlash, countModuleFlash, countVisit, readCount } from './stats.js';
-import { XIAOZHI_SLOTS, blankParts, downloadSelected, inspectBoard, switchBoot, warnings } from './board.js';
+import { LANGUAGE_NAMES, TEXT, initialLanguage, rememberLanguage } from './i18n.js?v=bc1c62fb';
+import { checkDevice, downloadParts, writeParts } from './flash.js?v=132c737d';
+import { BoardLoader } from './loader.js?v=93da2ef5';
+import { FLASHES, VISITS, countFlash, countModuleFlash, countVisit, readCount } from './stats.js?v=5dfe5750';
+import { XIAOZHI_SLOTS, blankParts, downloadSelected, inspectBoard, switchBoot, warnings } from './board.js?v=f98ca2e8';
 
 const $ = (id) => document.getElementById(id);
 const BAUD = 921600; // the loader connects at 115200 and switches; it stays there if the adapter cannot

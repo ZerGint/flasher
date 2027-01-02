@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir, access } from 'node:fs/promises';
 import { TEXT, initialLanguage } from '../assets/i18n.js';
+import { stale } from '../tools/stamp.mjs';
 
 const root = new URL('../', import.meta.url);
 const pages = {};
@@ -97,4 +98,8 @@ test('the language set before the first drawing is the one the modules choose', 
     Object.defineProperty(globalThis, 'localStorage', { value: real.storage, configurable: true });
     if (real.navigator) Object.defineProperty(globalThis, 'navigator', real.navigator);
   }
+});
+
+test('the addresses of styles and scripts carry the marks of their contents', async () => {
+  assert.deepEqual(Object.keys(await stale()), [], 'run: node tools/stamp.mjs');
 });

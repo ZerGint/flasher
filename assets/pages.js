@@ -1,6 +1,6 @@
 // Text pages carry their languages side by side; the buttons show one. The choice is shared with the other pages.
-import { initialLanguage, rememberLanguage } from './i18n.js';
-import { countVisit } from './stats.js';
+import { initialLanguage, rememberLanguage } from './i18n.js?v=bc1c62fb';
+import { countVisit } from './stats.js?v=5dfe5750';
 
 function show(lang) {
   document.documentElement.lang = lang;

@@ -20,7 +20,7 @@ https://zergint.github.io/flasher/
 - `about-<family>.html` describes the firmware, `changes-<family>.html` collects the changes of every version (a new one
   goes on top). The P4 board has its own pair (`p4`), the two S3 boards share one (`s3`); a board names it in `pages`.
 
-Run it locally with `python -m http.server 8000` and open http://localhost:8000/ ; test the logic with `node --test`.
+Run it locally with `python -m http.server 8000` and open http://localhost:8000/ ; test the logic with `node --test`. After a change in `assets/*.js` or `assets/style.css` run `node tools/stamp.mjs`.
 On `localhost` only, `?local` reads `local/catalog.json` (not published) to try files before a release, with a warning on
 the page; without such a file the release is shown.
 
